@@ -1,0 +1,56 @@
+# Roadmap
+
+Development follows milestones. Each phase ends with a runnable project, passing tests and an updated CHANGELOG. The next phase starts only after review.
+
+---
+
+## Phase 0 — Project foundation ✅ (v0.0.1)
+- [x] Inspect the development environment
+- [x] Create the Godot 4.7 project (640×360, nearest filtering, integer scaling, Compatibility renderer)
+- [x] Define input actions for PC controls
+- [x] Establish the folder structure
+- [x] Write the documentation set (README, GDD, architecture, systems, art guide, roadmap, changelog)
+- [x] Add a headless test runner and project-settings tests
+- [x] Initialize Git with a Godot `.gitignore`
+- [ ] Publish to GitHub (waiting on repository visibility and access)
+- [ ] Open the project in the Godot editor and run the tests (needs Godot on the developer's machine)
+
+## Phase 1 — Barangay Baybay, first playable (v0.1)
+- [ ] Placeholder tileset and the Barangay Baybay map (village, beach, dock, shallow water)
+- [ ] Player movement, collision, animation
+- [ ] Camera follow with map limits
+- [ ] Interaction system (`Interactable` component, context button)
+- [ ] Basic HUD (money, time placeholder, context prompt)
+- [ ] Bangka: boarding, rowing, disembarking at the dock
+- [ ] Mobile touch controls (virtual joystick, interact button)
+- [ ] SceneManager, SaveManager (slots, autosave, versioning), AudioManager
+- [ ] Main menu, pause menu, settings
+
+## Phase 2 — Fishing (v0.2)
+- [ ] `FishData` resource and the 8 initial species
+- [ ] `FishingZone` areas and spawn tables
+- [ ] Casting, bite detection, reeling minigame
+- [ ] Fish generation (weight, size, quality)
+- [ ] Catch results and the release flow for protected fish
+- [ ] Inventory and boat storage
+
+## Phase 3 — Economy (v0.3)
+- [ ] Aling Rosa's fish market, selling and market demand
+- [ ] Shops (Ate Liza, Mang Tomas, Junjun)
+- [ ] Crafting
+- [ ] Equipment upgrades
+- [ ] Reputation
+
+## Phase 4 — Expansion (v0.4+)
+- [ ] Isla Verde, then the remaining regions one at a time
+- [ ] Day/night cycle and weather
+- [ ] NPC schedules, dialogue and quests
+- [ ] More fish species
+- [ ] Boat upgrades (motorized, fishing vessel, deep-sea)
+- [ ] Fish journal, map, achievements
+
+## Later
+- Android export and touch polish, then iOS
+- Filipino language option
+- Soundtrack and ambient audio pass
+- Multiplayer exploration (shared islands, co-op, trading, tournaments), only after single-player is complete

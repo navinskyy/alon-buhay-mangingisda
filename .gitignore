@@ -1,0 +1,40 @@
+# --- Godot 4 ---
+# Editor cache and imported assets (regenerated on open)
+.godot/
+# Android build template (installed per machine)
+/android/
+
+# --- Exports and build artifacts ---
+/build/
+/export/
+/exports/
+*.exe
+*.pck
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.x86_64
+*.zip
+
+# --- Secrets and local configuration ---
+# Godot keeps export credentials outside export_presets.cfg, but never commit these:
+export_credentials.cfg
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.env
+.env.*
+
+# --- Editors and OS files ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Art source scratch (keep final exports in assets/) ---
+*.aseprite~
+*.psd~
