@@ -1,0 +1,19 @@
+ALON: Buhay Mangingisda
+Copyright (c) 2026 navinskyy. All rights reserved.
+
+This repository and all of its contents, including source code, scenes,
+data, artwork, audio, writing and documentation, are the exclusive property
+of the copyright holder.
+
+No permission is granted to copy, modify, distribute, publish, sublicense,
+sell, or create derivative works from any part of this repository, in whole
+or in part, without prior written permission from the copyright holder.
+
+Access to this repository does not grant any license or right to use its
+contents beyond viewing for the purpose of collaborating on the project
+with the copyright holder's consent.
+
+Third-party components keep their own licenses:
+- Godot Engine is licensed under the MIT License (https://godotengine.org/license).
+  Its notice must be included with any distributed build of the game.
+- Any third-party assets are listed with their licenses in assets/CREDITS.md.

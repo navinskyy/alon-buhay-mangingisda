@@ -12,8 +12,8 @@ Development follows milestones. Each phase ends with a runnable project, passing
 - [x] Write the documentation set (README, GDD, architecture, systems, art guide, roadmap, changelog)
 - [x] Add a headless test runner and project-settings tests
 - [x] Initialize Git with a Godot `.gitignore`
-- [ ] Publish to GitHub (waiting on repository visibility and access)
-- [ ] Open the project in the Godot editor and run the tests (needs Godot on the developer's machine)
+- [ ] Publish to a private GitHub repository
+- [x] Import the project in Godot 4.7.2, boot it, and run the tests (5/5 passing)
 
 ## Phase 1 — Barangay Baybay, first playable (v0.1)
 - [ ] Placeholder tileset and the Barangay Baybay map (village, beach, dock, shallow water)

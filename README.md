@@ -37,7 +37,7 @@ You start in Barangay Baybay with ₱100, a bamboo rod and an old wooden bangka.
 1. Install **Godot 4.7** (standard build, not .NET) from [godotengine.org](https://godotengine.org/download).
 2. Clone the repository:
    ```bash
-   git clone https://github.com/<owner>/alon-buhay-mangingisda.git
+   git clone https://github.com/navinskyy/alon-buhay-mangingisda.git
    ```
 3. Open Godot, choose **Import**, and select `project.godot` in the cloned folder.
 4. Press **F5** to run.
@@ -66,7 +66,7 @@ All input goes through Godot InputMap actions, so controls can be remapped.
 
 ## Development status
 
-**Phase 0 — Project foundation (current).** Project setup, rendering configuration, folder structure, documentation and test runner. Nothing is playable yet beyond a boot screen.
+**Phase 0 — Project foundation (complete).** Project setup, rendering configuration, folder structure, documentation and test runner. Verified on Godot 4.7.2: the project imports cleanly, boots without errors, and all tests pass. Nothing is playable yet beyond a boot screen.
 
 ## Roadmap
 
@@ -102,4 +102,4 @@ The setting, characters and places are fictional and inspired by Filipino coasta
 
 ## License
 
-Not chosen yet. Until a license is added, all rights are reserved by the project owner.
+**All rights reserved.** © 2026 navinskyy. This is a private project. No part of it may be copied, modified or distributed without written permission. See [LICENSE](LICENSE).
