@@ -1,8 +1,11 @@
-extends SceneTree
-## Minimal headless test runner (no external dependencies).
+extends Node
+## Minimal headless unit-test runner (no external dependencies).
 ##
 ## Run from the project root:
-##   godot --headless --path . --script res://tests/run_tests.gd
+##   godot --headless --path . res://tests/run_tests.tscn
+##
+## It runs as a scene (not with --script) so game scripts that use autoloads
+## such as GameManager compile normally.
 ##
 ## Convention: each file in tests/unit/ named test_*.gd extends RefCounted.
 ## Every method named test_* returns "" when it passes, or a failure message.
@@ -11,14 +14,14 @@ extends SceneTree
 const TEST_DIR: String = "res://tests/unit"
 
 
-func _initialize() -> void:
+func _ready() -> void:
 	var total: int = 0
 	var failures: int = 0
 
 	var dir: DirAccess = DirAccess.open(TEST_DIR)
 	if dir == null:
 		printerr("Test directory not found: %s" % TEST_DIR)
-		quit(1)
+		get_tree().quit(1)
 		return
 
 	for file_name: String in dir.get_files():
@@ -39,4 +42,4 @@ func _initialize() -> void:
 				printerr("FAIL  %s :: %s -> %s" % [file_name, method_name, message])
 
 	print("\n%d/%d tests passed" % [total - failures, total])
-	quit(1 if failures > 0 else 0)
+	get_tree().quit(1 if failures > 0 else 0)

@@ -1,6 +1,6 @@
 # Technical Architecture
 
-**Engine:** Godot 4.7 stable · **Language:** GDScript (typed) · **Status:** Phase 0
+**Engine:** Godot 4.7 stable · **Language:** GDScript (typed) · **Status:** Phase 1
 
 ---
 
@@ -28,7 +28,7 @@
 | Orientation (mobile) | Sensor landscape | Landscape only, either way up |
 | Physics | 60 ticks/s | |
 
-**Physics layers:** 1 world, 2 player, 3 water, 4 interactable, 5 boat.
+**Physics layers** (constants in `scripts/systems/physics_layers.gd`): 1 world (buildings, trees, map bounds), 2 player, 3 water (blocks walkers), 4 interactable, 5 boat, 6 shore (land and docks, blocks boats). People collide with world + water. Boats collide with world + shore.
 
 **Input actions:** `move_up/down/left/right`, `interact`, `cast`, `open_inventory`, `open_map`, `open_journal`, `pause`. Code must only use action names, never raw keys. Touch controls (Phase 1) inject the same actions.
 
@@ -57,12 +57,13 @@ Autoloads are added **only when a system needs them**, not all at once.
 
 | Manager | Responsibility | Added in |
 |---|---|---|
-| `GameManager` | Game title, version, high-level state | Phase 0 ✅ |
-| `SceneManager` | Scene transitions, loading screens, region changes | Phase 1 |
-| `SaveManager` | Slots, autosave, versioned saves, backups | Phase 1 |
-| `AudioManager` | Music and SFX buses, crossfades | Phase 1 |
+| `GameManager` | Game flow (new/continue/title), current slot and region, play time, gameplay input blocking, dialogue requests | Phase 0 ✅ |
+| `SceneManager` | Fade transitions between scenes | Phase 1 ✅ |
+| `AudioManager` | SFX voice pool, ambience loop, bus volumes | Phase 1 ✅ |
+| `SettingsManager` | Volumes, fullscreen, touch-controls mode (`user://settings.cfg`) | Phase 1 ✅ |
+| `EconomyManager` | Wallet (₱) via the pure `Wallet` class | Phase 1 ✅ (wallet only) |
+| `SaveManager` | Slots, autosave, versioned saves, backups | Phase 1 ✅ |
 | `InventoryManager` | Player and boat inventories | Phase 2 |
-| `EconomyManager` | Wallet (₱), transactions, market demand | Phase 3 |
 | `TimeManager` | Clock, day/night, calendar | Phase 4 |
 | `WeatherManager` | Weather state and forecasts | Phase 4 |
 
@@ -100,6 +101,24 @@ extends Resource
 
 A `ContentRegistry` will scan `data/` on startup and index resources by id, so systems look things up by id and never by hard-coded path.
 
+## 5b. Scene structure (Phase 1)
+
+```
+scenes/main/main.tscn          Boot → main menu
+scenes/ui/main_menu.tscn       Title, slots, settings
+scenes/main/game.tscn          In-game composition root (scripts/main/game.gd)
+├── World                      Region instanced here (pausable)
+│   └── BarangayBaybay         Region: Ground/Edges/Foam TileMapLayers, Entities (y-sorted),
+│                              InfoPoints, Docks, Bounds, Camera
+└── UI (CanvasLayer)           HUD, TouchControls, DialogueBox, PauseMenu
+```
+
+- **Region** (`scripts/world/region.gd`) owns its map, player, boats and camera, and saves/loads its own state. It emits `prompt_changed`; it never touches UI.
+- **Game** wires the region to the UI, handles pause and autosave (every 120 s, on quit, on app pause/close).
+- **Interactable** (`scripts/systems/interactable.gd`) is the one interaction component. NPCs, signs (`InfoPoint`) and the boat's boarding area are all Interactables. The player's `InteractionDetector` picks the nearest one in front.
+- **Boat** (`scripts/boats/boat.gd`) has states MOORED → PILOTED → DOCKING. Docking only happens inside a `Dock` area, at its nearest `MooringPoint`.
+- **Dialogue** goes through `GameManager.request_dialogue()`, which the `DialogueBox` listens to. While dialogue is open, gameplay input is blocked with `GameManager.push_input_block()`.
+
 ## 6. Communication patterns
 
 - **Signals up, calls down.** Children emit signals, parents call children.
@@ -116,22 +135,24 @@ State-changing actions (catch fish, sell item, buy item, craft, upgrade boat) ar
 
 UI never mutates state directly. Later, these commands can be routed through an RPC layer with a server validating them, without rewriting game logic. **No networking code is written until multiplayer is scheduled.**
 
-## 8. Save system (planned, Phase 1)
+## 8. Save system (Phase 1 ✅)
 
 - Format: JSON (human-readable, easy to migrate) in `user://saves/slot_<n>.json`.
 - Every save includes `save_format_version` (`GameManager.SAVE_FORMAT_VERSION`). Older versions run through ordered migration functions.
 - Write safely: write to `.tmp`, then rename. Keep the previous file as `.bak`.
 - Autosave on sleep and region change. Manual save from the pause menu.
 - Each system exposes `to_save_data() -> Dictionary` and `load_save_data(data: Dictionary)`.
+- Pure format logic (version, migrations, slot summaries) lives in `scripts/systems/save_data.gd` so it is unit tested.
+- Current save shape: `save_format_version`, `game_version`, `saved_at`, `play_time`, `region`, `economy {money}`, `world {region_id, player {x, y, facing}, boats {bangka {x, y, heading, piloted}}}`.
 
 ## 9. Testing
 
-- `tests/run_tests.gd`: dependency-free headless runner.
+- **Unit tests:** `tests/run_tests.tscn` runs every `tests/unit/test_*.gd` (each extends `RefCounted`; each `test_*` method returns `""` on success or a failure message).
   ```bash
-  godot --headless --path . --script res://tests/run_tests.gd
+  godot --headless --path . res://tests/run_tests.tscn
   ```
-- Test files: `tests/unit/test_*.gd`, extending `RefCounted`. Each `test_*` method returns `""` on success or a failure message.
-- Phase 0 tests guard the core project settings (resolution, filtering, stretch, input actions, main scene).
+- **Integration playthrough:** `tests/integration/phase1_playthrough.tscn` drives a real game session with simulated keyboard and touch input and checks 50 outcomes. Without `--headless` it also saves screenshots.
+- Tests run as **scenes**, not with `--script`: a `--script` main loop compiles before autoload names exist, so any script using `GameManager` etc. would fail to compile.
 - Every major system gets unit tests for its pure logic, plus a manual test checklist in its PR.
 
 ## 10. Performance guidelines
@@ -152,3 +173,7 @@ UI never mutates state directly. Later, these commands can be routed through an 
 | ADR-005 | JSON save files with versioning | Readable, diffable, migration-friendly |
 | ADR-006 | Custom minimal test runner | Avoids external dependencies. Can switch to GUT later if needed |
 | ADR-007 | Command-style state changes | Keeps a path open to server authority for future multiplayer |
+| ADR-008 | Placeholder content generated by scripts in `tools/` | 100% original, reproducible, and easy to swap for final art with the same file layouts |
+| ADR-009 | Original bitmap font ("ALON Pixel", BMFont) | Crisp at 640×360, supports ₱ and ñ, no third-party license |
+| ADR-010 | Tests run as scenes | Autoload globals are only available to scripts compiled after the scene tree starts |
+| ADR-011 | `TouchJoystick` name | Godot 4.7 ships a native `VirtualJoystick` class; ours is a floating stick that drives InputMap actions |

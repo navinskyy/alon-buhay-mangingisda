@@ -4,7 +4,7 @@ How each system is meant to work, which other systems it depends on, and when it
 
 ---
 
-## Player — Phase 1
+## Player — Phase 1 ✅
 - `CharacterBody2D` with 4-direction movement and optional 8-direction input normalization.
 - Collision on the `player` layer against `world` and `water`.
 - `Camera2D` follows the player with limits set per region and no sub-pixel smoothing.
@@ -12,7 +12,7 @@ How each system is meant to work, which other systems it depends on, and when it
 - **Animation:** idle, walk, cast, reel and carry, for 4 directions.
 - **Boarding:** at a dock `Interactable`, the player node is reparented to the boat and control passes to the boat controller.
 
-## Boats — Phase 1 (basic), Phase 4 (upgrades)
+## Boats — Phase 1 (basic ✅), Phase 4 (upgrades)
 | Boat | Speed | Storage | Fuel | Notes |
 |---|---|---|---|---|
 | Wooden bangka | Slow (paddle) | 6 slots | None | Starting boat |
@@ -75,7 +75,7 @@ How each system is meant to work, which other systems it depends on, and when it
 - Fish journal: species discovered, records, locations.
 - Achievements: data-defined, checked on signals.
 
-## Save — Phase 1
+## Save — Phase 1 ✅
 - See TECHNICAL_ARCHITECTURE.md §8. Multiple slots, autosave and manual save, versioned format, `.bak` backup.
 
 ## UI — across phases

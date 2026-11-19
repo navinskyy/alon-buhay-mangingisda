@@ -15,16 +15,17 @@ Development follows milestones. Each phase ends with a runnable project, passing
 - [x] Publish to a private GitHub repository (navinskyy/alon-buhay-mangingisda)
 - [x] Import the project in Godot 4.7.2, boot it, and run the tests (5/5 passing)
 
-## Phase 1 — Barangay Baybay, first playable (v0.1)
-- [ ] Placeholder tileset and the Barangay Baybay map (village, beach, dock, shallow water)
-- [ ] Player movement, collision, animation
-- [ ] Camera follow with map limits
-- [ ] Interaction system (`Interactable` component, context button)
-- [ ] Basic HUD (money, time placeholder, context prompt)
-- [ ] Bangka: boarding, rowing, disembarking at the dock
-- [ ] Mobile touch controls (virtual joystick, interact button)
-- [ ] SceneManager, SaveManager (slots, autosave, versioning), AudioManager
-- [ ] Main menu, pause menu, settings
+## Phase 1 — Barangay Baybay, first playable ✅ (v0.1.0)
+- [x] Placeholder tileset and the Barangay Baybay map (village, beach, dock, shallow water)
+- [x] Player movement, collision, animation
+- [x] Camera follow with map limits
+- [x] Interaction system (`Interactable` component, context button)
+- [x] Basic HUD (money, time placeholder, context prompt)
+- [x] Bangka: boarding, rowing, disembarking at the dock
+- [x] Mobile touch controls (virtual joystick, interact button)
+- [x] SceneManager, SaveManager (slots, autosave, versioning), AudioManager
+- [x] Main menu, pause menu, settings
+- [x] Six villagers with greetings (Mang Isko, Aling Rosa, Ate Liza, Junjun, Kapitana Elena, Mang Tomas)
 
 ## Phase 2 — Fishing (v0.2)
 - [ ] `FishData` resource and the 8 initial species
