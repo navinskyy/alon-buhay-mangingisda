@@ -42,6 +42,8 @@ You start in Barangay Baybay with ₱100, a bamboo rod and an old wooden bangka.
 3. Open Godot, choose **Import**, and select `project.godot` in the cloned folder.
 4. Press **F5** to run.
 
+> The very first import of a fresh clone may print a few "Unable to open file ... .ctex" errors while textures are imported for the first time. They are harmless and don't appear again.
+
 ### Running the tests
 
 ```bash
