@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_tjujg"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/ate_liza_frames.tres" id="2_yfw71"]
+
+[resource]
+script = ExtResource("1_tjujg")
+id = &"ate_liza"
+display_name = "Ate Liza"
+role = "Sari-sari store owner"
+sprite_frames = ExtResource("2_yfw71")
+greeting_lines = PackedStringArray("Welcome to Liza\'s Sari-Sari Store!", "Bait, snacks, a little bit of everything. Come back when you have pesos to spend.")

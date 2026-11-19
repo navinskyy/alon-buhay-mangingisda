@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_background.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_logo.png" id="3_logo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="4_settings"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -102.0
+offset_top = 24.0
+offset_right = 102.0
+offset_bottom = 132.0
+grow_horizontal = 2
+texture = ExtResource("3_logo")
+
+[node name="MainButtons" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -26.0
+offset_right = 60.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContinueButton" type="Button" parent="MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
+
+[node name="NewGameButton" type="Button" parent="MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New Game"
+
+[node name="LoadButton" type="Button" parent="MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Load Game"
+
+[node name="SettingsButton" type="Button" parent="MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+
+[node name="SlotPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -30.0
+offset_right = 130.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="SlotPanel"]
+layout_mode = 2
+
+[node name="SlotTitle" type="Label" parent="SlotPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Choose a slot"
+horizontal_alignment = 1
+
+[node name="SlotButtons" type="VBoxContainer" parent="SlotPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SlotBackButton" type="Button" parent="SlotPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("4_settings")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="VersionLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -16.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"LightLabel"
+text = "v0.1.0"
+horizontal_alignment = 2
+
+[node name="CreditLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -16.0
+offset_right = 160.0
+offset_bottom = -4.0
+grow_vertical = 0
+theme_type_variation = &"LightLabel"
+text = "© 2026 navinskyy"

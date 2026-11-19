@@ -1,0 +1,76 @@
+class_name HUD
+extends Control
+## In-game heads-up display: money, time, region banner, action prompt, toasts.
+
+var _banner_tween: Tween
+var _toast_tween: Tween
+
+@onready var money_label: Label = %MoneyLabel
+@onready var time_label: Label = %TimeLabel
+@onready var region_banner: Label = %RegionBanner
+@onready var prompt_panel: PanelContainer = %PromptPanel
+@onready var prompt_key: Label = %PromptKey
+@onready var prompt_label: Label = %PromptLabel
+@onready var toast_label: Label = %ToastLabel
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	EconomyManager.money_changed.connect(_on_money_changed)
+	SettingsManager.settings_changed.connect(_refresh_key_hint)
+	_on_money_changed(EconomyManager.get_money(), 0)
+	set_time_text("Day 1  ·  6:00 AM")
+	region_banner.modulate.a = 0.0
+	toast_label.modulate.a = 0.0
+	set_prompt("")
+	_refresh_key_hint()
+
+
+func set_prompt(text: String) -> void:
+	prompt_label.text = text
+	prompt_panel.visible = not text.is_empty()
+
+
+func set_time_text(text: String) -> void:
+	time_label.text = text
+
+
+func show_region_name(region_name: String) -> void:
+	region_banner.text = region_name
+	if _banner_tween != null:
+		_banner_tween.kill()
+	_banner_tween = create_tween()
+	_banner_tween.tween_property(region_banner, ^"modulate:a", 1.0, 0.4)
+	_banner_tween.tween_interval(2.0)
+	_banner_tween.tween_property(region_banner, ^"modulate:a", 0.0, 0.6)
+
+
+func show_toast(text: String) -> void:
+	toast_label.text = text
+	if _toast_tween != null:
+		_toast_tween.kill()
+	_toast_tween = create_tween()
+	_toast_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_toast_tween.tween_property(toast_label, ^"modulate:a", 1.0, 0.2)
+	_toast_tween.tween_interval(1.6)
+	_toast_tween.tween_property(toast_label, ^"modulate:a", 0.0, 0.4)
+
+
+func _on_money_changed(new_amount: int, _delta: int) -> void:
+	money_label.text = Wallet.format_pesos(new_amount)
+
+
+func _refresh_key_hint() -> void:
+	var touch: bool = SettingsManager.touch_controls_visible()
+	prompt_key.visible = not touch
+	prompt_key.text = HUD.action_key_text(&"interact")
+
+
+## Human-readable key for the first keyboard binding of an action, e.g. "E".
+static func action_key_text(action: StringName) -> String:
+	for event: InputEvent in InputMap.action_get_events(action):
+		var key: InputEventKey = event as InputEventKey
+		if key != null:
+			var code: Key = key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
+			return OS.get_keycode_string(code)
+	return "?"

@@ -1,0 +1,108 @@
+extends Node
+## The in-game composition root: loads the current Region into World and
+## connects it to the UI (HUD, dialogue, touch controls, pause menu).
+## Also owns pausing and autosaving.
+
+var region: Region = null
+var _autosave_timer: float = 0.0
+
+@onready var world: Node2D = %World
+@onready var hud: HUD = %HUD
+@onready var touch_controls: TouchControls = %TouchControls
+@onready var dialogue_box: DialogueBox = %DialogueBox
+@onready var pause_menu: PauseMenu = %PauseMenu
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	world.process_mode = Node.PROCESS_MODE_PAUSABLE
+	GameManager.dialogue_requested.connect(dialogue_box.open)
+	SaveManager.game_saved.connect(_on_game_saved)
+	SaveManager.save_failed.connect(_on_save_failed)
+	touch_controls.pause_pressed.connect(toggle_pause)
+	pause_menu.resume_requested.connect(toggle_pause)
+	pause_menu.save_requested.connect(_on_save_requested)
+	pause_menu.quit_requested.connect(_on_quit_requested)
+	load_region(GameManager.current_region_id)
+	GameManager.in_game = true
+
+
+func _exit_tree() -> void:
+	if GameManager.current_region == region:
+		GameManager.current_region = null
+	GameManager.in_game = false
+
+
+func load_region(region_id: StringName) -> void:
+	if region != null:
+		region.queue_free()
+	var scene: PackedScene = load(GameManager.get_region_scene_path(region_id)) as PackedScene
+	region = scene.instantiate() as Region
+	world.add_child(region)
+	GameManager.current_region = region
+	GameManager.current_region_id = region.region_id
+	if not GameManager.pending_world_data.is_empty():
+		region.load_save_data(GameManager.pending_world_data)
+		GameManager.pending_world_data = {}
+	region.prompt_changed.connect(_on_prompt_changed)
+	_on_prompt_changed(region.current_prompt())
+	hud.show_region_name(region.display_name)
+	AudioManager.play_ambience(&"waves")
+
+
+func _process(delta: float) -> void:
+	if get_tree().paused or GameManager.current_slot < 0:
+		return
+	_autosave_timer += delta
+	if _autosave_timer >= SaveManager.AUTOSAVE_INTERVAL:
+		_autosave_timer = 0.0
+		SaveManager.save_game(GameManager.current_slot, true)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"pause") and not pause_menu.is_settings_open():
+		get_viewport().set_input_as_handled()
+		toggle_pause()
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED:
+			if GameManager.current_slot >= 0 and region != null:
+				SaveManager.save_game(GameManager.current_slot, true)
+
+
+func toggle_pause() -> void:
+	var paused: bool = not get_tree().paused
+	get_tree().paused = paused
+	if paused:
+		AudioManager.play_sfx(&"ui_confirm")
+		pause_menu.open()
+	else:
+		AudioManager.play_sfx(&"ui_back")
+		pause_menu.close()
+
+
+func _on_prompt_changed(prompt: String) -> void:
+	hud.set_prompt(prompt)
+	touch_controls.set_prompt(prompt)
+
+
+func _on_save_requested() -> void:
+	if SaveManager.save_game(GameManager.current_slot):
+		pause_menu.set_status("Saved to slot %d." % (GameManager.current_slot + 1))
+
+
+func _on_quit_requested() -> void:
+	SaveManager.save_game(GameManager.current_slot, true)
+	GameManager.return_to_title()
+
+
+func _on_game_saved(_slot: int, is_autosave: bool) -> void:
+	_autosave_timer = 0.0
+	AudioManager.play_sfx(&"save")
+	hud.show_toast("Autosaved" if is_autosave else "Game saved")
+
+
+func _on_save_failed(_slot: int, reason: String) -> void:
+	hud.show_toast("Save failed: %s" % reason)

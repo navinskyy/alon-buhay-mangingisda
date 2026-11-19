@@ -1,0 +1,193 @@
+class_name Boat
+extends CharacterBody2D
+## A rowable bangka. Moored at a dock until the player boards it; then it
+## reads movement input, drifts with water drag, and can moor at any Dock.
+
+signal boarded(pilot: Player)
+signal disembarked(pilot: Player)
+## Emitted when the contextual action while piloting changes ("" = none).
+signal prompt_changed(prompt: String)
+
+enum State { MOORED, PILOTED, DOCKING }
+
+@export var boat_id: StringName = &"bangka"
+@export var display_name: String = "bangka"
+@export var max_speed: float = 58.0
+@export var acceleration: float = 80.0
+## Fraction of speed lost per second when not rowing.
+@export_range(0.0, 5.0) var water_drag: float = 1.4
+@export var stroke_interval: float = 0.6
+@export var heading: StringName = &"south"
+
+var state: State = State.MOORED
+var pilot: Player = null
+var nearby_dock: Dock = null
+
+var _stroke_timer: float = 0.0
+var _last_prompt: String = ""
+
+@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var board_interactable: Interactable = $BoardInteractable
+
+
+func _ready() -> void:
+	add_to_group(&"boats")
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	collision_layer = PhysicsLayers.BOAT
+	collision_mask = PhysicsLayers.WORLD | PhysicsLayers.SHORE
+	board_interactable.prompt = "Board %s" % display_name
+	board_interactable.interacted.connect(_on_board_requested)
+	_update_animation(false)
+
+
+func _physics_process(delta: float) -> void:
+	if state != State.PILOTED:
+		return
+	var input: Vector2 = Vector2.ZERO
+	if GameManager.is_gameplay_input_allowed():
+		input = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+	velocity = Boat.step_velocity(velocity, input, acceleration, max_speed, water_drag, delta)
+	if input != Vector2.ZERO:
+		heading = Direction.heading_name(input)
+		_stroke_timer -= delta
+		if _stroke_timer <= 0.0:
+			_stroke_timer = stroke_interval
+			AudioManager.play_sfx(&"paddle", 0.15)
+	else:
+		_stroke_timer = 0.0
+	move_and_slide()
+	_update_animation(input != Vector2.ZERO)
+	_update_prompt()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if state != State.PILOTED or not GameManager.is_gameplay_input_allowed():
+		return
+	if event.is_action_pressed(&"interact") and can_dock():
+		get_viewport().set_input_as_handled()
+		dock_and_disembark()
+
+
+## Pure movement step, kept static so it can be unit tested.
+static func step_velocity(current: Vector2, input: Vector2, accel: float, top_speed: float,
+		drag: float, delta: float) -> Vector2:
+	var result: Vector2 = current
+	if input != Vector2.ZERO:
+		result += input.limit_length(1.0) * accel * delta
+	result *= maxf(0.0, 1.0 - drag * delta)
+	return result.limit_length(top_speed)
+
+
+func is_piloted() -> bool:
+	return state == State.PILOTED
+
+
+func can_dock() -> bool:
+	return state == State.PILOTED and nearby_dock != null
+
+
+func board(player: Player) -> void:
+	if state != State.MOORED or player == null:
+		return
+	pilot = player
+	state = State.PILOTED
+	board_interactable.enabled = false
+	player.enter_vehicle(self)
+	AudioManager.play_sfx(&"board")
+	_update_animation(false)
+	boarded.emit(player)
+	_update_prompt()
+
+
+## Moors at the nearest mooring point of the current dock and lets the pilot off.
+func dock_and_disembark() -> void:
+	if not can_dock():
+		return
+	var mooring: MooringPoint = nearby_dock.get_nearest_mooring(global_position)
+	if mooring == null:
+		return
+	state = State.DOCKING
+	velocity = Vector2.ZERO
+	GameManager.push_input_block(&"docking")
+	heading = mooring.heading
+	_update_animation(false)
+	var tween: Tween = create_tween()
+	tween.tween_property(self, ^"global_position", mooring.global_position, 0.35)
+	await tween.finished
+	GameManager.pop_input_block(&"docking")
+	_finish_mooring(mooring)
+
+
+## Places the boat at a mooring and the pilot (if any) on land, immediately.
+func moor_at(mooring: MooringPoint) -> void:
+	velocity = Vector2.ZERO
+	global_position = mooring.global_position
+	heading = mooring.heading
+	_finish_mooring(mooring)
+
+
+func set_nearby_dock(dock: Dock) -> void:
+	nearby_dock = dock
+	_update_prompt()
+
+
+func clear_nearby_dock(dock: Dock) -> void:
+	if nearby_dock == dock:
+		nearby_dock = null
+	_update_prompt()
+
+
+func get_prompt() -> String:
+	if can_dock():
+		return "Dock at %s" % nearby_dock.display_name
+	return ""
+
+
+func to_save_data() -> Dictionary:
+	return {
+		"x": global_position.x,
+		"y": global_position.y,
+		"heading": String(heading),
+		"piloted": state != State.MOORED,
+	}
+
+
+func load_save_data(data: Dictionary) -> void:
+	global_position = Vector2(float(data.get("x", global_position.x)), float(data.get("y", global_position.y)))
+	heading = StringName(data.get("heading", String(heading)))
+	_update_animation(false)
+
+
+func _finish_mooring(mooring: MooringPoint) -> void:
+	var former_pilot: Player = pilot
+	state = State.MOORED
+	pilot = null
+	board_interactable.enabled = true
+	_update_animation(false)
+	_update_prompt()
+	if former_pilot != null:
+		former_pilot.exit_vehicle(mooring.get_landing_position(), mooring.landing_facing)
+		AudioManager.play_sfx(&"board")
+		disembarked.emit(former_pilot)
+
+
+func _update_animation(rowing: bool) -> void:
+	var prefix: String = "moored_"
+	if state != State.MOORED:
+		prefix = "row_" if rowing else "idle_"
+	var anim: StringName = StringName(prefix + String(heading))
+	if sprite.animation != anim:
+		sprite.play(anim)
+
+
+func _update_prompt() -> void:
+	var prompt: String = get_prompt()
+	if prompt != _last_prompt:
+		_last_prompt = prompt
+		prompt_changed.emit(prompt)
+
+
+func _on_board_requested(actor: Node) -> void:
+	var player: Player = actor as Player
+	if player != null:
+		board(player)

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/crate.png" id="1_o70qv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_84k4v"]
+size = Vector2(12, 8)
+
+[node name="Crate" type="StaticBody2D" unique_id=579346846]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1631396167]
+texture = ExtResource("1_o70qv")
+offset = Vector2(0, -8)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1542648665]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_84k4v")

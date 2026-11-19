@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/market_stall.png" id="1_ud58l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f51k2"]
+size = Vector2(40, 10)
+
+[node name="MarketStall" type="StaticBody2D" unique_id=1896493745]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1685060196]
+texture = ExtResource("1_ud58l")
+offset = Vector2(0, -24)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=374161670]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_f51k2")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/boat_shed.png" id="1_bfok3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lqw5n"]
+size = Vector2(56, 14)
+
+[node name="BoatShed" type="StaticBody2D" unique_id=1941281873]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1025485650]
+texture = ExtResource("1_bfok3")
+offset = Vector2(0, -28)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1589199006]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_lqw5n")

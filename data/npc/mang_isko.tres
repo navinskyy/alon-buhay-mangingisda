@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_cqxmm"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/mang_isko_frames.tres" id="2_o7408"]
+
+[resource]
+script = ExtResource("1_cqxmm")
+id = &"mang_isko"
+display_name = "Mang Isko"
+role = "Veteran fisherman"
+sprite_frames = ExtResource("2_o7408")
+greeting_lines = PackedStringArray("Magandang umaga, anak! Finally awake, eh?", "Your lolo\'s old bangka is tied up at the pantalan, the dock south of the plaza.", "Walk up to her and press the action button to climb aboard. Row with the movement keys.", "When you\'re done, steer up beside the dock and press the action button again to tie up.", "Fishing lessons come later. For now, get to know the water.")

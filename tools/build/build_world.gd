@@ -1,0 +1,544 @@
+extends SceneTree
+## Builds generated Godot resources from the placeholder art and map layout.
+##
+## Run from the project root (after `godot --headless --import`):
+##   godot --headless --path . --script res://tools/build/build_world.gd
+##
+## Generates (and overwrites):
+##   assets/tilesets/baybay_tileset.tres     TileSet with collision + water animation
+##   assets/animations/*.tres                SpriteFrames for characters and the bangka
+##   scenes/world/props/*.tscn               Prop scenes with collision footprints
+##   data/npc/*.tres                         NPCData for the six villagers
+##   assets/ui/alon_theme.tres               Project UI theme
+##   default_bus_layout.tres                 Audio buses (Master, Music, SFX, Ambience)
+##   scenes/world/barangay_baybay.tscn       The Phase 1 map
+##
+## Hand-edits to generated files will be lost on the next run. Once final art
+## arrives, the map scene will be edited by hand and this script retired.
+
+const TILE: int = 16
+const TILESET_PATH: String = "res://assets/tilesets/baybay_tileset.tres"
+const TILES_PNG: String = "res://assets/tilesets/baybay_tiles.png"
+const FONT_PATH: String = "res://assets/fonts/alon_pixel.fnt"
+
+## name -> [footprint size, footprint center y offset from the base]
+const PROPS: Dictionary = {
+	"palm_tree": [Vector2(6, 4), -2.0],
+	"bush": [Vector2(12, 6), -3.0],
+	"rock": [Vector2(12, 6), -3.0],
+	"nipa_hut": [Vector2(56, 16), -12.0],
+	"nipa_hut_b": [Vector2(56, 16), -12.0],
+	"sari_sari_store": [Vector2(56, 14), -10.0],
+	"market_stall": [Vector2(40, 10), -11.0],
+	"barangay_hall": [Vector2(68, 22), -14.0],
+	"boat_shed": [Vector2(56, 14), -11.0],
+	"sign": [Vector2(10, 4), -2.0],
+	"fish_basket": [Vector2(12, 6), -3.0],
+	"crate": [Vector2(12, 8), -4.0],
+	"net_rack": [Vector2(28, 4), -3.0],
+	"lamp_post": [Vector2(4, 4), -2.0],
+}
+
+const NPCS: Dictionary = {
+	"mang_isko": ["Mang Isko", "Veteran fisherman", [
+		"Magandang umaga, anak! Finally awake, eh?",
+		"Your lolo's old bangka is tied up at the pantalan, the dock south of the plaza.",
+		"Walk up to her and press the action button to climb aboard. Row with the movement keys.",
+		"When you're done, steer up beside the dock and press the action button again to tie up.",
+		"Fishing lessons come later. For now, get to know the water.",
+	]],
+	"aling_rosa": ["Aling Rosa", "Market vendor", [
+		"Isda! Sariwang isda! Fresh fish! ...Oh, it's you.",
+		"When you start bringing in a catch, bring it straight to me. Aling Rosa pays fair. Mostly.",
+	]],
+	"ate_liza": ["Ate Liza", "Sari-sari store owner", [
+		"Welcome to Liza's Sari-Sari Store!",
+		"Bait, snacks, a little bit of everything. Come back when you have pesos to spend.",
+	]],
+	"junjun": ["Junjun", "Boat mechanic", [
+		"Boss! That bangka of yours has seen better days.",
+		"Bring me materials later and I'll fix her up. Maybe even add a motor someday!",
+	]],
+	"kapitana_elena": ["Kapitana Elena", "Barangay captain", [
+		"Welcome to Barangay Baybay. I'm Kapitana Elena.",
+		"Fish all you like, but protected species go back to the sea. That's the rule here.",
+	]],
+	"mang_tomas": ["Mang Tomas", "Equipment craftsman", [
+		"Hmm? A new fisherman.",
+		"A good rod is half the catch. When you're ready, I'll teach you to make one.",
+	]],
+}
+
+const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
+const HEADINGS: Array[String] = ["east", "south", "west", "north"]
+
+var _errors: int = 0
+
+
+func _initialize() -> void:
+	_build_tileset()
+	_build_character_frames("res://assets/sprites/player/player.png", "res://assets/animations/player_frames.tres")
+	for npc_id: String in NPCS.keys():
+		_build_character_frames("res://assets/sprites/npcs/%s.png" % npc_id,
+				"res://assets/animations/npcs/%s_frames.tres" % npc_id)
+	_build_boat_frames()
+	_build_props()
+	_build_npc_data()
+	_build_theme()
+	_build_bus_layout()
+	_build_region("res://tools/maps/barangay_baybay.json", "res://scenes/world/barangay_baybay.tscn")
+	print("build_world: done with %d error(s)" % _errors)
+	quit(0 if _errors == 0 else 1)
+
+
+# --- Helpers ----------------------------------------------------------------
+
+func _save(resource: Resource, path: String) -> void:
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var error: Error = ResourceSaver.save(resource, path)
+	if error != OK:
+		_errors += 1
+		push_error("Could not save %s (%d)" % [path, error])
+	else:
+		print("saved ", path)
+
+
+## Sets the owner of every descendant (but not inside instanced sub-scenes)
+## so PackedScene.pack() saves them.
+func _own(node: Node, owner_node: Node) -> void:
+	for child: Node in node.get_children():
+		child.owner = owner_node
+		if child.scene_file_path.is_empty():
+			_own(child, owner_node)
+
+
+func _atlas(texture: Texture2D, region: Rect2) -> AtlasTexture:
+	var atlas := AtlasTexture.new()
+	atlas.atlas = texture
+	atlas.region = region
+	return atlas
+
+
+func _full_square(source: TileSetAtlasSource, coords: Vector2i, physics_layer: int) -> void:
+	var data: TileData = source.get_tile_data(coords, 0)
+	data.add_collision_polygon(physics_layer)
+	data.set_collision_polygon_points(physics_layer, 0, PackedVector2Array([
+		Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)]))
+
+
+# --- TileSet ----------------------------------------------------------------
+
+func _build_tileset() -> void:
+	var tile_set := TileSet.new()
+	tile_set.tile_size = Vector2i(TILE, TILE)
+	tile_set.add_physics_layer()
+	tile_set.set_physics_layer_collision_layer(0, PhysicsLayers.WATER)
+	tile_set.set_physics_layer_collision_mask(0, 0)
+	tile_set.add_physics_layer()
+	tile_set.set_physics_layer_collision_layer(1, PhysicsLayers.SHORE)
+	tile_set.set_physics_layer_collision_mask(1, 0)
+
+	var source := TileSetAtlasSource.new()
+	source.texture = load(TILES_PNG)
+	source.texture_region_size = Vector2i(TILE, TILE)
+	tile_set.add_source(source, 0)
+
+	for x: int in 15:  # land, sand, path and dock tiles block boats
+		source.create_tile(Vector2i(x, 0))
+		_full_square(source, Vector2i(x, 0), 1)
+	for start: int in [0, 4]:  # shallow and deep water, 4 animation frames each
+		var coords := Vector2i(start, 1)
+		source.create_tile(coords)
+		source.set_tile_animation_frames_count(coords, 4)
+		for frame: int in 4:
+			source.set_tile_animation_frame_duration(coords, frame, 0.45)
+		_full_square(source, coords, 0)
+	for row: int in [2, 3, 4]:  # overlays: foam, grass fringe, deep-water edge
+		for mask: int in 16:
+			source.create_tile(Vector2i(mask, row))
+	_save(tile_set, TILESET_PATH)
+
+
+# --- SpriteFrames -------------------------------------------------------------
+
+func _build_character_frames(png: String, out: String) -> void:
+	var texture: Texture2D = load(png)
+	var frames := SpriteFrames.new()
+	frames.remove_animation(&"default")
+	for row: int in DIRECTIONS.size():
+		var idle: StringName = StringName("idle_" + DIRECTIONS[row])
+		frames.add_animation(idle)
+		frames.set_animation_speed(idle, 2.0)
+		for col: int in [0, 1]:
+			frames.add_frame(idle, _atlas(texture, Rect2(col * 16, row * 32, 16, 32)))
+		var walk: StringName = StringName("walk_" + DIRECTIONS[row])
+		frames.add_animation(walk)
+		frames.set_animation_speed(walk, 8.0)
+		for col: int in range(2, 6):
+			frames.add_frame(walk, _atlas(texture, Rect2(col * 16, row * 32, 16, 32)))
+	_save(frames, out)
+
+
+func _build_boat_frames() -> void:
+	var texture: Texture2D = load("res://assets/sprites/boats/bangka_wooden.png")
+	var frames := SpriteFrames.new()
+	frames.remove_animation(&"default")
+	for row: int in HEADINGS.size():
+		var heading: String = HEADINGS[row]
+		var moored: StringName = StringName("moored_" + heading)
+		frames.add_animation(moored)
+		frames.add_frame(moored, _atlas(texture, Rect2(0, row * 48, 48, 48)))
+		var idle: StringName = StringName("idle_" + heading)
+		frames.add_animation(idle)
+		frames.add_frame(idle, _atlas(texture, Rect2(48, row * 48, 48, 48)))
+		var rowing: StringName = StringName("row_" + heading)
+		frames.add_animation(rowing)
+		frames.set_animation_speed(rowing, 3.4)
+		for col: int in [1, 2]:
+			frames.add_frame(rowing, _atlas(texture, Rect2(col * 48, row * 48, 48, 48)))
+	_save(frames, "res://assets/animations/bangka_frames.tres")
+
+
+# --- Props and NPC data -------------------------------------------------------
+
+func _build_props() -> void:
+	for prop_name: String in PROPS.keys():
+		var texture: Texture2D = load("res://assets/sprites/props/%s.png" % prop_name)
+		var root := StaticBody2D.new()
+		root.name = prop_name.to_pascal_case()
+		root.collision_layer = PhysicsLayers.WORLD
+		root.collision_mask = 0
+		var sprite := Sprite2D.new()
+		sprite.name = "Sprite"
+		sprite.texture = texture
+		sprite.offset = Vector2(0, -texture.get_height() / 2.0)
+		root.add_child(sprite)
+		var shape_node := CollisionShape2D.new()
+		shape_node.name = "Collision"
+		var shape := RectangleShape2D.new()
+		shape.size = PROPS[prop_name][0]
+		shape_node.shape = shape
+		shape_node.position = Vector2(0, PROPS[prop_name][1])
+		root.add_child(shape_node)
+		_own(root, root)
+		var packed := PackedScene.new()
+		packed.pack(root)
+		_save(packed, "res://scenes/world/props/%s.tscn" % prop_name)
+		root.free()
+
+
+func _build_npc_data() -> void:
+	var script: Script = load("res://resources/npc_data.gd")
+	for npc_id: String in NPCS.keys():
+		var info: Array = NPCS[npc_id]
+		var data: Resource = script.new()
+		data.set(&"id", StringName(npc_id))
+		data.set(&"display_name", info[0])
+		data.set(&"role", info[1])
+		data.set(&"sprite_frames", load("res://assets/animations/npcs/%s_frames.tres" % npc_id))
+		data.set(&"greeting_lines", PackedStringArray(info[2]))
+		_save(data, "res://data/npc/%s.tres" % npc_id)
+
+
+# --- Theme ----------------------------------------------------------------------
+
+func _texture_box(path: String, margin: int, content: Vector4) -> StyleBoxTexture:
+	var box := StyleBoxTexture.new()
+	box.texture = load(path)
+	box.texture_margin_left = margin
+	box.texture_margin_top = margin
+	box.texture_margin_right = margin
+	box.texture_margin_bottom = margin
+	box.content_margin_left = content.x
+	box.content_margin_top = content.y
+	box.content_margin_right = content.z
+	box.content_margin_bottom = content.w
+	return box
+
+
+func _flat_box(color: Color, vertical: int) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = color
+	box.anti_aliasing = false
+	box.content_margin_top = vertical
+	box.content_margin_bottom = vertical
+	return box
+
+
+func _build_theme() -> void:
+	var ink := Color("3a2412")
+	var cream := Color("f4e9cf")
+	var shadow := Color("1a1420")
+	var yellow := Color("f2c14e")
+	var theme := Theme.new()
+	theme.default_font = load(FONT_PATH)
+	theme.default_font_size = 10
+
+	var panel: StyleBoxTexture = _texture_box("res://assets/ui/panel.png", 6, Vector4(8, 6, 8, 6))
+	theme.set_stylebox(&"panel", &"PanelContainer", panel)
+	theme.set_stylebox(&"panel", &"Panel", panel)
+	theme.set_type_variation(&"DarkPanel", &"PanelContainer")
+	theme.set_stylebox(&"panel", &"DarkPanel",
+			_texture_box("res://assets/ui/panel_dark.png", 6, Vector4(6, 4, 6, 3)))
+
+	theme.set_color(&"font_color", &"Label", ink)
+	for variation: StringName in [&"LightLabel", &"HeaderLabel", &"KeyLabel"]:
+		theme.set_type_variation(variation, &"Label")
+		theme.set_color(&"font_color", variation, yellow if variation == &"KeyLabel" else cream)
+		theme.set_color(&"font_shadow_color", variation, shadow)
+		theme.set_constant(&"shadow_offset_x", variation, 1)
+		theme.set_constant(&"shadow_offset_y", variation, 1)
+	theme.set_font_size(&"font_size", &"HeaderLabel", 20)
+
+	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		theme.set_stylebox(StringName(state), &"Button",
+				_texture_box("res://assets/ui/button_%s.png" % state, 4, Vector4(8, 4, 8, 5)))
+	for color_name: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color",
+			&"font_focus_color", &"font_hover_pressed_color"]:
+		theme.set_color(color_name, &"Button", ink)
+	theme.set_color(&"font_disabled_color", &"Button", Color("6b6f7d"))
+
+	theme.set_stylebox(&"slider", &"HSlider", _flat_box(Color("5b3a1e"), 2))
+	theme.set_stylebox(&"grabber_area", &"HSlider", _flat_box(Color("c9a26a"), 2))
+	theme.set_stylebox(&"grabber_area_highlight", &"HSlider", _flat_box(yellow, 2))
+	theme.set_icon(&"grabber", &"HSlider", load("res://assets/ui/slider_grabber.png"))
+	theme.set_icon(&"grabber_highlight", &"HSlider", load("res://assets/ui/slider_grabber_highlight.png"))
+
+	theme.set_constant(&"separation", &"VBoxContainer", 4)
+	theme.set_constant(&"separation", &"HBoxContainer", 4)
+	theme.set_constant(&"h_separation", &"GridContainer", 8)
+	theme.set_constant(&"v_separation", &"GridContainer", 4)
+	_save(theme, "res://assets/ui/alon_theme.tres")
+
+
+# --- Audio buses ----------------------------------------------------------------
+
+func _build_bus_layout() -> void:
+	for bus_name: String in ["Music", "SFX", "Ambience"]:
+		if AudioServer.get_bus_index(bus_name) == -1:
+			var index: int = AudioServer.bus_count
+			AudioServer.add_bus(index)
+			AudioServer.set_bus_name(index, bus_name)
+			AudioServer.set_bus_send(index, &"Master")
+	_save(AudioServer.generate_bus_layout(), "res://default_bus_layout.tres")
+
+
+# --- Region ---------------------------------------------------------------------
+
+func _ground_tile(ch: String, x: int, y: int) -> Vector2i:
+	var v: int = (x * 7 + y * 13) % 4
+	match ch:
+		"f":
+			return Vector2i(4 + (x + y) % 2, 0)
+		"p":
+			return Vector2i(6 + (x * 3 + y) % 2, 0)
+		"s":
+			return Vector2i(8 + v, 0)
+		"h":
+			return Vector2i(12, 0)
+		"d":
+			return Vector2i(13, 0)
+		"D":
+			return Vector2i(14, 0)
+		"w":
+			return Vector2i(0, 1)
+		"W":
+			return Vector2i(4, 1)
+	return Vector2i(v, 0)
+
+
+func _neighbor_mask(rows: PackedStringArray, x: int, y: int, matches: Callable) -> int:
+	var mask: int = 0
+	var offsets: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
+	for i: int in 4:
+		var nx: int = x + offsets[i].x
+		var ny: int = y + offsets[i].y
+		if ny >= 0 and ny < rows.size() and nx >= 0 and nx < rows[ny].length():
+			if matches.call(rows[ny][nx]):
+				mask |= 1 << i
+	return mask
+
+
+func _build_region(json_path: String, out_path: String) -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(json_path))
+	var rows := PackedStringArray(data["ground"])
+	var width: int = int(data["width"])
+	var height: int = int(data["height"])
+	var tile_set: TileSet = load(TILESET_PATH)
+
+	var root := Node2D.new()
+	root.name = String(data["id"]).to_pascal_case()
+	root.set_script(load("res://scripts/world/region.gd"))
+	root.set(&"region_id", StringName(data["id"]))
+	root.set(&"display_name", data["display_name"])
+	root.set(&"map_size", Vector2i(width * TILE, height * TILE))
+
+	var ground := TileMapLayer.new()
+	ground.name = "Ground"
+	ground.tile_set = tile_set
+	root.add_child(ground)
+	var edges := TileMapLayer.new()
+	edges.name = "Edges"
+	edges.tile_set = tile_set
+	edges.collision_enabled = false
+	root.add_child(edges)
+	var foam := TileMapLayer.new()
+	foam.name = "Foam"
+	foam.tile_set = tile_set
+	foam.collision_enabled = false
+	root.add_child(foam)
+
+	var is_water: Callable = func(c: String) -> bool: return c == "w" or c == "W"
+	var is_land: Callable = func(c: String) -> bool: return not (c == "w" or c == "W")
+	var is_grass: Callable = func(c: String) -> bool: return c == "g" or c == "f"
+	var is_shallow: Callable = func(c: String) -> bool: return c == "w"
+	for y: int in height:
+		for x: int in width:
+			var ch: String = rows[y][x]
+			ground.set_cell(Vector2i(x, y), 0, _ground_tile(ch, x, y))
+			if is_water.call(ch):
+				var land_mask: int = _neighbor_mask(rows, x, y, is_land)
+				if land_mask != 0:
+					foam.set_cell(Vector2i(x, y), 0, Vector2i(land_mask, 2))
+				if ch == "W":
+					var shallow_mask: int = _neighbor_mask(rows, x, y, is_shallow)
+					if shallow_mask != 0:
+						edges.set_cell(Vector2i(x, y), 0, Vector2i(shallow_mask, 4))
+			elif ch == "s" or ch == "h":
+				var grass_mask: int = _neighbor_mask(rows, x, y, is_grass)
+				if grass_mask != 0:
+					edges.set_cell(Vector2i(x, y), 0, Vector2i(grass_mask, 3))
+
+	var entities := Node2D.new()
+	entities.name = "Entities"
+	entities.y_sort_enabled = true
+	root.add_child(entities)
+	var info_points := Node2D.new()
+	info_points.name = "InfoPoints"
+	root.add_child(info_points)
+	var docks := Node2D.new()
+	docks.name = "Docks"
+	root.add_child(docks)
+
+	var player_scene: PackedScene = load("res://scenes/player/player.tscn")
+	var boat_scene: PackedScene = load("res://scenes/boats/bangka.tscn")
+	var npc_scene: PackedScene = load("res://scenes/npcs/npc.tscn")
+	var info_script: Script = load("res://scripts/world/info_point.gd")
+	var dock_script: Script = load("res://scripts/boats/dock.gd")
+	var mooring_script: Script = load("res://scripts/boats/mooring_point.gd")
+	var prop_counts: Dictionary = {}
+
+	for object: Dictionary in data["objects"]:
+		var pos := Vector2(float(object.get("x", 0)), float(object.get("y", 0)))
+		match String(object["type"]):
+			"prop":
+				var prop_name: String = object["prop"]
+				var prop: Node2D = (load("res://scenes/world/props/%s.tscn" % prop_name) as PackedScene).instantiate()
+				prop_counts[prop_name] = int(prop_counts.get(prop_name, 0)) + 1
+				prop.name = "%s%d" % [prop_name.to_pascal_case(), prop_counts[prop_name]]
+				prop.position = pos
+				entities.add_child(prop)
+			"npc":
+				var npc: Node2D = npc_scene.instantiate()
+				npc.name = String(object["id"]).to_pascal_case()
+				npc.position = pos
+				npc.set(&"data", load("res://data/npc/%s.tres" % object["id"]))
+				npc.set(&"facing", StringName(object.get("facing", "down")))
+				entities.add_child(npc)
+			"info":
+				var info := Area2D.new()
+				info.set_script(info_script)
+				info.name = "Info%d" % info_points.get_child_count()
+				info.position = pos
+				info.set(&"prompt", object["prompt"])
+				info.set(&"speaker", object["speaker"])
+				info.set(&"lines", PackedStringArray(object["lines"]))
+				info.collision_layer = PhysicsLayers.INTERACTABLE
+				info.collision_mask = 0
+				info.monitoring = false
+				var shape_node := CollisionShape2D.new()
+				shape_node.name = "Shape"
+				var rect := RectangleShape2D.new()
+				rect.size = Vector2(float(object["w"]), float(object["h"]))
+				shape_node.shape = rect
+				info.add_child(shape_node)
+				info_points.add_child(info)
+			"player_spawn":
+				var spawn := Marker2D.new()
+				spawn.name = "PlayerSpawn"
+				spawn.position = pos
+				root.add_child(spawn)
+				spawn.unique_name_in_owner = true
+				var player: Node2D = player_scene.instantiate()
+				player.name = "Player"
+				player.position = pos
+				entities.add_child(player)
+				player.unique_name_in_owner = true
+			"boat":
+				var boat: Node2D = boat_scene.instantiate()
+				boat.name = String(object["id"]).to_pascal_case()
+				boat.position = pos
+				boat.set(&"heading", StringName(object.get("heading", "south")))
+				entities.add_child(boat)
+			"dock":
+				var dock := Area2D.new()
+				dock.set_script(dock_script)
+				dock.name = String(object["id"]).to_pascal_case()
+				dock.set(&"dock_id", StringName(object["id"]))
+				dock.set(&"display_name", "the pantalan")
+				dock.collision_layer = 0
+				dock.collision_mask = PhysicsLayers.BOAT
+				dock.monitorable = false
+				var zone := CollisionShape2D.new()
+				zone.name = "Zone"
+				var zone_rect := RectangleShape2D.new()
+				zone_rect.size = Vector2(float(object["w"]), float(object["h"]))
+				zone.shape = zone_rect
+				zone.position = pos + zone_rect.size * 0.5
+				dock.add_child(zone)
+				var index: int = 0
+				for mooring_data: Dictionary in object["moorings"]:
+					var mooring := Marker2D.new()
+					mooring.set_script(mooring_script)
+					mooring.name = "Mooring%d" % index
+					index += 1
+					mooring.position = Vector2(float(mooring_data["x"]), float(mooring_data["y"]))
+					mooring.set(&"heading", StringName(mooring_data["heading"]))
+					var landing := Vector2(float(mooring_data["land_x"]), float(mooring_data["land_y"]))
+					mooring.set(&"landing_offset", landing - mooring.position)
+					dock.add_child(mooring)
+				docks.add_child(dock)
+
+	var bounds := StaticBody2D.new()
+	bounds.name = "Bounds"
+	bounds.collision_layer = PhysicsLayers.WORLD
+	bounds.collision_mask = 0
+	var map_px := Vector2(width * TILE, height * TILE)
+	var walls: Array[Rect2] = [
+		Rect2(-32, -32, map_px.x + 64, 32), Rect2(-32, map_px.y, map_px.x + 64, 32),
+		Rect2(-32, 0, 32, map_px.y), Rect2(map_px.x, 0, 32, map_px.y)]
+	for i: int in walls.size():
+		var wall := CollisionShape2D.new()
+		wall.name = "Wall%d" % i
+		var wall_shape := RectangleShape2D.new()
+		wall_shape.size = walls[i].size
+		wall.shape = wall_shape
+		wall.position = walls[i].get_center()
+		bounds.add_child(wall)
+	root.add_child(bounds)
+
+	var camera := Camera2D.new()
+	camera.set_script(load("res://scripts/world/follow_camera.gd"))
+	camera.name = "Camera"
+	root.add_child(camera)
+	camera.unique_name_in_owner = true
+
+	_own(root, root)
+	var packed := PackedScene.new()
+	var error: Error = packed.pack(root)
+	if error != OK:
+		_errors += 1
+		push_error("Could not pack region (%d)" % error)
+	else:
+		_save(packed, out_path)
+	root.free()

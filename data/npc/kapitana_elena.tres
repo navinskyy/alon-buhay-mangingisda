@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_bw73y"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/kapitana_elena_frames.tres" id="2_5a2yg"]
+
+[resource]
+script = ExtResource("1_bw73y")
+id = &"kapitana_elena"
+display_name = "Kapitana Elena"
+role = "Barangay captain"
+sprite_frames = ExtResource("2_5a2yg")
+greeting_lines = PackedStringArray("Welcome to Barangay Baybay. I\'m Kapitana Elena.", "Fish all you like, but protected species go back to the sea. That\'s the rule here.")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/lamp_post.png" id="1_0yc68"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pwl00"]
+size = Vector2(4, 4)
+
+[node name="LampPost" type="StaticBody2D" unique_id=787641820]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1234307910]
+texture = ExtResource("1_0yc68")
+offset = Vector2(0, -16)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=488184975]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_pwl00")

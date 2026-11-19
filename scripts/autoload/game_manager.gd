@@ -1,16 +1,124 @@
 extends Node
-## Global coordinator for high-level game state.
+## Global coordinator for high-level game flow and session state.
 ##
-## Kept deliberately small. Domain logic (inventory, economy, time, weather,
-## saving, audio) lives in its own manager so systems stay independent and
-## can later be moved behind a server-authoritative layer for multiplayer.
+## Kept deliberately small: money lives in EconomyManager, files in
+## SaveManager, audio in AudioManager. This node knows *which* game is being
+## played (slot, region, play time) and brokers a few cross-system requests.
+
+signal dialogue_requested(speaker: String, lines: PackedStringArray)
+signal dialogue_finished
+signal input_block_changed(blocked: bool)
 
 const GAME_TITLE: String = "ALON: Buhay Mangingisda"
 
-## Bumped whenever the shape of save data changes. SaveManager (Phase 1+)
-## uses this to run migrations on older save files.
-const SAVE_FORMAT_VERSION: int = 1
+## Current save format version (defined in SaveData).
+const SAVE_FORMAT_VERSION: int = SaveData.FORMAT_VERSION
+
+const MAIN_MENU_SCENE: String = "res://scenes/ui/main_menu.tscn"
+const GAME_SCENE: String = "res://scenes/main/game.tscn"
+const DEFAULT_REGION: StringName = &"barangay_baybay"
+const REGION_SCENES: Dictionary = {
+	&"barangay_baybay": "res://scenes/world/barangay_baybay.tscn",
+}
+
+var current_slot: int = -1
+var current_region_id: StringName = DEFAULT_REGION
+var current_region: Region = null
+var play_time_seconds: float = 0.0
+var in_game: bool = false
+## Save data waiting to be applied once the region scene is ready.
+var pending_world_data: Dictionary = {}
+
+var _input_blocks: Dictionary = {}
+
+
+func _process(delta: float) -> void:
+	if in_game and not get_tree().paused:
+		play_time_seconds += delta
 
 
 func get_version() -> String:
 	return str(ProjectSettings.get_setting("application/config/version", "0.0.0"))
+
+
+func get_region_scene_path(region_id: StringName) -> String:
+	return REGION_SCENES.get(region_id, REGION_SCENES[DEFAULT_REGION])
+
+
+# --- Game flow ---------------------------------------------------------------
+
+func start_new_game(slot: int) -> void:
+	current_slot = slot
+	current_region_id = DEFAULT_REGION
+	play_time_seconds = 0.0
+	pending_world_data = {}
+	EconomyManager.reset()
+	SceneManager.change_scene(GAME_SCENE)
+
+
+## Loads a slot and enters the game. Returns false if the slot can't be read.
+func continue_game(slot: int) -> bool:
+	var data: Dictionary = SaveManager.load_slot(slot)
+	if data.is_empty():
+		return false
+	current_slot = slot
+	apply_save_data(data)
+	SceneManager.change_scene(GAME_SCENE)
+	return true
+
+
+func return_to_title() -> void:
+	in_game = false
+	current_region = null
+	_input_blocks.clear()
+	input_block_changed.emit(false)
+	SceneManager.change_scene(MAIN_MENU_SCENE)
+
+
+func to_save_data() -> Dictionary:
+	return {
+		"play_time": play_time_seconds,
+		"region": String(current_region_id),
+	}
+
+
+func apply_save_data(data: Dictionary) -> void:
+	play_time_seconds = float(data.get("play_time", 0.0))
+	current_region_id = StringName(data.get("region", String(DEFAULT_REGION)))
+	EconomyManager.load_save_data(data.get("economy", {}))
+	pending_world_data = data.get("world", {})
+
+
+# --- Gameplay input blocking (dialogue, cutscenes, docking...) ------------
+
+func is_gameplay_input_allowed() -> bool:
+	return _input_blocks.is_empty()
+
+
+func push_input_block(source: StringName) -> void:
+	var was_blocked: bool = not _input_blocks.is_empty()
+	_input_blocks[source] = true
+	if not was_blocked:
+		input_block_changed.emit(true)
+
+
+func pop_input_block(source: StringName) -> void:
+	if not _input_blocks.erase(source):
+		return
+	if _input_blocks.is_empty():
+		input_block_changed.emit(false)
+
+
+# --- Dialogue ----------------------------------------------------------------
+
+## Asks the UI to show lines and waits until the player closes them.
+## Returns immediately if no dialogue box is listening (e.g. in tests).
+func request_dialogue(speaker: String, lines: PackedStringArray) -> void:
+	if lines.is_empty() or dialogue_requested.get_connections().is_empty():
+		return
+	dialogue_requested.emit(speaker, lines)
+	await dialogue_finished
+
+
+func finish_dialogue() -> void:
+	dialogue_finished.emit()

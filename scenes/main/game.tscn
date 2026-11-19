@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="3_touch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="4_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+
+[node name="Game" type="Node"]
+process_mode = 3
+script = ExtResource("1_game")
+
+[node name="World" type="Node2D" parent="."]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUD" parent="UI" instance=ExtResource("2_hud")]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="TouchControls" parent="UI" instance=ExtResource("3_touch")]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("4_dialogue")]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("5_pause")]
+unique_name_in_owner = true

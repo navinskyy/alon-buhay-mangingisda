@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/palm_tree.png" id="1_aek41"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrvkv"]
+size = Vector2(6, 4)
+
+[node name="PalmTree" type="StaticBody2D" unique_id=1334706930]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=624708278]
+texture = ExtResource("1_aek41")
+offset = Vector2(0, -24)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=944657224]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_rrvkv")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/barangay_hall.png" id="1_wwhy7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prcet"]
+size = Vector2(68, 22)
+
+[node name="BarangayHall" type="StaticBody2D" unique_id=820041921]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2942443]
+texture = ExtResource("1_wwhy7")
+offset = Vector2(0, -32)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1704525785]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_prcet")
