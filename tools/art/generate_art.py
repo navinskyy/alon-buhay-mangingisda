@@ -1,0 +1,963 @@
+"""Generates ALON's original placeholder pixel art.
+
+Run from the repository root:
+    python3 tools/art/generate_art.py
+
+Everything here is drawn procedurally so the art is 100% original and
+reproducible. Outputs go to assets/. Re-running overwrites the PNGs.
+Placeholder art follows docs/ART_STYLE_GUIDE.md and is meant to be replaced
+by hand-drawn final art later (same file names and frame layouts).
+"""
+from __future__ import annotations
+
+import math
+import os
+import random
+import sys
+
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(__file__))
+from font_glyphs import BASELINE, CELL_HEIGHT, G, SPACE_ADVANCE  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+# ----------------------------------------------------------------------------
+# Palette (docs/ART_STYLE_GUIDE.md)
+# ----------------------------------------------------------------------------
+P = {
+    "deep0": "#0d3f57", "deep1": "#14607a",
+    "reef0": "#1b8a9a", "reef1": "#3fb3c0", "reef2": "#7fe0d6",
+    "sand0": "#e8d39a", "sand1": "#d4b574", "sand2": "#b8955a",
+    "leaf0": "#2e6b3a", "leaf1": "#3f8f45", "leaf2": "#6fbf55",
+    "wood0": "#3a2412", "wood1": "#5b3a1e", "wood2": "#8a5a2b", "wood3": "#c9a26a",
+    "nipa0": "#a88a4a", "nipa1": "#d4b06a",
+    "red": "#d8433a", "yellow": "#f2c14e", "blue": "#2f7fd0",
+    "sun0": "#e0724a", "sun1": "#f29e4c", "sun2": "#ffd56b",
+    "night0": "#141a33", "night1": "#232a52",
+    "cream": "#f4e9cf", "ink": "#1a1420",
+    "grey0": "#4a4e5a", "grey1": "#6b6f7d", "grey2": "#9aa0aa", "grey3": "#c3c8d2",
+    "wall": "#e6dccb", "foam": "#e9fbf7",
+}
+
+
+def rgba(c: str | tuple, a: int = 255) -> tuple[int, int, int, int]:
+    if isinstance(c, tuple):
+        return c if len(c) == 4 else (*c, a)
+    c = P.get(c, c)
+    c = c.lstrip("#")
+    return (int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16), a)
+
+
+def shade(c, f: float) -> tuple[int, int, int, int]:
+    """Darken (f<1) with a slight hue shift toward purple, or lighten (f>1) toward yellow."""
+    r, g, b, a = rgba(c)
+    if f < 1:
+        r, g, b = r * f, g * f * 0.97, b * f + (1 - f) * 18
+    else:
+        k = f - 1
+        r, g, b = r + (255 - r) * k, g + (255 - g) * k, b + (235 - b) * k * 0.8
+    return (max(0, min(255, int(r))), max(0, min(255, int(g))), max(0, min(255, int(b))), a)
+
+
+class Canvas:
+    def __init__(self, w: int, h: int):
+        self.img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        self.w, self.h = w, h
+
+    def px(self, x: int, y: int, c, a: int = 255) -> None:
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.img.putpixel((int(x), int(y)), rgba(c, a))
+
+    def rect(self, x: int, y: int, w: int, h: int, c, a: int = 255) -> None:
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                self.px(xx, yy, c, a)
+
+    def hline(self, x0: int, x1: int, y: int, c) -> None:
+        for x in range(min(x0, x1), max(x0, x1) + 1):
+            self.px(x, y, c)
+
+    def vline(self, x: int, y0: int, y1: int, c) -> None:
+        for y in range(min(y0, y1), max(y0, y1) + 1):
+            self.px(x, y, c)
+
+    def ellipse(self, cx: float, cy: float, rx: float, ry: float, c, a: int = 255) -> None:
+        for y in range(int(cy - ry) - 1, int(cy + ry) + 2):
+            for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
+                if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1:
+                    self.px(x, y, c, a)
+
+    def get(self, x: int, y: int) -> tuple[int, int, int, int]:
+        if 0 <= x < self.w and 0 <= y < self.h:
+            return self.img.getpixel((x, y))
+        return (0, 0, 0, 0)
+
+    def outline(self, factor: float = 0.45) -> None:
+        """Adds a 1px outline (a dark tone of the neighbor) around fully opaque pixels."""
+        src = self.img.copy()
+        for y in range(self.h):
+            for x in range(self.w):
+                if src.getpixel((x, y))[3] == 255:
+                    continue
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < self.w and 0 <= ny < self.h and src.getpixel((nx, ny))[3] == 255:
+                        self.img.putpixel((x, y), shade(src.getpixel((nx, ny)), factor))
+                        break
+
+    def paste(self, other: "Canvas", x: int, y: int) -> None:
+        self.img.alpha_composite(other.img, (x, y))
+
+    def save(self, rel: str) -> None:
+        path = os.path.join(ROOT, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        self.img.save(path)
+        print("wrote", rel)
+
+
+def shadow(c: Canvas, cx: float, cy: float, rx: float, ry: float, a: int = 70) -> None:
+    c.ellipse(cx, cy, rx, ry, "ink", a)
+
+
+# ----------------------------------------------------------------------------
+# Tiles
+# ----------------------------------------------------------------------------
+TILE = 16
+N, E, S, W = 1, 2, 4, 8
+
+
+def noise_tile(base: str, specks: list[tuple[str, int]], seed: int) -> Canvas:
+    rnd = random.Random(seed)
+    c = Canvas(TILE, TILE)
+    c.rect(0, 0, TILE, TILE, base)
+    for color, count in specks:
+        for _ in range(count):
+            c.px(rnd.randrange(TILE), rnd.randrange(TILE), color)
+    return c
+
+
+def grass_tile(v: int, flowers: bool = False) -> Canvas:
+    c = noise_tile("leaf1", [("leaf0", 10), ("leaf2", 5)], 100 + v)
+    rnd = random.Random(200 + v)
+    for _ in range(2):  # little tufts
+        x, y = rnd.randrange(1, 14), rnd.randrange(3, 15)
+        c.px(x, y, "leaf0"); c.px(x + 1, y - 1, "leaf0"); c.px(x + 2, y, "leaf0")
+        c.px(x + 1, y - 2, "leaf2")
+    if flowers:
+        for color in ("cream", "yellow", "red"):
+            x, y = rnd.randrange(1, 14), rnd.randrange(1, 14)
+            c.px(x, y + 1, "leaf0")
+            c.px(x - 1, y, color); c.px(x + 1, y, color); c.px(x, y - 1, color); c.px(x, y + 1, color)
+            c.px(x, y, "yellow" if color != "yellow" else "cream")
+    return c
+
+
+def sand_tile(v: int, shells: bool = False) -> Canvas:
+    c = noise_tile("sand0", [("sand1", 12), ("cream", 5)], 300 + v)
+    if shells:
+        c.px(4, 10, "cream"); c.px(5, 10, "cream"); c.px(5, 9, "sun1")
+        c.px(11, 4, "cream"); c.px(12, 5, "cream"); c.px(11, 5, "grey3")
+    return c
+
+
+def path_tile(v: int) -> Canvas:
+    return noise_tile("sand2", [("wood3", 10), ("wood2", 7), ("sand1", 6)], 400 + v)
+
+
+WAVES = [(1, 3, 4), (9, 6, 3), (4, 11, 5), (12, 13, 3)]
+
+
+def water_tile(frame: int, deep: bool) -> Canvas:
+    base, mid, hi = ("deep1", "reef0", "reef1") if deep else ("reef1", "reef0", "reef2")
+    c = noise_tile(base, [(mid, 6)], 500 + (1 if deep else 0))
+    for i, (x, y, ln) in enumerate(WAVES):
+        shift = (frame * 2 + i) % 16 if i % 2 == 0 else (16 - frame * 2 + i) % 16
+        for k in range(ln):
+            c.px((x + shift + k) % 16, y, hi)
+        c.px((x + shift + 1) % 16, y - 1, hi if not deep else mid)
+    return c
+
+
+def dock_tile(end: bool) -> Canvas:
+    c = Canvas(TILE, TILE)
+    for row in range(0, 16, 4):  # planks run across (east-west)
+        c.rect(0, row, 16, 4, "wood2")
+        c.hline(0, 15, row, "wood3")
+        c.hline(0, 15, row + 3, "wood1")
+        c.px((row * 5) % 13 + 1, row + 1, "wood1")
+        c.px((row * 7) % 11 + 3, row + 2, "wood1")
+    c.vline(0, 0, 15, "wood1"); c.vline(15, 0, 15, "wood0")
+    if end:
+        for x in (1, 13):
+            c.rect(x, 12, 2, 4, "wood0"); c.px(x, 12, "wood1")
+        c.hline(0, 15, 15, "wood0")
+    return c
+
+
+def overlay_tile(mask: int, kind: str) -> Canvas:
+    c = Canvas(TILE, TILE)
+    rnd = random.Random(900 + mask)
+    sides = [s for s in (N, E, S, W) if mask & s]
+
+    def put(side: int, i: int, d: int, color, a: int = 255) -> None:
+        # i = position along the edge, d = depth into the tile
+        if side == N:
+            c.px(i, d, color, a)
+        elif side == S:
+            c.px(i, 15 - d, color, a)
+        elif side == W:
+            c.px(d, i, color, a)
+        else:
+            c.px(15 - d, i, color, a)
+
+    for side in sides:
+        for i in range(16):
+            if kind == "foam":
+                depth = 2 + (1 if (i * 7 + side) % 5 == 0 else 0)
+                for d in range(depth):
+                    put(side, i, d, "foam", 235 if d < 2 else 170)
+                if (i + side) % 3:
+                    put(side, i, depth, "reef2", 200)
+            elif kind == "grass":
+                depth = 2 + (i * 5 + side * 3) % 3
+                for d in range(depth):
+                    put(side, i, d, "leaf1" if d < depth - 1 else "leaf0")
+                if i % 4 == 1:
+                    put(side, i, depth, "leaf0")
+            elif kind == "deep":
+                for d in range(4):
+                    if d == 0 or (d == 1 and (i + d) % 2 == 0) or (d == 2 and i % 3 == 0) or (d == 3 and i % 5 == 2):
+                        put(side, i, d, "reef0")
+    del rnd
+    return c
+
+
+def build_tileset() -> None:
+    atlas = Canvas(16 * TILE, 5 * TILE)
+    row0 = [grass_tile(0), grass_tile(1), grass_tile(2), grass_tile(3),
+            grass_tile(4, True), grass_tile(5, True), path_tile(0), path_tile(1),
+            sand_tile(0), sand_tile(1), sand_tile(2), sand_tile(3), sand_tile(4, True),
+            dock_tile(False), dock_tile(True)]
+    for i, t in enumerate(row0):
+        atlas.paste(t, i * TILE, 0)
+    for f in range(4):
+        atlas.paste(water_tile(f, False), f * TILE, TILE)
+        atlas.paste(water_tile(f, True), (4 + f) * TILE, TILE)
+    for mask in range(16):
+        atlas.paste(overlay_tile(mask, "foam"), mask * TILE, 2 * TILE)
+        atlas.paste(overlay_tile(mask, "grass"), mask * TILE, 3 * TILE)
+        atlas.paste(overlay_tile(mask, "deep"), mask * TILE, 4 * TILE)
+    atlas.save("assets/tilesets/baybay_tiles.png")
+
+
+# ----------------------------------------------------------------------------
+# Props
+# ----------------------------------------------------------------------------
+def palm_tree() -> Canvas:
+    c = Canvas(32, 48)
+    shadow(c, 16, 45, 9, 2.2)
+    for y in range(46, 15, -1):
+        t = (46 - y) / 30
+        x = 14 + round(3 * t * t)
+        c.px(x, y, "wood3"); c.px(x + 1, y, "wood2"); c.px(x + 2, y, "wood1")
+        if y % 3 == 0:
+            c.px(x, y, "wood2"); c.px(x + 1, y, "wood1")
+    cx, cy = 17, 15
+    for ang, ln, droop in ((-165, 13, 6), (-130, 11, 4), (-75, 9, 1), (-35, 12, 4), (5, 14, 7),
+                           (40, 11, 6), (140, 12, 7), (175, 14, 7), (95, 7, 3)):
+        a = math.radians(ang)
+        for step in range(ln * 3):
+            t = step / (ln * 3)
+            x = cx + math.cos(a) * t * ln
+            y = cy + math.sin(a) * t * ln + droop * t * t
+            wdt = 2 if t < 0.55 else 1
+            for k in range(wdt):
+                c.px(round(x), round(y) + k, "leaf1")
+            c.px(round(x), round(y) - 1, "leaf2" if t < 0.8 else "leaf1")
+            if step % 3 == 0 and 0.2 < t < 0.95:
+                c.px(round(x), round(y) + wdt, "leaf0")
+    for (x, y) in ((15, 16), (18, 17), (16, 18)):
+        c.ellipse(x, y, 1.6, 1.6, "wood1")
+        c.px(x - 1, y - 1, "wood2")
+    c.outline()
+    return c
+
+
+def bush() -> Canvas:
+    c = Canvas(16, 16)
+    shadow(c, 8, 14, 6, 1.6)
+    for (x, y, r) in ((5, 9, 4), (10, 9, 4), (8, 6, 4.5)):
+        c.ellipse(x, y, r, r - 0.5, "leaf0")
+    for (x, y, r) in ((5, 8, 3), (10, 8, 3), (8, 5, 3.5)):
+        c.ellipse(x, y, r, r - 0.5, "leaf1")
+    for (x, y) in ((6, 4), (7, 3), (4, 7), (11, 6), (9, 4)):
+        c.px(x, y, "leaf2")
+    c.px(10, 10, "red"); c.px(5, 11, "red")
+    c.outline()
+    return c
+
+
+def rock() -> Canvas:
+    c = Canvas(16, 16)
+    shadow(c, 8, 13, 6, 1.6)
+    c.ellipse(8, 9.5, 6, 4.5, "grey1")
+    c.ellipse(7.5, 8.5, 5, 3.6, "grey2")
+    c.px(5, 7, "grey3"); c.px(6, 6, "grey3"); c.px(7, 6, "grey3")
+    c.px(10, 11, "grey0"); c.px(11, 10, "grey0")
+    c.outline()
+    return c
+
+
+def thatch_roof(c: Canvas, x0: int, x1: int, y_top: int, y_bot: int, inset: int,
+                base="nipa1", dark="nipa0", seed: int = 1) -> None:
+    rnd = random.Random(seed)
+    h = y_bot - y_top
+    for y in range(y_top, y_bot + 1):
+        t = (y - y_top) / max(1, h)
+        lx = round(x0 + inset * (1 - t))
+        rx = round(x1 - inset * (1 - t))
+        for x in range(lx, rx + 1):
+            col = base
+            if (x * 3 + y * 7 + rnd.randrange(3)) % 5 == 0:
+                col = dark
+            if x > (lx + rx) // 2 + (rx - lx) // 4:
+                col = shade(col, 0.88)
+            c.px(x, y, col)
+    for x in range(x0, x1 + 1):  # ragged eave
+        for d in range(1 + (x * 7) % 3):
+            c.px(x, y_bot + d, dark)
+    c.hline(x0 + inset, x1 - inset, y_top, shade(dark, 0.8))
+
+
+def sawali(c: Canvas, x0: int, y0: int, w: int, h: int, base="wood3", dark="nipa0") -> None:
+    for y in range(y0, y0 + h):
+        for x in range(x0, x0 + w):
+            bx, by = (x - x0) // 3, (y - y0) // 3
+            horiz = (bx + by) % 2 == 0
+            on_line = ((y - y0) % 3 == 2) if horiz else ((x - x0) % 3 == 2)
+            c.px(x, y, dark if on_line else base)
+
+
+def nipa_hut(roof_seed: int = 1) -> Canvas:
+    c = Canvas(64, 64)
+    c.rect(4, 58, 56, 4, "ink", 60)
+    for x in (8, 22, 40, 54):
+        c.rect(x, 48, 3, 12, "wood1"); c.px(x, 48, "wood2")
+    c.rect(5, 46, 54, 3, "wood1")
+    sawali(c, 6, 28, 52, 18)
+    c.rect(6, 28, 52, 2, "wood1"); c.vline(6, 28, 46, "wood1"); c.vline(57, 28, 46, "wood1")
+    c.rect(14, 31, 10, 15, "wood0"); c.vline(13, 31, 46, "wood1"); c.vline(24, 31, 46, "wood1")
+    c.rect(36, 32, 15, 9, "wood0")
+    c.rect(34, 30, 19, 2, "wood2"); c.hline(34, 52, 29, "wood3")
+    c.vline(36, 32, 40, "wood1"); c.vline(43, 32, 40, "wood1"); c.vline(50, 32, 40, "wood1")
+    for y in range(49, 62, 3):
+        c.hline(14, 23, y, "nipa1")
+    c.vline(14, 48, 62, "nipa0"); c.vline(23, 48, 62, "nipa0")
+    thatch_roof(c, 0, 63, 3, 28, 13, seed=roof_seed)
+    c.outline()
+    return c
+
+
+def sari_sari_store() -> Canvas:
+    c = Canvas(64, 64)
+    c.rect(4, 56, 56, 6, "grey2"); c.hline(4, 59, 56, "grey3"); c.rect(4, 61, 56, 1, "grey1")
+    for y in range(26, 56):
+        c.hline(6, 57, y, "wood2" if (y // 3) % 2 else shade("wood2", 1.12))
+        if y % 3 == 0:
+            c.hline(6, 57, y, "wood1")
+    c.rect(12, 34, 40, 14, "wood0")
+    for x in range(12, 52, 3):
+        c.vline(x, 34, 47, "grey2")
+    for y in range(34, 48, 3):
+        c.hline(12, 51, y, "grey2")
+    colors = ["red", "yellow", "blue", "leaf2", "sun1", "cream"]
+    for i, x in enumerate(range(14, 50, 4)):
+        c.rect(x, 35 + (i % 2), 2, 3, colors[i % len(colors)])
+    c.rect(10, 47, 44, 3, "wood3"); c.hline(10, 53, 47, "cream")
+    c.rect(16, 27, 32, 6, "cream"); c.rect(18, 29, 10, 2, "red"); c.rect(30, 29, 14, 2, "blue")
+    for y in range(4, 26):
+        t = (y - 4) / 22
+        lx, rx = round(10 * (1 - t)), round(63 - 10 * (1 - t))
+        for x in range(lx, rx + 1):
+            col = "grey2" if (x // 2) % 2 else "grey1"
+            if (x * 13 + y * 7) % 37 == 0:
+                col = "sand2"
+            c.px(x, y, col)
+    c.hline(0, 63, 25, "grey0"); c.hline(10, 53, 4, "grey3")
+    c.outline()
+    return c
+
+
+def market_stall() -> Canvas:
+    c = Canvas(48, 48)
+    c.rect(2, 44, 44, 3, "ink", 60)
+    for x in (4, 42):
+        c.rect(x, 14, 2, 31, "wood1")
+    c.rect(3, 28, 42, 10, "wood2"); c.hline(3, 44, 28, "wood3"); c.hline(3, 44, 37, "wood1")
+    c.rect(6, 29, 36, 6, "blue"); c.hline(6, 41, 29, shade("blue", 1.3))
+    for i, x in enumerate(range(8, 40, 5)):
+        y = 31 + (i % 2)
+        c.hline(x, x + 3, y, "grey3"); c.px(x + 3, y, "grey2"); c.px(x, y, "ink"); c.px(x + 4, y, "grey2")
+    for x in range(0, 48):
+        stripe = "red" if (x // 4) % 2 == 0 else "cream"
+        for y in range(4, 18):
+            c.px(x, y, stripe if y > 5 else shade(stripe, 0.85))
+        if (x % 4) in (1, 2):
+            c.px(x, 18, stripe)
+    c.outline()
+    return c
+
+
+def barangay_hall() -> Canvas:
+    c = Canvas(80, 64)
+    c.rect(4, 58, 72, 4, "ink", 60)
+    c.rect(8, 26, 64, 30, "wall"); c.rect(8, 26, 64, 2, shade("wall", 0.85)); c.rect(66, 28, 6, 28, shade("wall", 0.9))
+    c.rect(34, 38, 12, 18, "wood1"); c.vline(40, 38, 55, "wood0"); c.px(38, 47, "yellow"); c.px(42, 47, "yellow")
+    for x in (14, 52):
+        c.rect(x, 36, 12, 10, "grey3"); c.rect(x + 1, 37, 10, 8, "#3a5a7a"); c.vline(x + 6, 37, 44, "grey3")
+        c.px(x + 2, 38, "reef2")
+    c.rect(28, 30, 24, 6, "cream"); c.rect(30, 32, 20, 2, "blue")
+    c.rect(30, 56, 20, 2, "grey3"); c.rect(28, 58, 24, 2, "grey2")
+    for y in range(6, 27):
+        t = (y - 6) / 20
+        lx, rx = round(4 + 12 * (1 - t)), round(75 - 12 * (1 - t))
+        for x in range(lx, rx + 1):
+            c.px(x, y, "blue" if (x // 3) % 2 else shade("blue", 0.8))
+    c.hline(4, 75, 26, shade("blue", 0.6))
+    c.vline(2, 2, 58, "grey2"); c.vline(3, 2, 58, "grey1")
+    c.rect(4, 3, 10, 3, "blue"); c.rect(4, 6, 10, 3, "red")
+    for i in range(3):
+        c.vline(4 + i, 3 + i, 8 - i, "cream")
+    c.px(5, 5, "yellow")
+    c.outline()
+    return c
+
+
+def boat_shed() -> Canvas:
+    c = Canvas(64, 56)
+    c.rect(2, 52, 60, 3, "ink", 60)
+    for y in range(18, 50):
+        c.hline(6, 57, y, "wood1" if y % 4 else "wood0")
+    c.rect(8, 22, 48, 26, "wood0")
+    c.ellipse(32, 40, 18, 5, "cream"); c.ellipse(32, 40, 17, 3.6, "blue"); c.hline(16, 48, 40, "red")
+    c.rect(12, 24, 2, 14, "wood3"); c.rect(11, 22, 4, 3, "wood3")
+    c.ellipse(48, 28, 3.5, 3.5, "nipa1"); c.ellipse(48, 28, 1.5, 1.5, "wood0")
+    c.rect(50, 34, 4, 6, "red"); c.rect(51, 33, 2, 1, "grey2")
+    for x in (6, 56):
+        c.rect(x, 16, 2, 34, "wood2")
+    for y in range(4, 18):
+        t = (y - 4) / 14
+        lx, rx = round(8 * (1 - t)), round(63 - 8 * (1 - t))
+        for x in range(lx, rx + 1):
+            col = "grey1" if (x // 2) % 2 else "grey2"
+            if (x * 11 + y * 5) % 23 == 0:
+                col = "sand2"
+            c.px(x, y, col)
+    c.hline(0, 63, 17, "grey0")
+    c.outline()
+    return c
+
+
+def sign() -> Canvas:
+    c = Canvas(16, 24)
+    shadow(c, 8, 22, 4, 1.2)
+    c.rect(7, 10, 2, 13, "wood1")
+    c.rect(1, 2, 14, 9, "wood2"); c.hline(1, 14, 2, "wood3")
+    c.hline(3, 12, 5, "wood0"); c.hline(3, 10, 7, "wood0")
+    c.outline()
+    return c
+
+
+def fish_basket() -> Canvas:
+    c = Canvas(16, 16)
+    shadow(c, 8, 13, 6, 1.6)
+    c.ellipse(8, 9, 6.5, 4.5, "nipa0")
+    c.ellipse(8, 8.5, 5, 3, "wood1")
+    for x, y in ((5, 8), (8, 9), (10, 7)):
+        c.hline(x, x + 2, y, "grey3"); c.px(x + 3, y, "grey2")
+    for x in range(2, 15, 2):
+        c.px(x, 11, "nipa1")
+    c.outline()
+    return c
+
+
+def crate() -> Canvas:
+    c = Canvas(16, 16)
+    shadow(c, 8, 14, 6, 1.4)
+    c.rect(2, 4, 12, 10, "wood2"); c.rect(2, 4, 12, 2, "wood3")
+    c.hline(2, 13, 9, "wood1"); c.vline(2, 4, 13, "wood1"); c.vline(13, 4, 13, "wood1")
+    c.px(4, 11, "wood1"); c.px(11, 7, "wood1")
+    c.outline()
+    return c
+
+
+def net_rack() -> Canvas:
+    c = Canvas(32, 24)
+    shadow(c, 16, 22, 13, 1.4)
+    for x in (2, 29):
+        c.rect(x, 2, 2, 20, "nipa0")
+    c.hline(1, 30, 3, "nipa1"); c.hline(1, 30, 4, "nipa0")
+    for y in range(5, 18):
+        for x in range(4, 29):
+            if (x + y) % 3 == 0 or (x - y) % 3 == 0:
+                c.px(x, y + (1 if 10 < x < 22 and y > 14 else 0), "reef1")
+    c.outline(0.5)
+    return c
+
+
+def lamp_post() -> Canvas:
+    c = Canvas(16, 32)
+    shadow(c, 8, 30, 3, 1)
+    c.rect(7, 8, 2, 22, "wood1")
+    c.rect(4, 2, 8, 7, "wood0"); c.rect(5, 3, 6, 5, "yellow"); c.rect(6, 4, 2, 2, "cream")
+    c.hline(3, 12, 1, "wood1")
+    c.outline()
+    return c
+
+
+def build_props() -> None:
+    palm_tree().save("assets/sprites/props/palm_tree.png")
+    bush().save("assets/sprites/props/bush.png")
+    rock().save("assets/sprites/props/rock.png")
+    nipa_hut(1).save("assets/sprites/props/nipa_hut.png")
+    nipa_hut(7).save("assets/sprites/props/nipa_hut_b.png")
+    sari_sari_store().save("assets/sprites/props/sari_sari_store.png")
+    market_stall().save("assets/sprites/props/market_stall.png")
+    barangay_hall().save("assets/sprites/props/barangay_hall.png")
+    boat_shed().save("assets/sprites/props/boat_shed.png")
+    sign().save("assets/sprites/props/sign.png")
+    fish_basket().save("assets/sprites/props/fish_basket.png")
+    crate().save("assets/sprites/props/crate.png")
+    net_rack().save("assets/sprites/props/net_rack.png")
+    lamp_post().save("assets/sprites/props/lamp_post.png")
+
+
+# ----------------------------------------------------------------------------
+# Characters (16 x 32 frames; columns: idle0, idle1, walk0..3; rows: down, up, left, right)
+# ----------------------------------------------------------------------------
+CHARACTERS = {
+    "player": dict(skin="#c68a5e", hair="#2a1d1a", shirt="#f4e9cf", trim="#2f7fd0",
+                   pants="#8a6a4a", sandals="#d8433a", hat=None, long_hair=False),
+    "mang_isko": dict(skin="#a8704a", hair="#c3c8d2", shirt="#f4e9cf", trim="#f4e9cf",
+                      pants="#2a3a5a", sandals="#5b3a1e", hat="salakot", long_hair=False),
+    "aling_rosa": dict(skin="#c68a5e", hair="#1a1420", shirt="#d8433a", trim="#f2c14e",
+                       pants="#d8433a", sandals="#f4e9cf", hat=None, long_hair=True, skirt=True),
+    "junjun": dict(skin="#b07850", hair="#1a1420", shirt="#6b6f7d", trim="#4a4e5a",
+                   pants="#2f4f8a", sandals="#1a1420", hat="cap", long_hair=False),
+    "kapitana_elena": dict(skin="#d09a70", hair="#2a1d1a", shirt="#2f7fd0", trim="#f4e9cf",
+                           pants="#232a52", sandals="#1a1420", hat=None, long_hair=True),
+    "ate_liza": dict(skin="#c68a5e", hair="#3a2412", shirt="#f2c14e", trim="#f4e9cf",
+                     pants="#3f8f45", sandals="#f4e9cf", hat=None, long_hair=True),
+    "mang_tomas": dict(skin="#a8704a", hair="#6b6f7d", shirt="#8a5a2b", trim="#5b3a1e",
+                       pants="#3a2412", sandals="#1a1420", hat="bandana", long_hair=False),
+}
+
+
+def draw_character(pal: dict, direction: str, frame: int, walking: bool) -> Canvas:
+    c = Canvas(16, 32)
+    shadow(c, 8, 30, 4.5, 1.3, 80)
+    bob = 0
+    lf = rf = 0
+    if walking:
+        bob = -1 if frame in (1, 3) else 0
+        lf = -1 if frame == 0 else 0
+        rf = -1 if frame == 2 else 0
+    else:
+        bob = 1 if frame == 1 else 0
+    skin, hair, shirt, trim, pants = pal["skin"], pal["hair"], pal["shirt"], pal["trim"], pal["pants"]
+    skirt = pal.get("skirt", False)
+    side = direction in ("left", "right")
+    # legs and sandals
+    if skirt:
+        c.rect(5, 21 + bob, 6, 6, pants); c.rect(5, 26 + bob, 6, 1, shade(pants, 0.8))
+        c.rect(5, 27 + lf, 2, 2, skin); c.rect(9, 27 + rf, 2, 2, skin)
+    else:
+        if side:
+            c.rect(6, 24, 2, 4 + lf, skin); c.rect(8, 24, 2, 4 + rf, shade(skin, 0.85))
+        else:
+            c.rect(5, 24, 2, 4 + lf, skin); c.rect(9, 24, 2, 4 + rf, skin)
+        c.rect(5 if not side else 5, 21 + bob, 6, 4, pants)
+    if side:
+        c.rect(6, 28 + lf, 2, 1, pal["sandals"]); c.rect(8, 28 + rf, 2, 1, shade(pal["sandals"], 0.8))
+    else:
+        c.rect(5, 28 + lf, 2, 1, pal["sandals"]); c.rect(9, 28 + rf, 2, 1, pal["sandals"])
+    # torso
+    ty = 15 + bob
+    c.rect(4, ty, 8, 7, shirt)
+    c.hline(4, 11, ty, shade(shirt, 1.1))
+    if trim != shirt:
+        c.hline(4, 11, ty + 3, trim)
+    c.rect(4, ty + 6, 8, 1, shade(shirt, 0.85))
+    # arms
+    swing = (1 if frame in (0,) else -1 if frame == 2 else 0) if walking else 0
+    if side:
+        ax = 7
+        c.rect(ax, ty + 1 + swing, 2, 5, shade(shirt, 0.9)); c.rect(ax, ty + 5 + swing, 2, 1, skin)
+    else:
+        c.rect(3, ty + 1, 1, 4, shirt); c.rect(3, ty + 5 + swing, 1, 2, skin)
+        c.rect(12, ty + 1, 1, 4, shirt); c.rect(12, ty + 5 - swing, 1, 2, skin)
+    # head
+    hy = 7 + bob
+    c.rect(4, hy, 8, 8, skin)
+    c.hline(4, 11, hy + 7, shade(skin, 0.85))
+    if direction == "down":
+        c.rect(4, hy, 8, 3, hair); c.px(4, hy + 3, hair); c.px(11, hy + 3, hair)
+        c.px(6, hy + 4, "ink"); c.px(9, hy + 4, "ink"); c.px(6, hy + 5, "ink"); c.px(9, hy + 5, "ink")
+        c.px(5, hy + 6, shade(skin, 0.9)); c.px(10, hy + 6, shade(skin, 0.9))
+        if pal.get("long_hair"):
+            c.rect(3, hy + 2, 1, 7, hair); c.rect(12, hy + 2, 1, 7, hair)
+    elif direction == "up":
+        c.rect(4, hy, 8, 7, hair)
+        if pal.get("long_hair"):
+            c.rect(4, hy + 6, 8, 4, hair)
+    else:
+        c.rect(4, hy, 8, 3, hair); c.rect(8, hy + 3, 4, 3, hair)
+        c.px(5, hy + 4, "ink"); c.px(5, hy + 5, "ink"); c.px(3, hy + 5, skin)
+        if pal.get("long_hair"):
+            c.rect(10, hy + 3, 3, 7, hair)
+    hat = pal.get("hat")
+    if hat == "salakot":
+        c.rect(1, hy - 1, 14, 3, "nipa1"); c.rect(3, hy - 3, 10, 2, "nipa1"); c.rect(5, hy - 4, 6, 1, "nipa0")
+        c.hline(1, 14, hy + 1, "nipa0"); c.px(7, hy - 5, "nipa0"); c.px(8, hy - 5, "nipa0")
+    elif hat == "cap":
+        c.rect(4, hy - 1, 8, 3, "sun1"); c.hline(4, 11, hy + 1, shade("sun1", 0.8))
+        if direction == "down":
+            c.rect(3, hy + 2, 10, 1, "sun1")
+        elif direction in ("left", "right"):
+            c.rect(1, hy + 1, 4, 1, "sun1")
+    elif hat == "bandana":
+        c.rect(4, hy, 8, 2, "red"); c.px(12, hy + 2, "red")
+    c.outline(0.4)
+    if direction == "right":
+        c.img = c.img.transpose(Image.FLIP_LEFT_RIGHT)
+    return c
+
+
+def build_characters() -> None:
+    for name, pal in CHARACTERS.items():
+        sheet = Canvas(16 * 6, 32 * 4)
+        for row, d in enumerate(("down", "up", "left", "right")):
+            for col in range(6):
+                walking = col >= 2
+                fr = col - 2 if walking else col
+                sheet.paste(draw_character(pal, d, fr, walking), col * 16, row * 32)
+        folder = "player" if name == "player" else "npcs"
+        sheet.save(f"assets/sprites/{folder}/{name}.png")
+
+
+# ----------------------------------------------------------------------------
+# Bangka (48 x 48 frames; rows: east, south, west, north; cols: empty, rowing0, rowing1)
+# ----------------------------------------------------------------------------
+def bangka_east(occupied: bool, stroke: int) -> Canvas:
+    c = Canvas(48, 48)
+    for x in range(8, 41):  # shadow on water
+        c.px(x, 30, "ink", 60); c.px(x, 31, "ink", 40)
+    for y_k in (13, 34):  # katig (bamboo outriggers)
+        c.hline(9, 38, y_k, "nipa1"); c.hline(9, 38, y_k + 1, "nipa0")
+        for x in range(12, 38, 6):
+            c.px(x, y_k, "nipa0")
+        c.px(39, y_k, "nipa0"); c.px(8, y_k + 1, "nipa0")
+    for x_b in (16, 31):  # batangan (cross beams)
+        c.vline(x_b, 13, 35, "wood1"); c.vline(x_b + 1, 13, 35, "wood0")
+    for x in range(5, 44):  # hull
+        t = (x - 5) / 38
+        half = 4.6 * math.sin(math.pi * min(1.0, max(0.0, t)) ** 0.8)
+        if x > 36:
+            half *= max(0, (44 - x) / 8)
+        hi = round(half)
+        if hi <= 0:
+            c.px(x, 24, "cream")
+            continue
+        for y in range(24 - hi, 24 + hi + 1):
+            c.px(x, y, "cream")
+        c.px(x, 24 - hi, shade("cream", 1.05)); c.px(x, 24 + hi, "blue")
+        if hi >= 2:
+            c.px(x, 24 + hi - 1, "red")
+        if hi >= 3:
+            for y in range(24 - hi + 2, 24 + hi - 1):
+                c.px(x, y, "wood2")
+    c.px(44, 24, "red"); c.px(45, 24, "red"); c.px(4, 24, "blue")
+    for x_s in (12, 21, 27):
+        c.vline(x_s, 21, 27, "wood1")
+    if occupied:
+        px = 23
+        off = -3 if stroke == 0 else 3
+        for i in range(10):  # paddle shaft from hands to water
+            c.px(px + round(off * i / 9), 25 + i, "wood3")
+        c.rect(px + off - 1, 35, 3, 3, "wood2")
+        c.px(px + off - 2, 38 + (1 if stroke else 0), "foam"); c.px(px + off + 2, 38, "foam")
+        c.rect(px - 2, 21, 5, 6, "cream"); c.hline(px - 2, px + 2, 23, "blue")
+        c.ellipse(px + 0.5, 23.5, 2.6, 2.6, "#2a1d1a")
+        c.px(px + 2, 23, "#c68a5e"); c.px(px + 2, 24, "#c68a5e")
+    c.outline(0.5)
+    return c
+
+
+def build_bangka() -> None:
+    sheet = Canvas(48 * 3, 48 * 4)
+    frames = [bangka_east(False, 0), bangka_east(True, 0), bangka_east(True, 1)]
+    for col, fr in enumerate(frames):
+        east = fr.img
+        variants = [east, east.rotate(-90), east.transpose(Image.FLIP_LEFT_RIGHT), east.rotate(90)]
+        for row, im in enumerate(variants):
+            sheet.img.alpha_composite(im, (col * 48, row * 48))
+    sheet.save("assets/sprites/boats/bangka_wooden.png")
+
+
+# ----------------------------------------------------------------------------
+# UI
+# ----------------------------------------------------------------------------
+def panel(fill="cream", border="wood1", inner="wood3") -> Canvas:
+    c = Canvas(24, 24)
+    c.rect(1, 1, 22, 22, border)
+    c.rect(3, 3, 18, 18, inner)
+    c.rect(4, 4, 16, 16, fill)
+    c.hline(2, 21, 1, shade(border, 1.2)); c.hline(4, 19, 4, shade(fill, 0.92))
+    for (x, y) in ((1, 1), (22, 1), (1, 22), (22, 22)):
+        c.px(x, y, (0, 0, 0, 0))
+    for (x, y) in ((2, 2), (21, 2), (2, 21), (21, 21)):
+        c.px(x, y, "yellow")
+    c.outline(0.5)
+    return c
+
+
+def button(state: str) -> Canvas:
+    c = Canvas(16, 16)
+    base = {"normal": "wood3", "hover": "nipa1", "pressed": "wood2", "disabled": "grey2", "focus": "wood3"}[state]
+    oy = 1 if state == "pressed" else 0
+    c.rect(1, 1 + oy, 14, 13, base)
+    c.hline(2, 13, 1 + oy, shade(base, 1.25))
+    if state != "pressed":
+        c.rect(1, 14, 14, 1, shade(base, 0.6))
+    c.vline(1, 2 + oy, 13 + oy, shade(base, 0.85)); c.vline(14, 2 + oy, 13 + oy, shade(base, 0.8))
+    c.outline(0.4)
+    if state == "focus":
+        for x in range(0, 16):
+            c.px(x, 0, "yellow"); c.px(x, 15, "yellow")
+        for y in range(0, 16):
+            c.px(0, y, "yellow"); c.px(15, y, "yellow")
+    return c
+
+
+def joystick_base() -> Canvas:
+    c = Canvas(48, 48)
+    c.ellipse(24, 24, 23, 23, "ink", 110)
+    c.ellipse(24, 24, 21, 21, "night1", 120)
+    for ang in (0, 90, 180, 270):
+        a = math.radians(ang)
+        x, y = 24 + math.cos(a) * 16, 24 + math.sin(a) * 16
+        c.ellipse(x, y, 2, 2, "cream", 160)
+    return c
+
+
+def joystick_knob() -> Canvas:
+    c = Canvas(24, 24)
+    c.ellipse(12, 12, 11, 11, "ink", 200)
+    c.ellipse(12, 12, 10, 10, "cream", 230)
+    c.ellipse(11, 10, 6, 5, shade("cream", 1.1), 230)
+    return c
+
+
+def round_button(color: str, size: int = 40) -> Canvas:
+    c = Canvas(size, size)
+    r = size / 2
+    c.ellipse(r, r + 1, r - 1, r - 1, "ink", 200)
+    c.ellipse(r, r, r - 2, r - 2, color, 230)
+    c.ellipse(r - 2, r - 4, r - 8, r - 9, shade(color, 1.2), 230)
+    return c
+
+
+def icon_coin() -> Canvas:
+    c = Canvas(12, 12)
+    c.ellipse(6, 6, 5.5, 5.5, "#b8862a")
+    c.ellipse(6, 6, 4.5, 4.5, "yellow")
+    for y in range(3, 9):
+        c.px(5, y, "#b8862a")
+    c.hline(5, 7, 3, "#b8862a"); c.px(8, 4, "#b8862a"); c.hline(5, 7, 5, "#b8862a"); c.hline(4, 8, 4, "#b8862a")
+    c.outline(0.5)
+    return c
+
+
+def icon_sun() -> Canvas:
+    c = Canvas(12, 12)
+    c.ellipse(6, 6, 3, 3, "sun2")
+    for (x, y) in ((6, 0), (6, 11), (0, 6), (11, 6), (2, 2), (9, 2), (2, 9), (9, 9)):
+        c.px(x, y, "sun1")
+    c.outline(0.6)
+    return c
+
+
+def icon_pause() -> Canvas:
+    c = round_button("night1", 28)
+    c.rect(10, 8, 3, 12, "cream"); c.rect(16, 8, 3, 12, "cream")
+    return c
+
+
+def title_background() -> Canvas:
+    w, h = 640, 360
+    c = Canvas(w, h)
+    sky = ["#2a2350", "#4a2f62", "#7a3d68", "#b2506a", "sun0", "sun1", "sun2"]
+    horizon = 230
+    for y in range(horizon):
+        t = y / horizon
+        idx = t * (len(sky) - 1)
+        i0 = int(idx)
+        frac = idx - i0
+        for x in range(w):
+            thr = ((x % 4) * 4 + (y % 4)) / 16.0  # ordered dither between bands
+            col = sky[min(i0 + (1 if frac > thr else 0), len(sky) - 1)]
+            c.img.putpixel((x, y), rgba(col))
+    c.ellipse(430, 205, 34, 34, "sun2")
+    c.ellipse(430, 205, 28, 28, "#fff1b0")
+    rnd = random.Random(7)
+    for _ in range(14):  # clouds
+        cx, cy = rnd.randrange(0, w), rnd.randrange(40, 170)
+        for k in range(5):
+            c.ellipse(cx + k * 9, cy + (k % 2) * 2, 12, 4, "#f7b98a" if cy > 110 else "#9a5a7a", 180)
+    for y in range(horizon, h):
+        t = (y - horizon) / (h - horizon)
+        base = "deep1" if t < 0.4 else "deep0"
+        for x in range(w):
+            c.img.putpixel((x, y), rgba(base))
+    for y in range(horizon, h, 3):  # sun reflection
+        spread = 10 + (y - horizon) * 0.55
+        for x in range(int(430 - spread), int(430 + spread)):
+            if rnd.random() < 0.35:
+                c.px(x, y, "sun2" if rnd.random() < 0.5 else "sun1")
+    for _ in range(260):
+        x, y = rnd.randrange(w), rnd.randrange(horizon + 4, h)
+        c.hline(x, x + rnd.randrange(2, 7), y, "reef0")
+    for (x0, x1, ht) in ((0, 170, 26), (120, 260, 14), (520, 640, 34)):  # far islands
+        for x in range(x0, x1):
+            t = (x - x0) / (x1 - x0)
+            hh = int(ht * math.sin(math.pi * t) ** 0.6)
+            for y in range(horizon - hh, horizon):
+                c.px(x, y, "#2a1f3e")
+    for (px, py, s) in ((40, 205, 1.0), (75, 210, 0.8), (585, 198, 1.1), (610, 204, 0.7)):
+        for i in range(int(40 * s)):
+            c.px(px + int(i * 0.15), py - i, "#1e1630"); c.px(px + 1 + int(i * 0.15), py - i, "#1e1630")
+        tx, ty = px + int(40 * s * 0.15), py - int(40 * s)
+        for ang in range(0, 360, 40):
+            a = math.radians(ang)
+            for k in range(int(16 * s)):
+                c.px(tx + int(math.cos(a) * k), ty + int(math.sin(a) * k * 0.6 + (k * k) * 0.02), "#1e1630")
+    bx, by = 300, 280  # bangka silhouette
+    for x in range(bx - 30, bx + 31):
+        t = abs(x - bx) / 30
+        hh = int(4 * (1 - t ** 2))
+        for y in range(by - hh, by + 1):
+            c.px(x, y, "#120e1e")
+    c.hline(bx - 26, bx + 26, by - 9, "#120e1e"); c.hline(bx - 26, bx + 26, by + 4, "#120e1e")
+    c.vline(bx - 10, by - 9, by + 4, "#120e1e"); c.vline(bx + 12, by - 9, by + 4, "#120e1e")
+    c.rect(bx - 2, by - 14, 4, 10, "#120e1e"); c.ellipse(bx, by - 16, 3, 3, "#120e1e")
+    for i in range(14):
+        c.px(bx + 3 + i, by - 10 + i, "#120e1e")
+    return c
+
+
+def render_text(text: str, scale: int, fill: str, outline_col: str | None = None) -> Canvas:
+    width = sum((len(G[ch][0]) + 1) if ch in G else SPACE_ADVANCE for ch in text)
+    pad = 2 if outline_col else 0
+    c = Canvas(width * scale + pad * 2, CELL_HEIGHT * scale + pad * 2)
+    x = pad
+    for ch in text:
+        if ch not in G:
+            x += SPACE_ADVANCE * scale
+            continue
+        rows = G[ch]
+        for ry, row in enumerate(rows):
+            for rx, v in enumerate(row):
+                if v == "#":
+                    c.rect(x + rx * scale, pad + ry * scale, scale, scale, fill)
+        x += (len(rows[0]) + 1) * scale
+    if outline_col:
+        for _ in range(pad):
+            c.outline(0.3)
+    return c
+
+
+def title_logo() -> Canvas:
+    big = render_text("ALON", 8, "cream", "ink")
+    for y in range(big.h):  # warm gradient on the letters
+        for x in range(big.w):
+            p = big.get(x, y)
+            if p[3] == 255 and p[:3] == rgba("cream")[:3]:
+                t = y / big.h
+                big.img.putpixel((x, y), rgba("sun2" if t < 0.45 else "sun1" if t < 0.75 else "sun0"))
+    sub = render_text("BUHAY MANGINGISDA", 2, "cream", "ink")
+    c = Canvas(max(big.w, sub.w) + 8, big.h + sub.h + 10)
+    c.paste(big, (c.w - big.w) // 2, 0)
+    c.paste(sub, (c.w - sub.w) // 2, big.h + 6)
+    return c
+
+
+def slider_grabber(highlight: bool) -> Canvas:
+    c = Canvas(8, 12)
+    base = "yellow" if highlight else "wood3"
+    c.rect(1, 1, 6, 10, base)
+    c.hline(2, 5, 1, shade(base, 1.25)); c.hline(1, 6, 10, shade(base, 0.7))
+    c.vline(3, 4, 7, shade(base, 0.7)); c.vline(4, 4, 7, shade(base, 0.7))
+    c.outline(0.4)
+    return c
+
+
+def build_ui() -> None:
+    slider_grabber(False).save("assets/ui/slider_grabber.png")
+    slider_grabber(True).save("assets/ui/slider_grabber_highlight.png")
+    panel().save("assets/ui/panel.png")
+    panel("night1", "wood0", "wood1").save("assets/ui/panel_dark.png")
+    for st in ("normal", "hover", "pressed", "disabled", "focus"):
+        button(st).save(f"assets/ui/button_{st}.png")
+    joystick_base().save("assets/ui/joystick_base.png")
+    joystick_knob().save("assets/ui/joystick_knob.png")
+    round_button("red").save("assets/ui/action_button.png")
+    icon_pause().save("assets/ui/pause_button.png")
+    icon_coin().save("assets/ui/icon_coin.png")
+    icon_sun().save("assets/ui/icon_sun.png")
+    title_background().save("assets/ui/title_background.png")
+    title_logo().save("assets/ui/title_logo.png")
+
+
+# ----------------------------------------------------------------------------
+# Bitmap font (BMFont text format, imported natively by Godot)
+# ----------------------------------------------------------------------------
+def build_font() -> None:
+    chars = sorted(G.keys(), key=ord)
+    cols = 16
+    cell_w = 8
+    rows = (len(chars) + cols - 1) // cols
+    atlas = Canvas(cols * cell_w, rows * CELL_HEIGHT)
+    lines = []
+    for i, ch in enumerate(chars):
+        glyph = G[ch] + ["." * len(G[ch][0])] * (CELL_HEIGHT - len(G[ch]))
+        gx, gy = (i % cols) * cell_w, (i // cols) * CELL_HEIGHT
+        for ry, row in enumerate(glyph):
+            for rx, v in enumerate(row):
+                if v == "#":
+                    atlas.px(gx + rx, gy + ry, (255, 255, 255))
+        w = len(glyph[0])
+        lines.append(f"char id={ord(ch)} x={gx} y={gy} width={w} height={CELL_HEIGHT} "
+                     f"xoffset=0 yoffset=1 xadvance={w + 1} page=0 chnl=15")
+    lines.append(f"char id=32 x=0 y=0 width=0 height=0 xoffset=0 yoffset=0 xadvance={SPACE_ADVANCE} page=0 chnl=15")
+    atlas.save("assets/fonts/alon_pixel_0.png")
+    header = [
+        'info face="ALON Pixel" size=10 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 '
+        'padding=0,0,0,0 spacing=1,1',
+        f"common lineHeight=11 base={BASELINE + 1} scaleW={atlas.w} scaleH={atlas.h} pages=1 packed=0",
+        'page id=0 file="alon_pixel_0.png"',
+        f"chars count={len(lines)}",
+    ]
+    path = os.path.join(ROOT, "assets/fonts/alon_pixel.fnt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(header + lines) + "\n")
+    print("wrote assets/fonts/alon_pixel.fnt", len(lines), "glyphs")
+
+
+if __name__ == "__main__":
+    build_tileset()
+    build_props()
+    build_characters()
+    build_bangka()
+    build_ui()
+    build_font()

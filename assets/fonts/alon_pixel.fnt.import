@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://c5fek7lx1hcgx"
+path="res://.godot/imported/alon_pixel.fnt-2e0f4a6fe289583df92a23c49887abd5.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/alon_pixel.fnt"
+dest_files=["res://.godot/imported/alon_pixel.fnt-2e0f4a6fe289583df92a23c49887abd5.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
