@@ -1,6 +1,6 @@
 # ALON: Buhay Mangingisda — Game Design Document
 
-**Version:** 0.1 (Phase 0) · **Status:** Living document
+**Version:** 0.2 (Phase 2) · **Status:** Living document
 
 ---
 
@@ -64,27 +64,36 @@ Only **Barangay Baybay** is built first. Each later region needs its own fish, N
 
 ## 6. Fish (initial species)
 
-All values are first drafts for balancing. Prices are base market prices before demand, quality and freshness.
+The live values are in `data/fish/*.tres` (editable in the Godot inspector). Prices are for an average-sized, fresh, ordinary fish, before market demand.
 
-| ID | Filipino | English | Rarity | Habitat | Base price | Notes |
-|---|---|---|---|---|---|---|
-| `tilapia` | Tilapia | Nile tilapia | Common | Lake, river mouth | ₱25 | Beginner fish, forgiving |
-| `bangus` | Bangus | Milkfish | Common | Coastal shallows, mangroves | ₱40 | The national fish. Fast but steady |
-| `galunggong` | Galunggong | Round scad | Common | Coastal, reef edge | ₱15 | Schools: catch several in a session |
-| `dalag` | Dalag | Mudfish (snakehead) | Uncommon | Lake, mangroves | ₱60 | Strong, sudden pulls |
-| `lapu_lapu` | Lapu-lapu | Orange-spotted grouper | Uncommon | Reef | ₱180 | Dives for cover when hooked |
-| `maya_maya` | Maya-maya | Red snapper | Uncommon | Reef, deep edge | ₱150 | Prized at fiestas |
-| `tambakol` | Tambakol | Yellowfin tuna | Rare | Deep ocean | ₱600 | Long, exhausting fight |
-| `kugtong` | Kugtong | Giant grouper | Very rare (protected) | Deep reef | — | Must be released |
+| ID | Filipino | English | Rarity | Habitat | Active | Bait | Base price | Difficulty / style |
+|---|---|---|---|---|---|---|---|---|
+| `tilapia` | Tilapia | Nile tilapia | Common | Fresh water | 5:00–20:00 | bread, worm | ₱30 | 2, steady |
+| `bangus` | Bangus | Milkfish | Common | Coastal, mangrove | 6:00–18:00 | bread, shrimp | ₱55 | 3, darting |
+| `galunggong` | Galunggong | Round scad | Common | Coastal, reef | Always | shrimp, worm | ₱15 | 1, steady |
+| `dalag` | Dalag | Mudfish | Uncommon | Fresh water, mangrove | 17:00–7:00 | worm | ₱70 | 5, diving |
+| `lapu_lapu` | Lapu-lapu | Orange-spotted grouper | Uncommon | Reef | Always | shrimp, squid | ₱180 | 6, diving |
+| `maya_maya` | Maya-maya | Red snapper | Uncommon | Reef, deep sea | 15:00–7:00 | shrimp, squid | ₱160 | 5, darting |
+| `tambakol` | Tambakol | Yellowfin tuna | Rare | Deep sea | 5:00–19:00 | squid, shrimp | ₱650 | 8, sprinter |
+| `kugtong` | Kugtong | Giant grouper | Very rare, **protected** | Reef, deep sea | Always | squid | — | 9, diving |
 
-> **Design note:** the brief lists both *Lapu-lapu* and *Grouper*, but lapu-lapu is the Filipino name for grouper. To keep them distinct, **Grouper** becomes the **Giant grouper (Kugtong)**, a rare, protected deep-reef fish. *Tuna* becomes **Tambakol (yellowfin tuna)**. Final names to be confirmed by the project owner.
+> **Naming decision (Phase 2):** lapu-lapu *is* grouper, so the brief's "Grouper" became **Kugtong (giant grouper)**, a protected species, and "Tuna" became **Tambakol (yellowfin tuna)**. The owner can rename any of them by editing the `.tres` files.
+
+### Where to fish in Barangay Baybay
+
+| Spot | Habitat | How to reach |
+|---|---|---|
+| Beach and dock | Coastal shallows | On foot, facing the sea |
+| Village pond (sapa) | Fresh water | On foot, west of the plaza |
+| Open sea | Deep sea | By bangka |
+| Islet reef | Reef | By bangka, around the islet |
 
 ### Conservation
 
 Some species are protected in-game, inspired by real Philippine fisheries rules (simplified, not legal advice):
-- **Protected species** (for example Kugtong, and later Mameng / humphead wrasse) must be released. Releasing grants reputation and a journal entry. Keeping or selling one costs reputation and triggers a fine from the barangay.
+- **Protected species** (for example Kugtong, and later Mameng / humphead wrasse) must be released. Releasing grants reputation (+3) and a catch-log entry. *Phase 2 makes them release-only. A "keep it anyway" option with a fine and reputation loss may come with the reputation system in Phase 3.*
 - **Never catchable:** Butanding (whale shark), sea turtles (pawikan) and dugong appear as encounters only.
-- **Undersized fish** of some species should be released. Releasing them improves future spawns at that spot.
+- **Undersized fish** (below each species' minimum length) can be kept, but the catch card suggests releasing them, which earns +1 reputation. Better spawns at that spot come later.
 - **Overfishing:** catching too many of one species at one spot temporarily lowers its spawn rate there.
 
 ## 7. Characters
@@ -126,7 +135,6 @@ Gentle, hopeful, community-centered. Humor comes from everyday barangay life. Di
 
 ## 12. Open questions
 
-1. Confirm the Lapu-lapu / Kugtong and Tambakol naming above.
-2. Exact day length and whether the player must sleep.
-3. Whether fish spoil completely or only lose value.
-4. Dialogue language mix (English with Filipino phrases, or full Filipino with English option).
+1. Exact day length (currently about 18 real minutes) and whether the player must sleep.
+2. Whether spoiled fish can still be sold at a low price or must be thrown away (currently they keep 30% of their value).
+3. Dialogue language mix (English with Filipino phrases, or full Filipino with English option).

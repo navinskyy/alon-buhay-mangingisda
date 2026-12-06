@@ -41,3 +41,22 @@ func test_summary_fields() -> String:
 func test_format_play_time() -> String:
 	var text: String = SaveData.format_play_time(3725.9)
 	return "" if text == "1:02:05" else "got %s" % text
+
+
+func test_migrates_v1_with_starting_kit() -> String:
+	var migrated: Dictionary = SaveData.migrate({"save_format_version": 1, "economy": {"money": 100}})
+	if int(migrated["save_format_version"]) != SaveData.FORMAT_VERSION:
+		return "not upgraded"
+	var bag: Array = migrated.get("inventory", {}).get("bag", [])
+	if bag.size() != 3 or migrated["inventory"]["rod"] != "rod_kawayan":
+		return "starting kit missing: %s" % [migrated.get("inventory")]
+	if float(migrated["time"]["total_minutes"]) != 360.0 or not migrated.has("fishing"):
+		return "time or fishing missing"
+	return ""
+
+
+func test_summary_includes_day_and_catches() -> String:
+	var summary: Dictionary = SaveData.summarize({
+		"economy": {"money": 5}, "time": {"total_minutes": 1440.0 * 2 + 30.0},
+		"fishing": {"catch_log": {"bangus": {"caught": 3}, "tilapia": {"caught": 2}}}})
+	return "" if summary["day"] == 3 and summary["fish_caught"] == 5 else "got %s" % summary

@@ -22,28 +22,31 @@ How each system is meant to work, which other systems it depends on, and when it
 - Durability drops in storms and on reefs. Repairs at Junjun's.
 - Docking only at dock points. The boat persists where it was left.
 
-## Fishing — Phase 2
-1. **Equip** a rod, line, hook and bait.
-2. **Cast:** hold to charge distance, release to cast. The bobber lands in a `FishingZone`.
-3. **Wait:** the zone rolls for a bite based on location, time, weather, bait and rod tier.
-4. **Bite:** the bobber dips and the player has a short window to hook.
-5. **Reel minigame:** keep a tension marker inside a moving "sweet spot". The fish's difficulty sets its speed, erratic movement and burst pulls. Line strength sets the failure threshold.
-6. **Result:** caught (generates a `FishInstance`) or escaped.
-- Location restrictions: freshwater species only in freshwater zones, and so on.
-- Protected species trigger a "Release" prompt (see Conservation in GDD.md).
+## Fishing — Phase 2 ✅
+Code: `scripts/fishing/`. The flow is run by `FishingController` (a node in the Game scene). The rules live in pure classes that are unit tested.
 
-## Fish — Phase 2
-- `FishData` Resource per species (see TECHNICAL_ARCHITECTURE.md §5).
-- **Generation:** weight is rolled within range, skewed toward smaller fish, and size is derived from weight with small variance. Quality comes from size percentile and how cleanly it was reeled.
-- **Spawn table:** per `FishingZone`, filtered by hour, weather and bait, and weighted by rarity.
+1. **Cast:** face water (on foot) or point the bangka, then hold **cast** (Space / left click / the touch Fish button). A meter swings 0→1→0; release to cast up to the rod's `cast_distance`. The bobber lands on the farthest water along the line. Casting onto land is refused.
+2. **Spot:** `Region.get_fishing_spot()` maps the water tile to a habitat (shallows → coastal, deep → deep_sea, pond → freshwater). `FishingZone` areas override it (the islet reef).
+3. **Wait:** `FishSpawner.build_table()` keeps species that live in that habitat and are active at this hour, then weights them by rarity (100/35/8/2/0.5), bait (preferred ×2.5, other ×0.6) and weather (×0.3 off-preference). One fish is picked. Bite delay is 2.5–9 s divided by the bait's attraction. Pressing cast again reels in early **without** losing bait.
+4. **Bite:** the bobber dips, a "!" appears, and one bait is used. The player has 0.7–1.3 s (harder fish = shorter) to press cast and hook it.
+5. **Reel** (`ReelingSimulation`): holding cast lifts the green catch zone, and letting go lets it sink. The catch meter fills while the fish is inside the zone and drains outside. Fish movement depends on difficulty and style (steady, darting, diving, sprinter). The rod sets zone size and reel power, and fish heavier than the rod's `max_weight_kg` shrink the zone.
+6. **Result:** `FishGenerator` rolls weight and length (skewed toward smaller fish). Quality (Ordinary, Fine, Excellent, Perfect) mixes size and how cleanly it was reeled. A flawless reel can give Perfect. The catch card offers **Keep** or **Release**.
 
-## Inventory — Phase 2
-- Slot-based containers: player bag, boat storage, home storage.
-- **Stackable items** (bait, materials) have a max stack size per item.
-- **Fish are unique instances** that never stack. Each has weight, size, quality and freshness.
-- **Freshness** goes from 100% down to 0% over in-game time. An ice box (upgrade) slows the decay.
-- **Equipment slots:** rod, line, hook, reel, bait.
-- Every item has a description shown in the UI.
+**Balance** (simulated players, bamboo rod; see `tools/balance/`): common fish take about 3–5 s, reef fish about 5–8 s. Tambakol and Kugtong are landed about 20% of the time by a skilled player: a feat on bamboo, easier with Phase 3 rods.
+
+## Fish — Phase 2 ✅
+- `FishData` resource per species in `data/fish/` (see GDD §6).
+- A caught fish is a `FishInstance`: species id, weight, length, quality, freshness, catch time and place.
+- Estimated value = base price × (weight ÷ average weight)^0.7 × quality multiplier (1, 1.25, 1.5, 2) × freshness factor (30–100%). Protected fish are worth ₱0.
+
+## Inventory — Phase 2 ✅
+- `Inventory` (pure class): fixed slots, items stack up to `max_stack`, fish never stack, all-or-nothing removal, slot transfers, JSON round-trip.
+- `InventoryManager`: a 16-slot bag, per-boat storage (wooden bangka: 6 slots), equipped rod and bait.
+- **Fish caught from the boat go to boat storage first**, then the bag.
+- **Freshness** drops from 100% to 0% over 36 in-game hours (about 27 real minutes). An ice box upgrade will slow it later.
+- **Starting kit:** bamboo rod, 10 tinapay (bread), 10 bulate (worms), 3 hipon (shrimp). When bait runs out, the next bait in the bag is equipped automatically.
+- **Safety net:** if you have no bait at all, Mang Isko gives you 5 worms (until shops open in Phase 3).
+- **Inventory screen** (I / the touch bag button): bag grid, boat storage when aboard or next to the moored bangka, item details, move between bag and boat, change bait. It pauses the game.
 
 ## Economy — Phase 3
 - `EconomyManager` holds the wallet (₱, int) and records transactions.
@@ -57,7 +60,8 @@ How each system is meant to work, which other systems it depends on, and when it
 - Categories: rods, lines, hooks, bait, reels, boat upgrades, materials.
 - Materials come from fishing (scales, bones), foraging (bamboo, rattan, coconut husk) and shops.
 
-## World — Phase 1 (base), Phase 4 (time and weather)
+## World — Phase 1 (base), Phase 2 (clock), Phase 4 (day/night and weather)
+- `TimeManager` (Phase 2): game clock starting at Day 1, 6:00 AM. One game minute is 0.75 real seconds, so a day is about 18 minutes. The clock pauses on menus, in dialogue and while paused. It drives fish active hours and freshness.
 - Each region is its own scene, loaded by `SceneManager` with a transition.
 - `FishingZone` areas mark where and what can be fished.
 - **Day/night:** a `CanvasModulate` color curve plus light sources (lamps, windows, lanterns on boats).
@@ -85,8 +89,8 @@ How each system is meant to work, which other systems it depends on, and when it
 | Pause menu, settings | 1 |
 | HUD (money, time, gear, context button) | 1 |
 | Mobile touch controls (joystick, interact, fish) | 1 |
-| Fishing UI (cast meter, reel minigame) | 2 |
-| Inventory | 2 |
+| Fishing UI (cast meter, reel minigame, catch card) | 2 ✅ |
+| Inventory (bag, boat storage, bait) | 2 ✅ |
 | Shop, crafting | 3 |
 | Quest tracker, fish journal, map | 4 |
 | Boat upgrade screen | 4 |

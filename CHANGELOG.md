@@ -5,6 +5,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-06 — Phase 2: Fishing
+
+### Added
+- **Fishing** from the beach, the dock, the village pond and the bangka: hold to charge a cast, wait for a bite, hook it in time, then win the reeling minigame.
+- **8 species** as data (`data/fish/`): Tilapia, Bangus, Galunggong, Dalag, Lapu-lapu, Maya-maya, Tambakol and the protected Kugtong. Each has habitats, active hours, preferred bait, size and weight ranges, difficulty and fighting style.
+- **Fish generation:** every catch has its own weight, length and quality, plus freshness that drops over time.
+- **Catch card:** Keep or Release. Protected species can only be released (+3 reputation), and undersized fish earn +1 for release. NEW badge for first catches.
+- **Inventory:** 16-slot bag, 6-slot bangka storage, item details, move between bag and boat, change bait (I key or the touch bag button).
+- **Bait:** Tinapay, Bulate, Hipon and Pusit, with a starting kit. Mang Isko gives you worms if you run out.
+- **Map:** village pond (sapa) and the islet reef fishing zone. New pond water tiles and sign.
+- **Game clock:** "Day 1 · 6:00 AM" in the HUD, about 18 real minutes per day. Drives fish hours and freshness.
+- **HUD:** bait counter and fishing hints. Touch: a big Fish button and a bag button.
+- **Managers:** `ContentRegistry`, `TimeManager`, `InventoryManager`, `FishingManager`.
+- **Art and sound:** 8 fish icons, bait and rod icons, bobber, ripple, bite bubble, player cast/hold-rod poses, cast/splash/bite/reel/catch/escape sounds. All original and generated.
+- **Tools:** `tools/build/build_content.gd` (creates data files without overwriting edits) and `tools/balance/reeling_balance.tscn` (minigame balance report).
+- **Tests:** 52 unit tests (25 new) and a 54-check fishing playthrough. Phase 1 playthrough still 50/50.
+
+### Changed
+- Save format version 2 (time, inventory, fishing). Older saves are migrated automatically and get the starting kit.
+- Slot list shows the day number.
+- Mang Isko now explains how to fish.
+- `GameManager.is_gameplay_input_allowed()` can ignore one block source.
+- Integration tests share a base class (`tests/integration/integration_test.gd`).
+
+### Fixed
+- Saved catch-log numbers come back as whole numbers after loading.
+
 ## [0.1.0] — 2026-11-20 — Phase 1: Barangay Baybay, first playable
 
 ### Added

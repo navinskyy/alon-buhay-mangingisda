@@ -27,13 +27,14 @@ Development follows milestones. Each phase ends with a runnable project, passing
 - [x] Main menu, pause menu, settings
 - [x] Six villagers with greetings (Mang Isko, Aling Rosa, Ate Liza, Junjun, Kapitana Elena, Mang Tomas)
 
-## Phase 2 — Fishing (v0.2)
-- [ ] `FishData` resource and the 8 initial species
-- [ ] `FishingZone` areas and spawn tables
-- [ ] Casting, bite detection, reeling minigame
-- [ ] Fish generation (weight, size, quality)
-- [ ] Catch results and the release flow for protected fish
-- [ ] Inventory and boat storage
+## Phase 2 — Fishing ✅ (v0.2.0)
+- [x] `FishData` resource and the 8 initial species (+ bait and rod data)
+- [x] Fishing spots: water-tile habitats, `FishingZone` reef, village pond
+- [x] Casting, bite detection, reeling minigame (balanced with a simulation tool)
+- [x] Fish generation (weight, size, quality)
+- [x] Catch results, keep/release, protected and undersized fish, reputation
+- [x] Inventory, boat storage, bait selection, freshness
+- [x] Game clock (needed for fish hours and freshness)
 
 ## Phase 3 — Economy (v0.3)
 - [ ] Aling Rosa's fish market, selling and market demand
