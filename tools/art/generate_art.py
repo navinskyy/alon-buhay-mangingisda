@@ -88,6 +88,22 @@ class Canvas:
                 if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1:
                     self.px(x, y, c, a)
 
+    def line(self, x0: int, y0: int, x1: int, y1: int, c, a: int = 255) -> None:
+        dx, dy = abs(x1 - x0), -abs(y1 - y0)
+        sx, sy = (1 if x0 < x1 else -1), (1 if y0 < y1 else -1)
+        err = dx + dy
+        while True:
+            self.px(x0, y0, c, a)
+            if x0 == x1 and y0 == y1:
+                break
+            e2 = 2 * err
+            if e2 >= dy:
+                err += dy
+                x0 += sx
+            if e2 <= dx:
+                err += dx
+                y0 += sy
+
     def get(self, x: int, y: int) -> tuple[int, int, int, int]:
         if 0 <= x < self.w and 0 <= y < self.h:
             return self.img.getpixel((x, y))
@@ -168,9 +184,11 @@ def path_tile(v: int) -> Canvas:
 WAVES = [(1, 3, 4), (9, 6, 3), (4, 11, 5), (12, 13, 3)]
 
 
-def water_tile(frame: int, deep: bool) -> Canvas:
+def water_tile(frame: int, deep: bool, fresh: bool = False) -> Canvas:
     base, mid, hi = ("deep1", "reef0", "reef1") if deep else ("reef1", "reef0", "reef2")
-    c = noise_tile(base, [(mid, 6)], 500 + (1 if deep else 0))
+    if fresh:
+        base, mid, hi = "#3f8f7a", "#2e6b5a", "#8fd0b0"
+    c = noise_tile(base, [(mid, 6)], 500 + (1 if deep else 0) + (2 if fresh else 0))
     for i, (x, y, ln) in enumerate(WAVES):
         shift = (frame * 2 + i) % 16 if i % 2 == 0 else (16 - frame * 2 + i) % 16
         for k in range(ln):
@@ -244,6 +262,7 @@ def build_tileset() -> None:
     for f in range(4):
         atlas.paste(water_tile(f, False), f * TILE, TILE)
         atlas.paste(water_tile(f, True), (4 + f) * TILE, TILE)
+        atlas.paste(water_tile(f, False, True), (8 + f) * TILE, TILE)
     for mask in range(16):
         atlas.paste(overlay_tile(mask, "foam"), mask * TILE, 2 * TILE)
         atlas.paste(overlay_tile(mask, "grass"), mask * TILE, 3 * TILE)
@@ -554,7 +573,25 @@ CHARACTERS = {
 }
 
 
-def draw_character(pal: dict, direction: str, frame: int, walking: bool) -> Canvas:
+# Rod lines per pose, drawn for down/up/left (right is the mirrored left frame).
+# Coordinates are inside the 16x32 frame. The game uses ROD_TIPS for the line origin.
+ROD_POSES = {
+    "hold": {"down": ((12, 20), (15, 29)), "up": ((12, 19), (14, 1)), "left": ((7, 20), (0, 13))},
+    "cast": {"down": ((12, 20), (14, 1)), "up": ((12, 20), (15, 30)), "left": ((8, 19), (15, 6))},
+}
+
+
+def draw_rod(c: Canvas, pose: str, direction: str, skin: str) -> None:
+    d = "left" if direction == "right" else direction
+    (x0, y0), (x1, y1) = ROD_POSES[pose][d]
+    c.line(x0, y0, x1, y1, "nipa1")
+    steps = max(abs(x1 - x0), abs(y1 - y0))
+    for i in range(3, steps, 4):
+        c.px(x0 + round((x1 - x0) * i / steps), y0 + round((y1 - y0) * i / steps), "nipa0")
+    c.px(x0, y0, skin)
+
+
+def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: str | None = None) -> Canvas:
     c = Canvas(16, 32)
     shadow(c, 8, 30, 4.5, 1.3, 80)
     bob = 0
@@ -628,6 +665,8 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool) -> Canv
             c.rect(1, hy + 1, 4, 1, "sun1")
     elif hat == "bandana":
         c.rect(4, hy, 8, 2, "red"); c.px(12, hy + 2, "red")
+    if pose:
+        draw_rod(c, pose, direction, skin)
     c.outline(0.4)
     if direction == "right":
         c.img = c.img.transpose(Image.FLIP_LEFT_RIGHT)
@@ -635,13 +674,18 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool) -> Canv
 
 
 def build_characters() -> None:
+    """Columns: idle0, idle1, walk0-3, and for the player also cast (6) and hold rod (7)."""
     for name, pal in CHARACTERS.items():
-        sheet = Canvas(16 * 6, 32 * 4)
+        cols = 8 if name == "player" else 6
+        sheet = Canvas(16 * cols, 32 * 4)
         for row, d in enumerate(("down", "up", "left", "right")):
             for col in range(6):
                 walking = col >= 2
                 fr = col - 2 if walking else col
                 sheet.paste(draw_character(pal, d, fr, walking), col * 16, row * 32)
+            if cols == 8:
+                sheet.paste(draw_character(pal, d, 0, False, "cast"), 6 * 16, row * 32)
+                sheet.paste(draw_character(pal, d, 0, False, "hold"), 7 * 16, row * 32)
         folder = "player" if name == "player" else "npcs"
         sheet.save(f"assets/sprites/{folder}/{name}.png")
 
@@ -703,6 +747,189 @@ def build_bangka() -> None:
         for row, im in enumerate(variants):
             sheet.img.alpha_composite(im, (col * 48, row * 48))
     sheet.save("assets/sprites/boats/bangka_wooden.png")
+
+
+# ----------------------------------------------------------------------------
+# Fish icons (16 x 16, facing right)
+# ----------------------------------------------------------------------------
+FISH = {
+    "tilapia": dict(length=12, height=8, back="#6b7a5a", belly="#c3c8b0", fin="#b05a4a", tail="round",
+                    pattern="bars", accent="#4a5a40"),
+    "bangus": dict(length=14, height=5, back="#4a7a9a", belly="#e6eef2", fin="#9ab0c0", tail="fork"),
+    "galunggong": dict(length=11, height=4, back="#3a6a8a", belly="#d6e0e6", fin="#e0c060", tail="fork",
+                       pattern="stripe", accent="#9ab4c6"),
+    "dalag": dict(length=15, height=5, back="#4a4030", belly="#a89a70", fin="#3a3224", tail="round",
+                  pattern="mottled", accent="#2a2418", big_mouth=True),
+    "lapu_lapu": dict(length=13, height=7, back="#8a6a4a", belly="#c8a888", fin="#6a4a30", tail="round",
+                      pattern="spots", accent="#e08a3a", big_mouth=True),
+    "maya_maya": dict(length=13, height=7, back="#c84a4a", belly="#f0b0a0", fin="#d86a5a", tail="square"),
+    "tambakol": dict(length=15, height=6, back="#1e3a6a", belly="#d8dee6", fin="#f2c14e", tail="crescent",
+                     pattern="stripe", accent="#e8c04a", finlets=True),
+    "kugtong": dict(length=15, height=9, back="#4a4e48", belly="#8a8a78", fin="#3a3e38", tail="round",
+                    pattern="mottled", accent="#a8a890", big_mouth=True),
+}
+
+
+def fish_icon(spec: dict) -> Canvas:
+    c = Canvas(16, 16)
+    ln, ht = spec["length"], spec["height"]
+    tail_w = 3
+    x0 = (16 - ln - tail_w) // 2 + tail_w
+    cx, cy = x0 + ln / 2, 8
+    rx, ry = ln / 2, ht / 2
+    # tail
+    tx = x0
+    for dy in range(-ht // 2 - 1, ht // 2 + 2):
+        a = abs(dy)
+        if spec["tail"] == "fork":
+            w = 3 if a >= 1 else 1
+        elif spec["tail"] == "crescent":
+            w = 3 if a >= 2 else 1
+        elif spec["tail"] == "square":
+            w = 3 if a <= ht // 2 else 0
+        else:
+            w = 3 if a <= ht // 2 - 1 else 2 if a <= ht // 2 else 0
+        for k in range(w):
+            c.px(tx - 1 - k, cy + dy, spec["fin"])
+    # dorsal and belly fins
+    for k in range(max(2, ln // 3)):
+        c.px(round(cx - 2 + k), round(cy - ry - 1), spec["fin"])
+    c.px(round(cx - 1), round(cy - ry - 2), spec["fin"])
+    c.px(round(cx), round(cy + ry + 0.5), spec["fin"]); c.px(round(cx + 1), round(cy + ry + 0.5), spec["fin"])
+    # body
+    for y in range(16):
+        for x in range(16):
+            if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1:
+                c.px(x, y, spec["back"] if y + 0.5 < cy else spec["belly"])
+    pattern, accent = spec.get("pattern"), spec.get("accent")
+    rnd = random.Random(len(spec["back"]) * 31 + ln)
+    for y in range(16):
+        for x in range(16):
+            inside = ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 0.8
+            if not inside:
+                continue
+            if pattern == "bars" and x % 3 == 0 and y < cy + 1:
+                c.px(x, y, accent)
+            elif pattern == "stripe" and y == int(cy):
+                c.px(x, y, accent)
+            elif pattern == "spots" and (x * 3 + y * 5) % 7 == 0:
+                c.px(x, y, accent)
+            elif pattern == "mottled" and rnd.random() < 0.3:
+                c.px(x, y, accent)
+    if spec.get("finlets"):
+        for k in range(3):
+            c.px(x0 + 1 + k * 2, round(cy - ry), spec["fin"]); c.px(x0 + 1 + k * 2, round(cy + ry), spec["fin"])
+    hx = round(cx + rx - 2.5)
+    c.px(hx, round(cy - 1), "ink"); c.px(hx + 1, round(cy - 1), "cream")
+    mouth_y = round(cy + (1 if spec.get("big_mouth") else 0))
+    c.px(round(cx + rx - 0.5), mouth_y, shade(spec["belly"], 0.5))
+    if spec.get("big_mouth"):
+        c.px(round(cx + rx - 1.5), mouth_y, shade(spec["belly"], 0.5))
+    c.outline(0.4)
+    return c
+
+
+# ----------------------------------------------------------------------------
+# Items and fishing sprites
+# ----------------------------------------------------------------------------
+def icon_tinapay() -> Canvas:
+    c = Canvas(16, 16)
+    for (x, y) in ((6, 9), (10, 7)):
+        c.ellipse(x, y, 4, 3, "#a8642a")
+        c.ellipse(x - 0.5, y - 0.6, 3.2, 2.2, "#d0904a")
+        c.px(x - 2, y - 1, "#f0c890"); c.px(x, y - 2, "#f0c890"); c.px(x + 1, y, "#e8d8b0")
+    c.outline(0.45)
+    return c
+
+
+def icon_bulate() -> Canvas:
+    c = Canvas(16, 16)
+    c.rect(3, 8, 10, 6, "grey2"); c.hline(3, 12, 8, "grey3"); c.rect(3, 12, 10, 2, "grey1")
+    c.rect(5, 10, 6, 2, "red")
+    for (x, y) in ((5, 7), (6, 6), (7, 5), (8, 5), (9, 6), (10, 4), (11, 3)):
+        c.px(x, y, "#e08aa0")
+    c.px(6, 7, "#c06a80"); c.px(10, 5, "#c06a80")
+    c.outline(0.45)
+    return c
+
+
+def icon_hipon() -> Canvas:
+    c = Canvas(16, 16)
+    pts = [(4, 10), (5, 11), (6, 11), (7, 11), (8, 10), (9, 9), (10, 8), (10, 7), (10, 6), (9, 5)]
+    for i, (x, y) in enumerate(pts):
+        c.px(x, y, "#f08a6a"); c.px(x, y - 1, "#f8b090")
+        if i % 2 == 0:
+            c.px(x, y + 1, "#d06a4a")
+    c.px(3, 9, "#f08a6a"); c.px(2, 8, "#f08a6a"); c.px(2, 10, "#f08a6a")
+    c.px(9, 4, "ink"); c.line(10, 4, 13, 2, "#d06a4a"); c.line(10, 5, 14, 4, "#d06a4a")
+    c.outline(0.45)
+    return c
+
+
+def icon_pusit() -> Canvas:
+    c = Canvas(16, 16)
+    c.ellipse(8, 6, 3, 4.5, "#f0d8d0")
+    c.px(6, 2, "#f0d8d0"); c.px(10, 2, "#f0d8d0"); c.px(7, 5, "#b070a0"); c.px(9, 7, "#b070a0")
+    for x in (5, 7, 9, 11):
+        c.line(x, 10, x + (1 if x > 8 else -1), 14, "#e8c0b8")
+    c.px(7, 9, "ink"); c.px(9, 9, "ink")
+    c.outline(0.45)
+    return c
+
+
+def icon_rod_kawayan() -> Canvas:
+    c = Canvas(16, 16)
+    c.line(2, 14, 13, 2, "nipa1"); c.line(3, 14, 14, 2, "nipa0")
+    for (x, y) in ((5, 11), (8, 8), (11, 5)):
+        c.px(x, y, "wood1")
+    c.vline(14, 3, 9, "cream"); c.px(14, 10, "red"); c.px(14, 11, "cream")
+    c.rect(2, 12, 2, 3, "wood1")
+    c.outline(0.45)
+    return c
+
+
+def bobber() -> Canvas:
+    c = Canvas(8, 8)
+    c.vline(4, 0, 2, "ink")
+    c.ellipse(4, 5, 2.6, 2.6, "cream")
+    c.rect(2, 3, 5, 2, "red"); c.px(3, 2, "red"); c.px(4, 2, "red"); c.px(5, 2, "red")
+    c.px(3, 3, shade("red", 1.3))
+    return c
+
+
+def bite_bubble() -> Canvas:
+    c = Canvas(10, 14)
+    c.rect(1, 0, 8, 10, "cream"); c.px(1, 0, (0, 0, 0, 0)); c.px(8, 0, (0, 0, 0, 0))
+    c.rect(4, 2, 2, 4, "red"); c.rect(4, 7, 2, 2, "red")
+    c.px(4, 10, "cream"); c.px(5, 10, "cream"); c.px(4, 11, "cream")
+    c.outline(0.3)
+    return c
+
+
+def ripple(frame: int) -> Canvas:
+    c = Canvas(16, 8)
+    r = 2 + frame * 2
+    for ang in range(0, 360, 8):
+        a = math.radians(ang)
+        x, y = 8 + math.cos(a) * r, 4 + math.sin(a) * r * 0.45
+        c.px(round(x), round(y), "foam", 220 - frame * 60)
+    return c
+
+
+def build_fishing() -> None:
+    for fish_id, spec in FISH.items():
+        fish_icon(spec).save(f"assets/sprites/fish/fish_{fish_id}.png")
+    icon_tinapay().save("assets/sprites/items/bait_tinapay.png")
+    icon_bulate().save("assets/sprites/items/bait_bulate.png")
+    icon_hipon().save("assets/sprites/items/bait_hipon.png")
+    icon_pusit().save("assets/sprites/items/bait_pusit.png")
+    icon_rod_kawayan().save("assets/sprites/items/rod_kawayan.png")
+    bobber().save("assets/sprites/fishing/bobber.png")
+    bite_bubble().save("assets/sprites/fishing/bite_bubble.png")
+    sheet = Canvas(48, 8)
+    for f in range(3):
+        sheet.paste(ripple(f), f * 16, 0)
+    sheet.save("assets/sprites/fishing/ripple.png")
 
 
 # ----------------------------------------------------------------------------
@@ -902,7 +1129,28 @@ def slider_grabber(highlight: bool) -> Canvas:
     return c
 
 
+def fish_button() -> Canvas:
+    c = round_button("blue", 44)
+    icon = fish_icon(FISH["bangus"]).img.resize((32, 32), Image.NEAREST)
+    c.img.alpha_composite(icon, (6, 5))
+    return c
+
+
+def bag_button() -> Canvas:
+    c = round_button("night1", 28)
+    c.rect(8, 11, 12, 10, "nipa1")
+    for y in range(12, 21, 2):
+        c.hline(8, 19, y, "nipa0")
+    for x in range(9, 20, 3):
+        c.vline(x, 11, 20, "nipa0")
+    c.hline(8, 19, 11, "red"); c.hline(8, 19, 20, "wood1")
+    c.line(10, 11, 12, 6, "wood1"); c.line(17, 11, 15, 6, "wood1"); c.hline(12, 15, 6, "wood1")
+    return c
+
+
 def build_ui() -> None:
+    fish_button().save("assets/ui/fish_button.png")
+    bag_button().save("assets/ui/bag_button.png")
     slider_grabber(False).save("assets/ui/slider_grabber.png")
     slider_grabber(True).save("assets/ui/slider_grabber_highlight.png")
     panel().save("assets/ui/panel.png")
@@ -959,5 +1207,6 @@ if __name__ == "__main__":
     build_props()
     build_characters()
     build_bangka()
+    build_fishing()
     build_ui()
     build_font()

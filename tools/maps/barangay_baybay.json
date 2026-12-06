@@ -21,18 +21,18 @@
   "ffggpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppggffgggggggss",
   "ggggggggggggggggggggfgggggggggppppppppppppggggggggggggggggggggggggggggggggghssss",
   "ggggggggggggggggggggggggggggfgppppppppppppfggggggfggggggggggggggggggggggggssssss",
-  "gggggggggggggggggggfggggggggggppppppppppppgggggggggggggggggggggfgggggfsgsssssssw",
-  "gggfgggggggggggggggggfgggggfggppppppppppppggggggggggggggfgggggggggggggssssssssww",
-  "gggggfgggggggggggggggggggfggggppppppppppppggggggggggggggggggggggggfgsssssssswwww",
-  "ggfgfggggggggggggggfggggggfgggppppppppppppgggggggggggggggggggfgggsghsssssswwwwww",
-  "ggggfggggggggfgggggggggggggggggggggfggggppgggggggggggggggggggggggssssssswwwwwwww",
-  "fggggggggggggggggggggggggggggfggggggggggppfggggggggggggggggggggssssssswwwwwwwwwW",
-  "ggggggggfggfggggggggggggfsggggsggfgsggggppfffgggggfgggffggggssssshsswwwwwwwwwWWW",
-  "sgggggggfggggggggggfssssssssssssssssggggppgggggggggggggsgggsssssssswwwwwwwwWWWWW",
-  "sssggsgfggsggggsgsssssshssssssssssssssssspgggsggggsggggssssssshsswwwwwwwwWWWWWWW",
-  "sssssssssssssssssssssssssssssssssssssssssssshshsssssssssssssssswwwwwwwwWWWWWWWWW",
-  "sssssssssssssssssssssssssssssssssshsssssssssssssssssssssssssswwwwwwwwWWWWWWWWWWW",
-  "ssssssshssssssssssssswwwwwwwwwwwwwwwssssssssssssssssssssssswwwwwwwwwWWWWWWWWWWWW",
+  "gggggggggggggFFFggggggfgggggggppppppppppppggggggggggggggggggggggggfgggsghssssssw",
+  "ggggggfggggFFFFFFFggggggggggggppppppppppppgfgggggfggggggggggggggggfgggssssssssww",
+  "gggggggggggFFFFFFFggggfgggggggppppppppppppggggggggggggfgggggggggggggsssssssswwww",
+  "gggggggfgggFFFFFFFggggggggfgfgppppppppppppgggggggggggggfggggggfggsgssssssswwwwww",
+  "gggggggggggfgFFFggggfggggggggggfggggggggppfgggggggggggggggggggggfssssssswwwwwwww",
+  "gggggggggggggggggggggggggggfggggggggggggppggggggggggggggggfggggsssssshwwwwwwwwwW",
+  "gggggggggggggggggggggggggsggggsgggghggfgppgggggggggggfggggggsshssssswwwwwwwwwWWW",
+  "sfffgggggfgggffgggggsssshsssssssssshggggppggggggfggggggsgggsssssssswwwwwwwwWWWWW",
+  "sssggsggggsggggsgssssssssssssssssshsssssspgggsggggsfgggsssssssssswwwwwwwwWWWWWWW",
+  "sssssssssssssssssssssssshsssssssssssssssssssssssssssssssssssssswwwwwwwwWWWWWWWWW",
+  "sssssssshshsssssssssssssssssssssssssssssssssssssssssssssssssswwwwwwwwWWWWWWWWWWW",
+  "hsssssssssssssssssssswwwwwwwwwwwwwwwssssssssssssshssssssssswwwwwwwwwWWWWWWWWWWWW",
   "wwwsssssssssssssswwwwwwwwwwwwwwwwwwwwwwwssssssssssssssswwwwwwwwwwwWWWWWWWWWWWWWW",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWW",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWW",
@@ -159,6 +159,34 @@
    "x": 1024,
    "y": 182,
    "facing": "left"
+  },
+  {
+   "type": "zone",
+   "id": "baybay_reef",
+   "name": "Islet reef",
+   "habitat": "reef",
+   "x": 1016,
+   "y": 648,
+   "radius": 136.0
+  },
+  {
+   "type": "prop",
+   "prop": "sign",
+   "x": 144,
+   "y": 272
+  },
+  {
+   "type": "info",
+   "x": 144,
+   "y": 274,
+   "w": 20,
+   "h": 14,
+   "prompt": "Read sign",
+   "speaker": "Signboard",
+   "lines": [
+    "SAPA (Village pond)",
+    "Tilapia by day, dalag after dark. Mind the reeds!"
+   ]
   },
   {
    "type": "prop",
@@ -315,19 +343,19 @@
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 56,
+   "x": 40,
    "y": 414
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 104,
+   "x": 120,
    "y": 414
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 168,
+   "x": 184,
    "y": 430
   },
   {
@@ -339,74 +367,74 @@
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 296,
+   "x": 312,
    "y": 398
   },
   {
    "type": "prop",
    "prop": "palm_tree",
    "x": 376,
-   "y": 398
-  },
-  {
-   "type": "prop",
-   "prop": "palm_tree",
-   "x": 440,
-   "y": 398
-  },
-  {
-   "type": "prop",
-   "prop": "palm_tree",
-   "x": 504,
    "y": 382
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 744,
+   "x": 440,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 504,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 760,
    "y": 414
   },
   {
    "type": "prop",
    "prop": "palm_tree",
    "x": 824,
-   "y": 414
-  },
-  {
-   "type": "prop",
-   "prop": "palm_tree",
-   "x": 888,
    "y": 430
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 936,
+   "x": 872,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 952,
    "y": 398
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 1000,
+   "x": 1016,
    "y": 382
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 1080,
-   "y": 350
+   "x": 1064,
+   "y": 334
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 1144,
+   "x": 1128,
    "y": 302
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 1208,
-   "y": 270
+   "x": 1192,
+   "y": 254
   },
   {
    "type": "prop",
@@ -429,38 +457,38 @@
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 7,
-   "y": 32
-  },
-  {
-   "type": "prop",
-   "prop": "bush",
-   "x": 40,
+   "x": 10,
    "y": 29
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 72,
+   "x": 43,
    "y": 31
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 71,
+   "y": 33
   },
   {
    "type": "prop",
    "prop": "palm_tree",
    "x": 102,
-   "y": 29
+   "y": 31
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 138,
-   "y": 30
+   "x": 134,
+   "y": 31
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 169,
-   "y": 33
+   "x": 170,
+   "y": 31
   },
   {
    "type": "prop",
@@ -471,109 +499,109 @@
   {
    "type": "prop",
    "prop": "bush",
-   "x": 231,
-   "y": 29
+   "x": 235,
+   "y": 33
   },
   {
    "type": "prop",
    "prop": "bush",
    "x": 266,
-   "y": 31
+   "y": 33
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 294,
+   "x": 298,
+   "y": 34
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 328,
    "y": 30
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 325,
-   "y": 33
-  },
-  {
-   "type": "prop",
-   "prop": "bush",
-   "x": 361,
-   "y": 31
+   "x": 360,
+   "y": 30
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 391,
+   "x": 393,
    "y": 32
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 427,
-   "y": 28
-  },
-  {
-   "type": "prop",
-   "prop": "bush",
-   "x": 454,
-   "y": 28
-  },
-  {
-   "type": "prop",
-   "prop": "palm_tree",
-   "x": 491,
+   "x": 422,
    "y": 33
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 518,
-   "y": 34
-  },
-  {
-   "type": "prop",
-   "prop": "bush",
-   "x": 554,
-   "y": 34
+   "x": 456,
+   "y": 32
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 584,
+   "x": 488,
    "y": 31
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 616,
-   "y": 33
+   "x": 519,
+   "y": 28
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 650,
+   "x": 555,
+   "y": 29
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 586,
+   "y": 32
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 615,
+   "y": 28
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 645,
    "y": 30
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 677,
-   "y": 31
+   "x": 682,
+   "y": 32
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 713,
-   "y": 28
+   "x": 709,
+   "y": 32
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 745,
-   "y": 31
+   "x": 746,
+   "y": 32
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 777,
+   "x": 775,
    "y": 29
   },
   {
@@ -585,86 +613,86 @@
   {
    "type": "prop",
    "prop": "bush",
-   "x": 840,
-   "y": 29
+   "x": 839,
+   "y": 32
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 874,
-   "y": 34
+   "x": 872,
+   "y": 29
   },
   {
    "type": "prop",
    "prop": "bush",
    "x": 904,
-   "y": 32
+   "y": 31
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 938,
-   "y": 28
+   "x": 934,
+   "y": 29
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 971,
+   "x": 970,
+   "y": 30
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 1001,
    "y": 33
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 1002,
-   "y": 31
-  },
-  {
-   "type": "prop",
-   "prop": "bush",
-   "x": 1032,
-   "y": 31
+   "x": 1031,
+   "y": 28
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 1061,
-   "y": 28
+   "x": 1063,
+   "y": 29
   },
   {
    "type": "prop",
    "prop": "bush",
    "x": 1098,
-   "y": 28
+   "y": 31
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 1128,
-   "y": 29
+   "x": 1126,
+   "y": 30
   },
   {
    "type": "prop",
    "prop": "palm_tree",
-   "x": 1163,
-   "y": 28
+   "x": 1157,
+   "y": 33
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 1194,
-   "y": 29
+   "x": 1193,
+   "y": 31
   },
   {
    "type": "prop",
    "prop": "bush",
-   "x": 1227,
-   "y": 29
+   "x": 1223,
+   "y": 32
   },
   {
    "type": "prop",
    "prop": "palm_tree",
    "x": 1259,
-   "y": 32
+   "y": 28
   },
   {
    "type": "prop",
@@ -737,6 +765,36 @@
    "prop": "bush",
    "x": 8,
    "y": 408
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 536,
+   "y": 78
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 1176,
+   "y": 62
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 1048,
+   "y": 142
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 1016,
+   "y": 62
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 328,
+   "y": 62
   },
   {
    "type": "prop",
@@ -819,8 +877,14 @@
   {
    "type": "prop",
    "prop": "bush",
-   "x": 200,
-   "y": 334
+   "x": 920,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 680,
+   "y": 158
   },
   {
    "type": "prop",
@@ -845,12 +909,6 @@
    "prop": "bush",
    "x": 152,
    "y": 78
-  },
-  {
-   "type": "prop",
-   "prop": "rock",
-   "x": 136,
-   "y": 286
   },
   {
    "type": "prop",
@@ -897,32 +955,14 @@
   {
    "type": "prop",
    "prop": "bush",
-   "x": 264,
-   "y": 318
-  },
-  {
-   "type": "prop",
-   "prop": "palm_tree",
-   "x": 56,
-   "y": 350
+   "x": 1176,
+   "y": 206
   },
   {
    "type": "prop",
    "prop": "rock",
    "x": 120,
    "y": 318
-  },
-  {
-   "type": "prop",
-   "prop": "bush",
-   "x": 312,
-   "y": 350
-  },
-  {
-   "type": "prop",
-   "prop": "rock",
-   "x": 1160,
-   "y": 190
   },
   {
    "type": "prop",
@@ -956,12 +996,6 @@
   },
   {
    "type": "prop",
-   "prop": "bush",
-   "x": 312,
-   "y": 318
-  },
-  {
-   "type": "prop",
    "prop": "palm_tree",
    "x": 456,
    "y": 270
@@ -986,75 +1020,57 @@
   },
   {
    "type": "prop",
-   "prop": "bush",
-   "x": 280,
-   "y": 366
-  },
-  {
-   "type": "prop",
-   "prop": "palm_tree",
-   "x": 632,
-   "y": 126
-  },
-  {
-   "type": "prop",
-   "prop": "bush",
-   "x": 376,
-   "y": 366
+   "prop": "rock",
+   "x": 1160,
+   "y": 318
   },
   {
    "type": "prop",
    "prop": "rock",
-   "x": 872,
-   "y": 462
-  },
-  {
-   "type": "prop",
-   "prop": "rock",
-   "x": 920,
+   "x": 296,
    "y": 446
   },
   {
    "type": "prop",
    "prop": "rock",
-   "x": 1048,
-   "y": 382
-  },
-  {
-   "type": "prop",
-   "prop": "rock",
-   "x": 1192,
-   "y": 302
-  },
-  {
-   "type": "prop",
-   "prop": "rock",
-   "x": 728,
+   "x": 56,
    "y": 462
   },
   {
    "type": "prop",
    "prop": "rock",
-   "x": 968,
-   "y": 430
-  },
-  {
-   "type": "prop",
-   "prop": "rock",
-   "x": 760,
+   "x": 264,
    "y": 462
-  },
-  {
-   "type": "prop",
-   "prop": "rock",
-   "x": 312,
-   "y": 446
   },
   {
    "type": "prop",
    "prop": "rock",
    "x": 504,
    "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 360,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 840,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 1000,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 728,
+   "y": 462
   }
  ]
 }

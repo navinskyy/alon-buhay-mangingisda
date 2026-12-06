@@ -87,6 +87,30 @@ def main() -> None:
         out[start:start + len(seg)] += tone[: len(out) - start]
     save("assets/audio/sfx/save.wav", out, 0.35)
 
+    # --- fishing ---
+    tt = t(0.32)
+    whoosh = lowpass(rng.normal(0, 1, len(tt)), 0.25) * np.sin(np.pi * np.linspace(0, 1, len(tt))) ** 2
+    save("assets/audio/sfx/cast.wav", whoosh, 0.4)
+    tt = t(0.22)
+    plop = np.sin(2 * np.pi * np.cumsum(np.linspace(900, 250, len(tt)) / RATE)) * env(len(tt), 0.003, 8)
+    save("assets/audio/sfx/bobber_land.wav", plop + lowpass(rng.normal(0, 1, len(tt)), 0.2) * env(len(tt), 0.005, 12) * 0.6, 0.45)
+    tt = t(0.18)
+    f = np.where(tt < 0.07, 1046.5, 1568.0)
+    save("assets/audio/sfx/bite.wav", square(f, tt) * env(len(tt), 0.002, 2.5), 0.45)
+    tt = t(0.06)
+    save("assets/audio/sfx/reel_tick.wav", lowpass(rng.normal(0, 1, len(tt)), 0.6) * env(len(tt), 0.001, 25), 0.3)
+    out = np.zeros(int(RATE * 0.7))
+    for i, fr in enumerate([523.25, 659.25, 783.99, 1046.5]):
+        start = int(RATE * 0.09 * i)
+        seg = t(0.35)
+        tone = (tri(fr, seg) + 0.4 * square(fr * 2, seg)) * env(len(seg), 0.004, 4)
+        out[start:start + len(seg)] += tone[: len(out) - start]
+    save("assets/audio/sfx/catch.wav", out, 0.45)
+    tt = t(0.4)
+    snap = lowpass(rng.normal(0, 1, len(tt)), 0.7) * env(len(tt), 0.001, 30)
+    sad = square(np.linspace(392, 196, len(tt)), tt) * env(len(tt), 0.01, 3) * 0.5
+    save("assets/audio/sfx/escape.wav", snap + sad, 0.4)
+
     seconds, fade = 8.0, 0.75
     tt = t(seconds + fade)
     brown = np.cumsum(rng.normal(0, 1, len(tt)))

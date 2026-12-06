@@ -9,7 +9,7 @@ hand-edited in the Godot editor instead, and this generator retired.
 
 Ground legend:
   g grass   f grass+flowers   p path   s sand   h sand+shells
-  w shallow water   W deep water   d dock   D dock end
+  w shallow water   W deep water   F fresh water (pond)   d dock   D dock end
 Object coordinates are in pixels; props are positioned by their base (feet).
 """
 from __future__ import annotations
@@ -24,6 +24,8 @@ WIDTH, HEIGHT = 80, 50
 T = 16
 DOCK_X = (40, 41)
 DOCK_END_Y = 39
+POND = (14, 18, 3.8, 2.3)  # center x, center y, radius x, radius y (tiles)
+REEF = (63, 40, 8.5)       # islet reef zone: center x, center y, radius (tiles)
 rnd = random.Random(20261120)
 
 
@@ -56,6 +58,12 @@ def build_ground() -> list[list[str]]:
             if g[y][x] == "W" and any((x + dx, y + dy) in land for dx in range(-4, 5) for dy in range(-4, 5)
                                       if abs(dx) + abs(dy) <= 5):
                 g[y][x] = "w"
+    # village pond (sapa)
+    px, py, prx, pry = POND
+    for y in range(HEIGHT):
+        for x in range(WIDTH):
+            if ((x - px) / prx) ** 2 + ((y - py) / pry) ** 2 <= 1:
+                g[y][x] = "F"
     # paths
     for x in range(4, 67):
         for y in (12, 13):
@@ -148,6 +156,14 @@ def main() -> None:
     npc("kapitana_elena", 49 * T, 9 * T + 4, "down")
     npc("junjun", 54 * T, 22 * T + 4, "left")
     npc("mang_tomas", 64 * T, 11 * T + 6, "left")
+
+    # --- Fishing spots -----------------------------------------------------
+    objects.append({"type": "zone", "id": "baybay_reef", "name": "Islet reef", "habitat": "reef",
+                    "x": REEF[0] * T + 8, "y": REEF[1] * T + 8, "radius": REEF[2] * T})
+    px, py, prx, pry = POND
+    reserve(int(px - prx) - 1, int(py - pry) - 1, int(prx * 2) + 3, int(pry * 2) + 3)
+    sign(int(px - prx - 1) * T, int(py - 1) * T, "Signboard",
+         ["SAPA (Village pond)", "Tilapia by day, dalag after dark. Mind the reeds!"])
 
     # --- Signs -------------------------------------------------------------
     sign(25 * T + 8, 15 * T, "Signboard",
