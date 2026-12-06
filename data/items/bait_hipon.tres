@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/bait_hipon.png" id="1_8s8mf"]
+[ext_resource type="Script" path="res://resources/bait_data.gd" id="2_6knjg"]
+
+[resource]
+script = ExtResource("2_6knjg")
+bait_tag = &"shrimp"
+attraction = 1.25
+id = &"bait_hipon"
+display_name = "Hipon (Shrimp)"
+description = "Small fresh shrimp. Reef fish come running."
+category = 0
+icon = ExtResource("1_8s8mf")
+base_price = 6

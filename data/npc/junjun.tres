@@ -10,3 +10,4 @@ display_name = "Junjun"
 role = "Boat mechanic"
 sprite_frames = ExtResource("2_88nfg")
 greeting_lines = PackedStringArray("Boss! That bangka of yours has seen better days.", "Bring me materials later and I\'ll fix her up. Maybe even add a motor someday!")
+help_lines = PackedStringArray()

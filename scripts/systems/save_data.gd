@@ -4,7 +4,7 @@ extends RefCounted
 ## No file access here, so it is easy to unit test.
 
 ## Bump when the save structure changes, and add a _migrate_N_to_N+1 step.
-const FORMAT_VERSION: int = 1
+const FORMAT_VERSION: int = 2
 
 
 ## Upgrades save data from any older format to FORMAT_VERSION.
@@ -16,6 +16,8 @@ static func migrate(data: Dictionary) -> Dictionary:
 		match version:
 			0:
 				result = _migrate_0_to_1(result)
+			1:
+				result = _migrate_1_to_2(result)
 		version += 1
 		result["save_format_version"] = version
 	return result
@@ -32,12 +34,44 @@ static func summarize(data: Dictionary) -> Dictionary:
 		"play_time": float(data.get("play_time", 0.0)),
 		"money": int(economy.get("money", 0)),
 		"region": String(data.get("region", "")),
+		"day": int(float(data.get("time", {}).get("total_minutes", 360.0)) / 1440.0) + 1,
+		"fish_caught": _count_caught(data.get("fishing", {})),
 	}
 
 
 static func format_play_time(seconds: float) -> String:
 	var total: int = int(seconds)
 	return "%d:%02d:%02d" % [total / 3600, (total / 60) % 60, total % 60]
+
+
+static func _count_caught(fishing: Dictionary) -> int:
+	var total: int = 0
+	var catch_log: Dictionary = fishing.get("catch_log", {})
+	for entry: Variant in catch_log.values():
+		if entry is Dictionary:
+			total += int((entry as Dictionary).get("caught", 0))
+	return total
+
+
+## v0.1 saves (v1) had no clock, inventory or fishing records: start them with
+## the same kit a new game gets.
+static func _migrate_1_to_2(data: Dictionary) -> Dictionary:
+	if not data.has("time"):
+		data["time"] = {"total_minutes": 360.0}
+	if not data.has("inventory"):
+		data["inventory"] = {
+			"bag": [
+				{"item": "bait_tinapay", "quantity": 10},
+				{"item": "bait_bulate", "quantity": 10},
+				{"item": "bait_hipon", "quantity": 3},
+			],
+			"storages": {},
+			"rod": "rod_kawayan",
+			"bait": "bait_tinapay",
+		}
+	if not data.has("fishing"):
+		data["fishing"] = {"reputation": 0, "catch_log": {}}
+	return data
 
 
 ## Pre-release saves (v0) kept money at the top level.

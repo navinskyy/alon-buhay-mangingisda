@@ -87,8 +87,8 @@ func _refresh_slots() -> void:
 		var button: Button = slot_buttons.get_child(i) as Button
 		var summary: Dictionary = SaveManager.get_slot_summary(i)
 		if summary.get("exists", false):
-			button.text = "Slot %d   %s   %s" % [i + 1, Wallet.format_pesos(int(summary["money"])),
-					SaveData.format_play_time(float(summary["play_time"]))]
+			button.text = "Slot %d   Day %d   %s   %s" % [i + 1, int(summary["day"]),
+					Wallet.format_pesos(int(summary["money"])), SaveData.format_play_time(float(summary["play_time"]))]
 		else:
 			button.text = "Slot %d   - empty -" % (i + 1)
 		button.disabled = _slot_mode == SlotMode.LOAD_GAME and not summary.get("exists", false)

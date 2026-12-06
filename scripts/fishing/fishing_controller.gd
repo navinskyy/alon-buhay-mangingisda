@@ -1,0 +1,399 @@
+class_name FishingController
+extends Node
+## Runs a fishing attempt from the shore, the dock or the bangka:
+## charge -> cast -> wait -> bite -> reel -> result.
+##
+## Uses the "cast" action (Space / left click / the touch Fish button).
+## Game logic lives in FishSpawner, FishGenerator and ReelingSimulation; this
+## node only sequences them and drives FishingVisuals and the UI via signals.
+
+signal hint_changed(hint: String)
+signal message(text: String)
+signal reeling_started(simulation: ReelingSimulation, species: FishData)
+signal reeling_ended
+signal catch_ready(species: FishData, fish: FishInstance, info: Dictionary)
+signal state_changed(state: State)
+
+enum State { IDLE, CHARGING, CASTING, WAITING, BITE, REELING, RESULT }
+
+const CHARGE_PERIOD: float = 1.1
+const MIN_CAST: float = 14.0
+const CAST_FLIGHT_TIME: float = 0.45
+const NIBBLE_INTERVAL: Vector2 = Vector2(1.5, 3.5)
+
+var state: State = State.IDLE
+var region: Region = null
+
+var _visuals: FishingVisuals = null
+var _charge_time: float = 0.0
+var _landing: Vector2 = Vector2.ZERO
+var _spot: Dictionary = {}
+var _timer: float = 0.0
+var _nibble_timer: float = 0.0
+var _species: FishData = null
+var _fish: FishInstance = null
+var _simulation: ReelingSimulation = null
+var _reel_tick: float = 0.0
+var _hint_timer: float = 0.0
+var _last_hint: String = ""
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+
+
+func set_region(new_region: Region) -> void:
+	cancel()
+	region = new_region
+	if _visuals != null and is_instance_valid(_visuals):
+		_visuals.queue_free()
+	_visuals = FishingVisuals.new()
+	_visuals.name = "FishingVisuals"
+	region.add_child(_visuals)
+
+
+func is_busy() -> bool:
+	return state != State.IDLE
+
+
+# --- Input ---------------------------------------------------------------------
+
+func _unhandled_input(event: InputEvent) -> void:
+	if region == null:
+		return
+	if event.is_action_pressed(&"cast"):
+		match state:
+			State.IDLE:
+				if _try_start_charging():
+					get_viewport().set_input_as_handled()
+			State.WAITING:
+				get_viewport().set_input_as_handled()
+				_reel_in_empty()
+			State.BITE:
+				get_viewport().set_input_as_handled()
+				_hook_fish()
+	elif event.is_action_released(&"cast") and state == State.CHARGING:
+		get_viewport().set_input_as_handled()
+		_release_cast()
+
+
+func _process(delta: float) -> void:
+	if region == null:
+		return
+	match state:
+		State.IDLE:
+			_hint_timer -= delta
+			if _hint_timer <= 0.0:
+				_hint_timer = 0.2
+				_set_hint(_idle_hint())
+		State.CHARGING:
+			_charge_time += delta
+			_visuals.power = FishingController.charge_power(_charge_time)
+			_visuals.meter_anchor = _angler_position()
+		State.WAITING:
+			_update_line()
+			_timer -= delta
+			_nibble_timer -= delta
+			if _nibble_timer <= 0.0:
+				_nibble_timer = FishingManager.rng.randf_range(NIBBLE_INTERVAL.x, NIBBLE_INTERVAL.y)
+				_visuals.start_ripple()
+			if _timer <= 0.0:
+				_start_bite()
+		State.BITE:
+			_update_line()
+			_timer -= delta
+			if _timer <= 0.0:
+				_lose("It nibbled the bait and swam off...")
+		State.REELING:
+			_update_line()
+			_step_reeling(delta)
+
+
+## Ping-pongs 0 -> 1 -> 0 while the cast button is held.
+static func charge_power(held_seconds: float) -> float:
+	var phase: float = fmod(held_seconds, CHARGE_PERIOD * 2.0) / CHARGE_PERIOD
+	return phase if phase <= 1.0 else 2.0 - phase
+
+
+# --- Steps ----------------------------------------------------------------------
+
+func _try_start_charging() -> bool:
+	if not _can_fish():
+		return false
+	var rod: RodData = InventoryManager.get_rod()
+	if rod == null:
+		message.emit("You need a fishing rod.")
+		return true
+	if InventoryManager.get_bait() == null:
+		message.emit("No bait! Mang Isko might spare you some.")
+		return true
+	if _find_landing(rod.cast_distance) == Vector2.INF:
+		message.emit("Face the water to fish.")
+		return true
+	_stop_angler()
+	GameManager.push_input_block(&"fishing")
+	_charge_time = 0.0
+	_set_pose(&"cast")
+	_set_state(State.CHARGING)
+	_set_hint("Release to cast")
+	return true
+
+
+func _release_cast() -> void:
+	var rod: RodData = InventoryManager.get_rod()
+	var power: float = FishingController.charge_power(_charge_time)
+	_visuals.power = -1.0
+	var landing: Vector2 = _find_landing(lerpf(MIN_CAST, rod.cast_distance, power))
+	if landing == Vector2.INF:
+		message.emit("The line fell short of the water.")
+		_finish()
+		return
+	_landing = landing
+	_spot = region.get_fishing_spot(landing)
+	_set_pose(&"fish")
+	_set_state(State.CASTING)
+	_set_hint("")
+	AudioManager.play_sfx(&"cast")
+	_visuals.show_line = true
+	_visuals.rod_tip = _rod_tip()
+	var start: Vector2 = _rod_tip()
+	var tween: Tween = create_tween()
+	tween.tween_method(_fly_bobber.bind(start, landing), 0.0, 1.0, CAST_FLIGHT_TIME)
+	await tween.finished
+	if state != State.CASTING:
+		return
+	AudioManager.play_sfx(&"bobber_land", 0.1)
+	_visuals.start_ripple()
+	_begin_waiting()
+
+
+func _fly_bobber(k: float, start: Vector2, landing: Vector2) -> void:
+	_visuals.bobber_position = start.lerp(landing, k)
+	_visuals.bobber_height = sin(k * PI) * 18.0 + (1.0 - k) * 6.0
+
+
+func _begin_waiting() -> void:
+	_visuals.bobber_height = 0.0
+	_visuals.bobber_position = _landing
+	var bait: BaitData = InventoryManager.get_bait()
+	var table: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), _spot.get("habitat", &""),
+			TimeManager.get_hour(), FishingManager.weather, bait.bait_tag if bait != null else &"")
+	_species = FishSpawner.pick(table, FishingManager.rng)
+	# Nothing biting here and now: wait "forever" (the player can reel in).
+	_timer = INF if _species == null else FishSpawner.bite_delay(FishingManager.rng, bait.attraction)
+	_nibble_timer = 1.0
+	_set_state(State.WAITING)
+	_set_hint("Waiting for a bite...  (press again to reel in)")
+
+
+func _start_bite() -> void:
+	InventoryManager.consume_bait()
+	_timer = FishSpawner.hook_window(_species)
+	_visuals.bobber_dip = true
+	_visuals.show_bubble = true
+	_visuals.bubble_anchor = _angler_position()
+	AudioManager.play_sfx(&"bite")
+	_set_state(State.BITE)
+	_set_hint("BITE! Press now!")
+
+
+func _hook_fish() -> void:
+	_visuals.show_bubble = false
+	_visuals.bobber_dip = false
+	_fish = FishGenerator.generate(_species, FishingManager.rng, 0.0, TimeManager.total_minutes,
+			_spot.get("location_id", &""))
+	_simulation = ReelingSimulation.new(_species, InventoryManager.get_rod(), _fish.weight_kg, FishingManager.rng)
+	_reel_tick = 0.0
+	_set_state(State.REELING)
+	_set_hint("Hold to reel. Keep the fish inside the green zone!")
+	reeling_started.emit(_simulation, _species)
+
+
+func _step_reeling(delta: float) -> void:
+	var holding: bool = Input.is_action_pressed(&"cast")
+	var outcome: ReelingSimulation.Outcome = _simulation.step(delta, holding)
+	_visuals.bobber_dip = _simulation.is_fish_in_zone()
+	if holding:
+		_reel_tick -= delta
+		if _reel_tick <= 0.0:
+			_reel_tick = 0.12
+			AudioManager.play_sfx(&"reel_tick", 0.1)
+	match outcome:
+		ReelingSimulation.Outcome.CAUGHT:
+			reeling_ended.emit()
+			_land_fish()
+		ReelingSimulation.Outcome.ESCAPED:
+			reeling_ended.emit()
+			_lose("The %s got away!" % _species.name_fil)
+
+
+func _land_fish() -> void:
+	var size_roll: float = inverse_lerp(_species.weight_kg.x, _species.weight_kg.y, _fish.weight_kg)
+	_fish.quality = FishGenerator.quality_for(size_roll, _simulation.get_performance())
+	_visuals.show_line = false
+	_set_pose(&"")
+	_set_state(State.RESULT)
+	_set_hint("")
+	AudioManager.play_sfx(&"catch")
+	var boat_id: StringName = _boat_id()
+	catch_ready.emit(_species, _fish, {
+		"new_species": not FishingManager.is_discovered(_species.id),
+		"protected": _species.protected,
+		"undersized": FishGenerator.is_undersized(_species, _fish),
+		"has_room": InventoryManager.has_room_for_fish(boat_id),
+		"spot_name": _spot.get("name", ""),
+		"value": _fish.estimate_value(_species),
+	})
+
+
+## Called by the catch result UI once the player chooses.
+func resolve_catch(keep: bool) -> void:
+	if state != State.RESULT or _fish == null:
+		return
+	var kept: bool = keep and not _species.protected
+	var stored: StringName = &""
+	if kept:
+		stored = InventoryManager.store_fish(_fish, _boat_id())
+		kept = stored != &""
+	var result: Dictionary = FishingManager.record_catch(_fish, kept)
+	if kept:
+		message.emit("%s stored in your %s." % [_species.name_fil, "bangka" if stored == &"boat" else "bag"])
+	elif int(result["reputation_gained"]) > 0:
+		message.emit("Released. Reputation +%d" % result["reputation_gained"])
+	else:
+		message.emit("Released back to the sea." if _spot.get("habitat") != &"freshwater" else "Released.")
+	_finish()
+
+
+func cancel() -> void:
+	if state == State.IDLE:
+		return
+	if state == State.REELING:
+		reeling_ended.emit()
+	_finish()
+
+
+func _reel_in_empty() -> void:
+	_set_hint("")
+	_finish()
+
+
+func _lose(text: String) -> void:
+	AudioManager.play_sfx(&"escape")
+	message.emit(text)
+	_finish()
+
+
+func _finish() -> void:
+	_species = null
+	_fish = null
+	_simulation = null
+	if _visuals != null:
+		_visuals.show_line = false
+		_visuals.show_bubble = false
+		_visuals.bobber_dip = false
+		_visuals.power = -1.0
+	_set_pose(&"")
+	GameManager.pop_input_block(&"fishing")
+	_set_state(State.IDLE)
+	_hint_timer = 0.0
+
+
+# --- Helpers ----------------------------------------------------------------------
+
+func _can_fish() -> bool:
+	if not GameManager.is_gameplay_input_allowed() or region == null:
+		return false
+	var player: Player = region.player
+	if player.is_on_foot():
+		return true
+	var boat: Boat = player.vehicle as Boat
+	return boat != null and boat.is_piloted()
+
+
+func _boat() -> Boat:
+	return region.player.vehicle as Boat if region != null else null
+
+
+func _boat_id() -> StringName:
+	var boat: Boat = _boat()
+	return boat.boat_id if boat != null else &""
+
+
+func _angler_position() -> Vector2:
+	var boat: Boat = _boat()
+	return boat.global_position if boat != null else region.player.global_position
+
+
+func _cast_direction() -> Vector2:
+	var boat: Boat = _boat()
+	if boat != null:
+		match boat.heading:
+			&"north":
+				return Vector2.UP
+			&"east":
+				return Vector2.RIGHT
+			&"west":
+				return Vector2.LEFT
+		return Vector2.DOWN
+	return region.player.facing
+
+
+func _rod_tip() -> Vector2:
+	var boat: Boat = _boat()
+	if boat != null:
+		return boat.global_position + _cast_direction() * 10.0 + Vector2(0, -8)
+	return region.player.get_rod_tip()
+
+
+## Farthest water point along the cast direction, up to `distance`. INF if none.
+func _find_landing(distance: float) -> Vector2:
+	var origin: Vector2 = _angler_position()
+	var direction: Vector2 = _cast_direction()
+	var d: float = distance
+	while d >= MIN_CAST:
+		var point: Vector2 = origin + direction * d
+		if region.is_water_at(point):
+			return point
+		d -= 4.0
+	return Vector2.INF
+
+
+func _idle_hint() -> String:
+	if not _can_fish() or InventoryManager.get_rod() == null:
+		return ""
+	if _find_landing(InventoryManager.get_rod().cast_distance) == Vector2.INF:
+		return ""
+	var bait: BaitData = InventoryManager.get_bait()
+	if bait == null:
+		return "No bait"
+	return "Hold to cast  ·  %s x%d" % [bait.display_name.get_slice(" (", 0), InventoryManager.bait_count()]
+
+
+func _update_line() -> void:
+	if _visuals != null:
+		_visuals.rod_tip = _rod_tip()
+
+
+func _set_pose(new_pose: StringName) -> void:
+	if region != null and region.player.is_on_foot():
+		region.player.set_pose(new_pose)
+
+
+func _stop_angler() -> void:
+	var boat: Boat = _boat()
+	if boat != null:
+		boat.velocity = Vector2.ZERO
+	else:
+		region.player.velocity = Vector2.ZERO
+
+
+func _set_state(new_state: State) -> void:
+	state = new_state
+	state_changed.emit(state)
+
+
+func _set_hint(hint: String) -> void:
+	if hint != _last_hint:
+		_last_hint = hint
+		hint_changed.emit(hint)

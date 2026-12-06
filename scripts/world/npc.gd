@@ -32,9 +32,19 @@ func _on_talk(actor: Node) -> void:
 		var player: Player = actor as Player
 		if player != null:
 			player.face(global_position - player.global_position)
-	await GameManager.request_dialogue(data.display_name, data.greeting_lines)
+	if _should_help():
+		await GameManager.request_dialogue(data.display_name, data.help_lines)
+		InventoryManager.bag.add_item(data.help_item_id, data.help_amount)
+		InventoryManager.equip_bait(data.help_item_id)
+		AudioManager.play_sfx(&"catch")
+	else:
+		await GameManager.request_dialogue(data.display_name, data.greeting_lines)
 	facing = _home_facing
 	_play_idle()
+
+
+func _should_help() -> bool:
+	return data.help_item_id != &"" and data.help_amount > 0 and not InventoryManager.has_any_bait()
 
 
 func _play_idle() -> void:

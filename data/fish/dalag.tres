@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_dalag.png" id="1_asxqk"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_nmt5y"]
+
+[resource]
+script = ExtResource("2_nmt5y")
+id = &"dalag"
+name_fil = "Dalag"
+name_en = "Mudfish"
+description = "A tough snakehead of ponds and swamps that hunts from dusk until morning. It pulls hard."
+rarity = 1
+icon = ExtResource("1_asxqk")
+weight_kg = Vector2(0.3, 3)
+length_cm = Vector2(25, 70)
+base_price = 70
+preferred_baits = Array[StringName]([&"worm"])
+habitats = Array[StringName]([&"freshwater", &"mangrove"])
+active_hours = Vector2i(17, 7)
+difficulty = 5
+behavior = 2
+min_legal_length_cm = 25.0

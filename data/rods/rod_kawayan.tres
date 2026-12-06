@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RodData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/rod_kawayan.png" id="1_cskwt"]
+[ext_resource type="Script" path="res://resources/rod_data.gd" id="2_oak3r"]
+
+[resource]
+script = ExtResource("2_oak3r")
+catch_zone = 0.3
+id = &"rod_kawayan"
+display_name = "Kawayang Pamingwit (Bamboo Rod)"
+description = "Your lolo's old bamboo rod. Light and honest, but it struggles with big fish."
+category = 1
+icon = ExtResource("1_cskwt")
+max_stack = 1

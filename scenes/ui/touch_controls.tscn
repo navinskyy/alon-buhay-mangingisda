@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/joystick_knob.png" id="5_knob"]
 [ext_resource type="Texture2D" path="res://assets/ui/action_button.png" id="6_action"]
 [ext_resource type="Texture2D" path="res://assets/ui/pause_button.png" id="7_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/fish_button.png" id="8_fish"]
+[ext_resource type="Texture2D" path="res://assets/ui/bag_button.png" id="9_bag"]
 
 [node name="TouchControls" type="Control"]
 layout_mode = 3
@@ -81,6 +83,53 @@ offset_right = 60.0
 offset_bottom = 54.0
 theme_type_variation = &"LightLabel"
 horizontal_alignment = 1
+
+[node name="FishButton" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -64.0
+offset_right = -84.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_action")
+action = &"cast"
+
+[node name="Icon" type="TextureRect" parent="FishButton"]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource("8_fish")
+
+[node name="Label" type="Label" parent="FishButton"]
+layout_mode = 0
+offset_left = -18.0
+offset_top = 44.0
+offset_right = 62.0
+offset_bottom = 56.0
+theme_type_variation = &"LightLabel"
+horizontal_alignment = 1
+
+[node name="BagButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -66.0
+offset_top = 26.0
+offset_right = -38.0
+offset_bottom = 54.0
+grow_horizontal = 0
+texture_normal = ExtResource("9_bag")
 
 [node name="PauseButton" type="TextureButton" parent="."]
 unique_name_in_owner = true

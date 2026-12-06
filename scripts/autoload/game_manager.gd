@@ -53,6 +53,9 @@ func start_new_game(slot: int) -> void:
 	play_time_seconds = 0.0
 	pending_world_data = {}
 	EconomyManager.reset()
+	TimeManager.reset()
+	InventoryManager.reset_for_new_game()
+	FishingManager.reset_for_new_game()
 	SceneManager.change_scene(GAME_SCENE)
 
 
@@ -86,13 +89,24 @@ func apply_save_data(data: Dictionary) -> void:
 	play_time_seconds = float(data.get("play_time", 0.0))
 	current_region_id = StringName(data.get("region", String(DEFAULT_REGION)))
 	EconomyManager.load_save_data(data.get("economy", {}))
+	TimeManager.load_save_data(data.get("time", {}))
+	InventoryManager.load_save_data(data.get("inventory", {}))
+	FishingManager.load_save_data(data.get("fishing", {}))
 	pending_world_data = data.get("world", {})
 
 
 # --- Gameplay input blocking (dialogue, cutscenes, docking...) ------------
 
-func is_gameplay_input_allowed() -> bool:
-	return _input_blocks.is_empty()
+## True when nothing blocks gameplay input. Pass `ignoring` to disregard one
+## source, e.g. the fishing controller ignores its own &"fishing" block.
+func is_gameplay_input_allowed(ignoring: StringName = &"") -> bool:
+	if ignoring == &"":
+		return _input_blocks.is_empty()
+	return _input_blocks.is_empty() or (_input_blocks.size() == 1 and _input_blocks.has(ignoring))
+
+
+func is_input_blocked_by(source: StringName) -> bool:
+	return _input_blocks.has(source)
 
 
 func push_input_block(source: StringName) -> void:

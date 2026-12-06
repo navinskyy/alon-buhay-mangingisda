@@ -11,6 +11,10 @@ var _autosave_timer: float = 0.0
 @onready var touch_controls: TouchControls = %TouchControls
 @onready var dialogue_box: DialogueBox = %DialogueBox
 @onready var pause_menu: PauseMenu = %PauseMenu
+@onready var fishing: FishingController = %Fishing
+@onready var reeling_minigame: ReelingMinigame = %ReelingMinigame
+@onready var catch_result: CatchResult = %CatchResult
+@onready var inventory_menu: InventoryMenu = %InventoryMenu
 
 
 func _ready() -> void:
@@ -23,6 +27,14 @@ func _ready() -> void:
 	pause_menu.resume_requested.connect(toggle_pause)
 	pause_menu.save_requested.connect(_on_save_requested)
 	pause_menu.quit_requested.connect(_on_quit_requested)
+	touch_controls.bag_pressed.connect(open_inventory)
+	fishing.hint_changed.connect(hud.set_fishing_hint)
+	fishing.hint_changed.connect(touch_controls.set_fishing_hint)
+	fishing.message.connect(hud.show_toast)
+	fishing.reeling_started.connect(reeling_minigame.open)
+	fishing.reeling_ended.connect(reeling_minigame.close)
+	fishing.catch_ready.connect(catch_result.open)
+	catch_result.decided.connect(fishing.resolve_catch)
 	load_region(GameManager.current_region_id)
 	GameManager.in_game = true
 
@@ -45,6 +57,7 @@ func load_region(region_id: StringName) -> void:
 		region.load_save_data(GameManager.pending_world_data)
 		GameManager.pending_world_data = {}
 	region.prompt_changed.connect(_on_prompt_changed)
+	fishing.set_region(region)
 	_on_prompt_changed(region.current_prompt())
 	hud.show_region_name(region.display_name)
 	AudioManager.play_ambience(&"waves")
@@ -60,9 +73,19 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause") and not pause_menu.is_settings_open():
+	if event.is_action_pressed(&"pause") and not pause_menu.is_settings_open() and not inventory_menu.is_open():
 		get_viewport().set_input_as_handled()
 		toggle_pause()
+	elif event.is_action_pressed(&"open_inventory") and not get_tree().paused:
+		get_viewport().set_input_as_handled()
+		open_inventory()
+
+
+func open_inventory() -> void:
+	if get_tree().paused or fishing.is_busy() or not GameManager.is_gameplay_input_allowed():
+		return
+	AudioManager.play_sfx(&"ui_confirm")
+	inventory_menu.open(region)
 
 
 func _notification(what: int) -> void:

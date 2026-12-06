@@ -8,6 +8,13 @@ extends Node2D
 ## Emitted whenever the contextual action prompt changes ("" = hide).
 signal prompt_changed(prompt: String)
 
+## Water tile (atlas coords) -> [habitat, location id suffix, location name].
+const WATER_TILES: Dictionary = {
+	Vector2i(0, 1): [&"coastal", "shallows", "the shallows"],
+	Vector2i(4, 1): [&"deep_sea", "open_sea", "the open sea"],
+	Vector2i(8, 1): [&"freshwater", "pond", "the village pond"],
+}
+
 @export var region_id: StringName = &"region"
 @export var display_name: String = "Region"
 @export var map_size: Vector2i = Vector2i(640, 360)
@@ -45,6 +52,39 @@ func get_boat(boat_id: StringName) -> Boat:
 		if boat.boat_id == boat_id:
 			return boat
 	return null
+
+
+func get_ground() -> TileMapLayer:
+	return get_node(^"Ground") as TileMapLayer
+
+
+func is_water_at(world_position: Vector2) -> bool:
+	var ground: TileMapLayer = get_ground()
+	var coords: Vector2i = ground.local_to_map(ground.to_local(world_position))
+	return WATER_TILES.has(ground.get_cell_atlas_coords(coords))
+
+
+## Describes the fishing spot at a point:
+## {"habitat": StringName, "location_id": StringName, "name": String}, or {} if it isn't water.
+func get_fishing_spot(world_position: Vector2) -> Dictionary:
+	var ground: TileMapLayer = get_ground()
+	var coords: Vector2i = ground.local_to_map(ground.to_local(world_position))
+	var tile: Array = WATER_TILES.get(ground.get_cell_atlas_coords(coords), [])
+	if tile.is_empty():
+		return {}
+	var best_zone: FishingZone = null
+	for node: Node in get_tree().get_nodes_in_group(&"fishing_zones"):
+		var zone: FishingZone = node as FishingZone
+		if zone != null and is_ancestor_of(zone) and zone.contains(world_position):
+			if best_zone == null or zone.priority > best_zone.priority:
+				best_zone = zone
+	if best_zone != null and tile[0] != &"freshwater":
+		return {"habitat": best_zone.habitat, "location_id": best_zone.zone_id, "name": best_zone.display_name}
+	return {
+		"habitat": tile[0],
+		"location_id": StringName("%s_%s" % [region_id, tile[1]]),
+		"name": tile[2],
+	}
 
 
 func current_prompt() -> String:

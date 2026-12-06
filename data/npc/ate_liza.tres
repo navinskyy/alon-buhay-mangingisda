@@ -10,3 +10,4 @@ display_name = "Ate Liza"
 role = "Sari-sari store owner"
 sprite_frames = ExtResource("2_yfw71")
 greeting_lines = PackedStringArray("Welcome to Liza\'s Sari-Sari Store!", "Bait, snacks, a little bit of everything. Come back when you have pesos to spend.")
+help_lines = PackedStringArray()

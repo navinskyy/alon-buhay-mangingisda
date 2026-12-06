@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_galunggong.png" id="1_l87rr"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_ueckg"]
+
+[resource]
+script = ExtResource("2_ueckg")
+id = &"galunggong"
+name_fil = "Galunggong"
+name_en = "Round scad"
+description = "A small schooling fish and the everyday ulam of many Filipino homes."
+icon = ExtResource("1_l87rr")
+weight_kg = Vector2(0.06, 0.3)
+length_cm = Vector2(10, 25)
+base_price = 15
+preferred_baits = Array[StringName]([&"shrimp", &"worm"])
+habitats = Array[StringName]([&"coastal", &"reef"])
+difficulty = 1

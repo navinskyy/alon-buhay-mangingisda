@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/bait_bulate.png" id="1_eq6ys"]
+[ext_resource type="Script" path="res://resources/bait_data.gd" id="2_25nn0"]
+
+[resource]
+script = ExtResource("2_25nn0")
+bait_tag = &"worm"
+attraction = 1.1
+id = &"bait_bulate"
+display_name = "Bulate (Worms)"
+description = "Wriggly earthworms dug from the garden. Freshwater fish love them."
+category = 0
+icon = ExtResource("1_eq6ys")
+base_price = 3

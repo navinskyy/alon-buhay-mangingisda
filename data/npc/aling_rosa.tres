@@ -10,3 +10,4 @@ display_name = "Aling Rosa"
 role = "Market vendor"
 sprite_frames = ExtResource("2_5iso3")
 greeting_lines = PackedStringArray("Isda! Sariwang isda! Fresh fish! ...Oh, it\'s you.", "When you start bringing in a catch, bring it straight to me. Aling Rosa pays fair. Mostly.")
+help_lines = PackedStringArray()

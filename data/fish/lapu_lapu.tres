@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_lapu_lapu.png" id="1_jja6m"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_to53p"]
+
+[resource]
+script = ExtResource("2_to53p")
+id = &"lapu_lapu"
+name_fil = "Lapu-lapu"
+name_en = "Orange-spotted grouper"
+description = "A reef grouper freckled with orange. It dives for cover the moment it is hooked."
+rarity = 1
+icon = ExtResource("1_jja6m")
+weight_kg = Vector2(0.6, 6)
+length_cm = Vector2(25, 70)
+base_price = 180
+preferred_baits = Array[StringName]([&"shrimp", &"squid"])
+habitats = Array[StringName]([&"reef"])
+difficulty = 6
+behavior = 2
+min_legal_length_cm = 30.0

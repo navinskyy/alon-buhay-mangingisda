@@ -4,6 +4,7 @@ extends Control
 
 var _banner_tween: Tween
 var _toast_tween: Tween
+var _fishing_hint_raw: String = ""
 
 @onready var money_label: Label = %MoneyLabel
 @onready var time_label: Label = %TimeLabel
@@ -12,14 +13,22 @@ var _toast_tween: Tween
 @onready var prompt_key: Label = %PromptKey
 @onready var prompt_label: Label = %PromptLabel
 @onready var toast_label: Label = %ToastLabel
+@onready var bait_icon: TextureRect = %BaitIcon
+@onready var bait_label: Label = %BaitLabel
+@onready var fishing_hint: Label = %FishingHint
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	EconomyManager.money_changed.connect(_on_money_changed)
 	SettingsManager.settings_changed.connect(_refresh_key_hint)
+	TimeManager.minute_changed.connect(_on_minute_changed)
+	InventoryManager.equipment_changed.connect(_refresh_bait)
+	InventoryManager.bag_changed.connect(_refresh_bait)
 	_on_money_changed(EconomyManager.get_money(), 0)
-	set_time_text("Day 1  ·  6:00 AM")
+	_on_minute_changed(TimeManager.total_minutes)
+	_refresh_bait()
+	set_fishing_hint("")
 	region_banner.modulate.a = 0.0
 	toast_label.modulate.a = 0.0
 	set_prompt("")
@@ -33,6 +42,14 @@ func set_prompt(text: String) -> void:
 
 func set_time_text(text: String) -> void:
 	time_label.text = text
+
+
+func set_fishing_hint(text: String) -> void:
+	_fishing_hint_raw = text
+	var touch: bool = SettingsManager.touch_controls_visible()
+	if text.begins_with("Hold to cast") and not touch:
+		text = "[%s] %s" % [HUD.action_key_text(&"cast"), text]
+	fishing_hint.text = text
 
 
 func show_region_name(region_name: String) -> void:
@@ -56,6 +73,16 @@ func show_toast(text: String) -> void:
 	_toast_tween.tween_property(toast_label, ^"modulate:a", 0.0, 0.4)
 
 
+func _on_minute_changed(total_minutes: float) -> void:
+	set_time_text(TimeManager.format_time(total_minutes))
+
+
+func _refresh_bait() -> void:
+	var bait: BaitData = InventoryManager.get_bait()
+	bait_icon.texture = bait.icon if bait != null else null
+	bait_label.text = "x%d" % InventoryManager.bait_count() if bait != null else "No bait"
+
+
 func _on_money_changed(new_amount: int, _delta: int) -> void:
 	money_label.text = Wallet.format_pesos(new_amount)
 
@@ -64,6 +91,7 @@ func _refresh_key_hint() -> void:
 	var touch: bool = SettingsManager.touch_controls_visible()
 	prompt_key.visible = not touch
 	prompt_key.text = HUD.action_key_text(&"interact")
+	set_fishing_hint(_fishing_hint_raw)
 
 
 ## Human-readable key for the first keyboard binding of an action, e.g. "E".

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_bangus.png" id="1_u2kiv"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_oaj1v"]
+
+[resource]
+script = ExtResource("2_oaj1v")
+id = &"bangus"
+name_fil = "Bangus"
+name_en = "Milkfish"
+description = "The national fish of the Philippines. Silvery and quick, it loves calm, shallow water."
+icon = ExtResource("1_u2kiv")
+weight_kg = Vector2(0.3, 2.5)
+length_cm = Vector2(25, 65)
+base_price = 55
+preferred_baits = Array[StringName]([&"bread", &"shrimp"])
+habitats = Array[StringName]([&"coastal", &"mangrove"])
+active_hours = Vector2i(6, 18)
+behavior = 1
+min_legal_length_cm = 25.0

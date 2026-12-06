@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/bait_pusit.png" id="1_5fo8u"]
+[ext_resource type="Script" path="res://resources/bait_data.gd" id="2_luftb"]
+
+[resource]
+script = ExtResource("2_luftb")
+bait_tag = &"squid"
+attraction = 1.3
+id = &"bait_pusit"
+display_name = "Pusit (Squid)"
+description = "Strips of squid for the big fish of the deep."
+category = 0
+icon = ExtResource("1_5fo8u")
+base_price = 10

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_maya_maya.png" id="1_3vhex"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_g54fs"]
+
+[resource]
+script = ExtResource("2_g54fs")
+id = &"maya_maya"
+name_fil = "Maya-maya"
+name_en = "Red snapper"
+description = "A prized red reef fish and the star of many fiesta tables. Livelier from late afternoon."
+rarity = 1
+icon = ExtResource("1_3vhex")
+weight_kg = Vector2(0.5, 5)
+length_cm = Vector2(25, 70)
+base_price = 160
+preferred_baits = Array[StringName]([&"shrimp", &"squid"])
+habitats = Array[StringName]([&"reef", &"deep_sea"])
+active_hours = Vector2i(15, 7)
+difficulty = 5
+behavior = 1
+min_legal_length_cm = 30.0

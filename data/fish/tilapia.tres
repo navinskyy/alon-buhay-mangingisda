@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_tilapia.png" id="1_2fkf2"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_cc0qr"]
+
+[resource]
+script = ExtResource("2_cc0qr")
+id = &"tilapia"
+name_fil = "Tilapia"
+name_en = "Nile tilapia"
+description = "A hardy freshwater fish of ponds and lakes. Easy to catch and delicious fried."
+icon = ExtResource("1_2fkf2")
+weight_kg = Vector2(0.15, 1.2)
+length_cm = Vector2(12, 35)
+base_price = 30
+preferred_baits = Array[StringName]([&"bread", &"worm"])
+habitats = Array[StringName]([&"freshwater"])
+active_hours = Vector2i(5, 20)
+difficulty = 2
+min_legal_length_cm = 12.0

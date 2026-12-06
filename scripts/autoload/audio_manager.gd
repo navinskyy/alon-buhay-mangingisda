@@ -44,6 +44,15 @@ func _ready() -> void:
 	add_child(_music_player)
 
 
+func _exit_tree() -> void:
+	# Release streams so nothing is still playing when the engine shuts down.
+	for player: AudioStreamPlayer in _sfx_players:
+		player.stop()
+		player.stream = null
+	_ambience_player.stop()
+	_ambience_player.stream = null
+
+
 func play_sfx(id: StringName, pitch_variance: float = 0.0) -> void:
 	var stream: AudioStream = _sfx.get(id)
 	if stream == null:

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_kugtong.png" id="1_iulpf"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_5umce"]
+
+[resource]
+script = ExtResource("2_5umce")
+id = &"kugtong"
+name_fil = "Kugtong"
+name_en = "Giant grouper"
+description = "An enormous, slow-growing grouper of deep reefs. Protected: if you catch one, let it go."
+rarity = 3
+icon = ExtResource("1_iulpf")
+weight_kg = Vector2(20, 120)
+length_cm = Vector2(100, 200)
+base_price = 0
+preferred_baits = Array[StringName]([&"squid"])
+habitats = Array[StringName]([&"reef", &"deep_sea"])
+difficulty = 9
+behavior = 2
+protected = true

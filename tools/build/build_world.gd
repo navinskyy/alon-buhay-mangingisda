@@ -8,7 +8,7 @@ extends SceneTree
 ##   assets/tilesets/baybay_tileset.tres     TileSet with collision + water animation
 ##   assets/animations/*.tres                SpriteFrames for characters and the bangka
 ##   scenes/world/props/*.tscn               Prop scenes with collision footprints
-##   data/npc/*.tres                         NPCData for the six villagers
+##   data/npc/*.tres                         NPCData for the six villagers (incl. bait help)
 ##   assets/ui/alon_theme.tres               Project UI theme
 ##   default_bus_layout.tres                 Audio buses (Master, Music, SFX, Ambience)
 ##   scenes/world/barangay_baybay.tscn       The Phase 1 map
@@ -45,7 +45,8 @@ const NPCS: Dictionary = {
 		"Your lolo's old bangka is tied up at the pantalan, the dock south of the plaza.",
 		"Walk up to her and press the action button to climb aboard. Row with the movement keys.",
 		"When you're done, steer up beside the dock and press the action button again to tie up.",
-		"Fishing lessons come later. For now, get to know the water.",
+		"Fishing? Face the water and hold the cast button, then let go. Wait for the bob, and hook it fast!",
+		"Bread for tilapia and bangus, worms for the pond, shrimp for the reef by the islet.",
 	]],
 	"aling_rosa": ["Aling Rosa", "Market vendor", [
 		"Isda! Sariwang isda! Fresh fish! ...Oh, it's you.",
@@ -69,6 +70,14 @@ const NPCS: Dictionary = {
 	]],
 }
 
+## Extra NPC data: what they give a player who has run out of bait.
+const NPC_HELP: Dictionary = {
+	"mang_isko": ["bait_bulate", 5, [
+		"Out of bait already? Hah! Every fisherman runs dry sometimes.",
+		"Here, take some of my bulate. Ate Liza will sell you more once her store's stocked up.",
+	]],
+}
+
 const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
 const HEADINGS: Array[String] = ["east", "south", "west", "north"]
 
@@ -77,7 +86,7 @@ var _errors: int = 0
 
 func _initialize() -> void:
 	_build_tileset()
-	_build_character_frames("res://assets/sprites/player/player.png", "res://assets/animations/player_frames.tres")
+	_build_character_frames("res://assets/sprites/player/player.png", "res://assets/animations/player_frames.tres", true)
 	for npc_id: String in NPCS.keys():
 		_build_character_frames("res://assets/sprites/npcs/%s.png" % npc_id,
 				"res://assets/animations/npcs/%s_frames.tres" % npc_id)
@@ -146,7 +155,7 @@ func _build_tileset() -> void:
 	for x: int in 15:  # land, sand, path and dock tiles block boats
 		source.create_tile(Vector2i(x, 0))
 		_full_square(source, Vector2i(x, 0), 1)
-	for start: int in [0, 4]:  # shallow and deep water, 4 animation frames each
+	for start: int in [0, 4, 8]:  # shallow sea, deep sea, fresh water: 4 animation frames each
 		var coords := Vector2i(start, 1)
 		source.create_tile(coords)
 		source.set_tile_animation_frames_count(coords, 4)
@@ -161,7 +170,7 @@ func _build_tileset() -> void:
 
 # --- SpriteFrames -------------------------------------------------------------
 
-func _build_character_frames(png: String, out: String) -> void:
+func _build_character_frames(png: String, out: String, with_rod: bool = false) -> void:
 	var texture: Texture2D = load(png)
 	var frames := SpriteFrames.new()
 	frames.remove_animation(&"default")
@@ -176,6 +185,11 @@ func _build_character_frames(png: String, out: String) -> void:
 		frames.set_animation_speed(walk, 8.0)
 		for col: int in range(2, 6):
 			frames.add_frame(walk, _atlas(texture, Rect2(col * 16, row * 32, 16, 32)))
+		if with_rod:  # column 6: rod raised to cast, column 7: holding the line out
+			for pose: Array in [["cast_", 6], ["fish_", 7]]:
+				var anim: StringName = StringName(String(pose[0]) + DIRECTIONS[row])
+				frames.add_animation(anim)
+				frames.add_frame(anim, _atlas(texture, Rect2(int(pose[1]) * 16, row * 32, 16, 32)))
 	_save(frames, out)
 
 
@@ -237,6 +251,10 @@ func _build_npc_data() -> void:
 		data.set(&"role", info[1])
 		data.set(&"sprite_frames", load("res://assets/animations/npcs/%s_frames.tres" % npc_id))
 		data.set(&"greeting_lines", PackedStringArray(info[2]))
+		if NPC_HELP.has(npc_id):
+			data.set(&"help_item_id", StringName(NPC_HELP[npc_id][0]))
+			data.set(&"help_amount", int(NPC_HELP[npc_id][1]))
+			data.set(&"help_lines", PackedStringArray(NPC_HELP[npc_id][2]))
 		_save(data, "res://data/npc/%s.tres" % npc_id)
 
 
@@ -344,6 +362,8 @@ func _ground_tile(ch: String, x: int, y: int) -> Vector2i:
 			return Vector2i(0, 1)
 		"W":
 			return Vector2i(4, 1)
+		"F":
+			return Vector2i(8, 1)
 	return Vector2i(v, 0)
 
 
@@ -389,7 +409,7 @@ func _build_region(json_path: String, out_path: String) -> void:
 	root.add_child(foam)
 
 	var is_water: Callable = func(c: String) -> bool: return c == "w" or c == "W"
-	var is_land: Callable = func(c: String) -> bool: return not (c == "w" or c == "W")
+	var is_land: Callable = func(c: String) -> bool: return not (c == "w" or c == "W" or c == "F")
 	var is_grass: Callable = func(c: String) -> bool: return c == "g" or c == "f"
 	var is_shallow: Callable = func(c: String) -> bool: return c == "w"
 	for y: int in height:
@@ -419,6 +439,11 @@ func _build_region(json_path: String, out_path: String) -> void:
 	var docks := Node2D.new()
 	docks.name = "Docks"
 	root.add_child(docks)
+
+	var zones := Node2D.new()
+	zones.name = "FishingZones"
+	root.add_child(zones)
+	var zone_script: Script = load("res://scripts/world/fishing_zone.gd")
 
 	var player_scene: PackedScene = load("res://scenes/player/player.tscn")
 	var boat_scene: PackedScene = load("res://scenes/boats/bangka.tscn")
@@ -463,6 +488,16 @@ func _build_region(json_path: String, out_path: String) -> void:
 				shape_node.shape = rect
 				info.add_child(shape_node)
 				info_points.add_child(info)
+			"zone":
+				var zone := Node2D.new()
+				zone.set_script(zone_script)
+				zone.name = String(object["id"]).to_pascal_case()
+				zone.position = pos
+				zone.set(&"zone_id", StringName(object["id"]))
+				zone.set(&"display_name", object["name"])
+				zone.set(&"habitat", StringName(object["habitat"]))
+				zone.set(&"radius", float(object["radius"]))
+				zones.add_child(zone)
 			"player_spawn":
 				var spawn := Marker2D.new()
 				spawn.name = "PlayerSpawn"

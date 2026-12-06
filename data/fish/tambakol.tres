@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_tambakol.png" id="1_jwx8q"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_vngka"]
+
+[resource]
+script = ExtResource("2_vngka")
+id = &"tambakol"
+name_fil = "Tambakol"
+name_en = "Yellowfin tuna"
+description = "A powerful open-ocean sprinter with bright yellow fins. Landing one on bamboo is a feat."
+rarity = 2
+icon = ExtResource("1_jwx8q")
+weight_kg = Vector2(3, 30)
+length_cm = Vector2(50, 120)
+base_price = 650
+preferred_baits = Array[StringName]([&"squid", &"shrimp"])
+habitats = Array[StringName]([&"deep_sea"])
+active_hours = Vector2i(5, 19)
+difficulty = 8
+behavior = 3
+min_legal_length_cm = 55.0

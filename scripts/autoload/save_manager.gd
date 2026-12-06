@@ -64,6 +64,9 @@ func collect_save_data() -> Dictionary:
 		"game_version": GameManager.get_version(),
 		"saved_at": Time.get_unix_time_from_system(),
 		"economy": EconomyManager.to_save_data(),
+		"time": TimeManager.to_save_data(),
+		"inventory": InventoryManager.to_save_data(),
+		"fishing": FishingManager.to_save_data(),
 	}
 	data.merge(GameManager.to_save_data())
 	if GameManager.current_region != null:

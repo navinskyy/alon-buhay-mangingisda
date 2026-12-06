@@ -5,6 +5,15 @@ extends CharacterBody2D
 
 signal focus_changed(target: Interactable)
 
+## Where the rod tip is (relative to the feet) while holding the line out, per facing.
+## Matches the "hold" pose drawn in tools/art/generate_art.py.
+const ROD_TIPS: Dictionary = {
+	&"down": Vector2(7, -1),
+	&"up": Vector2(6, -29),
+	&"left": Vector2(-8, -17),
+	&"right": Vector2(7, -17),
+}
+
 @export var walk_speed: float = 72.0
 @export var acceleration: float = 900.0
 @export var friction: float = 1200.0
@@ -12,6 +21,8 @@ signal focus_changed(target: Interactable)
 var facing: Vector2 = Vector2.DOWN
 ## The boat the player is currently aboard, or null when on foot.
 var vehicle: Node2D = null
+## Fishing pose override: &"cast", &"fish" or &"" for normal animation.
+var pose: StringName = &""
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var collision: CollisionShape2D = $Collision
@@ -58,6 +69,15 @@ func face(direction: Vector2) -> void:
 		_play_animation(false)
 
 
+func set_pose(new_pose: StringName) -> void:
+	pose = new_pose
+	_play_animation(false)
+
+
+func get_rod_tip() -> Vector2:
+	return global_position + ROD_TIPS[Direction.facing_name(facing)]
+
+
 func enter_vehicle(boat: Node2D) -> void:
 	vehicle = boat
 	velocity = Vector2.ZERO
@@ -93,7 +113,8 @@ func load_save_data(data: Dictionary) -> void:
 
 
 func _play_animation(moving: bool) -> void:
-	var anim: StringName = StringName(("walk_" if moving else "idle_") + Direction.facing_name(facing))
+	var prefix: String = ("walk_" if moving else "idle_") if pose == &"" else String(pose) + "_"
+	var anim: StringName = StringName(prefix + Direction.facing_name(facing))
 	if sprite.animation != anim:
 		sprite.play(anim)
 

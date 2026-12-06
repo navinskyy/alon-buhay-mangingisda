@@ -10,3 +10,4 @@ display_name = "Mang Tomas"
 role = "Equipment craftsman"
 sprite_frames = ExtResource("2_hr45f")
 greeting_lines = PackedStringArray("Hmm? A new fisherman.", "A good rod is half the catch. When you\'re ready, I\'ll teach you to make one.")
+help_lines = PackedStringArray()

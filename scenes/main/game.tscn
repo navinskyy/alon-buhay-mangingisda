@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="3_touch"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="4_dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="Script" path="res://scripts/fishing/fishing_controller.gd" id="6_fishing"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/reeling_minigame.tscn" id="7_reel"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/catch_result.tscn" id="8_result"]
+[ext_resource type="PackedScene" path="res://scenes/inventory/inventory_menu.tscn" id="9_inventory"]
 
 [node name="Game" type="Node"]
 process_mode = 3
@@ -13,6 +17,11 @@ script = ExtResource("1_game")
 [node name="World" type="Node2D" parent="."]
 unique_name_in_owner = true
 process_mode = 1
+
+[node name="Fishing" type="Node" parent="."]
+unique_name_in_owner = true
+process_mode = 1
+script = ExtResource("6_fishing")
 
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 10
@@ -28,6 +37,17 @@ process_mode = 1
 [node name="DialogueBox" parent="UI" instance=ExtResource("4_dialogue")]
 unique_name_in_owner = true
 process_mode = 1
+
+[node name="ReelingMinigame" parent="UI" instance=ExtResource("7_reel")]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="CatchResult" parent="UI" instance=ExtResource("8_result")]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="InventoryMenu" parent="UI" instance=ExtResource("9_inventory")]
+unique_name_in_owner = true
 
 [node name="PauseMenu" parent="UI" instance=ExtResource("5_pause")]
 unique_name_in_owner = true
