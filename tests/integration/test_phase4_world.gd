@@ -24,6 +24,7 @@ func run() -> void:
 	await _isla_verde()
 	await _quests()
 	await _journal()
+	await _discoveries()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -505,3 +506,73 @@ func _journal() -> void:
 	ProgressionManager.achievements.clear()
 	check(await continue_game(0), "load with achievements")
 	check(ProgressionManager.achievements.size() == earned, "achievements restored")
+
+
+# --- Discoveries ---------------------------------------------------------------------
+
+func _spot(discovery_id: StringName) -> DiscoverySpot:
+	for node: Node in get_tree().get_nodes_in_group(&"discovery_spots"):
+		if node is DiscoverySpot and _region.is_ancestor_of(node) and (node as DiscoverySpot).discovery_id == discovery_id:
+			return node
+	return null
+
+
+func _discoveries() -> void:
+	_bind()
+	_set_hour(10.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	ProgressionManager.discoveries.clear()
+	var player: Player = _region.player
+	var boat: Boat = _region.get_boat(&"bangka")
+	if not player.is_on_foot():
+		boat.dock_and_disembark()
+		await wait_until(func() -> bool: return player.is_on_foot(), 4.0)
+	var balete: DiscoverySpot = _spot(&"baybay_balete")
+	check(balete != null and not balete.is_found(), "the old balete is waiting to be found")
+	var points: int = ProgressionManager.points
+	player.global_position = balete.global_position + Vector2(0, 60)
+	player.reset_physics_interpolation()
+	await wait_frames(4)
+	check(not balete.is_found(), "not found from far away")
+	await hold(&"move_up", 50)
+	await wait_until(func() -> bool: return balete.is_found(), 3.0)
+	check(balete.is_found(), "walking up to it discovers it")
+	check(not GameManager.is_gameplay_input_allowed(), "its story is told")
+	await screenshot("p4_16_discovery")
+	await _close_dialogue()
+	check(ProgressionManager.points == points + ContentRegistry.get_discovery(&"baybay_balete").reputation,
+			"discoveries give reputation")
+
+	# The islet wreck is found from the boat.
+	var wreck: DiscoverySpot = _spot(&"baybay_islet_wreck")
+	var mooring: MooringPoint = _region.get_node("Docks/Pantalan/Mooring0")
+	player.global_position = mooring.get_landing_position()
+	await wait_frames(4)
+	boat.board(player)
+	await wait_frames(4)
+	boat.global_position = wreck.global_position + Vector2(-40, 0)
+	boat.reset_physics_interpolation()
+	await wait_until(func() -> bool: return wreck.is_found(), 3.0)
+	check(wreck.is_found(), "sailing close discovers the wreck")
+	await _close_dialogue()
+
+	var journal: JournalMenu = _game.get(&"journal_menu")
+	check(journal.finds_text().contains("★ Lolo Andres's Balete") and journal.finds_text().contains("???"),
+			"the journal lists found places and hints for the rest")
+	await press(&"open_journal")
+	await wait_frames(3)
+	journal.switch_tab(JournalMenu.Tab.FINDS)
+	await wait_frames(3)
+	await screenshot("p4_17_journal_finds")
+	journal.switch_tab(JournalMenu.Tab.MAP)
+	await wait_frames(2)
+	var map: JournalMap = journal.find_child("Map", true, false) as JournalMap
+	check(map.markers.any(func(m: Dictionary) -> bool: return m["kind"] == "find"), "found places show on the map")
+	journal.close()
+	await wait_frames(2)
+	check(SaveManager.save_game(0), "save with discoveries")
+	ProgressionManager.discoveries.clear()
+	check(await continue_game(0), "load with discoveries")
+	_bind()
+	check(ProgressionManager.has_discovery(&"baybay_islet_wreck") and _spot(&"baybay_balete").is_found(),
+			"discoveries restored")

@@ -188,6 +188,17 @@ def main() -> None:
     sign((sx - 4) * T, (sy + 2) * T, "Signboard",
          ["BUKAL (Spring)", "Fresh water bubbles up from under the island. Lola says dalag hide here at night."])
 
+    # --- Discoveries ---
+    def discovery(discovery_id: str, x: int, y: int, radius: int = 40) -> None:
+        objects.append({"type": "discovery", "id": discovery_id, "x": x, "y": y, "radius": radius})
+
+    prop("balete_tree", 30 * T, 31 * T)
+    reserve(27, 26, 6, 6)
+    discovery("verde_balete", 30 * T, 31 * T + 12, 46)
+    discovery("verde_spring", sx * T + 8, sy * T + 8, 44)
+    objects.append({"type": "decal", "sprite": "giant_clam", "x": 66 * T + 8, "y": 28 * T + 8})
+    discovery("verde_giant_clam", 66 * T + 8, 28 * T + 8, 56)
+
     # --- Hamlet dressing ---
     for (name, x, y) in (("laundry_line", 31 * T, 19 * T + 4), ("flower_pot", 34 * T + 4, 18 * T + 8),
                          ("flower_pot_b", 46 * T + 4, 18 * T + 8), ("firewood", 49 * T, 18 * T + 6),

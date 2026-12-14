@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/tide_pool.png" id="1_ne7de"]
+
+[node name="TidePool" type="StaticBody2D" unique_id=1785449960]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2077979118]
+texture = ExtResource("1_ne7de")
+offset = Vector2(0, -12)

@@ -193,6 +193,34 @@ const BOAT_PARTS: Array[Dictionary] = [
 		"fuel": 1.0, "desc": "Fuel for the outboard motor, poured straight into the tank."},
 ]
 
+## Places to discover, per region. [id, region, title, lines, hint, reputation]
+const DISCOVERIES: Array[Array] = [
+	["baybay_balete", "barangay_baybay", "Lolo Andres's Balete", [
+		"An ancient balete tree, its roots hanging like curtains.",
+		"Children say a diwata lives inside. Your lolo carved his initials here when he was your age: A.D. + L."],
+		"A very old tree north of the plaza.", 2],
+	["baybay_tide_pools", "barangay_baybay", "The Tide Pools", [
+		"Pools of warm seawater trapped between the rocks.",
+		"A starfish, a sea urchin and tiny darting fry. Mang Isko learned to fish right here."],
+		"Rocks on the east end of the beach.", 2],
+	["baybay_islet_wreck", "barangay_baybay", "Wreck on the Islet", [
+		"The bleached ribs of an old bangka, half buried in the sand.",
+		"Her name is still on the bow: 'Bituin'. She ran aground in the great storm of '98."],
+		"Something on the little islet south-east of the dock.", 3],
+	["verde_balete", "isla_verde", "The Heart of the Island", [
+		"A balete so old that Lola Mercing says the island grew around it.",
+		"Offerings of flowers and rice cakes rest between its roots."],
+		"The middle of Isla Verde, past the hamlet.", 3],
+	["verde_spring", "isla_verde", "The Bukal", [
+		"Cold, clear water bubbling up from deep under the island.",
+		"It never runs dry, not even in summer. Dalag hide in the reeds at night."],
+		"Fresh water on a salty island?", 2],
+	["verde_giant_clam", "isla_verde", "The Taklobo Garden", [
+		"Through the clear water: giant clams, wider than your arms can reach!",
+		"Their mantles glow blue and green. They're protected; the islanders guard them."],
+		"Something big and blue on the east reef. Best seen from a boat.", 3],
+]
+
 ## The Phase 4 storyline. Objectives: [kind, target, count, text, region, min_weight].
 const QUESTS: Array[Dictionary] = [
 	{"id": "q_unang_huli", "order": 1, "title": "Unang Huli (First Catch)", "giver": "mang_isko",
@@ -295,6 +323,8 @@ func _initialize() -> void:
 		_make_recipe(entry)
 	for entry: Dictionary in QUESTS:
 		_make_quest(entry)
+	for i: int in DISCOVERIES.size():
+		_make_discovery(DISCOVERIES[i], i)
 	for entry: Array in SHOPS:
 		_make_shop(entry)
 	print("build_content: done with %d error(s)" % _errors)
@@ -436,6 +466,21 @@ func _make_boat_part(entry: Dictionary) -> void:
 	part.fuel_liters = entry.get("fuel", 0.0)
 	part.storm_safe = entry.get("storm", false)
 	_save(part, path)
+
+
+func _make_discovery(entry: Array, order: int) -> void:
+	var path: String = "res://data/discoveries/%s.tres" % entry[0]
+	if not _should_write(path):
+		return
+	var discovery := DiscoveryData.new()
+	discovery.id = StringName(entry[0])
+	discovery.order = order
+	discovery.region = StringName(entry[1])
+	discovery.title = entry[2]
+	discovery.lines = PackedStringArray(entry[3])
+	discovery.hint = entry[4]
+	discovery.reputation = entry[5]
+	_save(discovery, path)
 
 
 func _make_quest(entry: Dictionary) -> void:

@@ -39,7 +39,10 @@ func collect_markers(id: StringName) -> Array[Dictionary]:
 		if dock is Dock:
 			result.append({"kind": "dock", "position": (dock as Node2D).position, "name": (dock as Dock).display_name})
 	for child: Node in root.get_node("Entities").get_children():
-		if child is TravelPoint:
+		if child is DiscoverySpot:
+			if ProgressionManager.has_discovery((child as DiscoverySpot).discovery_id):
+				result.append({"kind": "find", "position": (child as Node2D).position})
+		elif child is TravelPoint:
 			var point := child as TravelPoint
 			result.append({"kind": "route", "position": point.position, "name": point.label})
 		elif child is NPC and (child as NPC).data != null:
@@ -75,6 +78,10 @@ func _draw() -> void:
 				draw_rect(Rect2(p - Vector2(1, 1), Vector2(3, 3)), VILLAGER)
 			"boat":
 				draw_rect(Rect2(p - Vector2(2, 1), Vector2(5, 3)), BOAT)
+			"find":
+				var star := Color(1.0, 0.85, 0.3)
+				draw_rect(Rect2(p - Vector2(0, 2), Vector2(1, 5)), star)
+				draw_rect(Rect2(p - Vector2(2, 0), Vector2(5, 1)), star)
 			"you":
 				draw_circle(p, 3.0, Color(0.1, 0.08, 0.1))
 				draw_circle(p, 2.0, YOU)

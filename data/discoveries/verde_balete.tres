@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_21jpw"]
+
+[resource]
+script = ExtResource("1_21jpw")
+id = &"verde_balete"
+order = 3
+region = &"isla_verde"
+title = "The Heart of the Island"
+lines = PackedStringArray("A balete so old that Lola Mercing says the island grew around it.", "Offerings of flowers and rice cakes rest between its roots.")
+hint = "The middle of Isla Verde, past the hamlet."
+reputation = 3

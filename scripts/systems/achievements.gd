@@ -21,6 +21,8 @@ const LIST: Array[Dictionary] = [
 	{"id": &"island_hopper", "title": "Island Hopper", "desc": "Sail to Isla Verde."},
 	{"id": &"storyteller", "title": "Kuwentista", "desc": "Complete 4 quests."},
 	{"id": &"legend", "title": "Alamat ng Talakitok", "desc": "Complete Dodong's giant trevally challenge."},
+	{"id": &"explorer", "title": "Manlalakbay", "desc": "Make 5 discoveries."},
+	{"id": &"all_discoveries", "title": "Tagatuklas", "desc": "Make every discovery in the islands."},
 ]
 
 
@@ -70,6 +72,10 @@ static func is_met(achievement_id: StringName, s: Dictionary, all_fish: Array[Fi
 			return (s.get("quests_done", []) as Array).size() >= 4
 		&"legend":
 			return (s.get("quests_done", []) as Array).has(&"q_talakitok")
+		&"explorer":
+			return int(s.get("discoveries", 0)) >= 5
+		&"all_discoveries":
+			return int(s.get("discoveries_total", 0)) > 0 and int(s.get("discoveries", 0)) >= int(s["discoveries_total"])
 	return false
 
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_kyiow"]
+
+[resource]
+script = ExtResource("1_kyiow")
+id = &"baybay_islet_wreck"
+order = 2
+region = &"barangay_baybay"
+title = "Wreck on the Islet"
+lines = PackedStringArray("The bleached ribs of an old bangka, half buried in the sand.", "Her name is still on the bow: \'Bituin\'. She ran aground in the great storm of \'98.")
+hint = "Something on the little islet south-east of the dock."
+reputation = 3

@@ -212,6 +212,19 @@ def main() -> None:
     reserve(30, 14, 11, 6)
     reserve(4, 13, 6, 3)
 
+    # --- Discoveries (Phase 4.1) ---
+    def discovery(discovery_id: str, x: int, y: int, radius: int = 40) -> None:
+        objects.append({"type": "discovery", "id": discovery_id, "x": x, "y": y, "radius": radius})
+
+    prop("balete_tree", 600, 112)
+    reserve(35, 2, 5, 5)
+    discovery("baybay_balete", 600, 124, 44)
+    prop("tide_pool", 1096, 334)
+    reserve(67, 19, 3, 2)
+    discovery("baybay_tide_pools", 1096, 330, 34)
+    prop("wreck_ribs", 1012, 674)
+    discovery("baybay_islet_wreck", 1012, 664, 52)
+
     # --- Phase 4 dressing: life around the houses, the plaza and the beach ---
     def place(name: str, x: int, y: int, grounds: str = "gfsph") -> bool:
         """Places a prop if the ground under its base is suitable and nothing is reserved there."""

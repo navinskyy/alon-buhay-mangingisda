@@ -353,6 +353,45 @@
   },
   {
    "type": "prop",
+   "prop": "balete_tree",
+   "x": 600,
+   "y": 112
+  },
+  {
+   "type": "discovery",
+   "id": "baybay_balete",
+   "x": 600,
+   "y": 124,
+   "radius": 44
+  },
+  {
+   "type": "prop",
+   "prop": "tide_pool",
+   "x": 1096,
+   "y": 334
+  },
+  {
+   "type": "discovery",
+   "id": "baybay_tide_pools",
+   "x": 1096,
+   "y": 330,
+   "radius": 34
+  },
+  {
+   "type": "prop",
+   "prop": "wreck_ribs",
+   "x": 1012,
+   "y": 674
+  },
+  {
+   "type": "discovery",
+   "id": "baybay_islet_wreck",
+   "x": 1012,
+   "y": 664,
+   "radius": 52
+  },
+  {
+   "type": "prop",
    "prop": "laundry_line",
    "x": 196,
    "y": 170
@@ -675,12 +714,6 @@
    "prop": "palm_tree",
    "x": 1000,
    "y": 366
-  },
-  {
-   "type": "prop",
-   "prop": "palm_tree",
-   "x": 1064,
-   "y": 334
   },
   {
    "type": "prop",
@@ -1080,12 +1113,6 @@
   },
   {
    "type": "prop",
-   "prop": "palm_tree",
-   "x": 648,
-   "y": 110
-  },
-  {
-   "type": "prop",
    "prop": "bush_berries",
    "x": 872,
    "y": 94
@@ -1107,12 +1134,6 @@
    "prop": "hibiscus",
    "x": 600,
    "y": 142
-  },
-  {
-   "type": "prop",
-   "prop": "rocks_small",
-   "x": 584,
-   "y": 62
   },
   {
    "type": "prop",
@@ -1321,14 +1342,14 @@
   {
    "type": "prop",
    "prop": "tall_grass",
-   "x": 598,
-   "y": 92
+   "x": 292,
+   "y": 64
   },
   {
    "type": "prop",
-   "prop": "tall_grass_b",
-   "x": 56,
-   "y": 318
+   "prop": "tall_grass",
+   "x": 1146,
+   "y": 191
   },
   {
    "type": "prop",
@@ -1383,6 +1404,12 @@
    "prop": "tall_grass",
    "x": 1017,
    "y": 268
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 664,
+   "y": 124
   },
   {
    "type": "prop",
@@ -1566,20 +1593,14 @@
   },
   {
    "type": "prop",
-   "prop": "rocks_small",
-   "x": 248,
-   "y": 462
+   "prop": "tall_grass",
+   "x": 372,
+   "y": 124
   },
   {
    "type": "prop",
    "prop": "rock",
-   "x": 392,
-   "y": 430
-  },
-  {
-   "type": "prop",
-   "prop": "rock",
-   "x": 120,
+   "x": 232,
    "y": 462
   },
   {
@@ -1605,6 +1626,18 @@
    "prop": "rock",
    "x": 72,
    "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 952,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 1064,
+   "y": 382
   }
  ]
 }

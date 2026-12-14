@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_bvbo5"]
+
+[resource]
+script = ExtResource("1_bvbo5")
+id = &"verde_giant_clam"
+order = 5
+region = &"isla_verde"
+title = "The Taklobo Garden"
+lines = PackedStringArray("Through the clear water: giant clams, wider than your arms can reach!", "Their mantles glow blue and green. They\'re protected; the islanders guard them.")
+hint = "Something big and blue on the east reef. Best seen from a boat."
+reputation = 3

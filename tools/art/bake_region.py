@@ -323,6 +323,19 @@ def bake(json_path: str, theme_name: str | None = None) -> None:
     scatter(shallow_floor, int(160 * area * theme["coral_density"]), lambda x, y: paint.coral(
         x, y, theme["coral"][int(rng.integers(0, len(theme["coral"])))]))
 
+    # Decals: sprites drawn into the ground itself (things under the water, like a giant clam).
+    for obj in data["objects"]:
+        if obj.get("type") == "decal":
+            decal = np.asarray(Image.open(os.path.join(ROOT, "assets/sprites/props", obj["sprite"] + ".png"))
+                               .convert("RGBA")).astype(np.float32)
+            dh, dw = decal.shape[:2]
+            x0, y0 = int(obj["x"]) - dw // 2, int(obj["y"]) - dh // 2
+            for yy in range(dh):
+                for xx in range(dw):
+                    a = decal[yy, xx, 3] / 255.0
+                    if a > 0 and 0 <= y0 + yy < h and 0 <= x0 + xx < w:
+                        rgb[y0 + yy, x0 + xx] = rgb[y0 + yy, x0 + xx] * (1 - a) + decal[yy, xx, :3] * a
+
     out_dir = os.path.join(ROOT, "assets", "regions", region_id)
     os.makedirs(out_dir, exist_ok=True)
     Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").save(os.path.join(out_dir, "ground.png"))

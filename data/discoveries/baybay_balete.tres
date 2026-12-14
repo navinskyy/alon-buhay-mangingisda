@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_0w8s6"]
+
+[resource]
+script = ExtResource("1_0w8s6")
+id = &"baybay_balete"
+region = &"barangay_baybay"
+title = "Lolo Andres's Balete"
+lines = PackedStringArray("An ancient balete tree, its roots hanging like curtains.", "Children say a diwata lives inside. Your lolo carved his initials here when he was your age: A.D. + L.")
+hint = "A very old tree north of the plaza."

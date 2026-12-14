@@ -68,6 +68,9 @@ const PROPS: Dictionary = {
 	"crate": [Vector2(12, 8), -4.0, 0.0],
 	"net_rack": [Vector2(28, 4), -3.0, 0.0],
 	"lamp_post": [Vector2(4, 4), -2.0, 0.0],
+	"balete_tree": [Vector2(24, 8), -4.0, 0.4],
+	"wreck_ribs": [Vector2(40, 6), -3.0, 0.0],
+	"tide_pool": [Vector2.ZERO, 0.0, 0.0],
 }
 
 const NPCS: Dictionary = {
@@ -580,6 +583,16 @@ func _build_region(json_path: String, out_path: String) -> void:
 				travel.set(&"min_level", int(object.get("min_level", 0)))
 				travel.set(&"radius", float(object.get("radius", 56.0)))
 				entities.add_child(travel)
+			"discovery":
+				var spot := Node2D.new()
+				spot.set_script(load("res://scripts/world/discovery_spot.gd"))
+				spot.name = "Discovery" + String(object["id"]).to_pascal_case()
+				spot.position = pos
+				spot.set(&"discovery_id", StringName(object["id"]))
+				spot.set(&"radius", float(object.get("radius", 40.0)))
+				entities.add_child(spot)
+			"decal":
+				pass  # baked into the ground art by tools/art/bake_region.py
 			"critter":
 				var critter := Node2D.new()
 				critter.set_script(load("res://scripts/world/critter.gd"))

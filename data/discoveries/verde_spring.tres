@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_3ry0h"]
+
+[resource]
+script = ExtResource("1_3ry0h")
+id = &"verde_spring"
+order = 4
+region = &"isla_verde"
+title = "The Bukal"
+lines = PackedStringArray("Cold, clear water bubbling up from deep under the island.", "It never runs dry, not even in summer. Dalag hide in the reeds at night.")
+hint = "Fresh water on a salty island?"

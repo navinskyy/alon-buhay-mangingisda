@@ -7,11 +7,13 @@ const ITEM_DIRS: PackedStringArray = [
 	"res://data/items", "res://data/rods", "res://data/gear", "res://data/boat_parts"]
 const SHOP_DIR: String = "res://data/shops"
 const QUEST_DIR: String = "res://data/quests"
+const DISCOVERY_DIR: String = "res://data/discoveries"
 
 var _fish: Dictionary = {}
 var _items: Dictionary = {}
 var _shops: Dictionary = {}
 var _quests: Array[QuestData] = []
+var _discoveries: Array[DiscoveryData] = []
 
 
 func _ready() -> void:
@@ -40,6 +42,11 @@ func reload() -> void:
 		if resource is QuestData:
 			_quests.append(resource as QuestData)
 	_quests.sort_custom(func(a: QuestData, b: QuestData) -> bool: return a.order < b.order)
+	_discoveries.clear()
+	for resource: Resource in _load_dir(DISCOVERY_DIR):
+		if resource is DiscoveryData:
+			_discoveries.append(resource as DiscoveryData)
+	_discoveries.sort_custom(func(a: DiscoveryData, b: DiscoveryData) -> bool: return a.order < b.order)
 
 
 func get_fish(id: StringName) -> FishData:
@@ -64,6 +71,18 @@ func get_bait(id: StringName) -> BaitData:
 
 func get_rod(id: StringName) -> RodData:
 	return _items.get(id) as RodData
+
+
+## All discoveries, in journal order.
+func all_discoveries() -> Array[DiscoveryData]:
+	return _discoveries.duplicate()
+
+
+func get_discovery(id: StringName) -> DiscoveryData:
+	for discovery: DiscoveryData in _discoveries:
+		if discovery.id == id:
+			return discovery
+	return null
 
 
 ## All quests in story order.

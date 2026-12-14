@@ -5,9 +5,9 @@ extends Control
 
 signal closed
 
-enum Tab { FISH, QUESTS, MAP, ACHIEVEMENTS }
+enum Tab { FISH, QUESTS, MAP, ACHIEVEMENTS, FINDS }
 
-const TAB_NAMES: Array[String] = ["Fish", "Quests", "Map", "Achievements"]
+const TAB_NAMES: Array[String] = ["Fish", "Quests", "Map", "Awards", "Finds"]
 const PANEL_SIZE: Vector2 = Vector2(470, 318)
 const MAP_SIZE: Vector2 = Vector2(400, 250)
 const INK: Color = Color(0.357, 0.227, 0.118)
@@ -120,6 +120,8 @@ func switch_tab(tab: int) -> void:
 			_build_map()
 		Tab.ACHIEVEMENTS:
 			_build_achievements()
+		Tab.FINDS:
+			_build_finds()
 
 
 # --- Fish ------------------------------------------------------------------------
@@ -257,7 +259,7 @@ func _build_map() -> void:
 	map.show_region(map_region)
 	_content.add_child(map)
 	var legend := Label.new()
-	legend.text = "Yellow: you · White: bangka · Red: villagers · Rings: reefs · Brown: docks · Buoys: sea routes"
+	legend.text = "Yellow: you · White: boat · Red: people · Rings: reefs · Stars: finds · Buoys: routes"
 	legend.add_theme_color_override(&"font_color", FADED)
 	_content.add_child(legend)
 
@@ -285,3 +287,38 @@ func _build_achievements() -> void:
 		label.text = "%s %s — %s" % ["★" if earned else "·", def["title"], def["desc"]]
 		label.add_theme_color_override(&"font_color", INK if earned else FADED)
 		list.add_child(label)
+
+
+# --- Discoveries ---------------------------------------------------------------------
+
+func _build_finds() -> void:
+	var all: Array[DiscoveryData] = ContentRegistry.all_discoveries()
+	_title.text = "Discoveries  %d / %d" % [ProgressionManager.discoveries.size(), all.size()]
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_content.add_child(scroll)
+	var label := Label.new()
+	label.name = "FindsText"
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_color_override(&"font_color", INK)
+	label.text = finds_text()
+	scroll.add_child(label)
+
+
+## Found places with their story; the rest as hints, grouped by island.
+func finds_text() -> String:
+	var lines: PackedStringArray = []
+	var region: StringName = &""
+	for discovery: DiscoveryData in ContentRegistry.all_discoveries():
+		if discovery.region != region:
+			region = discovery.region
+			if not lines.is_empty():
+				lines.append("")
+			lines.append(String(region).replace("_", " ").capitalize())
+		if ProgressionManager.has_discovery(discovery.id):
+			lines.append("★ %s — %s" % [discovery.title, discovery.lines[0]])
+		else:
+			lines.append("· ??? — %s" % discovery.hint)
+	return "\n".join(lines)

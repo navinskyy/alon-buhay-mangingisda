@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/wreck_ribs.png" id="1_4eb78"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mcsqh"]
+size = Vector2(40, 6)
+
+[node name="WreckRibs" type="StaticBody2D" unique_id=2016597744]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=41080800]
+texture = ExtResource("1_4eb78")
+offset = Vector2(0, -14)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1773523681]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_mcsqh")

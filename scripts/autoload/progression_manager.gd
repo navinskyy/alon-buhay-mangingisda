@@ -8,11 +8,14 @@ extends Node
 signal reputation_changed(points: int, level: int)
 signal level_up(new_level: int)
 signal achievement_unlocked(achievement_id: StringName)
+signal discovered(discovery_id: StringName)
 
 var points: int = 0
 ## Achievement ids in the order they were earned.
 var achievements: Array[StringName] = []
 var visited_regions: Array[StringName] = []
+## Discovery ids in the order they were found.
+var discoveries: Array[StringName] = []
 var _connected: bool = false
 
 
@@ -29,6 +32,20 @@ func _connect_signals() -> void:
 	BoatManager.boat_changed.connect(func(_id: StringName) -> void: check_achievements())
 	QuestManager.quest_completed.connect(func(_q: QuestData) -> void: check_achievements())
 	level_up.connect(func(_level: int) -> void: check_achievements())
+
+
+func has_discovery(discovery_id: StringName) -> bool:
+	return discoveries.has(discovery_id)
+
+
+func add_discovery(discovery_id: StringName) -> void:
+	if discoveries.has(discovery_id):
+		return
+	discoveries.append(discovery_id)
+	var data: DiscoveryData = ContentRegistry.get_discovery(discovery_id)
+	add(data.reputation if data != null else 1)
+	discovered.emit(discovery_id)
+	check_achievements()
 
 
 func has_achievement(achievement_id: StringName) -> bool:
@@ -63,7 +80,8 @@ func snapshot() -> Dictionary:
 	return {"caught": caught, "released": released, "species": species, "heaviest": heaviest,
 		"money": EconomyManager.get_money(), "quests_done": quests_done, "visited": visited_regions,
 		"motor": BoatManager.has_motor(BoatManager.PLAYER_BOAT), "level": get_level(),
-		"released_species": released_species}
+		"released_species": released_species, "discoveries": discoveries.size(),
+		"discoveries_total": ContentRegistry.all_discoveries().size()}
 
 
 ## Unlocks any achievements the current state meets. Returns the new ones.
@@ -101,12 +119,14 @@ func reset_for_new_game() -> void:
 	points = 0
 	achievements.clear()
 	visited_regions.clear()
+	discoveries.clear()
 	reputation_changed.emit(points, 0)
 
 
 func to_save_data() -> Dictionary:
 	return {"reputation": points, "achievements": achievements.map(func(a: StringName) -> String: return String(a)),
-		"visited": visited_regions.map(func(r: StringName) -> String: return String(r))}
+		"visited": visited_regions.map(func(r: StringName) -> String: return String(r)),
+		"discoveries": discoveries.map(func(d: StringName) -> String: return String(d))}
 
 
 func load_save_data(data: Dictionary) -> void:
@@ -117,4 +137,7 @@ func load_save_data(data: Dictionary) -> void:
 	visited_regions.clear()
 	for raw: Variant in data.get("visited", []):
 		visited_regions.append(StringName(raw))
+	discoveries.clear()
+	for raw: Variant in data.get("discoveries", []):
+		discoveries.append(StringName(raw))
 	reputation_changed.emit(points, get_level())

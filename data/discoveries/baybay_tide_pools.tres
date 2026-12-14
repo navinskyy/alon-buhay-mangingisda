@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_gapis"]
+
+[resource]
+script = ExtResource("1_gapis")
+id = &"baybay_tide_pools"
+order = 1
+region = &"barangay_baybay"
+title = "The Tide Pools"
+lines = PackedStringArray("Pools of warm seawater trapped between the rocks.", "A starfish, a sea urchin and tiny darting fry. Mang Isko learned to fish right here.")
+hint = "Rocks on the east end of the beach."
