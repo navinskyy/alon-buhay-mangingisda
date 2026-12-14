@@ -91,7 +91,7 @@ The live values are in `data/fish/*.tres` (editable in the Godot inspector). Pri
 ### Conservation
 
 Some species are protected in-game, inspired by real Philippine fisheries rules (simplified, not legal advice):
-- **Protected species** (for example Kugtong, and later Mameng / humphead wrasse) must be released. Releasing grants reputation (+3) and a catch-log entry. *Phase 2 makes them release-only. A "keep it anyway" option with a fine and reputation loss may come with the reputation system in Phase 3.*
+- **Protected species** (for example Kugtong, and later Mameng / humphead wrasse) must be released. Releasing grants reputation (+3) and a catch-log entry. *They are release-only. A "keep it anyway" option with a fine and reputation loss is still an open idea (see §12).*
 - **Never catchable:** Butanding (whale shark), sea turtles (pawikan) and dugong appear as encounters only.
 - **Undersized fish** (below each species' minimum length) can be kept, but the catch card suggests releasing them, which earns +1 reputation. Better spawns at that spot come later.
 - **Overfishing:** catching too many of one species at one spot temporarily lowers its spawn rate there.
@@ -109,8 +109,8 @@ Some species are protected in-game, inspired by real Philippine fisheries rules 
 
 ## 8. Progression
 
-- **Reputation (Pangalan)**, levels 0 to 10, from fish sold, orders filled, quests done and conservation choices. It gates regions and story.
-- **Gear tiers:** Bamboo, then Rattan-wrapped, Fiberglass, Carbon and finally "Liwanag" endgame gear.
+- **Reputation (Pangalan)**, levels 0 to 10, from fish sold, orders filled, quests done, new species and conservation choices. It unlocks shop goods and recipes (Phase 3), and later regions and story.
+- **Gear tiers:** Bamboo, then Rattan-wrapped, Fiberglass, Carbon and finally "Liwanag" endgame gear. A rod is paired with a line, a hook and a reel. Phase 3 has the first three rod tiers.
 - **Boats:** Wooden bangka, Motorized bangka, Fishing vessel, Deep-sea boat.
 - **Fish Journal** with discovered species, record weight and size, where and when caught.
 - **Achievements** for milestones, collection goals and secrets.
@@ -122,6 +122,7 @@ Some species are protected in-game, inspired by real Philippine fisheries rules 
 - Market demand drops when the player floods the market with one species and recovers over a few days. This encourages variety.
 - NPC orders pay a premium for specific fish, sizes or quality.
 - Costs come from bait, fuel, repairs, gear and boat upgrades.
+- **Phase 3 numbers:** start with ₱100. The crafted rattan rod costs ₱130 in materials and fees, and the top Phase 3 setup (fiberglass rod, nylon line, metal reel) about ₱1,550 plus reputation level 3. Selling one species over and over drops its price by up to half, and it recovers over a few days.
 
 ## 10. Tone and narrative
 
@@ -138,3 +139,5 @@ Gentle, hopeful, community-centered. Humor comes from everyday barangay life. Di
 1. Exact day length (currently about 18 real minutes) and whether the player must sleep.
 2. Whether spoiled fish can still be sold at a low price or must be thrown away (currently they keep 30% of their value).
 3. Dialogue language mix (English with Filipino phrases, or full Filipino with English option).
+4. Whether keeping a protected fish should be possible at all (with a fine and reputation loss), or stay release-only.
+5. Whether gear should wear out and need repair.

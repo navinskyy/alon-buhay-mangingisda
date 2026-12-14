@@ -126,13 +126,13 @@ func run() -> void:
 	_fishing._fish = giant
 	_fishing._spot = {"habitat": &"reef"}
 	GameManager.push_input_block(&"fishing")
-	var rep_before: int = FishingManager.reputation
+	var rep_before: int = ProgressionManager.points
 	result.keep_button.pressed.emit()  # disabled button: emitting directly must still not keep it
 	_fishing.resolve_catch(true)
 	result.hide()
 	await wait_frames(2)
-	check(FishingManager.reputation == rep_before + FishingManager.RELEASE_PROTECTED_REPUTATION,
-			"releasing a protected fish earns reputation")
+	check(ProgressionManager.points == rep_before + FishingManager.RELEASE_PROTECTED_REPUTATION
+			+ FishingManager.DISCOVERY_REPUTATION, "releasing a protected fish earns reputation")
 	check(InventoryManager.bag.fish_count() == 1, "protected fish is never stored")
 
 	# --- Fishing from the bangka -------------------------------------------------------------
@@ -229,7 +229,8 @@ func run() -> void:
 	check(InventoryManager.bag.fish_count() == bag_fish, "bag fish restored")
 	check(InventoryManager.get_storage(&"bangka").fish_count() == boat_fish, "boat storage restored")
 	check(InventoryManager.bag.count_item(&"bait_bulate") == 5, "bait restored")
-	check(FishingManager.catch_log == log_before, "catch log restored")
+	# Compare the saved form: tiny float differences (100.70000000000002 vs 100.7) don't matter.
+	check(JSON.stringify(FishingManager.catch_log) == JSON.stringify(log_before), "catch log restored")
 	check(absf(TimeManager.total_minutes - time_before) < 1.0, "clock restored")
 	check(SaveManager.get_slot_summary(0)["fish_caught"] >= 3, "slot summary counts catches")
 

@@ -1,10 +1,24 @@
 extends Node
 ## Reeling minigame balance report: simulates a "casual" and a "good" player
-## (reaction delay + aiming noise) against every fish with the starting rod.
+## (reaction delay + aiming noise) against every fish, with the starting setup
+## and with an upgraded one (rattan rod, nylon line, metal reel).
 ##
 ##   godot --headless --path . res://tools/balance/reeling_balance.tscn
 func _ready() -> void:
-	var rod: RodData = ContentRegistry.get_rod(&"rod_kawayan")
+	var setups: Dictionary = {
+		"bamboo": FishingStats.from_gear(ContentRegistry.get_rod(&"rod_kawayan"), []),
+		"rattan+abaca+wood": FishingStats.from_gear(ContentRegistry.get_rod(&"rod_yantok"), [
+			ContentRegistry.get_item(&"line_abaca") as GearData, ContentRegistry.get_item(&"reel_kahoy") as GearData]),
+		"fiberglass+nylon+metal": FishingStats.from_gear(ContentRegistry.get_rod(&"rod_fiberglass"), [
+			ContentRegistry.get_item(&"line_nylon") as GearData, ContentRegistry.get_item(&"reel_metal") as GearData]),
+	}
+	for setup_name: String in setups.keys():
+		print("--- %s: %s" % [setup_name, (setups[setup_name] as FishingStats).summary()])
+		_report(setups[setup_name])
+	get_tree().quit()
+
+
+func _report(rod: FishingStats) -> void:
 	for fish: FishData in ContentRegistry.all_fish():
 		for skill: Array in [["casual", 0.32, 0.10], ["good", 0.2, 0.05]]:
 			var wins: int = 0
@@ -28,4 +42,3 @@ func _ready() -> void:
 					wins += 1
 				total_time += steps / 60.0
 			print("%-10s d%d %-6s win %3d%%  avg %.1fs" % [fish.id, fish.difficulty, skill[0], wins / 2, total_time / 200.0])
-	get_tree().quit()

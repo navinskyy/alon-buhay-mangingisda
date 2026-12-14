@@ -9,8 +9,8 @@ Scripts that generate ALON's placeholder content. Everything they produce is ori
 | `art/generate_audio.py` | Python 3 + NumPy | Sound effects and the wave ambience |
 | `maps/barangay_baybay.py` | Python 3 | `maps/barangay_baybay.json` (ground grid + object placements) |
 | `build/build_world.gd` | Godot 4.7 | TileSet, SpriteFrames, prop scenes, NPC data, UI theme, audio buses, and `scenes/world/barangay_baybay.tscn` |
-| `build/build_content.gd` | Godot 4.7 | Fish, bait and rod data in `data/`. **Skips files that already exist** unless run with `-- --force` |
-| `balance/reeling_balance.tscn` | Godot 4.7 | Prints catch rates and fight lengths per fish for a casual and a good simulated player |
+| `build/build_content.gd` | Godot 4.7 | Fish, bait, rod, material, gear, recipe and shop data in `data/`. **Skips files that already exist** unless run with `-- --force` |
+| `balance/reeling_balance.tscn` | Godot 4.7 | Prints catch rates and fight lengths per fish for a casual and a good simulated player, with three equipment setups |
 
 ## Full rebuild
 

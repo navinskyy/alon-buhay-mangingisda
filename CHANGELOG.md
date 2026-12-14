@@ -5,6 +5,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-14 — Phase 3: Economy
+
+### Added
+- **Aling Rosa's fish stall:** sell fish one by one or all at once, from the bag or from your docked bangka. Prices follow **market demand**: each sale lowers that species' price (down to 50%), it recovers every morning, and a daily **fish of the day** pays +30%.
+- **Orders:** Aling Rosa posts 2 requests each morning (such as "2 × Bangus, 0.8 kg+") that last 2 days and pay extra money and reputation.
+- **Ate Liza's sari-sari store:** buy bait (squid unlocks at reputation level 1) and abaca twine, and sell shells.
+- **Mang Tomas's workshop:** buy materials and better gear (nylon line and steel hook at level 2; metal reel and fiberglass rod at level 3), and **craft** a rattan rod, abaca line, wire hook, wooden reel, and cut bait from galunggong.
+- **Equipment:** rod, line, hook and reel slots in the inventory screen, with an Equip/Unequip button and a stats line. Gear changes cast distance, the catch zone, reel power, line strength, the hook window and rare-fish odds.
+- **Reputation levels 0–10:** earned by discovering species, releasing fish, filling orders and selling (every ₱250). Level-ups unlock shop goods and show a message.
+- **Debris:** at sea you sometimes hook twine, bamboo, wire or a shell instead of a fish.
+- **New items:** Rattan and Fiberglass rods, two lines, two hooks, two reels, six materials, and cut bait (loved by reef fish and tuna), all with original icons.
+- **Data:** `GearData`, `RecipeData`, `ShopData` and `ShopEntry` resources; `data/gear`, `data/recipes`, `data/shops`.
+- **Code:** `ProgressionManager`; pure `Market`, `OrderBoard`, `ShopLogic`, `Crafting`, `Reputation` and `FishingStats` classes; `ShopMenu` scene.
+- **Tests:** 71 unit tests (19 new) and a 55-check economy playthrough. Phase 1 (50/50) and Phase 2 (54/54) playthroughs still pass.
+
+### Changed
+- `EconomyManager` now runs the market, orders, shops, crafting and a transaction log, not just the wallet.
+- Reputation moved from `FishingManager` to `ProgressionManager`. First catches of a species now give +1.
+- Save format 3. Older saves are migrated (reputation moves over and the gear slots start empty).
+- Fishing uses the combined stats of all equipped gear. The balance tool compares three setups.
+- Talking to Aling Rosa, Ate Liza or Mang Tomas opens their shop.
+- The inventory screen is wider, with the gear row at the bottom and bait in the header.
+
+### Fixed
+- Market demand is rounded to avoid tiny floating-point drift in prices.
+
 ## [0.2.0] — 2026-12-06 — Phase 2: Fishing
 
 ### Added

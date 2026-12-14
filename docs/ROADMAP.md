@@ -36,19 +36,23 @@ Development follows milestones. Each phase ends with a runnable project, passing
 - [x] Inventory, boat storage, bait selection, freshness
 - [x] Game clock (needed for fish hours and freshness)
 
-## Phase 3 — Economy (v0.3)
-- [ ] Aling Rosa's fish market, selling and market demand
-- [ ] Shops (Ate Liza, Mang Tomas, Junjun)
-- [ ] Crafting
-- [ ] Equipment upgrades
-- [ ] Reputation
+## Phase 3 — Economy ✅ (v0.3.0)
+- [x] Aling Rosa's fish market: selling, market demand, fish of the day, sell from the bangka
+- [x] Daily NPC orders with rewards and reputation
+- [x] Shops: Ate Liza (bait, twine, buys shells) and Mang Tomas (materials, gear)
+- [x] Crafting at Mang Tomas's workshop (rods, lines, hooks, reels, cut bait)
+- [x] Equipment: rod, line, hook and reel slots that change fishing stats
+- [x] Reputation levels 0–10 that unlock shop stock and recipes
+- [x] Debris catches at sea (free crafting materials)
+- [x] Transaction log, save format 3 with migration
+- Moved to Phase 4: Junjun's shop (boat parts and fuel), which belongs with boat upgrades
 
 ## Phase 4 — Expansion (v0.4+)
 - [ ] Isla Verde, then the remaining regions one at a time
 - [ ] Day/night cycle and weather
 - [ ] NPC schedules, dialogue and quests
 - [ ] More fish species
-- [ ] Boat upgrades (motorized, fishing vessel, deep-sea)
+- [ ] Boat upgrades (motorized, fishing vessel, deep-sea) and Junjun's boat shop
 - [ ] Fish journal, map, achievements
 
 ## Later

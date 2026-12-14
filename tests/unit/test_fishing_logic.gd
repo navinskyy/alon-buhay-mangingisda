@@ -21,12 +21,12 @@ func _rng(seed_value: int = 7) -> RandomNumberGenerator:
 	return rng
 
 
-func _rod() -> RodData:
+func _rod() -> FishingStats:
 	var rod := RodData.new()
 	rod.catch_zone = 0.3
 	rod.reel_power = 1.0
 	rod.max_weight_kg = 8.0
-	return rod
+	return FishingStats.from_gear(rod, [])
 
 
 func test_active_hours_including_overnight() -> String:
@@ -161,3 +161,73 @@ func test_registry_has_all_content() -> String:
 		return "missing rod or bait"
 	var kugtong: FishData = registry.get_fish(&"kugtong")
 	return "" if kugtong.protected else "kugtong must be protected"
+
+
+func test_gear_stacks_on_rod_stats() -> String:
+	var rod := RodData.new()
+	rod.cast_distance = 60.0
+	rod.reel_power = 1.0
+	rod.max_weight_kg = 8.0
+	var line := GearData.new()
+	line.slot = GearData.Slot.LINE
+	line.max_weight_bonus = 4.0
+	line.tension_bonus = 0.2
+	var reel := GearData.new()
+	reel.slot = GearData.Slot.REEL
+	reel.reel_power_bonus = 0.3
+	var hook := GearData.new()
+	hook.slot = GearData.Slot.HOOK
+	hook.hook_window_bonus = 0.35
+	hook.rare_multiplier = 1.25
+	var stats: FishingStats = FishingStats.from_gear(rod, [line, reel, hook])
+	if not is_equal_approx(stats.max_weight_kg, 12.0) or not is_equal_approx(stats.reel_power, 1.3):
+		return "weight %f reel %f" % [stats.max_weight_kg, stats.reel_power]
+	if not is_equal_approx(stats.loss_multiplier, 0.8) or not is_equal_approx(stats.hook_window_bonus, 0.35):
+		return "loss %f hook %f" % [stats.loss_multiplier, stats.hook_window_bonus]
+	return "" if is_equal_approx(stats.rare_multiplier, 1.25) and stats.cast_distance == 60.0 else "rare/cast wrong"
+
+
+func test_better_gear_wins_more_often() -> String:
+	var species: FishData = _species(&"tuna", [&"deep_sea"], [])
+	species.difficulty = 8
+	species.behavior = FishData.Behavior.SPRINTER
+	var basic: FishingStats = _rod()
+	var good: FishingStats = _rod()
+	good.catch_zone = 0.35
+	good.reel_power = 1.5
+	good.max_weight_kg = 35.0
+	good.loss_multiplier = 0.75
+	var wins: Array[int] = [0, 0]
+	for setup: int in 2:
+		var rng: RandomNumberGenerator = _rng(99)
+		for trial: int in 60:
+			var sim := ReelingSimulation.new(species, basic if setup == 0 else good, 12.0, rng)
+			for i: int in 60 * 40:
+				var center: float = sim.zone_position + sim.zone_size * 0.5
+				var holding: bool = (sim.fish_position - center) * 3.0 - sim.zone_velocity * 0.8 + 0.1 > 0.0
+				if sim.step(1.0 / 60.0, holding) != ReelingSimulation.Outcome.ONGOING:
+					break
+			if sim.outcome == ReelingSimulation.Outcome.CAUGHT:
+				wins[setup] += 1
+	return "" if wins[1] > wins[0] else "basic %d vs good %d" % wins
+
+
+func test_hook_raises_rare_odds() -> String:
+	var species: Array[FishData] = [_species(&"common", [&"reef"], []),
+		_species(&"uncommon", [&"reef"], [], FishData.Rarity.UNCOMMON)]
+	var plain: Dictionary = FishSpawner.probabilities(FishSpawner.build_table(species, &"reef", 12, &"clear", &""))
+	var hooked: Dictionary = FishSpawner.probabilities(
+			FishSpawner.build_table(species, &"reef", 12, &"clear", &"", 1.5))
+	return "" if hooked[&"uncommon"] > plain[&"uncommon"] else "rare multiplier had no effect"
+
+
+func test_debris_only_at_sea() -> String:
+	var rng: RandomNumberGenerator = _rng(5)
+	var sea_debris: int = 0
+	for i: int in 2000:
+		if FishSpawner.roll_debris(rng, &"freshwater") != &"":
+			return "debris in the pond"
+		if FishSpawner.roll_debris(rng, &"coastal") != &"":
+			sea_debris += 1
+	var share: float = sea_debris / 2000.0
+	return "" if share > 0.05 and share < 0.11 else "debris share %f" % share
