@@ -85,6 +85,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func open(tab: Tab = Tab.FISH) -> void:
 	map_region = GameManager.current_region_id
 	show()
+	UIAnim.pop_in(get_node(^"Panel") as Control)
 	get_tree().paused = true
 	switch_tab(tab)
 	_tab_buttons[tab].grab_focus()

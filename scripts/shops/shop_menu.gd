@@ -75,6 +75,7 @@ func open(new_shop: ShopData) -> void:
 			first = i
 	_refresh_money()
 	show()
+	UIAnim.pop_in(get_node(^"Panel") as Control)
 	get_tree().paused = true
 	_switch_tab(first)
 	_tab_buttons[first].grab_focus()

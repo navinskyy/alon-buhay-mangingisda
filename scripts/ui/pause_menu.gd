@@ -31,6 +31,7 @@ func open() -> void:
 	panel.show()
 	settings_menu.hide()
 	show()
+	UIAnim.pop_in(get_node(^"Panel") as Control)
 	resume_button.grab_focus()
 
 

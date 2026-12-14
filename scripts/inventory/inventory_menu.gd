@@ -72,6 +72,7 @@ func open(region: Region) -> void:
 	_selected_gear = null
 	_refresh()
 	show()
+	UIAnim.pop_in(get_node(^"Panel") as Control)
 	get_tree().paused = true
 	(bag_grid.get_child(0) as Button).grab_focus()
 

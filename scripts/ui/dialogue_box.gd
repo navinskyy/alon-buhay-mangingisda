@@ -35,6 +35,7 @@ func open(speaker: String, lines: PackedStringArray) -> void:
 	name_label.text = speaker
 	name_tag.visible = not speaker.is_empty()
 	show()
+	UIAnim.pop_in(get_node(^"Panel") as Control)
 	GameManager.push_input_block(&"dialogue")
 	_show_line()
 

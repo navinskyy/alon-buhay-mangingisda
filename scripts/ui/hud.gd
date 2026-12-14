@@ -102,9 +102,8 @@ func show_toast(text: String) -> void:
 	toast_label.text = text
 	if _toast_tween != null:
 		_toast_tween.kill()
-	_toast_tween = create_tween()
-	_toast_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	_toast_tween.tween_property(toast_label, ^"modulate:a", 1.0, 0.2)
+	_toast_tween = UIAnim.slide_in(toast_label, 6.0)
+	_toast_tween.set_parallel(false)
 	_toast_tween.tween_interval(1.6)
 	_toast_tween.tween_property(toast_label, ^"modulate:a", 0.0, 0.4)
 
