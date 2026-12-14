@@ -218,7 +218,7 @@ func _boat_shop() -> void:
 	await wait_frames(6)
 	boat.board(_region.player)
 	await wait_frames(4)
-	check((boat.get_node("Motor") as Sprite2D).visible, "the motor shows on the bangka")
+	check((boat.get_node("Sprite/Motor") as Sprite2D).visible, "the motor shows on the bangka")
 	var start: Vector2 = boat.global_position
 	var fuel: float = BoatManager.get_fuel(&"bangka")
 	await hold(&"move_down", 90)

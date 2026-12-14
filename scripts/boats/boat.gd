@@ -35,6 +35,7 @@ var _wake: CPUParticles2D
 var _storm_warned: bool = false
 var _gust: Vector2 = Vector2.ZERO
 var _gust_timer: float = 0.0
+var _bob_time: float = 0.0
 
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -70,6 +71,9 @@ func _physics_process(delta: float) -> void:
 		if _stroke_timer <= 0.0:
 			_stroke_timer = 0.16 if motoring else stroke_interval
 			AudioManager.play_sfx(&"motor" if motoring else &"paddle", 0.08 if motoring else 0.15)
+			if not motoring:
+				var side: Vector2 = HEADING_VECTORS.get(heading, Vector2.DOWN).orthogonal() * 11.0
+				FX.splash(get_parent(), global_position + (side if randf() < 0.5 else -side))
 	else:
 		_stroke_timer = 0.0
 	if motoring and BoatManager.burn_fuel(boat_id, delta):
@@ -95,11 +99,19 @@ func _storm_push(delta: float) -> Vector2:
 	return _gust * delta
 
 
+## Gentle bobbing on the swell: smooth sub-pixel motion, faster and deeper in rough weather.
+func _process(delta: float) -> void:
+	var rough: float = Weather.ROUGHNESS[WeatherManager.current]
+	_bob_time += delta * (1.6 + rough * 0.6)
+	var phase: float = _bob_time + global_position.x * 0.02
+	sprite.position = Vector2(sin(phase * 0.5) * 0.4 * rough, sin(phase) * (0.8 + rough * 0.5))
+
+
 func _build_motor_visuals() -> void:
 	_motor_sprite = Sprite2D.new()
 	_motor_sprite.name = "Motor"
 	_motor_sprite.texture = load("res://assets/sprites/boats/motor.png")
-	add_child(_motor_sprite)
+	sprite.add_child(_motor_sprite)  # rides the bobbing hull
 	_wake = CPUParticles2D.new()
 	_wake.name = "Wake"
 	_wake.amount = 24
@@ -217,6 +229,7 @@ func dock_and_disembark() -> void:
 func moor_at(mooring: MooringPoint) -> void:
 	velocity = Vector2.ZERO
 	global_position = mooring.global_position
+	reset_physics_interpolation()
 	heading = mooring.heading
 	_finish_mooring(mooring)
 
@@ -253,6 +266,7 @@ func to_save_data() -> Dictionary:
 
 func load_save_data(data: Dictionary) -> void:
 	global_position = Vector2(float(data.get("x", global_position.x)), float(data.get("y", global_position.y)))
+	reset_physics_interpolation()
 	heading = StringName(data.get("heading", String(heading)))
 	_update_animation(false)
 

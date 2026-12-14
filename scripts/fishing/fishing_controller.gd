@@ -164,6 +164,7 @@ func _release_cast() -> void:
 	if state != State.CASTING:
 		return
 	AudioManager.play_sfx(&"bobber_land", 0.1)
+	FX.splash(_fx_parent(), _landing)
 	_visuals.start_ripple()
 	_begin_waiting()
 
@@ -195,6 +196,7 @@ func _start_bite() -> void:
 	InventoryManager.consume_bait()
 	_timer = FishSpawner.hook_window(_species, InventoryManager.get_fishing_stats().hook_window_bonus)
 	_visuals.bobber_dip = true
+	FX.splash(_fx_parent(), _landing)
 	_visuals.show_bubble = true
 	_visuals.bubble_anchor = _angler_position()
 	AudioManager.play_sfx(&"bite")
@@ -244,6 +246,7 @@ func _land_fish() -> void:
 	_set_state(State.RESULT)
 	_set_hint("")
 	AudioManager.play_sfx(&"catch")
+	FX.fish_leap(_fx_parent(), _landing, _angler_position() + Vector2(0, -12), _species.icon)
 	var boat_id: StringName = _boat_id()
 	catch_ready.emit(_species, _fish, {
 		"new_species": not FishingManager.is_discovered(_species.id),
@@ -339,6 +342,10 @@ func _boat() -> Boat:
 func _boat_id() -> StringName:
 	var boat: Boat = _boat()
 	return boat.boat_id if boat != null else &""
+
+
+func _fx_parent() -> Node:
+	return region.get_node_or_null(^"Entities") if region != null else null
 
 
 func _angler_position() -> Vector2:

@@ -58,6 +58,21 @@ func get_ground() -> TileMapLayer:
 	return get_node(^"Ground") as TileMapLayer
 
 
+## "grass", "path", "sand", "dock" or "water" under a point (for footsteps and dust).
+func ground_kind(world_position: Vector2) -> String:
+	var ground: TileMapLayer = get_ground()
+	var coords: Vector2i = ground.get_cell_atlas_coords(ground.local_to_map(ground.to_local(world_position)))
+	if coords.y != 0:
+		return "water"
+	if coords.x <= 5:
+		return "grass"
+	if coords.x <= 7:
+		return "path"
+	if coords.x <= 12:
+		return "sand"
+	return "dock"
+
+
 func is_water_at(world_position: Vector2) -> bool:
 	var ground: TileMapLayer = get_ground()
 	var coords: Vector2i = ground.local_to_map(ground.to_local(world_position))

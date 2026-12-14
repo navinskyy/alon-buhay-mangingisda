@@ -14,6 +14,9 @@ const ROD_TIPS: Dictionary = {
 	&"right": Vector2(7, -17),
 }
 
+## Pixels between footstep dust puffs.
+const STEP_LENGTH: float = 18.0
+
 @export var walk_speed: float = 72.0
 @export var acceleration: float = 900.0
 @export var friction: float = 1200.0
@@ -23,6 +26,8 @@ var facing: Vector2 = Vector2.DOWN
 var vehicle: Node2D = null
 ## Fishing pose override: &"cast", &"fish" or &"" for normal animation.
 var pose: StringName = &""
+## Pixels walked since the last footstep puff.
+var _stride: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var collision: CollisionShape2D = $Collision
@@ -50,9 +55,22 @@ func _physics_process(delta: float) -> void:
 		facing = Direction.to_cardinal(input)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+	var before: Vector2 = global_position
 	move_and_slide()
 	detector.position = facing * 10.0 + Vector2(0.0, -6.0)
 	_play_animation(input != Vector2.ZERO)
+	_footsteps(global_position.distance_to(before))
+
+
+func _footsteps(moved: float) -> void:
+	_stride += moved
+	if _stride < STEP_LENGTH or moved < 0.1:
+		return
+	_stride = 0.0
+	var region: Region = GameManager.current_region
+	if region == null or not region.is_ancestor_of(self):
+		return
+	FX.dust(get_parent(), global_position + Vector2(0, -1), region.ground_kind(global_position))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -89,6 +107,7 @@ func enter_vehicle(boat: Node2D) -> void:
 func exit_vehicle(landing_position: Vector2, face_direction: Vector2 = Vector2.UP) -> void:
 	vehicle = null
 	global_position = landing_position
+	reset_physics_interpolation()
 	visible = true
 	collision.set_deferred(&"disabled", false)
 	detector.set_active(true)
@@ -109,6 +128,7 @@ func to_save_data() -> Dictionary:
 
 func load_save_data(data: Dictionary) -> void:
 	global_position = Vector2(float(data.get("x", global_position.x)), float(data.get("y", global_position.y)))
+	reset_physics_interpolation()
 	face(Direction.facing_vector(StringName(data.get("facing", "down"))))
 
 
