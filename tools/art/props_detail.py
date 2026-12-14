@@ -513,6 +513,108 @@ def buoy_sheet() -> Canvas:
     return sheet
 
 
+# --- Landmarks for discoveries -------------------------------------------------
+
+def balete_tree() -> Canvas:
+    """An ancient balete (strangler fig): a wide crown and curtains of hanging roots (72x80)."""
+    c = Canvas(72, 80)
+    rnd = random.Random(88)
+    shadow(c, 36, 76, 28, 5, 95)
+    for x in range(22, 50):  # buttressed trunk of twisted roots
+        top = 34 + round(abs(x - 36) * 0.4)
+        for y in range(top, 77):
+            col = ("#6b5236", "#5a4430", "#7d6242", "#4a3826")[(x * 3 + y // 3) % 4]
+            if (x + y) % 7 == 0:
+                col = "#3a2c1e"
+            c.px(x, y, col)
+    for x in range(18, 56):  # root flare at the base
+        if abs(x - 36) > 13:
+            for y in range(70, 77):
+                if rnd.random() < 0.7:
+                    c.px(x, y, "#5a4430")
+    blobs = [(20, 24, 15), (52, 24, 16), (36, 14, 17), (12, 34, 10), (60, 34, 10), (36, 30, 14)]
+    for (x, y, r) in blobs:
+        c.ellipse(x, y, r, r - 2, LEAF[0])
+    for (x, y, r) in blobs:
+        c.ellipse(x - 2, y - 2, r - 3, r - 5, LEAF[1])
+        c.ellipse(x - 4, y - 5, r - 8, r - 9, LEAF[2])
+    for _ in range(260):
+        x, y = rnd.randrange(1, 71), rnd.randrange(1, 46)
+        if c.get(x, y)[3] and c.get(x, y)[1] > 50:
+            c.px(x, y, rnd.choice((LEAF[0], LEAF[1], LEAF[2], LEAF[3], LEAF[4])))
+    for i in range(16):  # hanging aerial roots
+        x = rnd.randrange(6, 66)
+        top = rnd.randrange(34, 44)
+        for y in range(top, top + rnd.randrange(10, 26)):
+            c.px(x, y, "#8a6a44" if y % 4 else "#6b5236")
+    c.outline(0.4)
+    return c
+
+
+def wreck_ribs() -> Canvas:
+    """The bleached ribs of an old boat half-buried in sand (48x28)."""
+    c = Canvas(48, 28)
+    shadow(c, 24, 24, 20, 3, 60)
+    c.line(4, 22, 44, 20, "#8a6f4a"); c.line(4, 23, 44, 21, "#6b5236")  # keel
+    for i, x in enumerate(range(8, 42, 5)):
+        h = 14 - abs(i - 3) * 2
+        for k in range(h):
+            yy = 21 - k
+            xx = x + round(math.sin(k / h * 1.5) * 2)
+            c.px(xx, yy, "#d9c8a0" if k < h - 2 else "#efe2c0")
+            c.px(xx + 1, yy, "#b8a07a")
+    for x in range(3, 46, 3):
+        c.px(x, 24, "#e4cd95"); c.px(x + 1, 25, "#d6ba80")
+    c.outline(0.45)
+    return c
+
+
+def tide_pool() -> Canvas:
+    """Rocks ringing a little pool with a starfish and an urchin (40x24)."""
+    c = Canvas(40, 24)
+    c.ellipse(20, 13, 16, 8, "grey1")
+    c.ellipse(20, 13, 12, 5.5, "#3f9fb0")
+    c.ellipse(18, 12, 9, 3.5, "#5fc0cc")
+    for (x, y) in ((6, 9), (33, 10), (10, 18), (30, 18), (20, 5)):
+        c.ellipse(x, y, 3.5, 2.6, "grey2"); c.px(x - 1, y - 1, "grey3")
+    for (dx, dy) in ((0, -2), (-2, 0), (2, 0), (-1, 2), (1, 2), (0, 0), (0, -1), (-1, 0), (1, 0), (0, 1)):
+        c.px(15 + dx, 13 + dy, "#e8743a")
+    c.ellipse(25, 14, 1.6, 1.4, "#3a2a4a")
+    for (dx, dy) in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+        c.px(25 + dx, 14 + dy, "#5a4a6a")
+    c.px(21, 11, "#ffffff")
+    c.outline(0.45)
+    return c
+
+
+def giant_clam() -> Canvas:
+    """A taklobo (giant clam) on the reef, seen through the water (28x20)."""
+    c = Canvas(28, 20)
+    c.ellipse(14, 11, 12, 7, "#d9d4c0")
+    for i in range(6):  # wavy shell ridges
+        x = 4 + i * 4
+        c.vline(x, 6, 16, "#b8b29a")
+    c.ellipse(14, 10, 9, 3, "#3f7fd0")
+    c.ellipse(14, 10, 7, 2, "#6fb0f0")
+    for x in range(7, 22, 3):
+        c.px(x, 10, "#a0e0ff")
+    c.outline(0.45)
+    return c
+
+
+def sparkle_sheet() -> Canvas:
+    """4 frames of 8x8: a twinkle that marks an undiscovered place."""
+    sheet = Canvas(32, 8)
+    for f, r in enumerate((1, 2, 3, 2)):
+        c = Canvas(8, 8)
+        for k in range(-r, r + 1):
+            c.px(4 + k, 4, "#fff6c8" if abs(k) < r else "#ffd56b")
+            c.px(4, 4 + k, "#fff6c8" if abs(k) < r else "#ffd56b")
+        c.px(4, 4, "#ffffff")
+        sheet.paste(c, f * 8, 0)
+    return sheet
+
+
 def build_detailed_props() -> None:
     palm_tree().save("assets/sprites/props/palm_tree.png")
     bush(0).save("assets/sprites/props/bush.png")
@@ -545,3 +647,8 @@ def build_detailed_props() -> None:
     icon_boat_fuel().save("assets/sprites/items/boat_fuel.png")
     boat_motor_sprite().save("assets/sprites/boats/motor.png")
     buoy_sheet().save("assets/sprites/props/buoy.png")
+    balete_tree().save("assets/sprites/props/balete_tree.png")
+    wreck_ribs().save("assets/sprites/props/wreck_ribs.png")
+    tide_pool().save("assets/sprites/props/tide_pool.png")
+    giant_clam().save("assets/sprites/props/giant_clam.png")
+    sparkle_sheet().save("assets/sprites/fx/sparkle.png")
