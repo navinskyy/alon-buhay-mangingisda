@@ -47,6 +47,7 @@ func open(species: FishData, fish: FishInstance, info: Dictionary) -> void:
 	notice_label.visible = not notices.is_empty()
 	keep_button.disabled = species.protected or not bool(info.get("has_room", true))
 	show()
+	UIAnim.pop_in(get_node(^"Panel") as Control)
 	(release_button if keep_button.disabled else keep_button).grab_focus()
 
 
