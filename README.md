@@ -85,6 +85,8 @@ A floating joystick (touch anywhere on the lower left), a context action button 
 
 ## Development status
 
+**Watch it running:** [a 45-second tour](docs/video/alon_tour.mp4) recorded from the real game: the village, fishing, a quest, the motor bangka, night and rain, Isla Verde, the Kawayan mangroves and fireflies, the Parola lighthouse, and the journal map. To record it again: `godot --path . --write-movie /tmp/tour.avi --fixed-fps 30 res://tools/demo/tour.tscn`.
+
 **v0.5.0 — Smooth animation, discoveries and two new islands.** Movement and the camera glide smoothly. Characters have full walk cycles and breathe and blink. Dust, splashes, leaping fish and dolphins bring the islands to life. Explore for 14 hidden discoveries. Motor to **Isla ng Kawayan**, a bamboo island with a mangrove lagoon. Brave the open sea to **Pulo ng Parola**, where you repair the old lighthouse and hunt the legendary marlin.
 
 **Phase 4 — Expansion (first slice, v0.4.0).** The world got a big visual upgrade: detailed baked ground art, animated see-through water, swaying plants, chickens, butterflies and seagulls. It now has day and night with glowing lamps, plus rain and thunderstorms that change the fishing. Junjun upgrades your bangka with a motor, storage, an icebox and a storm-proof outrigger. Sail past the red buoy to **Isla Verde**, a coral-reef island with five new species. Follow a seven-quest storyline, and keep a journal of fish, quests, maps and achievements.

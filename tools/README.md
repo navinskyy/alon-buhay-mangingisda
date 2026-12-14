@@ -13,6 +13,7 @@ Scripts that generate ALON's placeholder content. Everything they produce is ori
 | `art/props_detail.py` | Python 3 + Pillow (imported by `generate_art.py`) | Detailed trees, plants, village props, critter sheets, boat-part icons, the motor and the buoy |
 | `maps/isla_verde.py` | Python 3 | Isla Verde's layout (`tools/maps/isla_verde.json`) |
 | `maps/maplib.py` | Python 3 | Shared `MapBuilder` for island layouts |
+| `demo/tour.tscn` | Godot 4.7 | A scripted tour of the game for recording a video with `--write-movie` (see the README) |
 | `maps/isla_ng_kawayan.py`, `maps/pulo_ng_parola.py` | Python 3 | The mangrove and lighthouse islands |
 | `build/build_content.gd` | Godot 4.7 | Fish, bait, rod, material, gear, boat part, recipe, quest and shop data in `data/`. **Skips files that already exist** unless run with `-- --force` |
 | `balance/reeling_balance.tscn` | Godot 4.7 | Prints catch rates and fight lengths per fish for a casual and a good simulated player, with three equipment setups |
