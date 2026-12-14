@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_a1dgb"]
+
+[resource]
+script = ExtResource("1_a1dgb")
+id = &"kawayan_herons"
+order = 9
+region = &"isla_ng_kawayan"
+title = "The Heron Shallows"
+lines = PackedStringArray("A colony of white egrets wading through the lagoon, spearing tiny fish.", "Where the herons hunt, the bigger fish aren\'t far behind.")
+hint = "White birds in the lagoon. Best reached by boat."
+reputation = 3

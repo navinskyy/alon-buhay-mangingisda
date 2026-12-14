@@ -25,6 +25,7 @@ func run() -> void:
 	await _quests()
 	await _journal()
 	await _discoveries()
+	await _kawayan()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -512,7 +513,8 @@ func _journal() -> void:
 
 func _spot(discovery_id: StringName) -> DiscoverySpot:
 	for node: Node in get_tree().get_nodes_in_group(&"discovery_spots"):
-		if node is DiscoverySpot and _region.is_ancestor_of(node) and (node as DiscoverySpot).discovery_id == discovery_id:
+		var spot := node as DiscoverySpot
+		if spot != null and _region.is_ancestor_of(spot) and spot.discovery_id == discovery_id:
 			return node
 	return null
 
@@ -576,3 +578,131 @@ func _discoveries() -> void:
 	_bind()
 	check(ProgressionManager.has_discovery(&"baybay_islet_wreck") and _spot(&"baybay_balete").is_found(),
 			"discoveries restored")
+
+
+# --- Isla ng Kawayan ---------------------------------------------------------------------
+
+func _sail_through(point_id: StringName, target_region: StringName) -> void:
+	var boat: Boat = _region.get_boat(&"bangka")
+	if not boat.is_piloted():
+		var player: Player = _region.player
+		player.global_position = boat.global_position + Vector2(0, -16)
+		boat.board(player)
+		await wait_frames(4)
+	boat.global_position = _travel_point(point_id).global_position + Vector2(-16, 8)
+	boat.reset_physics_interpolation()
+	await wait_frames(6)
+	await press(&"interact")
+	await wait_until(func() -> bool: return GameManager.current_region_id == target_region, 8.0)
+	await wait_until(func() -> bool: return GameManager.is_gameplay_input_allowed(), 8.0)
+	_bind()
+
+
+func _kawayan() -> void:
+	_set_hour(10.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	var boat: Boat = _region.get_boat(&"bangka")
+	if not boat.is_piloted():
+		boat.board(_region.player)
+		await wait_frames(4)
+	var motor: StringName = (BoatManager.installed[&"bangka"] as Dictionary)["motor"]
+	(BoatManager.installed[&"bangka"] as Dictionary).erase("motor")
+	boat.global_position = _travel_point(&"baybay_east").global_position + Vector2(-16, 8)
+	boat.reset_physics_interpolation()
+	await wait_frames(6)
+	check(boat.get_prompt().contains("needs a outboard motor") or boat.get_prompt().contains("motor"),
+			"the Kawayan crossing needs a motor (%s)" % boat.get_prompt())
+	await press(&"interact")
+	await wait_frames(20)
+	check(GameManager.current_region_id == &"barangay_baybay", "no motor, no crossing")
+	(BoatManager.installed[&"bangka"] as Dictionary)["motor"] = motor
+	BoatManager.add_fuel(&"bangka", 10.0)
+	await _sail_through(&"baybay_east", &"isla_ng_kawayan")
+	check(_region.region_id == &"isla_ng_kawayan" and _region.get_boat(&"bangka").is_piloted(),
+			"motored to Isla ng Kawayan")
+	await wait_frames(30)
+	await screenshot("p4_18_kawayan_arrival")
+
+	# Mangroves stand in the water and block boats.
+	var mangroves: int = 0
+	var blocking: bool = true
+	for child: Node in _region.get_node("Entities").get_children():
+		if child.name.begins_with("MangroveTree") and _region.is_water_at((child as Node2D).global_position):
+			mangroves += 1
+			blocking = blocking and (child as StaticBody2D).collision_layer & PhysicsLayers.WORLD != 0
+	check(mangroves >= 30, "a mangrove maze in the lagoon (%d trees in the water)" % mangroves)
+	check(blocking, "mangroves block boats")
+
+	# Lagoon fish.
+	var lagoon: Vector2 = (_region.get_node("FishingZones/KawayanLagoon") as Node2D).global_position
+	check(_region.get_fishing_spot(lagoon).get("habitat") == &"mangrove", "the lagoon is a mangrove fishing spot")
+	var dusk: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), &"mangrove", 17, &"clear",
+			&"shrimp", 1.0, &"isla_ng_kawayan")
+	var names: Array = dusk.map(func(row: Dictionary) -> StringName: return (row["fish"] as FishData).id)
+	check(names.has(&"kitang") and names.has(&"apahap") and names.has(&"bulan_bulan"), "mangrove fish at dusk")
+	var night: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), &"mangrove", 22, &"clear",
+			&"worm", 1.0, &"isla_ng_kawayan")
+	check(night.any(func(row: Dictionary) -> bool: return (row["fish"] as FishData).id == &"igat"), "eels at night")
+
+	# The herons, found by boat.
+	var herons: DiscoverySpot = _spot(&"kawayan_herons")
+	var verde_boat: Boat = _region.get_boat(&"bangka")
+	verde_boat.global_position = herons.global_position + Vector2(30, 0)
+	verde_boat.reset_physics_interpolation()
+	await wait_until(func() -> bool: return herons.is_found(), 3.0)
+	check(herons.is_found(), "found the heron shallows by boat")
+	await screenshot("p4_19_kawayan_herons")
+	await _close_dialogue()
+
+	# Ashore: Ka Berto's stall and quest.
+	var mooring: MooringPoint = _region.get_node("Docks/IslaNgKawayanPantalan/Mooring0")
+	verde_boat.global_position = mooring.global_position + Vector2(6, 0)
+	verde_boat.reset_physics_interpolation()
+	await wait_frames(6)
+	await press(&"interact")
+	await wait_until(func() -> bool: return _region.player.is_on_foot(), 4.0)
+	check(_region.player.is_on_foot(), "walked ashore on Isla ng Kawayan")
+	await _talk_to(&"KaBerto")
+	await wait_frames(4)
+	check(QuestManager.log.get_state(&"q_apahap") == QuestLog.State.ACTIVE, "Ka Berto asks for an apahap")
+	await _close_dialogue()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var apahap: FishInstance = null
+	for i: int in 200:
+		apahap = FishGenerator.generate(ContentRegistry.get_fish(&"apahap"), rng, 1.0)
+		if apahap.weight_kg >= 3.0:
+			break
+	InventoryManager.bag.add_fish(apahap)
+	FishingManager.record_catch(apahap, true)
+	await wait_frames(2)
+	var money: int = EconomyManager.get_money()
+	await _talk_and_close(&"KaBerto")
+	check(QuestManager.is_done(&"q_apahap") and EconomyManager.get_money() == money + 300,
+			"the lagoon is alive: quest done")
+	(_game.get_node("%ShopMenu") as ShopMenu).close()
+	await wait_frames(2)
+	await _talk_to(&"KaBerto")
+	await wait_frames(3)
+	var shop: ShopMenu = _game.get_node("%ShopMenu")
+	check(shop.is_open() and shop.shop.id == &"bamboo_stall", "Ka Berto sells bamboo and rattan")
+	shop.close()
+	await wait_frames(2)
+
+	# Fireflies after dark.
+	_set_hour(20.5)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	await wait_frames(120)
+	var lit: int = 0
+	for child: Node in _region.get_node("Entities").get_children():
+		if child is Critter and (child as Critter).kind == Critter.Kind.FIREFLY and (child as Critter).visible:
+			lit += 1
+	check(lit >= 8, "fireflies come out at night (%d)" % lit)
+	var tree: DiscoverySpot = _spot(&"kawayan_fireflies")
+	_region.player.global_position = tree.global_position + Vector2(0, 24)
+	_region.player.reset_physics_interpolation()
+	await wait_until(func() -> bool: return tree.is_found(), 3.0)
+	await _close_dialogue()
+	await wait_frames(20)
+	await screenshot("p4_20_kawayan_fireflies")
+	_set_hour(10.0)

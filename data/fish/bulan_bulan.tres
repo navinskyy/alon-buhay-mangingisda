@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_bulan_bulan.png" id="1_edjjv"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_jme6u"]
+
+[resource]
+script = ExtResource("2_jme6u")
+id = &"bulan_bulan"
+name_fil = "Bulan-bulan"
+name_en = "Tarpon"
+description = "Silver as the moon it's named for. Famous for leaping clear of the water to throw the hook."
+rarity = 2
+icon = ExtResource("1_edjjv")
+weight_kg = Vector2(1, 12)
+length_cm = Vector2(40, 110)
+base_price = 260
+preferred_baits = Array[StringName]([&"shrimp", &"squid"])
+habitats = Array[StringName]([&"mangrove", &"coastal"])
+active_hours = Vector2i(5, 19)
+difficulty = 7
+behavior = 3
+regions = Array[StringName]([&"isla_ng_kawayan"])
+min_legal_length_cm = 40.0

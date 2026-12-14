@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_kitang.png" id="1_3dnkg"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_vv0t7"]
+
+[resource]
+script = ExtResource("2_vv0t7")
+id = &"kitang"
+name_fil = "Kitang"
+name_en = "Spotted scat"
+description = "A round, spotty fish that nibbles among mangrove roots. Its spines sting: handle with care."
+icon = ExtResource("1_3dnkg")
+weight_kg = Vector2(0.1, 0.9)
+base_price = 40
+preferred_baits = Array[StringName]([&"bread", &"worm"])
+habitats = Array[StringName]([&"mangrove"])
+difficulty = 2
+regions = Array[StringName]([&"isla_ng_kawayan"])
+min_legal_length_cm = 12.0

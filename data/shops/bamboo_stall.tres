@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe_data.gd" id="1_5uo7n"]
+[ext_resource type="Script" path="res://resources/shop_data.gd" id="2_ilpsn"]
+[ext_resource type="Script" path="res://resources/shop_entry.gd" id="3_47k4a"]
+
+[sub_resource type="Resource" id="Resource_67pli"]
+script = ExtResource("3_47k4a")
+item_id = &"kawayan"
+price = 8
+
+[sub_resource type="Resource" id="Resource_t2k4l"]
+script = ExtResource("3_47k4a")
+item_id = &"yantok"
+price = 11
+
+[sub_resource type="Resource" id="Resource_aoa1a"]
+script = ExtResource("3_47k4a")
+item_id = &"lubid"
+price = 6
+
+[sub_resource type="Resource" id="Resource_531xc"]
+script = ExtResource("3_47k4a")
+item_id = &"bait_bulate"
+
+[sub_resource type="Resource" id="Resource_v682h"]
+script = ExtResource("3_47k4a")
+item_id = &"bait_hipon"
+
+[resource]
+script = ExtResource("2_ilpsn")
+id = &"bamboo_stall"
+display_name = "Ka Berto's Bamboo Stall"
+owner_name = "Ka Berto"
+greeting = "Bamboo, rattan and twine, all from this island. Fair prices!"
+stock = Array[ExtResource("3_47k4a")]([SubResource("Resource_67pli"), SubResource("Resource_t2k4l"), SubResource("Resource_aoa1a"), SubResource("Resource_531xc"), SubResource("Resource_v682h")])
+buy_prices = {
+&"kabibe": 10
+}

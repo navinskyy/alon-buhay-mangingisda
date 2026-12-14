@@ -102,6 +102,36 @@ const FISH: Array[Dictionary] = [
 		"difficulty": 6, "behavior": FishData.Behavior.STEADY, "min_length": 0.0, "protected": true,
 		"regions": [&"isla_verde"],
 	},
+	# --- Isla ng Kawayan (Phase 4.1) ---
+	{
+		"id": "kitang", "fil": "Kitang", "en": "Spotted scat", "rarity": FishData.Rarity.COMMON,
+		"desc": "A round, spotty fish that nibbles among mangrove roots. Its spines sting: handle with care.",
+		"weight": Vector2(0.1, 0.9), "length": Vector2(10, 30), "price": 40,
+		"baits": [&"bread", &"worm"], "habitats": [&"mangrove"], "hours": Vector2i(0, 24),
+		"difficulty": 2, "behavior": FishData.Behavior.STEADY, "min_length": 12.0, "regions": [&"isla_ng_kawayan"],
+	},
+	{
+		"id": "igat", "fil": "Igat", "en": "Mangrove eel", "rarity": FishData.Rarity.UNCOMMON,
+		"desc": "A slippery eel that hunts the lagoon mud at night. It twists and dives when hooked.",
+		"weight": Vector2(0.4, 3.0), "length": Vector2(40, 110), "price": 110,
+		"baits": [&"worm", &"cutbait"], "habitats": [&"mangrove"], "hours": Vector2i(18, 6),
+		"difficulty": 5, "behavior": FishData.Behavior.DIVING, "min_length": 40.0, "regions": [&"isla_ng_kawayan"],
+	},
+	{
+		"id": "apahap", "fil": "Apahap", "en": "Barramundi", "rarity": FishData.Rarity.RARE,
+		"desc": "The prize of the mangroves: a big-mouthed hunter waiting in the shade of the roots.",
+		"weight": Vector2(1.5, 18.0), "length": Vector2(40, 120), "price": 320,
+		"baits": [&"shrimp", &"cutbait"], "habitats": [&"mangrove"], "hours": Vector2i(16, 9),
+		"difficulty": 7, "behavior": FishData.Behavior.DARTING, "min_length": 45.0,
+		"weather": [&"cloudy", &"rain"], "regions": [&"isla_ng_kawayan"],
+	},
+	{
+		"id": "bulan_bulan", "fil": "Bulan-bulan", "en": "Tarpon", "rarity": FishData.Rarity.RARE,
+		"desc": "Silver as the moon it's named for. Famous for leaping clear of the water to throw the hook.",
+		"weight": Vector2(1.0, 12.0), "length": Vector2(40, 110), "price": 260,
+		"baits": [&"shrimp", &"squid"], "habitats": [&"mangrove", &"coastal"], "hours": Vector2i(5, 19),
+		"difficulty": 7, "behavior": FishData.Behavior.SPRINTER, "min_length": 40.0, "regions": [&"isla_ng_kawayan"],
+	},
 ]
 
 const BAITS: Array[Dictionary] = [
@@ -219,6 +249,22 @@ const DISCOVERIES: Array[Array] = [
 		"Through the clear water: giant clams, wider than your arms can reach!",
 		"Their mantles glow blue and green. They're protected; the islanders guard them."],
 		"Something big and blue on the east reef. Best seen from a boat.", 3],
+	["kawayan_fireflies", "isla_ng_kawayan", "The Alitaptap Tree", [
+		"Hundreds of fireflies live in this old tree, blinking together after dark.",
+		"Ka Berto says the island's ancestors read the seasons by them."],
+		"An old tree west of the clearing. Come back after sunset.", 3],
+	["kawayan_nursery", "isla_ng_kawayan", "The Bakawan Nursery", [
+		"Rows of mangrove seedlings in bamboo pots, each tagged with a child's name.",
+		"Every family on the island plants one a year. Someday they'll shelter the fish."],
+		"Something growing in neat rows, east of the clearing.", 2],
+	["kawayan_singing_grove", "isla_ng_kawayan", "The Singing Grove", [
+		"When the wind blows through this bamboo, it creaks and hums like a song.",
+		"Old fishermen say it sings louder before a storm."],
+		"Listen for the bamboo west along the path.", 2],
+	["kawayan_herons", "isla_ng_kawayan", "The Heron Shallows", [
+		"A colony of white egrets wading through the lagoon, spearing tiny fish.",
+		"Where the herons hunt, the bigger fish aren't far behind."],
+		"White birds in the lagoon. Best reached by boat.", 3],
 ]
 
 ## The Phase 4 storyline. Objectives: [kind, target, count, text, region, min_weight].
@@ -272,6 +318,17 @@ const QUESTS: Array[Dictionary] = [
 		"waiting": ["Let the little ones grow, apo. Three of them."],
 		"done": ["You have a good heart. Take this squid; the big ones love it."],
 		"money": 150, "reputation": 6, "items": {&"bait_pusit": 8}},
+	{"id": "q_apahap", "order": 8, "title": "Ang Apahap ng Bakawan (The Mangrove Barramundi)",
+		"giver": "ka_berto",
+		"summary": "Ka Berto wants proof the lagoon is healthy: a barramundi of 3 kg or more.",
+		"objectives": [[QuestObjective.Kind.CATCH, "apahap", 1, "Catch an apahap of 3 kg or more",
+			"isla_ng_kawayan", 3.0]],
+		"offer": ["Ten years ago these mangroves were cut for charcoal. We replanted them, root by root.",
+			"If an apahap over three kilos lives in my lagoon again, then we did it right. Catch me one?",
+			"Try at dusk or in the rain, near the roots. Shrimp or cut bait."],
+		"waiting": ["Dusk, rain, roots. The apahap waits in the shade."],
+		"done": ["Look at her! The lagoon is alive again. Salamat, salamat!"],
+		"money": 300, "reputation": 8, "items": {&"bait_hiwa": 8}},
 	{"id": "q_talakitok", "order": 7, "title": "Ang Talakitok (The Giant Trevally)", "giver": "dodong",
 		"requires": ["q_kabilang_isla"], "summary": "Dodong dares you to land a talakitok over 8 kg.",
 		"objectives": [[QuestObjective.Kind.CATCH, "talakitok", 1, "Catch a talakitok of 8 kg or more",
@@ -295,6 +352,9 @@ const SHOPS: Array[Array] = [
 		"Bring me materials and I'll make you something that lasts.", false, false, {},
 		[["kawayan", 0, 0], ["yantok", 0, 0], ["lubid", 0, 0], ["alambre", 0, 0], ["matigas_na_kahoy", 0, 0],
 		["line_nylon", 0, 2], ["hook_steel", 0, 2], ["reel_metal", 0, 3], ["rod_fiberglass", 0, 3]], true],
+	["bamboo_stall", "Ka Berto's Bamboo Stall", "Ka Berto",
+		"Bamboo, rattan and twine, all from this island. Fair prices!", false, false, {&"kabibe": 10},
+		[["kawayan", 8, 0], ["yantok", 11, 0], ["lubid", 6, 0], ["bait_bulate", 0, 0], ["bait_hipon", 0, 0]], false],
 	["boat_shop", "Junjun's Boat Shed", "Junjun",
 		"Kuya! Your lolo's bangka is a good boat. Let's make her better.", false, false, {},
 		[["boat_fuel", 0, 0], ["boat_rack", 0, 0], ["boat_icebox", 0, 1], ["boat_motor", 0, 2],

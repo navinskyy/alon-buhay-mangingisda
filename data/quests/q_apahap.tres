@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_ikrg0"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_ne0h7"]
+
+[sub_resource type="Resource" id="Resource_ilhgv"]
+script = ExtResource("1_ikrg0")
+target = &"apahap"
+region = &"isla_ng_kawayan"
+min_weight = 3.0
+text = "Catch an apahap of 3 kg or more"
+
+[resource]
+script = ExtResource("2_ne0h7")
+id = &"q_apahap"
+order = 8
+title = "Ang Apahap ng Bakawan (The Mangrove Barramundi)"
+giver = &"ka_berto"
+summary = "Ka Berto wants proof the lagoon is healthy: a barramundi of 3 kg or more."
+objectives = Array[ExtResource("1_ikrg0")]([SubResource("Resource_ilhgv")])
+offer_lines = PackedStringArray("Ten years ago these mangroves were cut for charcoal. We replanted them, root by root.", "If an apahap over three kilos lives in my lagoon again, then we did it right. Catch me one?", "Try at dusk or in the rain, near the roots. Shrimp or cut bait.")
+waiting_lines = PackedStringArray("Dusk, rain, roots. The apahap waits in the shade.")
+done_lines = PackedStringArray("Look at her! The lagoon is alive again. Salamat, salamat!")
+reward_money = 300
+reward_reputation = 8
+reward_items = {
+&"bait_hiwa": 8
+}

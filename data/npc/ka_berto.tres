@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_7ryty"]
+[ext_resource type="Resource" path="res://data/shops/bamboo_stall.tres" id="2_tht48"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/ka_berto_frames.tres" id="3_3xygc"]
+
+[resource]
+script = ExtResource("1_7ryty")
+id = &"ka_berto"
+display_name = "Ka Berto"
+role = "Mangrove warden"
+sprite_frames = ExtResource("3_3xygc")
+greeting_lines = PackedStringArray("Ah, a visitor! Mind the bakawan roots, they\'ll snag your hull.", "I planted half these mangroves myself. Fish lay their eggs among the roots.")
+help_lines = PackedStringArray()
+shop = ExtResource("2_tht48")
+hours = Vector2(5, 20)
+rain_line = "The lagoon loves the rain. So do the apahap."
+evening_line = "Stay till dark. The fireflies are worth it."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_igat.png" id="1_nkaj2"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_c5omj"]
+
+[resource]
+script = ExtResource("2_c5omj")
+id = &"igat"
+name_fil = "Igat"
+name_en = "Mangrove eel"
+description = "A slippery eel that hunts the lagoon mud at night. It twists and dives when hooked."
+rarity = 1
+icon = ExtResource("1_nkaj2")
+weight_kg = Vector2(0.4, 3)
+length_cm = Vector2(40, 110)
+base_price = 110
+preferred_baits = Array[StringName]([&"worm", &"cutbait"])
+habitats = Array[StringName]([&"mangrove"])
+active_hours = Vector2i(18, 6)
+difficulty = 5
+behavior = 2
+regions = Array[StringName]([&"isla_ng_kawayan"])
+min_legal_length_cm = 40.0

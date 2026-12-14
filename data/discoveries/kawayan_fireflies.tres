@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_svea1"]
+
+[resource]
+script = ExtResource("1_svea1")
+id = &"kawayan_fireflies"
+order = 6
+region = &"isla_ng_kawayan"
+title = "The Alitaptap Tree"
+lines = PackedStringArray("Hundreds of fireflies live in this old tree, blinking together after dark.", "Ka Berto says the island\'s ancestors read the seasons by them.")
+hint = "An old tree west of the clearing. Come back after sunset."
+reputation = 3

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_apahap.png" id="1_vlrpk"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_oqmae"]
+
+[resource]
+script = ExtResource("2_oqmae")
+id = &"apahap"
+name_fil = "Apahap"
+name_en = "Barramundi"
+description = "The prize of the mangroves: a big-mouthed hunter waiting in the shade of the roots."
+rarity = 2
+icon = ExtResource("1_vlrpk")
+weight_kg = Vector2(1.5, 18)
+length_cm = Vector2(40, 120)
+base_price = 320
+preferred_baits = Array[StringName]([&"shrimp", &"cutbait"])
+habitats = Array[StringName]([&"mangrove"])
+active_hours = Vector2i(16, 9)
+weather = Array[StringName]([&"cloudy", &"rain"])
+difficulty = 7
+behavior = 1
+regions = Array[StringName]([&"isla_ng_kawayan"])
+min_legal_length_cm = 45.0

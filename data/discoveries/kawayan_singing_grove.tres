@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_dud41"]
+
+[resource]
+script = ExtResource("1_dud41")
+id = &"kawayan_singing_grove"
+order = 8
+region = &"isla_ng_kawayan"
+title = "The Singing Grove"
+lines = PackedStringArray("When the wind blows through this bamboo, it creaks and hums like a song.", "Old fishermen say it sings louder before a storm.")
+hint = "Listen for the bamboo west along the path."
