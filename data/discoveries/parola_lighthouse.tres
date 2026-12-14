@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_crx86"]
+
+[resource]
+script = ExtResource("1_crx86")
+id = &"parola_lighthouse"
+order = 10
+region = &"pulo_ng_parola"
+title = "Parola ng Liwanag"
+lines = PackedStringArray("The old lighthouse, built in 1892. Its lamp could once be seen from three islands away.", "The brass door plaque reads: \'Para sa mga mangingisdang umuuwi.\' For the fishers coming home.")
+hint = "The tower on the hill. You can't miss it."
+reputation = 3

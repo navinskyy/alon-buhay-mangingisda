@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe_data.gd" id="1_hxdla"]
+[ext_resource type="Script" path="res://resources/shop_data.gd" id="2_py0rf"]
+[ext_resource type="Script" path="res://resources/shop_entry.gd" id="3_1euf5"]
+
+[sub_resource type="Resource" id="Resource_6wdxr"]
+script = ExtResource("3_1euf5")
+item_id = &"boat_fuel"
+price = 25
+
+[sub_resource type="Resource" id="Resource_brk1v"]
+script = ExtResource("3_1euf5")
+item_id = &"bait_pusit"
+price = 12
+
+[sub_resource type="Resource" id="Resource_wbgot"]
+script = ExtResource("3_1euf5")
+item_id = &"bait_hiwa"
+price = 10
+
+[sub_resource type="Resource" id="Resource_1ofmr"]
+script = ExtResource("3_1euf5")
+item_id = &"alambre"
+
+[resource]
+script = ExtResource("2_py0rf")
+id = &"parola_store"
+display_name = "Keeper's Supplies"
+owner_name = "Tatay Ramon"
+greeting = "Out here, fuel and bait are worth their weight in gold. But I'm fair."
+stock = Array[ExtResource("3_1euf5")]([SubResource("Resource_6wdxr"), SubResource("Resource_brk1v"), SubResource("Resource_wbgot"), SubResource("Resource_1ofmr")])

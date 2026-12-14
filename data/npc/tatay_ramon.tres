@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_l6bnv"]
+[ext_resource type="Resource" path="res://data/shops/parola_store.tres" id="2_kwpi4"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/tatay_ramon_frames.tres" id="3_pi0se"]
+
+[resource]
+script = ExtResource("1_l6bnv")
+id = &"tatay_ramon"
+display_name = "Tatay Ramon"
+role = "Lighthouse keeper"
+sprite_frames = ExtResource("3_pi0se")
+greeting_lines = PackedStringArray("Forty years I\'ve kept this light. Ships still find their way home by it.", "Out here the fish are big and the sea is bigger. Respect both.")
+help_lines = PackedStringArray()
+shop = ExtResource("2_kwpi4")
+hours = Vector2(5, 22)
+rain_line = "Rain on the glass, but the light still shines."
+evening_line = "Time to climb the tower and light the lamp."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_qg0vo"]
+
+[resource]
+script = ExtResource("1_qg0vo")
+id = &"parola_sea_cave"
+order = 12
+region = &"pulo_ng_parola"
+title = "Yungib ng Alon"
+lines = PackedStringArray("A cave the waves have carved into the cliff. The sea booms inside it like a drum.", "Swallows nest in the ceiling. On calm days you can hear water dripping deep inside.")
+hint = "The south cliffs. Listen for the booming."
+reputation = 3

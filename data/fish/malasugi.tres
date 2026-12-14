@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_malasugi.png" id="1_ejfar"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_q24q5"]
+
+[resource]
+script = ExtResource("2_q24q5")
+id = &"malasugi"
+name_fil = "Malasugi"
+name_en = "Blue marlin"
+description = "The legend of the deep: a giant with a spear for a nose. Few have seen one. Fewer have landed one."
+rarity = 4
+icon = ExtResource("1_ejfar")
+weight_kg = Vector2(30, 150)
+length_cm = Vector2(150, 350)
+base_price = 1200
+preferred_baits = Array[StringName]([&"squid", &"cutbait"])
+habitats = Array[StringName]([&"deep_sea"])
+active_hours = Vector2i(5, 19)
+weather = Array[StringName]([&"cloudy", &"storm"])
+difficulty = 10
+behavior = 3
+regions = Array[StringName]([&"pulo_ng_parola"])

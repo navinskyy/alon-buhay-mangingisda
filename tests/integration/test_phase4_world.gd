@@ -26,6 +26,7 @@ func run() -> void:
 	await _journal()
 	await _discoveries()
 	await _kawayan()
+	await _parola()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -705,4 +706,80 @@ func _kawayan() -> void:
 	await _close_dialogue()
 	await wait_frames(20)
 	await screenshot("p4_20_kawayan_fireflies")
+	_set_hour(10.0)
+
+
+# --- Pulo ng Parola ------------------------------------------------------------------------
+
+func _parola() -> void:
+	_set_hour(10.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	await _game.travel_to(&"isla_verde", &"verde_north")
+	await wait_until(func() -> bool: return GameManager.current_region_id == &"isla_verde", 8.0)
+	await wait_until(func() -> bool: return GameManager.is_gameplay_input_allowed(), 8.0)
+	_bind()
+	var boat: Boat = _region.get_boat(&"bangka")
+	var points: int = ProgressionManager.points
+	ProgressionManager.points = Reputation.THRESHOLDS[2]
+	boat.global_position = _travel_point(&"verde_south").global_position + Vector2(-16, -8)
+	boat.reset_physics_interpolation()
+	await wait_frames(6)
+	check(boat.get_prompt().contains("reputation Lv 3"), "the Parola crossing needs reputation 3 (%s)" % boat.get_prompt())
+	ProgressionManager.points = maxi(points, Reputation.THRESHOLDS[3])
+	check(boat.get_prompt() == "Sail to Pulo ng Parola", "open with level 3 and the outrigger")
+	await _sail_through(&"verde_south", &"pulo_ng_parola")
+	check(_region.region_id == &"pulo_ng_parola", "sailed to Pulo ng Parola")
+	await wait_frames(30)
+	await screenshot("p4_21_parola_arrival")
+
+	# The San Rafael, found by boat.
+	var wreck: DiscoverySpot = _spot(&"parola_shipwreck")
+	boat = _region.get_boat(&"bangka")
+	boat.global_position = wreck.global_position + Vector2(50, 0)
+	boat.reset_physics_interpolation()
+	await wait_until(func() -> bool: return wreck.is_found(), 3.0)
+	check(wreck.is_found(), "found the San Rafael")
+	await screenshot("p4_22_parola_shipwreck")
+	await _close_dialogue()
+	var dolphins: int = 0
+	for child: Node in _region.get_node("Entities").get_children():
+		if child is Critter and (child as Critter).kind == Critter.Kind.DOLPHIN:
+			dolphins += 1
+	check(dolphins >= 3, "dolphins play in the deep")
+	var grey: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), &"deep_sea", 10, &"cloudy",
+			&"squid", 1.0, &"pulo_ng_parola")
+	var names: Array = grey.map(func(row: Dictionary) -> StringName: return (row["fish"] as FishData).id)
+	check(names.has(&"tanigue") and names.has(&"lamadang") and names.has(&"malasugi"), "deep-sea fish of Parola")
+
+	# Ashore: the keeper, his lamp and his legend.
+	var mooring: MooringPoint = _region.get_node("Docks/PuloNgParolaPantalan/Mooring0")
+	boat.global_position = mooring.global_position + Vector2(6, 0)
+	boat.reset_physics_interpolation()
+	await wait_frames(6)
+	await press(&"interact")
+	await wait_until(func() -> bool: return _region.player.is_on_foot(), 4.0)
+	var beacon: LighthouseBeacon = _region.get_node("Entities/LighthouseBeacon")
+	_set_hour(21.0)
+	await wait_frames(10)
+	check(not beacon.is_lit(), "the broken lamp stays dark at night")
+	_set_hour(10.0)
+	await _talk_and_close(&"TatayRamon")
+	check(QuestManager.log.get_state(&"q_parola_ilaw") == QuestLog.State.ACTIVE, "Tatay Ramon asks for wire and twine")
+	InventoryManager.bag.add_item(&"alambre", 3)
+	InventoryManager.bag.add_item(&"lubid", 2)
+	await _talk_and_close(&"TatayRamon")
+	check(QuestManager.is_done(&"q_parola_ilaw"), "the lamp is repaired")
+	(_game.get_node("%ShopMenu") as ShopMenu).close()
+	await wait_frames(2)
+	await _talk_and_close(&"TatayRamon")
+	check(QuestManager.log.get_state(&"q_malasugi") == QuestLog.State.ACTIVE, "then he tells you of the malasugi")
+	(_game.get_node("%ShopMenu") as ShopMenu).close()
+	await wait_frames(2)
+	_set_hour(21.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	_region.player.global_position = beacon.global_position + Vector2(0, 120)
+	_region.player.reset_physics_interpolation()
+	await wait_frames(150)
+	check(beacon.is_lit(), "the lighthouse shines at night")
+	await screenshot("p4_23_parola_lighthouse_night")
 	_set_hour(10.0)

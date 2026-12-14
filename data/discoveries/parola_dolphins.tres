@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_07sc3"]
+
+[resource]
+script = ExtResource("1_07sc3")
+id = &"parola_dolphins"
+order = 13
+region = &"pulo_ng_parola"
+title = "Dolphin Point"
+lines = PackedStringArray("A pod of dolphins playing in the deep water, leaping and spinning in the sun.", "The old fishers say they bring luck to anyone who sees them.")
+hint = "Far out in the deep water south-east of the island."
+reputation = 4

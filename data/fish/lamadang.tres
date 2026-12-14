@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_lamadang.png" id="1_63gj7"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_qcolo"]
+
+[resource]
+script = ExtResource("2_qcolo")
+id = &"lamadang"
+name_fil = "Lamadang"
+name_en = "Mahi-mahi"
+description = "Gold and green, flashing blue when it leaps. It follows floating logs across the ocean."
+rarity = 2
+icon = ExtResource("1_63gj7")
+weight_kg = Vector2(2, 20)
+length_cm = Vector2(50, 140)
+base_price = 300
+preferred_baits = Array[StringName]([&"squid", &"cutbait"])
+habitats = Array[StringName]([&"deep_sea"])
+active_hours = Vector2i(6, 18)
+difficulty = 7
+behavior = 1
+regions = Array[StringName]([&"pulo_ng_parola"])
+min_legal_length_cm = 50.0

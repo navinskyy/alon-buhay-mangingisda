@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_nyov2"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_ahnm7"]
+
+[sub_resource type="Resource" id="Resource_5w1t3"]
+script = ExtResource("1_nyov2")
+target = &"malasugi"
+region = &"pulo_ng_parola"
+text = "Catch a malasugi"
+
+[resource]
+script = ExtResource("2_ahnm7")
+id = &"q_malasugi"
+order = 10
+title = "Alamat ng Malasugi (Legend of the Marlin)"
+giver = &"tatay_ramon"
+summary = "Land the legendary blue marlin of the Parola deep."
+objectives = Array[ExtResource("1_nyov2")]([SubResource("Resource_5w1t3")])
+requires = Array[StringName]([&"q_parola_ilaw"])
+offer_lines = PackedStringArray("Now that the light is back, I\'ll tell you a secret: a malasugi hunts these waters.", "I\'ve hooked her twice in forty years. Both times she won. Will you try? Grey skies, deep water, squid.")
+waiting_lines = PackedStringArray("The malasugi feeds when clouds roll in. Your best rod, your strongest line.")
+done_lines = PackedStringArray("...You did it. You actually did it. The whole archipelago will hear this story!")
+reward_money = 800
+reward_reputation = 12
+reward_items = {
+&"reel_metal": 1
+}

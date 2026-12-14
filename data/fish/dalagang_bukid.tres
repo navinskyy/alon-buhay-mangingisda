@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_dalagang_bukid.png" id="1_l7m3u"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_lo110"]
+
+[resource]
+script = ExtResource("2_lo110")
+id = &"dalagang_bukid"
+name_fil = "Dalagang-bukid"
+name_en = "Redbelly yellowtail fusilier"
+description = "Schools of bright blue-and-yellow fusiliers swirl around the sea stacks like confetti."
+icon = ExtResource("1_l7m3u")
+weight_kg = Vector2(0.1, 0.6)
+length_cm = Vector2(12, 30)
+base_price = 50
+preferred_baits = Array[StringName]([&"shrimp", &"bread"])
+habitats = Array[StringName]([&"coastal", &"reef", &"deep_sea"])
+active_hours = Vector2i(5, 19)
+difficulty = 2
+behavior = 1
+regions = Array[StringName]([&"pulo_ng_parola"])
+min_legal_length_cm = 15.0

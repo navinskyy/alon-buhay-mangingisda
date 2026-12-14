@@ -132,6 +132,37 @@ const FISH: Array[Dictionary] = [
 		"baits": [&"shrimp", &"squid"], "habitats": [&"mangrove", &"coastal"], "hours": Vector2i(5, 19),
 		"difficulty": 7, "behavior": FishData.Behavior.SPRINTER, "min_length": 40.0, "regions": [&"isla_ng_kawayan"],
 	},
+	# --- Pulo ng Parola (Phase 4.1) ---
+	{
+		"id": "dalagang_bukid", "fil": "Dalagang-bukid", "en": "Redbelly yellowtail fusilier",
+		"rarity": FishData.Rarity.COMMON,
+		"desc": "Schools of bright blue-and-yellow fusiliers swirl around the sea stacks like confetti.",
+		"weight": Vector2(0.1, 0.6), "length": Vector2(12, 30), "price": 50,
+		"baits": [&"shrimp", &"bread"], "habitats": [&"coastal", &"reef", &"deep_sea"], "hours": Vector2i(5, 19),
+		"difficulty": 2, "behavior": FishData.Behavior.DARTING, "min_length": 15.0, "regions": [&"pulo_ng_parola"],
+	},
+	{
+		"id": "tanigue", "fil": "Tanigue", "en": "Spanish mackerel", "rarity": FishData.Rarity.UNCOMMON,
+		"desc": "A fast, toothy hunter of the open sea. Kinilaw na tanigue is a feast-day treat.",
+		"weight": Vector2(2.0, 25.0), "length": Vector2(50, 150), "price": 220,
+		"baits": [&"cutbait", &"squid"], "habitats": [&"deep_sea"], "hours": Vector2i(5, 19),
+		"difficulty": 6, "behavior": FishData.Behavior.SPRINTER, "min_length": 50.0, "regions": [&"pulo_ng_parola"],
+	},
+	{
+		"id": "lamadang", "fil": "Lamadang", "en": "Mahi-mahi", "rarity": FishData.Rarity.RARE,
+		"desc": "Gold and green, flashing blue when it leaps. It follows floating logs across the ocean.",
+		"weight": Vector2(2.0, 20.0), "length": Vector2(50, 140), "price": 300,
+		"baits": [&"squid", &"cutbait"], "habitats": [&"deep_sea"], "hours": Vector2i(6, 18),
+		"difficulty": 7, "behavior": FishData.Behavior.DARTING, "min_length": 50.0, "regions": [&"pulo_ng_parola"],
+	},
+	{
+		"id": "malasugi", "fil": "Malasugi", "en": "Blue marlin", "rarity": FishData.Rarity.LEGENDARY,
+		"desc": "The legend of the deep: a giant with a spear for a nose. Few have seen one. Fewer have landed one.",
+		"weight": Vector2(30.0, 150.0), "length": Vector2(150, 350), "price": 1200,
+		"baits": [&"squid", &"cutbait"], "habitats": [&"deep_sea"], "hours": Vector2i(5, 19),
+		"difficulty": 10, "behavior": FishData.Behavior.SPRINTER, "min_length": 0.0,
+		"weather": [&"cloudy", &"storm"], "regions": [&"pulo_ng_parola"],
+	},
 ]
 
 const BAITS: Array[Dictionary] = [
@@ -265,6 +296,22 @@ const DISCOVERIES: Array[Array] = [
 		"A colony of white egrets wading through the lagoon, spearing tiny fish.",
 		"Where the herons hunt, the bigger fish aren't far behind."],
 		"White birds in the lagoon. Best reached by boat.", 3],
+	["parola_lighthouse", "pulo_ng_parola", "Parola ng Liwanag", [
+		"The old lighthouse, built in 1892. Its lamp could once be seen from three islands away.",
+		"The brass door plaque reads: 'Para sa mga mangingisdang umuuwi.' For the fishers coming home."],
+		"The tower on the hill. You can't miss it.", 3],
+	["parola_shipwreck", "pulo_ng_parola", "The San Rafael", [
+		"A sailing ship from another century, lying on her side in the shallows.",
+		"Tatay Ramon says the light was built because of her. Fish shelter in her broken hull now."],
+		"A dark shape in the water off the west shore. Best seen from a boat.", 4],
+	["parola_sea_cave", "pulo_ng_parola", "Yungib ng Alon", [
+		"A cave the waves have carved into the cliff. The sea booms inside it like a drum.",
+		"Swallows nest in the ceiling. On calm days you can hear water dripping deep inside."],
+		"The south cliffs. Listen for the booming.", 3],
+	["parola_dolphins", "pulo_ng_parola", "Dolphin Point", [
+		"A pod of dolphins playing in the deep water, leaping and spinning in the sun.",
+		"The old fishers say they bring luck to anyone who sees them."],
+		"Far out in the deep water south-east of the island.", 4],
 ]
 
 ## The Phase 4 storyline. Objectives: [kind, target, count, text, region, min_weight].
@@ -329,6 +376,23 @@ const QUESTS: Array[Dictionary] = [
 		"waiting": ["Dusk, rain, roots. The apahap waits in the shade."],
 		"done": ["Look at her! The lagoon is alive again. Salamat, salamat!"],
 		"money": 300, "reputation": 8, "items": {&"bait_hiwa": 8}},
+	{"id": "q_parola_ilaw", "order": 9, "title": "Ilaw sa Dilim (Light in the Dark)", "giver": "tatay_ramon",
+		"summary": "Tatay Ramon's lighthouse lamp is broken. Bring wire and twine to fix it.",
+		"objectives": [[QuestObjective.Kind.DELIVER, "alambre", 3, "Bring 3 wire"],
+			[QuestObjective.Kind.DELIVER, "lubid", 2, "Bring 2 abaca twine"]],
+		"offer": ["The storm last month cracked the lamp's frame. Forty years and it's never been dark this long.",
+			"Bring me three wire and two twine and we'll have her shining again by nightfall."],
+		"waiting": ["Three wire, two twine. Mang Tomas in Baybay has both."],
+		"done": ["There! Come back after sunset and look at her sweep the sea. Salamat, anak."],
+		"money": 250, "reputation": 6},
+	{"id": "q_malasugi", "order": 10, "title": "Alamat ng Malasugi (Legend of the Marlin)", "giver": "tatay_ramon",
+		"requires": ["q_parola_ilaw"], "summary": "Land the legendary blue marlin of the Parola deep.",
+		"objectives": [[QuestObjective.Kind.CATCH, "malasugi", 1, "Catch a malasugi", "pulo_ng_parola"]],
+		"offer": ["Now that the light is back, I'll tell you a secret: a malasugi hunts these waters.",
+			"I've hooked her twice in forty years. Both times she won. Will you try? Grey skies, deep water, squid."],
+		"waiting": ["The malasugi feeds when clouds roll in. Your best rod, your strongest line."],
+		"done": ["...You did it. You actually did it. The whole archipelago will hear this story!"],
+		"money": 800, "reputation": 12, "items": {&"reel_metal": 1}},
 	{"id": "q_talakitok", "order": 7, "title": "Ang Talakitok (The Giant Trevally)", "giver": "dodong",
 		"requires": ["q_kabilang_isla"], "summary": "Dodong dares you to land a talakitok over 8 kg.",
 		"objectives": [[QuestObjective.Kind.CATCH, "talakitok", 1, "Catch a talakitok of 8 kg or more",
@@ -355,6 +419,9 @@ const SHOPS: Array[Array] = [
 	["bamboo_stall", "Ka Berto's Bamboo Stall", "Ka Berto",
 		"Bamboo, rattan and twine, all from this island. Fair prices!", false, false, {&"kabibe": 10},
 		[["kawayan", 8, 0], ["yantok", 11, 0], ["lubid", 6, 0], ["bait_bulate", 0, 0], ["bait_hipon", 0, 0]], false],
+	["parola_store", "Keeper's Supplies", "Tatay Ramon",
+		"Out here, fuel and bait are worth their weight in gold. But I'm fair.", false, false, {},
+		[["boat_fuel", 25, 0], ["bait_pusit", 12, 0], ["bait_hiwa", 10, 0], ["alambre", 0, 0]], false],
 	["boat_shop", "Junjun's Boat Shed", "Junjun",
 		"Kuya! Your lolo's bangka is a good boat. Let's make her better.", false, false, {},
 		[["boat_fuel", 0, 0], ["boat_rack", 0, 0], ["boat_icebox", 0, 1], ["boat_motor", 0, 2],

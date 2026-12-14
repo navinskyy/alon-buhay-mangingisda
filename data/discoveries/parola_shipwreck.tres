@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_lb8ix"]
+
+[resource]
+script = ExtResource("1_lb8ix")
+id = &"parola_shipwreck"
+order = 11
+region = &"pulo_ng_parola"
+title = "The San Rafael"
+lines = PackedStringArray("A sailing ship from another century, lying on her side in the shallows.", "Tatay Ramon says the light was built because of her. Fish shelter in her broken hull now.")
+hint = "A dark shape in the water off the west shore. Best seen from a boat."
+reputation = 4

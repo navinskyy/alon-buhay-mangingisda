@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_tanigue.png" id="1_wvpqp"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_nmpwv"]
+
+[resource]
+script = ExtResource("2_nmpwv")
+id = &"tanigue"
+name_fil = "Tanigue"
+name_en = "Spanish mackerel"
+description = "A fast, toothy hunter of the open sea. Kinilaw na tanigue is a feast-day treat."
+rarity = 1
+icon = ExtResource("1_wvpqp")
+weight_kg = Vector2(2, 25)
+length_cm = Vector2(50, 150)
+base_price = 220
+preferred_baits = Array[StringName]([&"cutbait", &"squid"])
+habitats = Array[StringName]([&"deep_sea"])
+active_hours = Vector2i(5, 19)
+difficulty = 6
+behavior = 3
+regions = Array[StringName]([&"pulo_ng_parola"])
+min_legal_length_cm = 50.0

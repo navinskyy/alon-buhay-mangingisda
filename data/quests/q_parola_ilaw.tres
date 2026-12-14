@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_rwgel"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_2mo1y"]
+
+[sub_resource type="Resource" id="Resource_28us1"]
+script = ExtResource("1_rwgel")
+kind = 2
+target = &"alambre"
+count = 3
+text = "Bring 3 wire"
+
+[sub_resource type="Resource" id="Resource_6olcy"]
+script = ExtResource("1_rwgel")
+kind = 2
+target = &"lubid"
+count = 2
+text = "Bring 2 abaca twine"
+
+[resource]
+script = ExtResource("2_2mo1y")
+id = &"q_parola_ilaw"
+order = 9
+title = "Ilaw sa Dilim (Light in the Dark)"
+giver = &"tatay_ramon"
+summary = "Tatay Ramon's lighthouse lamp is broken. Bring wire and twine to fix it."
+objectives = Array[ExtResource("1_rwgel")]([SubResource("Resource_28us1"), SubResource("Resource_6olcy")])
+offer_lines = PackedStringArray("The storm last month cracked the lamp\'s frame. Forty years and it\'s never been dark this long.", "Bring me three wire and two twine and we\'ll have her shining again by nightfall.")
+waiting_lines = PackedStringArray("Three wire, two twine. Mang Tomas in Baybay has both.")
+done_lines = PackedStringArray("There! Come back after sunset and look at her sweep the sea. Salamat, anak.")
+reward_money = 250
+reward_reputation = 6
