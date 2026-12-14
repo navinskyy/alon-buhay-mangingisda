@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_dhff2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/nipa_palm.png" id="2_vxomn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rijdf"]
+shader = ExtResource("1_dhff2")
+shader_parameter/strength = 0.8
+shader_parameter/speed = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gntpj"]
+size = Vector2(10, 4)
+
+[node name="NipaPalm" type="StaticBody2D" unique_id=757937515]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1253636986 groups=["swaying"]]
+material = SubResource("ShaderMaterial_rijdf")
+texture = ExtResource("2_vxomn")
+offset = Vector2(0, -15)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1867859543]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_gntpj")

@@ -195,6 +195,9 @@ def main() -> None:
     objects.append({"type": "travel", "id": "baybay_south", "x": 70 * T, "y": 46 * T, "radius": 56,
                     "target_region": "isla_verde", "target_point": "verde_north",
                     "label": "Isla Verde", "min_level": 1})
+    objects.append({"type": "travel", "id": "baybay_east", "x": 76 * T, "y": 30 * T, "radius": 56,
+                    "target_region": "isla_ng_kawayan", "target_point": "kawayan_west",
+                    "label": "Isla ng Kawayan", "min_level": 0, "required_part": "boat_motor"})
     reserve(DOCK_X[0] - 2, 20, 6, 22)
     reserve(36, 24, 8, 4)
 

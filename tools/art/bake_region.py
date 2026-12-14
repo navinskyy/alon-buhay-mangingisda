@@ -51,6 +51,18 @@ THEMES = {
         "flowers": ["#f4e9cf", "#f2c14e", "#e8574a", "#c86ad0", "#ffffff"],
         "coral_density": 0.35,
     },
+    "kawayan": {  # Isla ng Kawayan: deep greens, muddy shores, seagrass instead of coral
+        "grass": ["#1c4a28", "#255e32", "#2f763c", "#3d8c44", "#55a450", "#74bc5c"],
+        "sand": ["#a89068", "#b8a076", "#c6ae84", "#d2bc92", "#dccaa2"],
+        "wet": ["#7a6440", "#86704a", "#927c54"],
+        "dirt": ["#6a4c2c", "#7a5834", "#8f6a3e", "#a57d4b", "#b8925c"],
+        "mud": ["#3e3020", "#4e3d26", "#5f4a2e"],
+        "seabed": ["#6a5a3a", "#7a6a44", "#8a7a50", "#9a8a5c"],
+        "seagrass": ["#2a5a34", "#36703e", "#468a4a"],
+        "coral": ["#c86a4a", "#a8a060"],
+        "flowers": ["#f4e9cf", "#f2c14e", "#e8574a"],
+        "coral_density": 0.1,
+    },
     "verde": {  # Isla Verde: brighter sand, lusher grass, lots of coral
         "grass": ["#1f5230", "#2a6c3a", "#368a44", "#47a24c", "#62bb58", "#88d26a"],
         "sand": ["#d9c08a", "#e6cf9c", "#f0deb0", "#f7ebc8", "#fdf6e0"],

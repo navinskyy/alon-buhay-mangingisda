@@ -25,6 +25,7 @@ const DEFAULT_REGION: StringName = &"barangay_baybay"
 const REGION_SCENES: Dictionary = {
 	&"barangay_baybay": "res://scenes/world/barangay_baybay.tscn",
 	&"isla_verde": "res://scenes/world/isla_verde.tscn",
+	&"isla_ng_kawayan": "res://scenes/world/isla_ng_kawayan.tscn",
 }
 
 var current_slot: int = -1

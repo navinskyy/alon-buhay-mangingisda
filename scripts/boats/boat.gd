@@ -163,7 +163,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if point.is_open():
 			GameManager.request_travel(point.target_region, point.target_point)
 		else:
-			GameManager.notify("Earn reputation level %d to sail to %s." % [point.min_level, point.label])
+			GameManager.notify("%s: the crossing %s." % [point.label, point.lock_reason()])
 
 
 ## The sea-route buoy the boat is floating next to, if any.

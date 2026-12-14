@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_gshva"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/bamboo_clump.png" id="2_hqqwt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf271"]
+shader = ExtResource("1_gshva")
+shader_parameter/strength = 1.4
+shader_parameter/speed = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4r2b"]
+size = Vector2(14, 6)
+
+[node name="BambooClump" type="StaticBody2D" unique_id=1963398467]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1728107618 groups=["swaying"]]
+material = SubResource("ShaderMaterial_rf271")
+texture = ExtResource("2_hqqwt")
+offset = Vector2(0, -30)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1991806089]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_t4r2b")

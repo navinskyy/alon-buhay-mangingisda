@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_kfsbr"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/mangrove_tree.png" id="2_2cnn8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ie0q1"]
+shader = ExtResource("1_kfsbr")
+shader_parameter/strength = 0.3
+shader_parameter/speed = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8e2v"]
+size = Vector2(22, 10)
+
+[node name="MangroveTree" type="StaticBody2D" unique_id=2074486484]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=350013021 groups=["swaying"]]
+material = SubResource("ShaderMaterial_ie0q1")
+texture = ExtResource("2_2cnn8")
+offset = Vector2(0, -22)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1804092807]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_c8e2v")

@@ -8,6 +8,8 @@ extends Node2D
 @export var target_point: StringName = &""
 @export var label: String = ""
 @export var min_level: int = 0
+## A boat part the player's boat needs for this crossing (e.g. &"boat_motor"), or empty.
+@export var required_part: StringName = &""
 @export var radius: float = 56.0
 
 var _time: float = 0.0
@@ -33,13 +35,22 @@ func contains(world_position: Vector2) -> bool:
 
 
 func is_open() -> bool:
-	return ProgressionManager.get_level() >= min_level
+	return lock_reason() == ""
+
+
+## Why the route is closed ("" = open).
+func lock_reason() -> String:
+	if ProgressionManager.get_level() < min_level:
+		return "needs reputation Lv %d" % min_level
+	if required_part != &"" and not BoatManager.has_part(BoatManager.PLAYER_BOAT, required_part):
+		return "needs a %s" % ContentRegistry.display_name(required_part).to_lower()
+	return ""
 
 
 func get_prompt() -> String:
 	if is_open():
 		return "Sail to %s" % label
-	return "%s (needs reputation Lv %d)" % [label, min_level]
+	return "%s (%s)" % [label, lock_reason()]
 
 
 ## Where an arriving boat appears: a little toward the region's center from the buoy.

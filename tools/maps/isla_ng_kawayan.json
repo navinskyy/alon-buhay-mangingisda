@@ -1,0 +1,1540 @@
+{
+ "id": "isla_ng_kawayan",
+ "display_name": "Isla ng Kawayan",
+ "theme": "kawayan",
+ "water": {
+  "shallow_color": [
+   0.47,
+   0.72,
+   0.58
+  ],
+  "reef_color": [
+   0.3,
+   0.58,
+   0.5
+  ],
+  "mid_color": [
+   0.16,
+   0.45,
+   0.44
+  ],
+  "deep_color": [
+   0.1,
+   0.34,
+   0.4
+  ]
+ },
+ "width": 80,
+ "height": 50,
+ "tile_size": 16,
+ "ground": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwDDwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwddwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwddwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwddwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwddwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwddwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwddwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwppsswwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwsssssssppsssssssswwwwwwwwwwwwwwwwwwWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWwwwwwwwwwwwwwwwssssssssssssppggsssssssswwwwwwwwwwwwwwwwwWWWWWWWWWWW",
+  "WWWWWWWWWWWWwwwwwwwwwwwwsssssssssggfggggppgggggggfsssswwwwwwwwwwwwwwwwWWWWWWWWWW",
+  "WWWWWWWWWWWwwwwwwwwwwssssshsggggggggggggppggggggggggssswwwwwwwwwwwwwwwwWWWWWWWWW",
+  "WWWWWWWWWWwwwwwwwwwhssshfgggggggggggggggppggggggggggggsswwwwwwwwwwwwwwwwWWWWWWWW",
+  "WWWWWWWWWWwwwwwwwwsssggfggggggggggpppppppppppppggggggggssswwwwwwwwwwwwwwwWWWWWWW",
+  "WWWWWWWWWwwwwwwwwwssggppppppppppppppppppppppppppppgFFgggsssssswwwwwwwwwwwwWWWWWW",
+  "WWWWWWWWwwwwwwwwwssgggppppppppppppppppppppppppppppFFFFggggssssssswwwwwwwwwwWWWWW",
+  "WWWWWWWwwwwwwwwwssgggggggggggggggggggggggggggggggFFFFFFgggggggssssswwwwwwwwwWWWW",
+  "WWWWWWwwwwwwwwwssggfgggggggfgggggfgfgggfggggggggggggFggggggggggggssswwwwwwwwwWWW",
+  "WWWWWwwwwwwwwwssgggggggfggggggggggggggggggggggggggggggggggggggggggghswwwwwwwwWWW",
+  "WWWWwwwwwwwwwssgggggfggggggggggggggggggggggggggggggggggggggggggggggsswwwwwwwwWWW",
+  "WWWWwwwwwwwwssgggggggggggfggfggggggggggggggggggggggggggggggggggggggsswwwwwwwwWWW",
+  "WWWWwwwwwwwwssgggggggggggggggggggggggggfggggggggggggfggggggggggggggsswwwwwwwwWWW",
+  "WWWWwwwwwwwwssggggggggggggggggggggggggggggggggggggggggggggggggggggghswwwwwwwwWWW",
+  "WWWWwwwwwwwwssggggggggggggggfgggggggggggggggggggggggggggggfgfggfgggsswwwwwwwwWWW",
+  "WWWWwwwwwwwwwssgggggggggggggssssssssssssfgggggggfggsssssggggggggssssswwwwwwwwWWW",
+  "WWWWwwwwwwwwwssgggggfgggggsssssssssssshssssssssssssssssssggggggssssswwwwwwwwwWWW",
+  "WWWWwwwwwwwwssggfgggsssssssswwwwwwwwwwwwssssssssssswwwwwssgfggsswwwwwwwwwwwwWWWW",
+  "WWWWwwwwwwwwsssggssssssssswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwssssssswwwwwwwwwwwwWWWWW",
+  "WWWWwwwwwwwwwsshsssswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwssssswwwwwwwwwwwwWWWWWW",
+  "WWWWWwwwwwwwwwwsswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWW",
+  "WWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWW",
+  "WWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWW",
+  "WWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWW",
+  "WWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWW",
+  "WWWWWWWWWWwwwwwwwwwwwwwwwwwwwWWWWWWWWWWwwwwwwwwwwwwwWWwwwwwwwwwwwWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+ ],
+ "objects": [
+  {
+   "type": "dock",
+   "id": "isla_ng_kawayan_pantalan",
+   "x": 600,
+   "y": 48,
+   "w": 112,
+   "h": 160,
+   "moorings": [
+    {
+     "x": 685,
+     "y": 128,
+     "heading": "north",
+     "land_x": 664,
+     "land_y": 132
+    },
+    {
+     "x": 627,
+     "y": 128,
+     "heading": "north",
+     "land_x": 648,
+     "land_y": 132
+    }
+   ]
+  },
+  {
+   "type": "boat",
+   "id": "bangka",
+   "x": 685,
+   "y": 128,
+   "heading": "north"
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_hut",
+   "x": 592,
+   "y": 240
+  },
+  {
+   "type": "npc",
+   "id": "ka_berto",
+   "x": 608,
+   "y": 276,
+   "facing": "down"
+  },
+  {
+   "type": "player_spawn",
+   "x": 648,
+   "y": 200
+  },
+  {
+   "type": "prop",
+   "prop": "sign",
+   "x": 688,
+   "y": 272
+  },
+  {
+   "type": "info",
+   "x": 688,
+   "y": 274,
+   "w": 20,
+   "h": 14,
+   "prompt": "Read sign",
+   "speaker": "Signboard",
+   "lines": [
+    "ISLA NG KAWAYAN",
+    "Bamboo on the hills, bakawan in the lagoon. Please don't cut the mangroves: they're the nursery of the sea."
+   ]
+  },
+  {
+   "type": "travel",
+   "id": "kawayan_west",
+   "x": 64,
+   "y": 192,
+   "radius": 56,
+   "target_region": "barangay_baybay",
+   "target_point": "baybay_east",
+   "label": "Barangay Baybay",
+   "min_level": 0,
+   "required_part": ""
+  },
+  {
+   "type": "zone",
+   "id": "kawayan_lagoon",
+   "name": "Mangrove lagoon",
+   "habitat": "mangrove",
+   "x": 648,
+   "y": 552,
+   "radius": 240
+  },
+  {
+   "type": "zone",
+   "id": "kawayan_east",
+   "name": "Bakawan shallows",
+   "habitat": "mangrove",
+   "x": 1088,
+   "y": 496,
+   "radius": 112
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 416,
+   "y": 272
+  },
+  {
+   "type": "discovery",
+   "id": "kawayan_fireflies",
+   "x": 416,
+   "y": 282,
+   "radius": 44
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 396,
+   "y": 240,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 406,
+   "y": 240,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 416,
+   "y": 240,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 426,
+   "y": 240,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 436,
+   "y": 240,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 396,
+   "y": 252,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 406,
+   "y": 252,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 416,
+   "y": 252,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 426,
+   "y": 252,
+   "radius": 36
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 436,
+   "y": 252,
+   "radius": 36
+  },
+  {
+   "type": "prop",
+   "prop": "seedling_rows",
+   "x": 784,
+   "y": 276
+  },
+  {
+   "type": "discovery",
+   "id": "kawayan_nursery",
+   "x": 784,
+   "y": 272,
+   "radius": 36
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 360,
+   "y": 352
+  },
+  {
+   "type": "discovery",
+   "id": "kawayan_singing_grove",
+   "x": 360,
+   "y": 358,
+   "radius": 40
+  },
+  {
+   "type": "discovery",
+   "id": "kawayan_herons",
+   "x": 488,
+   "y": 568,
+   "radius": 60
+  },
+  {
+   "type": "critter",
+   "kind": "heron",
+   "x": 444,
+   "y": 560,
+   "radius": 16
+  },
+  {
+   "type": "critter",
+   "kind": "heron",
+   "x": 462,
+   "y": 574,
+   "radius": 16
+  },
+  {
+   "type": "critter",
+   "kind": "heron",
+   "x": 480,
+   "y": 560,
+   "radius": 16
+  },
+  {
+   "type": "critter",
+   "kind": "heron",
+   "x": 498,
+   "y": 574,
+   "radius": 16
+  },
+  {
+   "type": "critter",
+   "kind": "heron",
+   "x": 516,
+   "y": 560,
+   "radius": 16
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 360,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 856,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 568,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 648,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 200,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 888,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 152,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 648,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 632,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 776,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 136,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 232,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 296,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 536,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 184,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1016,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1080,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 680,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 344,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 968,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 936,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 808,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 280,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 872,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 152,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1160,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 200,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 1048,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 424,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1016,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 392,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 536,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 600,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 1048,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 808,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 232,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 696,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 856,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 600,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 936,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1144,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 728,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 152,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 1048,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 200,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 888,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 392,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 568,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1144,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1096,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 168,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 1112,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 888,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 472,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 312,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 904,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1112,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 200,
+   "y": 606
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 840,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 760,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 184,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 344,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 504,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 1128,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 264,
+   "y": 606
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 424,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 968,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 328,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree",
+   "x": 712,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "mangrove_tree_b",
+   "x": 456,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 1064,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 326,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 677,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 697,
+   "y": 206
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 231,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 746,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 581,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 229,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 485,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 936,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 533,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 469,
+   "y": 238
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 886,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 1033,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 426,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 629,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 459,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 267,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 1077,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 363,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 889,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 265,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 539,
+   "y": 222
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 937,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 741,
+   "y": 222
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 1003,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_palm",
+   "x": 792,
+   "y": 222
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 614,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 840,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 790,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 408,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 965,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 905,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 794,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 939,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 535,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 376,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 473,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 312,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 1030,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 998,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 823,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 854,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 762,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 570,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 696,
+   "y": 238
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 459,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 245,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 728,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 313,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 859,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 1051,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 518,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 1065,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 536,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 662,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 952,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 266,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 1029,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 665,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 858,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 438,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 615,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 490,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 343,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 761,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 379,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 889,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 567,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 345,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 246,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 261,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 523,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 679,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 533,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 888,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 810,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 598,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 745,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 694,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 294,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 485,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 347,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 409,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 999,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 997,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 487,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 971,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "bush_berries",
+   "x": 314,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 410,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 762,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 981,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 377,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "banana_plant",
+   "x": 967,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 406,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 294,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 661,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 533,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "mango_tree",
+   "x": 823,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 571,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 918,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "bamboo_clump",
+   "x": 887,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 278,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 939,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 969,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 503,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 712,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 504,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 395,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 725,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 919,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 731,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 570,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 824,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 888,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 840,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 856,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 856,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 840,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 792,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 792,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 872,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "reeds",
+   "x": 808,
+   "y": 350
+  },
+  {
+   "type": "critter",
+   "kind": "butterfly",
+   "x": 480,
+   "y": 240,
+   "radius": 80
+  },
+  {
+   "type": "critter",
+   "kind": "butterfly",
+   "x": 800,
+   "y": 352,
+   "radius": 70
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 640,
+   "y": 576,
+   "radius": 90
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 1056,
+   "y": 544,
+   "radius": 60
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 240,
+   "y": 576,
+   "radius": 70
+  },
+  {
+   "type": "critter",
+   "kind": "seagull",
+   "x": 640,
+   "y": 96,
+   "radius": 200
+  },
+  {
+   "type": "critter",
+   "kind": "chicken",
+   "x": 592,
+   "y": 294,
+   "radius": 24
+  }
+ ]
+}

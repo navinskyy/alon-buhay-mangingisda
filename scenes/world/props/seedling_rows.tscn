@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_crc82"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/seedling_rows.png" id="2_xn2op"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfi0l"]
+shader = ExtResource("1_crc82")
+shader_parameter/strength = 0.2
+shader_parameter/speed = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7leg"]
+size = Vector2(40, 6)
+
+[node name="SeedlingRows" type="StaticBody2D" unique_id=1621805951]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=15506309 groups=["swaying"]]
+material = SubResource("ShaderMaterial_lfi0l")
+texture = ExtResource("2_xn2op")
+offset = Vector2(0, -12)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=60730026]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_f7leg")

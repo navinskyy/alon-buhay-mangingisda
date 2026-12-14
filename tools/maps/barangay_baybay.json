@@ -274,6 +274,18 @@
    "min_level": 1
   },
   {
+   "type": "travel",
+   "id": "baybay_east",
+   "x": 1216,
+   "y": 480,
+   "radius": 56,
+   "target_region": "isla_ng_kawayan",
+   "target_point": "kawayan_west",
+   "label": "Isla ng Kawayan",
+   "min_level": 0,
+   "required_part": "boat_motor"
+  },
+  {
    "type": "prop",
    "prop": "fish_basket",
    "x": 484,

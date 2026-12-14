@@ -71,6 +71,11 @@ const PROPS: Dictionary = {
 	"balete_tree": [Vector2(24, 8), -4.0, 0.4],
 	"wreck_ribs": [Vector2(40, 6), -3.0, 0.0],
 	"tide_pool": [Vector2.ZERO, 0.0, 0.0],
+	"mangrove_tree": [Vector2(22, 10), -6.0, 0.3],
+	"mangrove_tree_b": [Vector2(22, 10), -6.0, 0.3],
+	"nipa_palm": [Vector2(10, 4), -2.0, 0.8],
+	"bamboo_clump": [Vector2(14, 6), -3.0, 1.4],
+	"seedling_rows": [Vector2(40, 6), -3.0, 0.2],
 }
 
 const NPCS: Dictionary = {
@@ -99,6 +104,10 @@ const NPCS: Dictionary = {
 		"Our reef feeds the whole island. We take only what we need and leave the coral be.",
 		"If a pawikan ever takes your hook, let her go gently. She is older than this village.",
 	]],
+	"ka_berto": ["Ka Berto", "Mangrove warden", [
+		"Ah, a visitor! Mind the bakawan roots, they'll snag your hull.",
+		"I planted half these mangroves myself. Fish lay their eggs among the roots.",
+	]],
 	"dodong": ["Dodong", "Reef diver", [
 		"Pare! Welcome to Isla Verde. I dive these reefs every morning.",
 		"Parrotfish and surgeonfish feed on the reef by day. Fish the east, west or south reef.",
@@ -126,6 +135,8 @@ const NPC_LIFE: Dictionary = {
 	"mang_tomas": [Vector2(7, 18), "Wet wood is bad wood. I'm working inside today.", "My eyes are tired. Quickly now."],
 	"lola_mercing": [Vector2(5, 21), "The reef drinks the rain too, apo.", "Sit with me and watch the sun set."],
 	"dodong": [Vector2(5, 19), "Grey sky! Talakitok weather, pare!", "Last dive of the day was a good one."],
+	"ka_berto": [Vector2(5, 20), "The lagoon loves the rain. So do the apahap.",
+		"Stay till dark. The fireflies are worth it."],
 }
 
 ## Extra NPC data: what they give a player who has run out of bait.
@@ -142,6 +153,7 @@ const NPC_SHOPS: Dictionary = {
 	"ate_liza": "res://data/shops/sari_sari.tres",
 	"mang_tomas": "res://data/shops/workshop.tres",
 	"junjun": "res://data/shops/boat_shop.tres",
+	"ka_berto": "res://data/shops/bamboo_stall.tres",
 }
 
 const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
@@ -163,6 +175,7 @@ func _initialize() -> void:
 	_build_bus_layout()
 	_build_region("res://tools/maps/barangay_baybay.json", "res://scenes/world/barangay_baybay.tscn")
 	_build_region("res://tools/maps/isla_verde.json", "res://scenes/world/isla_verde.tscn")
+	_build_region("res://tools/maps/isla_ng_kawayan.json", "res://scenes/world/isla_ng_kawayan.tscn")
 	print("build_world: done with %d error(s)" % _errors)
 	quit(0 if _errors == 0 else 1)
 
@@ -528,6 +541,10 @@ func _build_region(json_path: String, out_path: String) -> void:
 	var water_material := ShaderMaterial.new()
 	water_material.shader = load("res://shaders/water.gdshader")
 	water.material = water_material
+	var palette: Dictionary = data.get("water", {})
+	for key: String in palette.keys():  # per-island water colors (e.g. greener mangrove water)
+		var rgb: Array = palette[key]
+		water_material.set_shader_parameter(StringName(key), Color(rgb[0], rgb[1], rgb[2]))
 	water.unique_name_in_owner = true
 	root.add_child(water)
 	var overlay := Sprite2D.new()
@@ -581,6 +598,7 @@ func _build_region(json_path: String, out_path: String) -> void:
 				travel.set(&"target_point", StringName(object["target_point"]))
 				travel.set(&"label", object["label"])
 				travel.set(&"min_level", int(object.get("min_level", 0)))
+				travel.set(&"required_part", StringName(object.get("required_part", "")))
 				travel.set(&"radius", float(object.get("radius", 56.0)))
 				entities.add_child(travel)
 			"discovery":
@@ -599,7 +617,8 @@ func _build_region(json_path: String, out_path: String) -> void:
 				prop_counts["critter"] = int(prop_counts.get("critter", 0)) + 1
 				critter.name = "Critter%d" % prop_counts["critter"]
 				critter.position = pos
-				critter.set(&"kind", ["chicken", "butterfly", "seagull", "fish"].find(String(object["kind"])))
+				critter.set(&"kind", ["chicken", "butterfly", "seagull", "fish", "heron", "firefly"].find(
+						String(object["kind"])))
 				critter.set(&"roam_radius", float(object.get("radius", 40.0)))
 				entities.add_child(critter)
 			"npc":
