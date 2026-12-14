@@ -38,3 +38,7 @@ desktop.ini
 # --- Art source scratch (keep final exports in assets/) ---
 *.aseprite~
 *.psd~
+
+# Python bytecode
+__pycache__/
+*.pyc
