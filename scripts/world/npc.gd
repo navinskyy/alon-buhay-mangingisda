@@ -11,6 +11,11 @@ const FADE_TIME: float = 0.6
 var _home_facing: StringName
 var _around: bool = true
 var _fade: Tween
+var _talking: bool = false
+## Seconds until they next glance around, and until they look back.
+var _glance_timer: float = 0.0
+var _glancing: float = 0.0
+var _rng := RandomNumberGenerator.new()
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var talk_interactable: Interactable = $TalkInteractable
@@ -26,7 +31,30 @@ func _ready() -> void:
 	talk_interactable.interacted.connect(_on_talk)
 	TimeManager.minute_changed.connect(_on_minute_changed)
 	_set_around(is_around(), true)
+	_rng.seed = hash(position)
+	_glance_timer = _rng.randf_range(2.0, 6.0)
+	sprite.frame = _rng.randi() % 8  # don't breathe in sync with everyone else
 	_play_idle()
+
+
+## Now and then they glance to the side, then back to what they were doing.
+func _process(delta: float) -> void:
+	if _talking or not _around:
+		return
+	if _glancing > 0.0:
+		_glancing -= delta
+		if _glancing <= 0.0:
+			facing = _home_facing
+			_play_idle()
+		return
+	_glance_timer -= delta
+	if _glance_timer <= 0.0:
+		_glance_timer = _rng.randf_range(4.0, 9.0)
+		_glancing = _rng.randf_range(1.0, 2.2)
+		var options: Array[StringName] = [Direction.LEFT, Direction.RIGHT, Direction.DOWN, Direction.UP]
+		options.erase(_home_facing)
+		facing = options[_rng.randi() % options.size()]
+		_play_idle()
 
 
 ## Whether they're out at their post right now.
@@ -60,6 +88,8 @@ func _set_around(around: bool, instant: bool) -> void:
 func _on_talk(actor: Node) -> void:
 	if data == null or not _around:
 		return
+	_talking = true
+	_glancing = 0.0
 	var actor_2d: Node2D = actor as Node2D
 	if actor_2d != null:
 		facing = Direction.facing_name(actor_2d.global_position - global_position)
@@ -74,6 +104,7 @@ func _on_talk(actor: Node) -> void:
 		InventoryManager.equip_bait(data.help_item_id)
 		AudioManager.play_sfx(&"catch")
 		facing = _home_facing
+		_talking = false
 		_play_idle()
 		return
 	var quest_talk: Dictionary = QuestManager.talk_to(data.id)
@@ -86,6 +117,7 @@ func _on_talk(actor: Node) -> void:
 	else:
 		await GameManager.request_dialogue(data.display_name, greeting())
 	facing = _home_facing
+	_talking = false
 	_play_idle()
 
 
@@ -105,4 +137,8 @@ func _should_help() -> bool:
 
 func _play_idle() -> void:
 	if sprite.sprite_frames != null:
-		sprite.play(StringName("idle_" + String(facing)))
+		var anim := StringName("idle_" + String(facing))
+		if sprite.animation != anim:
+			var frame: int = sprite.frame
+			sprite.play(anim)
+			sprite.frame = frame  # keep breathing in step when turning
