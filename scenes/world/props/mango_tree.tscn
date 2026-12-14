@@ -6,20 +6,19 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hcemj"]
 shader = ExtResource("1_pvou5")
 shader_parameter/strength = 0.8
-shader_parameter/wind = null
 shader_parameter/speed = null
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rg4jj"]
 size = Vector2(10, 6)
 
-[node name="MangoTree" type="StaticBody2D" unique_id=591865384]
+[node name="MangoTree" type="StaticBody2D" unique_id=1336018115]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=40056697 groups=["swaying"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1430120091 groups=["swaying"]]
 material = SubResource("ShaderMaterial_hcemj")
 texture = ExtResource("2_3bowr")
 offset = Vector2(0, -32)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1009242547]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=854748397]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_rg4jj")

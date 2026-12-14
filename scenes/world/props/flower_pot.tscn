@@ -6,20 +6,19 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w74fv"]
 shader = ExtResource("1_7m6dq")
 shader_parameter/strength = 0.3
-shader_parameter/wind = null
 shader_parameter/speed = null
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d8kx8"]
 size = Vector2(8, 4)
 
-[node name="FlowerPot" type="StaticBody2D" unique_id=2009198259]
+[node name="FlowerPot" type="StaticBody2D" unique_id=1827840814]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1400198334 groups=["swaying"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=141710147 groups=["swaying"]]
 material = SubResource("ShaderMaterial_w74fv")
 texture = ExtResource("2_hnk41")
 offset = Vector2(0, -8)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=421767038]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1109505849]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_d8kx8")

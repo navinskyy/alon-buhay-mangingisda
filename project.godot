@@ -25,6 +25,7 @@ AudioManager="*res://scripts/autoload/audio_manager.gd"
 SettingsManager="*res://scripts/autoload/settings_manager.gd"
 ContentRegistry="*res://scripts/autoload/content_registry.gd"
 TimeManager="*res://scripts/autoload/time_manager.gd"
+WeatherManager="*res://scripts/autoload/weather_manager.gd"
 ProgressionManager="*res://scripts/autoload/progression_manager.gd"
 EconomyManager="*res://scripts/autoload/economy_manager.gd"
 InventoryManager="*res://scripts/autoload/inventory_manager.gd"
@@ -134,3 +135,10 @@ renderer/rendering_method.mobile="gl_compatibility"
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
 environment/defaults/default_clear_color=Color(0.039, 0.165, 0.259, 1)
+
+[shader_globals]
+
+wind={
+"type": "float",
+"value": 1.0
+}

@@ -22,6 +22,18 @@ const TILES_PNG: String = "res://assets/tilesets/baybay_tiles.png"
 const FONT_PATH: String = "res://assets/fonts/alon_pixel.fnt"
 
 ## name -> [footprint size, footprint center y offset from the base]
+## Props that glow at night: name -> [light offset, radius in px, energy, color].
+const PROP_LIGHTS: Dictionary = {
+	"lamp_post": [Vector2(0, -27), 60.0, 1.1, Color(1.0, 0.78, 0.42)],
+	"nipa_hut": [Vector2(2, -22), 52.0, 0.7, Color(1.0, 0.7, 0.38)],
+	"nipa_hut_b": [Vector2(2, -22), 52.0, 0.7, Color(1.0, 0.7, 0.38)],
+	"sari_sari_store": [Vector2(0, -20), 60.0, 0.85, Color(1.0, 0.86, 0.55)],
+	"barangay_hall": [Vector2(0, -22), 64.0, 0.75, Color(1.0, 0.86, 0.6)],
+	"boat_shed": [Vector2(0, -18), 48.0, 0.6, Color(1.0, 0.75, 0.45)],
+	"market_stall": [Vector2(0, -26), 40.0, 0.6, Color(1.0, 0.75, 0.45)],
+}
+const GLOW_PATH: String = "res://assets/lights/glow.tres"
+
 ## Prop name -> [collision size (ZERO = none), collision y offset, wind sway in px (0 = none)].
 const PROPS: Dictionary = {
 	"palm_tree": [Vector2(6, 4), -2.0, 1.5],
@@ -241,7 +253,24 @@ func _build_boat_frames() -> void:
 
 # --- Props and NPC data -------------------------------------------------------
 
+func _build_glow() -> void:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+	gradient.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.45), Color(1, 1, 1, 0)])
+	var glow := GradientTexture2D.new()
+	glow.gradient = gradient
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(1.0, 0.5)
+	glow.width = 64
+	glow.height = 64
+	DirAccess.make_dir_recursive_absolute(GLOW_PATH.get_base_dir())
+	_save(glow, GLOW_PATH)
+
+
 func _build_props() -> void:
+	_build_glow()
+	var glow: Texture2D = load(GLOW_PATH)
 	var sway_shader: Shader = load("res://shaders/sway.gdshader")
 	for prop_name: String in PROPS.keys():
 		var texture: Texture2D = load("res://assets/sprites/props/%s.png" % prop_name)
@@ -261,6 +290,19 @@ func _build_props() -> void:
 			sprite.material = material
 			sprite.add_to_group(&"swaying", true)
 		root.add_child(sprite)
+		if PROP_LIGHTS.has(prop_name):
+			var info: Array = PROP_LIGHTS[prop_name]
+			var light := PointLight2D.new()
+			light.name = "NightLight"
+			light.texture = glow
+			light.position = info[0]
+			light.texture_scale = float(info[1]) / 32.0
+			light.energy = 0.0
+			light.set_meta(&"night_energy", info[2])
+			light.color = info[3]
+			light.enabled = false
+			light.add_to_group(&"night_lights", true)
+			root.add_child(light)
 		var size: Vector2 = PROPS[prop_name][0]
 		if size != Vector2.ZERO:
 			var shape_node := CollisionShape2D.new()
@@ -481,6 +523,7 @@ func _build_region(json_path: String, out_path: String) -> void:
 	var boat_scene: PackedScene = load("res://scenes/boats/bangka.tscn")
 	var npc_scene: PackedScene = load("res://scenes/npcs/npc.tscn")
 	var info_script: Script = load("res://scripts/world/info_point.gd")
+	var home_script: Script = load("res://scripts/world/home.gd")
 	var dock_script: Script = load("res://scripts/boats/dock.gd")
 	var mooring_script: Script = load("res://scripts/boats/mooring_point.gd")
 	var prop_counts: Dictionary = {}
@@ -513,7 +556,7 @@ func _build_region(json_path: String, out_path: String) -> void:
 				entities.add_child(npc)
 			"info":
 				var info := Area2D.new()
-				info.set_script(info_script)
+				info.set_script(home_script if object.get("script", "") == "home" else info_script)
 				info.name = "Info%d" % info_points.get_child_count()
 				info.position = pos
 				info.set(&"prompt", object["prompt"])

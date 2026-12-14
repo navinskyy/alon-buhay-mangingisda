@@ -43,6 +43,20 @@ func change_scene(scene_path: String) -> void:
 	_busy = false
 
 
+## Fades to black, runs `action` (it may await), then fades back in.
+## Used for sleeping and travelling without changing scenes.
+func fade_through(action: Callable) -> void:
+	if _busy:
+		return
+	_busy = true
+	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	await _fade_to(1.0)
+	await action.call()
+	await _fade_to(0.0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_busy = false
+
+
 func _fade_to(alpha: float) -> void:
 	var tween: Tween = create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)

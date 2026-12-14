@@ -4,7 +4,10 @@ extends Node
 ## Also owns pausing and autosaving.
 
 var region: Region = null
+var day_night: DayNight
+var weather_overlay: WeatherOverlay
 var _autosave_timer: float = 0.0
+var _sleeping: bool = false
 
 @onready var world: Node2D = %World
 @onready var hud: HUD = %HUD
@@ -39,6 +42,13 @@ func _ready() -> void:
 	GameManager.shop_requested.connect(shop_menu.open)
 	ProgressionManager.level_up.connect(_on_level_up)
 	TimeManager.day_changed.connect(_on_day_changed)
+	GameManager.sleep_requested.connect(sleep_until_morning)
+	WeatherManager.weather_changed.connect(_on_weather_changed)
+	day_night = DayNight.new()
+	world.add_child(day_night)
+	weather_overlay = WeatherOverlay.new()
+	add_child(weather_overlay)
+	move_child(weather_overlay, world.get_index() + 1)
 	load_region(GameManager.current_region_id)
 	GameManager.in_game = true
 
@@ -64,10 +74,25 @@ func load_region(region_id: StringName) -> void:
 	fishing.set_region(region)
 	_on_prompt_changed(region.current_prompt())
 	hud.show_region_name(region.display_name)
-	AudioManager.play_ambience(&"waves")
+	_update_ambience()
+
+
+## Which ambience loop fits the moment: rain, night crickets, or daytime waves.
+func ambience_id() -> StringName:
+	if WeatherManager.is_raining():
+		return &"rain"
+	if Weather.daylight(TimeManager.get_hour_float()) < 0.3:
+		return &"night"
+	return &"waves"
+
+
+func _update_ambience() -> void:
+	AudioManager.play_ambience(ambience_id())
 
 
 func _process(delta: float) -> void:
+	if Engine.get_process_frames() % 30 == 0:
+		_update_ambience()
 	if get_tree().paused or GameManager.current_slot < 0:
 		return
 	_autosave_timer += delta
@@ -117,7 +142,42 @@ func _on_level_up(level: int) -> void:
 
 
 func _on_day_changed(day: int) -> void:
-	hud.show_toast("Day %d. Aling Rosa has new orders." % day)
+	if not _sleeping:
+		hud.show_toast("Day %d. Aling Rosa has new orders." % day)
+
+
+func _on_weather_changed(kind: Weather.Kind) -> void:
+	var messages: Array[String] = ["The sky clears up.", "Clouds roll in.", "It starts to rain. Fish bite more!",
+		"A storm is coming! Stay close to shore."]
+	if GameManager.in_game and not _sleeping:
+		hud.show_toast(messages[kind])
+
+
+## Fades out, skips to 6 AM, autosaves and fades back in (from the Home bed).
+func sleep_until_morning() -> void:
+	if _sleeping:
+		return
+	_sleeping = true
+	GameManager.push_input_block(&"sleep")
+	await SceneManager.fade_through(_pass_the_night)
+	GameManager.pop_input_block(&"sleep")
+	_sleeping = false
+	hud.show_toast("Good morning! Day %d. %s." % [TimeManager.get_day(), Weather.display_name(WeatherManager.current)])
+
+
+func _pass_the_night() -> void:
+	TimeManager.advance(minutes_until_morning(TimeManager.total_minutes))
+	WeatherManager.set_weather(Weather.next(WeatherManager.current, WeatherManager.rng))
+	if GameManager.current_slot >= 0:
+		SaveManager.save_game(GameManager.current_slot, true)
+	await get_tree().create_timer(0.6, true).timeout
+
+
+## Game minutes from `total_minutes` until the next 6:00 AM.
+static func minutes_until_morning(total_minutes: float) -> float:
+	var of_day: float = fmod(total_minutes, TimeManager.MINUTES_PER_DAY)
+	var wake: float = TimeManager.START_MINUTE
+	return wake - of_day if of_day < wake else TimeManager.MINUTES_PER_DAY - of_day + wake
 
 
 func _on_prompt_changed(prompt: String) -> void:

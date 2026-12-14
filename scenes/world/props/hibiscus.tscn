@@ -6,20 +6,19 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nc85i"]
 shader = ExtResource("1_xv84h")
 shader_parameter/strength = 0.5
-shader_parameter/wind = null
 shader_parameter/speed = null
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jdoj2"]
 size = Vector2(14, 6)
 
-[node name="Hibiscus" type="StaticBody2D" unique_id=790050698]
+[node name="Hibiscus" type="StaticBody2D" unique_id=241971803]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=880340315 groups=["swaying"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=35402845 groups=["swaying"]]
 material = SubResource("ShaderMaterial_nc85i")
 texture = ExtResource("2_wuykj")
 offset = Vector2(0, -9)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=772661649]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1355474668]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_jdoj2")

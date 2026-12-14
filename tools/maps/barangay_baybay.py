@@ -145,8 +145,8 @@ def main() -> None:
     # --- Buildings ---------------------------------------------------------
     hx, hy = building("nipa_hut", 6, 7)                 # player's home
     info(hx - 13, hy + 4, "Enter home", "Your bahay kubo",
-         ["Home, sweet home. It smells of salt and old rope.",
-          "Sleeping and storage are coming soon."], 14, 12)
+         ["Home, sweet home. It smells of salt and old rope."], 14, 12)
+    objects[-1]["script"] = "home"
     building("nipa_hut_b", 15, 5)                       # Mang Isko's house
     building("sari_sari_store", 27, 6)                  # Ate Liza
     building("barangay_hall", 44, 4)                    # Kapitana Elena

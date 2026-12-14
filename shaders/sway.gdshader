@@ -4,8 +4,8 @@ shader_type canvas_item;
 
 /// Maximum lean in pixels at the top of the sprite.
 uniform float strength = 1.0;
-/// Wind multiplier, set by the weather (0 = still, 1 = breeze, 3 = storm).
-uniform float wind = 1.0;
+/// Wind multiplier, set by WeatherManager (0.7 = still, 1 = breeze, 3 = storm).
+global uniform float wind;
 uniform float speed = 1.3;
 
 void vertex() {

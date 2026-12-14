@@ -72,9 +72,9 @@
    "prompt": "Enter home",
    "speaker": "Your bahay kubo",
    "lines": [
-    "Home, sweet home. It smells of salt and old rope.",
-    "Sleeping and storage are coming soon."
-   ]
+    "Home, sweet home. It smells of salt and old rope."
+   ],
+   "script": "home"
   },
   {
    "type": "prop",

@@ -9,6 +9,7 @@ signal dialogue_requested(speaker: String, lines: PackedStringArray)
 signal dialogue_finished
 signal input_block_changed(blocked: bool)
 signal shop_requested(shop: ShopData)
+signal sleep_requested
 
 const GAME_TITLE: String = "ALON: Buhay Mangingisda"
 
@@ -54,6 +55,7 @@ func start_new_game(slot: int) -> void:
 	play_time_seconds = 0.0
 	pending_world_data = {}
 	TimeManager.reset()
+	WeatherManager.reset()
 	ProgressionManager.reset_for_new_game()
 	EconomyManager.reset()
 	InventoryManager.reset_for_new_game()
@@ -91,6 +93,7 @@ func apply_save_data(data: Dictionary) -> void:
 	play_time_seconds = float(data.get("play_time", 0.0))
 	current_region_id = StringName(data.get("region", String(DEFAULT_REGION)))
 	TimeManager.load_save_data(data.get("time", {}))
+	WeatherManager.load_save_data(data.get("weather", {}))
 	ProgressionManager.load_save_data(data.get("progression", {}))
 	EconomyManager.load_save_data(data.get("economy", {}))
 	InventoryManager.load_save_data(data.get("inventory", {}))
@@ -139,6 +142,11 @@ func request_dialogue(speaker: String, lines: PackedStringArray) -> void:
 
 func finish_dialogue() -> void:
 	dialogue_finished.emit()
+
+
+## Asks the game to put the player to bed until morning.
+func request_sleep() -> void:
+	sleep_requested.emit()
 
 
 ## Asks the UI to open a shop screen (from an NPC).

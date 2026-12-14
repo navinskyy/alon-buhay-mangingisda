@@ -1,17 +1,27 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/props/boat_shed.png" id="1_bfok3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/boat_shed.png" id="1_lqw5n"]
+[ext_resource type="Texture2D" path="res://assets/lights/glow.tres" id="2_ogdf4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lqw5n"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xh3tu"]
 size = Vector2(56, 14)
 
-[node name="BoatShed" type="StaticBody2D" unique_id=1600497999]
+[node name="BoatShed" type="StaticBody2D" unique_id=1000298025]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1905492273]
-texture = ExtResource("1_bfok3")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=195705762]
+texture = ExtResource("1_lqw5n")
 offset = Vector2(0, -28)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1632598290]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=1643655882 groups=["night_lights"]]
+position = Vector2(0, -18)
+enabled = false
+color = Color(1, 0.75, 0.45, 1)
+energy = 0.0
+texture = ExtResource("2_ogdf4")
+texture_scale = 1.5
+metadata/night_energy = 0.6
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1014625690]
 position = Vector2(0, -11)
-shape = SubResource("RectangleShape2D_lqw5n")
+shape = SubResource("RectangleShape2D_xh3tu")

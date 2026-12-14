@@ -1,17 +1,27 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/props/nipa_hut_b.png" id="1_7c17x"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/nipa_hut_b.png" id="1_uv8k4"]
+[ext_resource type="Texture2D" path="res://assets/lights/glow.tres" id="2_7s6vw"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uv8k4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riejn"]
 size = Vector2(56, 16)
 
-[node name="NipaHutB" type="StaticBody2D" unique_id=2049684039]
+[node name="NipaHutB" type="StaticBody2D" unique_id=556320106]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=433274111]
-texture = ExtResource("1_7c17x")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=360666376]
+texture = ExtResource("1_uv8k4")
 offset = Vector2(0, -32)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=2068635137]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=678495308 groups=["night_lights"]]
+position = Vector2(2, -22)
+enabled = false
+color = Color(1, 0.7, 0.38, 1)
+energy = 0.0
+texture = ExtResource("2_7s6vw")
+texture_scale = 1.625
+metadata/night_energy = 0.7
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1543416828]
 position = Vector2(0, -12)
-shape = SubResource("RectangleShape2D_uv8k4")
+shape = SubResource("RectangleShape2D_riejn")

@@ -5,13 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6u3af"]
 size = Vector2(10, 4)
 
-[node name="WaterPump" type="StaticBody2D" unique_id=1272066292]
+[node name="WaterPump" type="StaticBody2D" unique_id=726645473]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=977678869]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1914569367]
 texture = ExtResource("1_l5c7j")
 offset = Vector2(0, -13)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1703656018]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=239332547]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_6u3af")

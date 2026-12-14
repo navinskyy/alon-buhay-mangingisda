@@ -6,13 +6,12 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5hfbp"]
 shader = ExtResource("1_o4lwv")
 shader_parameter/strength = 1.0
-shader_parameter/wind = null
 shader_parameter/speed = null
 
-[node name="TallGrassB" type="StaticBody2D" unique_id=2111936590]
+[node name="TallGrassB" type="StaticBody2D" unique_id=1329021144]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1762600033 groups=["swaying"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1756962034 groups=["swaying"]]
 material = SubResource("ShaderMaterial_5hfbp")
 texture = ExtResource("2_dqtrq")
 offset = Vector2(0, -8)

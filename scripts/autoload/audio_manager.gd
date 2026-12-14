@@ -10,9 +10,12 @@ const SFX_PATHS: Dictionary = {
 	&"paddle": "res://assets/audio/sfx/paddle.wav",
 	&"board": "res://assets/audio/sfx/board.wav",
 	&"save": "res://assets/audio/sfx/save.wav",
+	&"thunder": "res://assets/audio/sfx/thunder.wav",
 }
 const AMBIENCE_PATHS: Dictionary = {
 	&"waves": "res://assets/audio/ambience/waves.wav",
+	&"rain": "res://assets/audio/ambience/rain.wav",
+	&"night": "res://assets/audio/ambience/night.wav",
 }
 const SFX_VOICES: int = 8
 

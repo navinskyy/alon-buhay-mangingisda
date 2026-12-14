@@ -6,20 +6,19 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xpbpf"]
 shader = ExtResource("1_si1xm")
 shader_parameter/strength = 0.5
-shader_parameter/wind = null
 shader_parameter/speed = null
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jldkq"]
 size = Vector2(14, 6)
 
-[node name="Bush" type="StaticBody2D" unique_id=366139673]
+[node name="Bush" type="StaticBody2D" unique_id=459286826]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=504072425 groups=["swaying"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1815907011 groups=["swaying"]]
 material = SubResource("ShaderMaterial_xpbpf")
 texture = ExtResource("2_xuy0y")
 offset = Vector2(0, -9)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=452741069]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1408591988]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_jldkq")

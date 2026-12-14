@@ -1,17 +1,27 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/props/lamp_post.png" id="1_0yc68"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/lamp_post.png" id="1_pwl00"]
+[ext_resource type="Texture2D" path="res://assets/lights/glow.tres" id="2_e6gyr"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pwl00"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fs6ko"]
 size = Vector2(4, 4)
 
-[node name="LampPost" type="StaticBody2D" unique_id=125974268]
+[node name="LampPost" type="StaticBody2D" unique_id=621891700]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1785203652]
-texture = ExtResource("1_0yc68")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=31157995]
+texture = ExtResource("1_pwl00")
 offset = Vector2(0, -16)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=333112535]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=525494684 groups=["night_lights"]]
+position = Vector2(0, -27)
+enabled = false
+color = Color(1, 0.78, 0.42, 1)
+energy = 0.0
+texture = ExtResource("2_e6gyr")
+texture_scale = 1.875
+metadata/night_energy = 1.1
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=991381804]
 position = Vector2(0, -2)
-shape = SubResource("RectangleShape2D_pwl00")
+shape = SubResource("RectangleShape2D_fs6ko")

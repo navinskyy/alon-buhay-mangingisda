@@ -1161,6 +1161,53 @@ def icon_sun() -> Canvas:
     return c
 
 
+def _cloud(c: Canvas, x: float, y: float, light="#e9eef5", dark="#9aa6b8") -> None:
+    for (cx, cy, r) in ((x, y + 1, 2.6), (x + 3, y - 0.5, 3.1), (x + 6, y + 1, 2.4)):
+        c.ellipse(cx, cy, r, r - 0.4, dark)
+    for (cx, cy, r) in ((x, y + 0.5, 2.0), (x + 3, y - 1, 2.5), (x + 6, y + 0.5, 1.8)):
+        c.ellipse(cx, cy, r, r - 0.4, light)
+
+
+def icon_moon() -> Canvas:
+    c = Canvas(12, 12)
+    c.ellipse(6, 6, 4, 4, "#f4e9cf")
+    c.ellipse(8, 4.6, 3.4, 3.4, (0, 0, 0, 0))
+    for y in range(12):
+        for x in range(12):
+            if c.get(x, y)[3] and ((x - 8) ** 2 + (y - 4.6) ** 2) <= 3.4 ** 2:
+                c.px(x, y, (0, 0, 0, 0))
+    c.px(10, 9, "#ffd56b"); c.px(10, 2, "#ffd56b")
+    c.outline(0.6)
+    return c
+
+
+def icon_cloud() -> Canvas:
+    c = Canvas(12, 12)
+    c.ellipse(4, 4, 2.6, 2.6, "sun2")
+    _cloud(c, 3, 7)
+    c.outline(0.6)
+    return c
+
+
+def icon_rain() -> Canvas:
+    c = Canvas(12, 12)
+    _cloud(c, 3, 4, "#c3c8d2", "#6b6f7d")
+    for (x, y) in ((2, 9), (5, 10), (8, 9), (3, 11), (9, 11)):
+        c.px(x, y, "#6fb8e8")
+    c.outline(0.6)
+    return c
+
+
+def icon_storm() -> Canvas:
+    c = Canvas(12, 12)
+    _cloud(c, 3, 4, "#9aa0aa", "#4a4e5a")
+    for (x, y) in ((6, 7), (5, 8), (6, 8), (7, 8), (6, 9), (5, 10), (4, 11)):
+        c.px(x, y, "#ffd56b")
+    c.px(2, 10, "#6fb8e8"); c.px(9, 9, "#6fb8e8")
+    c.outline(0.6)
+    return c
+
+
 def icon_pause() -> Canvas:
     c = round_button("night1", 28)
     c.rect(10, 8, 3, 12, "cream"); c.rect(16, 8, 3, 12, "cream")
@@ -1309,6 +1356,10 @@ def build_ui() -> None:
     icon_pause().save("assets/ui/pause_button.png")
     icon_coin().save("assets/ui/icon_coin.png")
     icon_sun().save("assets/ui/icon_sun.png")
+    icon_moon().save("assets/ui/icon_moon.png")
+    icon_cloud().save("assets/ui/icon_cloud.png")
+    icon_rain().save("assets/ui/icon_rain.png")
+    icon_storm().save("assets/ui/icon_storm.png")
     title_background().save("assets/ui/title_background.png")
     title_logo().save("assets/ui/title_logo.png")
 

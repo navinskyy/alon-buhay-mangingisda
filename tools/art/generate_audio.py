@@ -126,6 +126,43 @@ def main() -> None:
     x[:n_fade] = head * ramp + tail * (1 - ramp)  # seamless loop point
     save("assets/audio/ambience/waves.wav", x, 0.5)
 
+    def loop(x: np.ndarray, n_main: int, n_fade: int) -> np.ndarray:
+        head = x[:n_fade].copy()
+        tail = x[n_main:n_main + n_fade]
+        ramp = np.linspace(0, 1, n_fade)
+        x = x[:n_main].copy()
+        x[:n_fade] = head * ramp + tail * (1 - ramp)
+        return x
+
+    # --- weather and night (Phase 4) ---
+    waves = x
+    tt = t(seconds + fade)
+    hiss = lowpass(rng.normal(0, 1, len(tt)), 0.55) * 0.55 + lowpass(rng.normal(0, 1, len(tt)), 0.12) * 0.6
+    drops = np.zeros(len(tt))
+    for _ in range(900):  # individual drops on leaves and roofs
+        i = rng.integers(0, len(tt) - 400)
+        seg = t(400 / RATE)
+        drops[i:i + 400] += np.sin(2 * np.pi * rng.uniform(1500, 3500) * seg) * env(400, 0.0005, 30) * rng.uniform(0.1, 0.4)
+    rain = loop(hiss + drops, n_main, n_fade) * 0.75 + waves * 0.45
+    save("assets/audio/ambience/rain.wav", rain, 0.55)
+
+    tt = t(seconds + fade)
+    crickets = np.zeros(len(tt))
+    for (freq, rate, phase) in ((4200, 5.0, 0.0), (4700, 6.3, 1.3), (3900, 4.1, 2.1)):
+        chirp_env = (np.sin(2 * np.pi * rate * tt + phase) > 0.6).astype(float)
+        pulse = (np.sin(2 * np.pi * 38 * tt) > 0).astype(float)
+        crickets += np.sin(2 * np.pi * freq * tt) * lowpass(chirp_env * pulse, 0.3) * 0.18
+    night = loop(crickets, n_main, n_fade) + waves * 0.6
+    save("assets/audio/ambience/night.wav", night, 0.5)
+
+    tt = t(2.2)
+    rumble = np.cumsum(rng.normal(0, 1, len(tt)))
+    rumble -= lowpass(rumble, 0.001)
+    rumble = rumble / (np.max(np.abs(rumble)) + 1e-9)
+    crack = lowpass(rng.normal(0, 1, len(tt)), 0.5) * env(len(tt), 0.001, 18)
+    thunder = (rumble * env(len(tt), 0.02, 1.6) + crack * 0.8)
+    save("assets/audio/sfx/thunder.wav", thunder, 0.7)
+
 
 if __name__ == "__main__":
     main()

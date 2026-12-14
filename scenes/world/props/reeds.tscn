@@ -6,13 +6,12 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0pj21"]
 shader = ExtResource("1_k7jg0")
 shader_parameter/strength = 1.2
-shader_parameter/wind = null
 shader_parameter/speed = null
 
-[node name="Reeds" type="StaticBody2D" unique_id=587694812]
+[node name="Reeds" type="StaticBody2D" unique_id=639812072]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1440887783 groups=["swaying"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=649826859 groups=["swaying"]]
 material = SubResource("ShaderMaterial_0pj21")
 texture = ExtResource("2_8agpa")
 offset = Vector2(0, -13)

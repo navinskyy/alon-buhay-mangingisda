@@ -13,8 +13,6 @@ const DISCOVERY_REPUTATION: int = 1
 var rng := RandomNumberGenerator.new()
 ## species id (String) -> {"caught": int, "released": int, "best_weight": float, "best_length": float}
 var catch_log: Dictionary = {}
-## Current weather until WeatherManager arrives in Phase 4.
-var weather: StringName = &"clear"
 
 
 func _ready() -> void:

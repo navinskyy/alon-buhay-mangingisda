@@ -2,6 +2,14 @@ class_name HUD
 extends Control
 ## In-game heads-up display: money, time, region banner, action prompt, toasts.
 
+const WEATHER_ICONS: Dictionary = {
+	"sun": preload("res://assets/ui/icon_sun.png"),
+	"moon": preload("res://assets/ui/icon_moon.png"),
+	"cloud": preload("res://assets/ui/icon_cloud.png"),
+	"rain": preload("res://assets/ui/icon_rain.png"),
+	"storm": preload("res://assets/ui/icon_storm.png"),
+}
+
 var _banner_tween: Tween
 var _toast_tween: Tween
 var _fishing_hint_raw: String = ""
@@ -16,6 +24,8 @@ var _fishing_hint_raw: String = ""
 @onready var bait_icon: TextureRect = %BaitIcon
 @onready var bait_label: Label = %BaitLabel
 @onready var fishing_hint: Label = %FishingHint
+@onready var weather_icon: TextureRect = $TimePanel/Row/Sun
+
 
 
 func _ready() -> void:
@@ -23,6 +33,7 @@ func _ready() -> void:
 	EconomyManager.money_changed.connect(_on_money_changed)
 	SettingsManager.settings_changed.connect(_refresh_key_hint)
 	TimeManager.minute_changed.connect(_on_minute_changed)
+	WeatherManager.weather_changed.connect(_on_weather_changed)
 	InventoryManager.equipment_changed.connect(_refresh_bait)
 	InventoryManager.bag_changed.connect(_refresh_bait)
 	_on_money_changed(EconomyManager.get_money(), 0)
@@ -75,6 +86,29 @@ func show_toast(text: String) -> void:
 
 func _on_minute_changed(total_minutes: float) -> void:
 	set_time_text(TimeManager.format_time(total_minutes))
+	_refresh_weather_icon()
+
+
+func _on_weather_changed(_kind: Weather.Kind) -> void:
+	_refresh_weather_icon()
+
+
+## The icon key for the sky right now: storm, rain, cloud, or sun by day / moon by night.
+static func weather_icon_key(kind: Weather.Kind, hour: float) -> String:
+	match kind:
+		Weather.Kind.STORM:
+			return "storm"
+		Weather.Kind.RAIN:
+			return "rain"
+		Weather.Kind.CLOUDY:
+			return "cloud"
+	return "sun" if Weather.daylight(hour) >= 0.3 else "moon"
+
+
+func _refresh_weather_icon() -> void:
+	var key: String = weather_icon_key(WeatherManager.current, TimeManager.get_hour_float())
+	weather_icon.texture = WEATHER_ICONS[key]
+	weather_icon.tooltip_text = Weather.display_name(WeatherManager.current)
 
 
 func _refresh_bait() -> void:

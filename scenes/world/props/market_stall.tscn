@@ -1,17 +1,27 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/props/market_stall.png" id="1_ud58l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/market_stall.png" id="1_f51k2"]
+[ext_resource type="Texture2D" path="res://assets/lights/glow.tres" id="2_2mlqp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f51k2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjxuw"]
 size = Vector2(40, 10)
 
-[node name="MarketStall" type="StaticBody2D" unique_id=1964191102]
+[node name="MarketStall" type="StaticBody2D" unique_id=1507649633]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=735840444]
-texture = ExtResource("1_ud58l")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=53540274]
+texture = ExtResource("1_f51k2")
 offset = Vector2(0, -24)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=804447265]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=1427372016 groups=["night_lights"]]
+position = Vector2(0, -26)
+enabled = false
+color = Color(1, 0.75, 0.45, 1)
+energy = 0.0
+texture = ExtResource("2_2mlqp")
+texture_scale = 1.25
+metadata/night_energy = 0.6
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=128945592]
 position = Vector2(0, -11)
-shape = SubResource("RectangleShape2D_f51k2")
+shape = SubResource("RectangleShape2D_kjxuw")

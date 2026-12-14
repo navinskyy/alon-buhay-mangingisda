@@ -4,7 +4,7 @@ extends Node2D
 ## butterflies flutter around flowers, seagulls glide across the sky.
 ##
 ## Critters hide at night (chickens roost, butterflies sleep); seagulls stay home
-## in storms. They read the time and weather from TimeManager when available.
+## in storms. They read TimeManager and WeatherManager when those exist.
 
 enum Kind { CHICKEN, BUTTERFLY, SEAGULL }
 
@@ -93,13 +93,13 @@ func _hour() -> float:
 
 
 func _is_raining() -> bool:
-	var time: Node = get_node_or_null(^"/root/TimeManager")
-	return time != null and time.has_method(&"is_raining") and bool(time.call(&"is_raining"))
+	var weather: Node = get_node_or_null(^"/root/WeatherManager")
+	return weather != null and bool(weather.call(&"is_raining"))
 
 
 func _is_stormy() -> bool:
-	var time: Node = get_node_or_null(^"/root/TimeManager")
-	return time != null and time.has_method(&"is_stormy") and bool(time.call(&"is_stormy"))
+	var weather: Node = get_node_or_null(^"/root/WeatherManager")
+	return weather != null and bool(weather.call(&"is_stormy"))
 
 
 func _pick_target() -> void:

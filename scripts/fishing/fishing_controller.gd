@@ -179,12 +179,13 @@ func _begin_waiting() -> void:
 	var bait: BaitData = InventoryManager.get_bait()
 	var habitat: StringName = _spot.get("habitat", &"")
 	var table: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), habitat,
-			TimeManager.get_hour(), FishingManager.weather, bait.bait_tag if bait != null else &"",
+			TimeManager.get_hour(), WeatherManager.get_id(), bait.bait_tag if bait != null else &"",
 			InventoryManager.get_fishing_stats().rare_multiplier)
 	_species = FishSpawner.pick(table, FishingManager.rng)
 	_debris = FishSpawner.roll_debris(FishingManager.rng, habitat) if _species != null else &""
 	# Nothing biting here and now: wait "forever" (the player can reel in).
-	_timer = INF if _species == null else FishSpawner.bite_delay(FishingManager.rng, bait.attraction)
+	_timer = INF if _species == null else FishSpawner.bite_delay(
+			FishingManager.rng, bait.attraction * WeatherManager.bite_speed())
 	_nibble_timer = 1.0
 	_set_state(State.WAITING)
 	_set_hint("Waiting for a bite...  (press again to reel in)")

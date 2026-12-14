@@ -5,13 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hf7r"]
 size = Vector2(44, 8)
 
-[node name="BeachedBangka" type="StaticBody2D" unique_id=841742198]
+[node name="BeachedBangka" type="StaticBody2D" unique_id=1246304251]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1511081178]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1771545109]
 texture = ExtResource("1_0c0g5")
 offset = Vector2(0, -13)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=934729400]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=132415963]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_4hf7r")

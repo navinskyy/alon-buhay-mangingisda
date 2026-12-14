@@ -1,17 +1,27 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/props/barangay_hall.png" id="1_wwhy7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/barangay_hall.png" id="1_prcet"]
+[ext_resource type="Texture2D" path="res://assets/lights/glow.tres" id="2_p6ok1"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_prcet"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o84kw"]
 size = Vector2(68, 22)
 
-[node name="BarangayHall" type="StaticBody2D" unique_id=1455693103]
+[node name="BarangayHall" type="StaticBody2D" unique_id=223811233]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1929368075]
-texture = ExtResource("1_wwhy7")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=651364055]
+texture = ExtResource("1_prcet")
 offset = Vector2(0, -32)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=769992782]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=1286549415 groups=["night_lights"]]
+position = Vector2(0, -22)
+enabled = false
+color = Color(1, 0.86, 0.6, 1)
+energy = 0.0
+texture = ExtResource("2_p6ok1")
+texture_scale = 2.0
+metadata/night_energy = 0.75
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1196064880]
 position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_prcet")
+shape = SubResource("RectangleShape2D_o84kw")

@@ -65,6 +65,7 @@ func collect_save_data() -> Dictionary:
 		"saved_at": Time.get_unix_time_from_system(),
 		"economy": EconomyManager.to_save_data(),
 		"time": TimeManager.to_save_data(),
+		"weather": WeatherManager.to_save_data(),
 		"inventory": InventoryManager.to_save_data(),
 		"fishing": FishingManager.to_save_data(),
 		"progression": ProgressionManager.to_save_data(),
