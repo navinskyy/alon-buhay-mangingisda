@@ -12,6 +12,8 @@ const WEATHER_ICONS: Dictionary = {
 
 var quest_panel: PanelContainer
 var quest_label: Label
+var tip_panel: PanelContainer
+var tip_label: Label
 var _banner_tween: Tween
 var _toast_tween: Tween
 var _fishing_hint_raw: String = ""
@@ -38,6 +40,8 @@ func _ready() -> void:
 	WeatherManager.weather_changed.connect(_on_weather_changed)
 	_build_quest_tracker()
 	QuestManager.tracker_changed.connect(refresh_quest_tracker)
+	_build_tutorial_tip()
+	TutorialManager.step_changed.connect(func(_step: int) -> void: refresh_tutorial_tip())
 	InventoryManager.equipment_changed.connect(_refresh_bait)
 	InventoryManager.bag_changed.connect(_refresh_bait)
 	_on_money_changed(EconomyManager.get_money(), 0)
@@ -62,6 +66,48 @@ func _build_quest_tracker() -> void:
 	quest_panel.add_child(quest_label)
 	add_child(quest_panel)
 	refresh_quest_tracker()
+
+
+## The tutorial tip: Mang Isko's advice at the top of the screen, with a skip button.
+func _build_tutorial_tip() -> void:
+	tip_panel = PanelContainer.new()
+	tip_panel.name = "TutorialTip"
+	tip_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	tip_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	tip_panel.position.y = 28
+	tip_panel.mouse_filter = Control.MOUSE_FILTER_PASS
+	var row := HBoxContainer.new()
+	tip_panel.add_child(row)
+	var who := Label.new()
+	who.text = "Mang Isko:"
+	who.add_theme_color_override(&"font_color", Color(0.184, 0.498, 0.816))
+	row.add_child(who)
+	tip_label = Label.new()
+	tip_label.name = "TipLabel"
+	tip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tip_label.custom_minimum_size = Vector2(210, 0)
+	row.add_child(tip_label)
+	var skip := Button.new()
+	skip.name = "SkipTips"
+	skip.text = "Skip tips"
+	skip.focus_mode = Control.FOCUS_NONE
+	skip.pressed.connect(TutorialManager.skip)
+	row.add_child(skip)
+	add_child(tip_panel)
+	refresh_tutorial_tip()
+
+
+func refresh_tutorial_tip() -> void:
+	var text: String = TutorialManager.current_text()
+	tip_panel.visible = not text.is_empty()
+	if text.is_empty():
+		return
+	tip_label.text = text
+	tip_panel.reset_size()
+	# Centered, but clear of the money/quest panels on the left and the clock on the right.
+	var view_w: float = get_viewport_rect().size.x
+	tip_panel.position.x = clampf((view_w - tip_panel.size.x) / 2.0, 160.0, maxf(160.0, view_w - tip_panel.size.x - 110.0))
+	UIAnim.slide_in(tip_panel, -6.0)
 
 
 func refresh_quest_tracker() -> void:

@@ -121,6 +121,8 @@ func _update_ambience() -> void:
 func _process(delta: float) -> void:
 	if Engine.get_process_frames() % 30 == 0:
 		_update_ambience()
+	if Engine.get_process_frames() % 8 == 0 and TutorialManager.is_active():
+		TutorialManager.check(self)
 	if get_tree().paused or GameManager.current_slot < 0:
 		return
 	_autosave_timer += delta
