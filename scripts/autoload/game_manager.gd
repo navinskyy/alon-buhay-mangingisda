@@ -26,6 +26,7 @@ const REGION_SCENES: Dictionary = {
 	&"barangay_baybay": "res://scenes/world/barangay_baybay.tscn",
 	&"isla_verde": "res://scenes/world/isla_verde.tscn",
 	&"isla_ng_kawayan": "res://scenes/world/isla_ng_kawayan.tscn",
+	&"pulo_ng_parola": "res://scenes/world/pulo_ng_parola.tscn",
 }
 
 var current_slot: int = -1

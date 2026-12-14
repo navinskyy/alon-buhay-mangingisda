@@ -1,0 +1,752 @@
+{
+ "id": "pulo_ng_parola",
+ "display_name": "Pulo ng Parola",
+ "theme": "parola",
+ "water": {
+  "shallow_color": [
+   0.45,
+   0.8,
+   0.82
+  ],
+  "reef_color": [
+   0.22,
+   0.6,
+   0.72
+  ],
+  "mid_color": [
+   0.1,
+   0.42,
+   0.58
+  ],
+  "deep_color": [
+   0.06,
+   0.28,
+   0.44
+  ]
+ },
+ "width": 80,
+ "height": 50,
+ "tile_size": 16,
+ "ground": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWDDWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWddWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWddWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwddwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwddwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwddwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwddwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwssssppwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwssssssppsswwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwssssfgggppssswwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwsssggggggppggsswwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwsssgggggfggppgggsswwwwwwwwwwWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWwwwwwsshgggggggggppgfggsswwwwwwwwwwWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWwwwwssgggggggggggppgggggsppsswwwwwwwWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWwwwwwssgggggggggggppggggggppssssswwwwwWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWwwwwwwssggggfggggggppppppppppggsssswwwwwWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWwwwwwwwssggggggggggfpppppppppfgggggsswwwwWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWwwwwwsswssgggggggfggggggggggggggggggsswwwwWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWwwwwsssssgggggggggfgfgggggggggggggggsswwwwWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWwwwwssfsgggggggggggfgfgggggggggggggsswwwwwWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWwwwwwssgggggggggggggggggggggfgggggggsswwwwWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWwwwwssgggggfggggggggggfggggggggggggsswwwwwWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWwwwwwssggggggggggggggggggggggggggssswwwwwWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWwwwwwssgggggggggggggggggggggggshsswwwwwWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWwwwwhsgggggggggggfsshsssssssssswwwwwwWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWwwwwssssssggfsssssssssssssssswwwwwwwWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWwwwwwshssssssssssswwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwssswwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+ ],
+ "objects": [
+  {
+   "type": "dock",
+   "id": "pulo_ng_parola_pantalan",
+   "x": 632,
+   "y": 64,
+   "w": 112,
+   "h": 160,
+   "moorings": [
+    {
+     "x": 717,
+     "y": 144,
+     "heading": "north",
+     "land_x": 696,
+     "land_y": 148
+    },
+    {
+     "x": 659,
+     "y": 144,
+     "heading": "north",
+     "land_x": 680,
+     "land_y": 148
+    }
+   ]
+  },
+  {
+   "type": "boat",
+   "id": "bangka",
+   "x": 717,
+   "y": 144,
+   "heading": "north"
+  },
+  {
+   "type": "prop",
+   "prop": "lighthouse",
+   "x": 816,
+   "y": 272
+  },
+  {
+   "type": "beacon",
+   "x": 816,
+   "y": 180
+  },
+  {
+   "type": "discovery",
+   "id": "parola_lighthouse",
+   "x": 816,
+   "y": 282,
+   "radius": 36
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_hut_b",
+   "x": 592,
+   "y": 288
+  },
+  {
+   "type": "npc",
+   "id": "tatay_ramon",
+   "x": 720,
+   "y": 344,
+   "facing": "left"
+  },
+  {
+   "type": "player_spawn",
+   "x": 680,
+   "y": 216
+  },
+  {
+   "type": "prop",
+   "prop": "sign",
+   "x": 640,
+   "y": 224
+  },
+  {
+   "type": "info",
+   "x": 640,
+   "y": 226,
+   "w": 20,
+   "h": 14,
+   "prompt": "Read sign",
+   "speaker": "Signboard",
+   "lines": [
+    "PULO NG PAROLA",
+    "Lighthouse station. Strong currents: reinforced boats only. Keeper: Tatay Ramon."
+   ]
+  },
+  {
+   "type": "travel",
+   "id": "parola_north",
+   "x": 640,
+   "y": 48,
+   "radius": 56,
+   "target_region": "isla_verde",
+   "target_point": "verde_south",
+   "label": "Isla Verde",
+   "min_level": 0,
+   "required_part": ""
+  },
+  {
+   "type": "prop",
+   "prop": "drying_rack",
+   "x": 528,
+   "y": 336
+  },
+  {
+   "type": "prop",
+   "prop": "coconut_pile",
+   "x": 576,
+   "y": 336
+  },
+  {
+   "type": "prop",
+   "prop": "shipwreck",
+   "x": 360,
+   "y": 310
+  },
+  {
+   "type": "discovery",
+   "id": "parola_shipwreck",
+   "x": 360,
+   "y": 296,
+   "radius": 64
+  },
+  {
+   "type": "prop",
+   "prop": "sea_cave",
+   "x": 704,
+   "y": 502
+  },
+  {
+   "type": "discovery",
+   "id": "parola_sea_cave",
+   "x": 704,
+   "y": 512,
+   "radius": 56
+  },
+  {
+   "type": "discovery",
+   "id": "parola_dolphins",
+   "x": 1056,
+   "y": 576,
+   "radius": 70
+  },
+  {
+   "type": "critter",
+   "kind": "dolphin",
+   "x": 1026,
+   "y": 576,
+   "radius": 90
+  },
+  {
+   "type": "critter",
+   "kind": "dolphin",
+   "x": 1056,
+   "y": 596,
+   "radius": 90
+  },
+  {
+   "type": "critter",
+   "kind": "dolphin",
+   "x": 1086,
+   "y": 576,
+   "radius": 90
+  },
+  {
+   "type": "prop",
+   "prop": "sea_stack_b",
+   "x": 920,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "sea_stack",
+   "x": 968,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "sea_stack",
+   "x": 408,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "sea_stack",
+   "x": 872,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "sea_stack_b",
+   "x": 472,
+   "y": 254
+  },
+  {
+   "type": "zone",
+   "id": "parola_deep",
+   "name": "Parola deep",
+   "habitat": "deep_sea",
+   "x": 1056,
+   "y": 576,
+   "radius": 192
+  },
+  {
+   "type": "zone",
+   "id": "parola_drop",
+   "name": "The drop-off",
+   "habitat": "deep_sea",
+   "x": 288,
+   "y": 640,
+   "radius": 160
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 503,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 571,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 763,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 491,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 475,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 794,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 539,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 681,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 455,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 763,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 647,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 711,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 426,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 857,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 901,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 615,
+   "y": 206
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 889,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 936,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 440,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 904,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 535,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 869,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 421,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 518,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 586,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 795,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 805,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 794,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 744,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 584,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "hibiscus",
+   "x": 618,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "hibiscus",
+   "x": 822,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 522,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 792,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 565,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 711,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 822,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 549,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 741,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 680,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 519,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 490,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 856,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "palm_tree",
+   "x": 774,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 682,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 683,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 501,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 522,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "hibiscus",
+   "x": 888,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 758,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 667,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "hibiscus",
+   "x": 597,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 854,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "rock",
+   "x": 550,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "hibiscus",
+   "x": 475,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 714,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 649,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 521,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 632,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 730,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 630,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 645,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 645,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 726,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 617,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 648,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 629,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 616,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 859,
+   "y": 350
+  },
+  {
+   "type": "critter",
+   "kind": "seagull",
+   "x": 672,
+   "y": 160,
+   "radius": 240
+  },
+  {
+   "type": "critter",
+   "kind": "seagull",
+   "x": 480,
+   "y": 480,
+   "radius": 200
+  },
+  {
+   "type": "critter",
+   "kind": "seagull",
+   "x": 880,
+   "y": 480,
+   "radius": 220
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 480,
+   "y": 128,
+   "radius": 100
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 960,
+   "y": 640,
+   "radius": 100
+  },
+  {
+   "type": "critter",
+   "kind": "butterfly",
+   "x": 640,
+   "y": 384,
+   "radius": 50
+  }
+ ]
+}

@@ -170,6 +170,9 @@ def main() -> None:
             {"x": dock_left - 13, "y": moor_y, "heading": "north", "land_x": DOCK_X[0] * T + 8, "land_y": moor_y + 4},
         ],
     })
+    objects.append({"type": "travel", "id": "verde_south", "x": 52 * T, "y": 47 * T, "radius": 56,
+                    "target_region": "pulo_ng_parola", "target_point": "parola_north",
+                    "label": "Pulo ng Parola", "min_level": 3, "required_part": "boat_outrigger"})
     objects.append({"type": "travel", "id": "verde_north", "x": 24 * T, "y": 4 * T, "radius": 56,
                     "target_region": "barangay_baybay", "target_point": "baybay_south",
                     "label": "Barangay Baybay", "min_level": 0})

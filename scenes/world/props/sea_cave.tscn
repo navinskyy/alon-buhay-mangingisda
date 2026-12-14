@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/sea_cave.png" id="1_bk332"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7cka4"]
+size = Vector2(60, 8)
+
+[node name="SeaCave" type="StaticBody2D" unique_id=889102556]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=218189219]
+texture = ExtResource("1_bk332")
+offset = Vector2(0, -24)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=216954630]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_7cka4")

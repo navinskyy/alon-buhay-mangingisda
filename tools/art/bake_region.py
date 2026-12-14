@@ -63,6 +63,18 @@ THEMES = {
         "flowers": ["#f4e9cf", "#f2c14e", "#e8574a"],
         "coral_density": 0.1,
     },
+    "parola": {  # Pulo ng Parola: grey windswept rock, pale shingle, a little coral
+        "grass": ["#2a4a32", "#34583a", "#3f6a42", "#4f7c4c", "#64905a", "#7ca46a"],
+        "sand": ["#a8a29a", "#b8b2a8", "#c6c0b6", "#d4cec4", "#e0dbd2"],
+        "wet": ["#7a766e", "#86827a", "#928e86"],
+        "dirt": ["#6a5a46", "#7a6a52", "#8a7a5e", "#9a8a6a", "#aa9a76"],
+        "mud": ["#4a443a", "#5a5446", "#6a6452"],
+        "seabed": ["#8a8a84", "#9a9a92", "#aaaaa0", "#babaae"],
+        "seagrass": ["#2a5a4a", "#346a54", "#447a5e"],
+        "coral": ["#e86a5a", "#f2c14e", "#7fd0c8"],
+        "flowers": ["#f4e9cf", "#f2c14e", "#c86ad0"],
+        "coral_density": 0.3,
+    },
     "verde": {  # Isla Verde: brighter sand, lusher grass, lots of coral
         "grass": ["#1f5230", "#2a6c3a", "#368a44", "#47a24c", "#62bb58", "#88d26a"],
         "sand": ["#d9c08a", "#e6cf9c", "#f0deb0", "#f7ebc8", "#fdf6e0"],

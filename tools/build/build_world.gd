@@ -76,6 +76,11 @@ const PROPS: Dictionary = {
 	"nipa_palm": [Vector2(10, 4), -2.0, 0.8],
 	"bamboo_clump": [Vector2(14, 6), -3.0, 1.4],
 	"seedling_rows": [Vector2(40, 6), -3.0, 0.2],
+	"lighthouse": [Vector2(34, 12), -6.0, 0.0],
+	"shipwreck": [Vector2(88, 14), -10.0, 0.0],
+	"sea_stack": [Vector2(24, 8), -4.0, 0.0],
+	"sea_stack_b": [Vector2(24, 8), -4.0, 0.0],
+	"sea_cave": [Vector2(60, 8), -4.0, 0.0],
 }
 
 const NPCS: Dictionary = {
@@ -108,6 +113,10 @@ const NPCS: Dictionary = {
 		"Ah, a visitor! Mind the bakawan roots, they'll snag your hull.",
 		"I planted half these mangroves myself. Fish lay their eggs among the roots.",
 	]],
+	"tatay_ramon": ["Tatay Ramon", "Lighthouse keeper", [
+		"Forty years I've kept this light. Ships still find their way home by it.",
+		"Out here the fish are big and the sea is bigger. Respect both.",
+	]],
 	"dodong": ["Dodong", "Reef diver", [
 		"Pare! Welcome to Isla Verde. I dive these reefs every morning.",
 		"Parrotfish and surgeonfish feed on the reef by day. Fish the east, west or south reef.",
@@ -135,6 +144,8 @@ const NPC_LIFE: Dictionary = {
 	"mang_tomas": [Vector2(7, 18), "Wet wood is bad wood. I'm working inside today.", "My eyes are tired. Quickly now."],
 	"lola_mercing": [Vector2(5, 21), "The reef drinks the rain too, apo.", "Sit with me and watch the sun set."],
 	"dodong": [Vector2(5, 19), "Grey sky! Talakitok weather, pare!", "Last dive of the day was a good one."],
+	"tatay_ramon": [Vector2(5, 22), "Rain on the glass, but the light still shines.",
+		"Time to climb the tower and light the lamp."],
 	"ka_berto": [Vector2(5, 20), "The lagoon loves the rain. So do the apahap.",
 		"Stay till dark. The fireflies are worth it."],
 }
@@ -154,6 +165,7 @@ const NPC_SHOPS: Dictionary = {
 	"mang_tomas": "res://data/shops/workshop.tres",
 	"junjun": "res://data/shops/boat_shop.tres",
 	"ka_berto": "res://data/shops/bamboo_stall.tres",
+	"tatay_ramon": "res://data/shops/parola_store.tres",
 }
 
 const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
@@ -176,6 +188,7 @@ func _initialize() -> void:
 	_build_region("res://tools/maps/barangay_baybay.json", "res://scenes/world/barangay_baybay.tscn")
 	_build_region("res://tools/maps/isla_verde.json", "res://scenes/world/isla_verde.tscn")
 	_build_region("res://tools/maps/isla_ng_kawayan.json", "res://scenes/world/isla_ng_kawayan.tscn")
+	_build_region("res://tools/maps/pulo_ng_parola.json", "res://scenes/world/pulo_ng_parola.tscn")
 	print("build_world: done with %d error(s)" % _errors)
 	quit(0 if _errors == 0 else 1)
 
@@ -609,6 +622,12 @@ func _build_region(json_path: String, out_path: String) -> void:
 				spot.set(&"discovery_id", StringName(object["id"]))
 				spot.set(&"radius", float(object.get("radius", 40.0)))
 				entities.add_child(spot)
+			"beacon":
+				var beacon := Node2D.new()
+				beacon.set_script(load("res://scripts/world/lighthouse_beacon.gd"))
+				beacon.name = "LighthouseBeacon"
+				beacon.position = pos
+				entities.add_child(beacon)
 			"decal":
 				pass  # baked into the ground art by tools/art/bake_region.py
 			"critter":
@@ -617,7 +636,7 @@ func _build_region(json_path: String, out_path: String) -> void:
 				prop_counts["critter"] = int(prop_counts.get("critter", 0)) + 1
 				critter.name = "Critter%d" % prop_counts["critter"]
 				critter.position = pos
-				critter.set(&"kind", ["chicken", "butterfly", "seagull", "fish", "heron", "firefly"].find(
+				critter.set(&"kind", ["chicken", "butterfly", "seagull", "fish", "heron", "firefly", "dolphin"].find(
 						String(object["kind"])))
 				critter.set(&"roam_radius", float(object.get("radius", 40.0)))
 				entities.add_child(critter)
