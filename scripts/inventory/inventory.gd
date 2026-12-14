@@ -17,6 +17,13 @@ func _init(size: int = 16, stack_limit: Callable = Callable()) -> void:
 	_stack_limit = stack_limit
 
 
+## Adds empty slots up to `new_size`. Never shrinks (nothing is ever lost).
+func grow(new_size: int) -> void:
+	if new_size > slots.size():
+		slots.resize(new_size)
+		changed.emit()
+
+
 func size() -> int:
 	return slots.size()
 

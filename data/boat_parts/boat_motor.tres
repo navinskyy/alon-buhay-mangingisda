@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BoatPartData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/boat_motor.png" id="1_r5bbx"]
+[ext_resource type="Script" path="res://resources/boat_part_data.gd" id="2_1nejr"]
+
+[resource]
+script = ExtResource("2_1nejr")
+speed_multiplier = 1.9
+id = &"boat_motor"
+display_name = "Outboard Motor"
+description = "A secondhand 6 hp engine Junjun rebuilt himself. Putt-putt-putt!"
+category = 5
+icon = ExtResource("1_r5bbx")
+max_stack = 1
+base_price = 1500

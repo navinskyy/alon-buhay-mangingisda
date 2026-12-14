@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe_data.gd" id="1_p4awm"]
+[ext_resource type="Script" path="res://resources/shop_data.gd" id="2_tq3tg"]
+[ext_resource type="Script" path="res://resources/shop_entry.gd" id="3_h64wy"]
+
+[sub_resource type="Resource" id="Resource_uqvot"]
+script = ExtResource("3_h64wy")
+item_id = &"boat_fuel"
+
+[sub_resource type="Resource" id="Resource_rpxbq"]
+script = ExtResource("3_h64wy")
+item_id = &"boat_rack"
+
+[sub_resource type="Resource" id="Resource_swu12"]
+script = ExtResource("3_h64wy")
+item_id = &"boat_icebox"
+min_level = 1
+
+[sub_resource type="Resource" id="Resource_n0aab"]
+script = ExtResource("3_h64wy")
+item_id = &"boat_motor"
+min_level = 2
+
+[sub_resource type="Resource" id="Resource_5krja"]
+script = ExtResource("3_h64wy")
+item_id = &"boat_outrigger"
+min_level = 3
+
+[resource]
+script = ExtResource("2_tq3tg")
+id = &"boat_shop"
+display_name = "Junjun's Boat Shed"
+owner_name = "Junjun"
+greeting = "Kuya! Your lolo's bangka is a good boat. Let's make her better."
+stock = Array[ExtResource("3_h64wy")]([SubResource("Resource_uqvot"), SubResource("Resource_rpxbq"), SubResource("Resource_swu12"), SubResource("Resource_n0aab"), SubResource("Resource_5krja")])

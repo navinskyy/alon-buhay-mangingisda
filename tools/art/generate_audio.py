@@ -163,6 +163,10 @@ def main() -> None:
     thunder = (rumble * env(len(tt), 0.02, 1.6) + crack * 0.8)
     save("assets/audio/sfx/thunder.wav", thunder, 0.7)
 
+    tt = t(0.16)  # one "putt" of the outboard motor
+    putt = square(np.linspace(70, 55, len(tt)), tt) * 0.6 + lowpass(rng.normal(0, 1, len(tt)), 0.3) * 0.5
+    save("assets/audio/sfx/motor.wav", putt * env(len(tt), 0.004, 9), 0.35)
+
 
 if __name__ == "__main__":
     main()

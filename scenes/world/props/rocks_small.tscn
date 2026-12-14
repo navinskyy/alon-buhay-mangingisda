@@ -5,13 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7twek"]
 size = Vector2(14, 5)
 
-[node name="RocksSmall" type="StaticBody2D" unique_id=1051802396]
+[node name="RocksSmall" type="StaticBody2D" unique_id=1403435012]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=278962930]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=388798187]
 texture = ExtResource("1_gbumf")
 offset = Vector2(0, -8)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1807153723]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=969658930]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_7twek")

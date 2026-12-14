@@ -17,7 +17,6 @@ const STARTING_ITEMS: Dictionary = {
 	&"bait_hipon": 3,
 }
 ## Storage slots per boat (upgrades come in Phase 4).
-const BOAT_CAPACITY: Dictionary = {&"bangka": 6}
 
 var bag: Inventory
 var storages: Dictionary = {}
@@ -33,12 +32,12 @@ func _ready() -> void:
 	bag = Inventory.new(BAG_SIZE, ContentRegistry.stack_limit)
 	bag.changed.connect(_on_bag_changed)
 	TimeManager.minute_changed.connect(_on_minute_changed)
+	BoatManager.boat_changed.connect(_on_boat_changed)
 
 
 func reset_for_new_game() -> void:
 	bag.clear()
-	for storage: Inventory in storages.values():
-		storage.clear()
+	storages.clear()  # recreated at the right size on next use
 	for item_id: StringName in STARTING_ITEMS.keys():
 		bag.add_item(item_id, STARTING_ITEMS[item_id])
 	equipped_rod = STARTING_ROD
@@ -51,7 +50,7 @@ func reset_for_new_game() -> void:
 
 func get_storage(storage_id: StringName) -> Inventory:
 	if not storages.has(storage_id):
-		var storage := Inventory.new(int(BOAT_CAPACITY.get(storage_id, 6)), ContentRegistry.stack_limit)
+		var storage := Inventory.new(BoatManager.storage_capacity(storage_id), ContentRegistry.stack_limit)
 		storage.changed.connect(func() -> void: storage_changed.emit(storage_id))
 		storages[storage_id] = storage
 	return storages[storage_id]
@@ -183,15 +182,21 @@ func has_room_for_fish(boat_id: StringName = &"") -> bool:
 	return not bag.is_full()
 
 
+func _on_boat_changed(boat_id: StringName) -> void:
+	if storages.has(boat_id):
+		(storages[boat_id] as Inventory).grow(BoatManager.storage_capacity(boat_id))
+		storage_changed.emit(boat_id)
+
+
 func age_fish(minutes: float) -> void:
 	if minutes <= 0.0:
 		return
-	var inventories: Array[Inventory] = [bag]
-	for storage: Inventory in storages.values():
-		inventories.append(storage)
-	for inventory: Inventory in inventories:
-		for fish: FishInstance in inventory.all_fish():
-			fish.decay(minutes, FRESHNESS_LOSS_PER_MINUTE)
+	for fish: FishInstance in bag.all_fish():
+		fish.decay(minutes, FRESHNESS_LOSS_PER_MINUTE)
+	for storage_id: StringName in storages.keys():
+		var rate: float = FRESHNESS_LOSS_PER_MINUTE * BoatManager.freshness_multiplier(storage_id)
+		for fish: FishInstance in (storages[storage_id] as Inventory).all_fish():
+			fish.decay(minutes, rate)
 
 
 func to_save_data() -> Dictionary:
@@ -213,8 +218,7 @@ func to_save_data() -> Dictionary:
 
 func load_save_data(data: Dictionary) -> void:
 	bag.load_array(data.get("bag", []))
-	for storage: Inventory in storages.values():
-		storage.clear()
+	storages.clear()  # recreated at each boat's current capacity (BoatManager loads first)
 	var storage_data: Dictionary = data.get("storages", {})
 	for storage_id: String in storage_data.keys():
 		get_storage(StringName(storage_id)).load_array(storage_data[storage_id])

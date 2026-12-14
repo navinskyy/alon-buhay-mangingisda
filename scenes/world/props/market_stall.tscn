@@ -6,14 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kjxuw"]
 size = Vector2(40, 10)
 
-[node name="MarketStall" type="StaticBody2D" unique_id=1507649633]
+[node name="MarketStall" type="StaticBody2D" unique_id=1485826560]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=53540274]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=743188420]
 texture = ExtResource("1_f51k2")
 offset = Vector2(0, -24)
 
-[node name="NightLight" type="PointLight2D" parent="." unique_id=1427372016 groups=["night_lights"]]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=162598787 groups=["night_lights"]]
 position = Vector2(0, -26)
 enabled = false
 color = Color(1, 0.75, 0.45, 1)
@@ -22,6 +22,6 @@ texture = ExtResource("2_2mlqp")
 texture_scale = 1.25
 metadata/night_energy = 0.6
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=128945592]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1875631684]
 position = Vector2(0, -11)
 shape = SubResource("RectangleShape2D_kjxuw")

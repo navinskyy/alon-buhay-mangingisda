@@ -11,14 +11,14 @@ shader_parameter/speed = null
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jdoj2"]
 size = Vector2(14, 6)
 
-[node name="Hibiscus" type="StaticBody2D" unique_id=241971803]
+[node name="Hibiscus" type="StaticBody2D" unique_id=918991121]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=35402845 groups=["swaying"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1332204115 groups=["swaying"]]
 material = SubResource("ShaderMaterial_nc85i")
 texture = ExtResource("2_wuykj")
 offset = Vector2(0, -9)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1355474668]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1344012166]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_jdoj2")

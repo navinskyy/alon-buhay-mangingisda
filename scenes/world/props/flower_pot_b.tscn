@@ -11,14 +11,14 @@ shader_parameter/speed = null
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tm7o2"]
 size = Vector2(8, 4)
 
-[node name="FlowerPotB" type="StaticBody2D" unique_id=2072738285]
+[node name="FlowerPotB" type="StaticBody2D" unique_id=1099160344]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1148492313 groups=["swaying"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2074411196 groups=["swaying"]]
 material = SubResource("ShaderMaterial_0ygtp")
 texture = ExtResource("2_1yp7f")
 offset = Vector2(0, -8)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1921606053]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1411502653]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_tm7o2")

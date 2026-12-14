@@ -20,6 +20,7 @@ func run() -> void:
 	await _weather()
 	await _sleeping()
 	await _weather_saves()
+	await _boat_shop()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -60,6 +61,7 @@ func _day_and_night() -> void:
 	check(overlay != null and overlay.layer < (_game.get_node("UI") as CanvasLayer).layer, "weather layer below the UI")
 	check(WeatherManager.current == Weather.Kind.CLEAR, "a new game starts with clear weather")
 	_set_hour(12.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
 	await wait_frames(300)
 	check(day_night.color.v > 0.95, "noon is bright (v=%.2f)" % day_night.color.v)
 	check(_lit_lamps() == 0, "lamps are off at noon")
@@ -147,3 +149,114 @@ func _weather_saves() -> void:
 	_bind()
 	check(WeatherManager.current == Weather.Kind.CLOUDY, "weather restored")
 	check(is_equal_approx(WeatherManager.next_change, next_change), "next weather change restored")
+
+
+# --- Junjun's boat shop ----------------------------------------------------------
+
+func _talk_to(npc_name: StringName) -> void:
+	var npc: NPC = _region.get_node("Entities/%s" % npc_name)
+	var player: Player = _region.player
+	player.global_position = npc.global_position + Vector2(-14, 0)
+	player.face(Vector2.RIGHT)
+	await wait_frames(8)
+	await press(&"interact")
+	await wait_frames(3)
+
+
+func _buy(shop: ShopMenu, item_id: StringName, extra: int = 0) -> void:
+	var rows: Array[Dictionary] = shop.get_rows()
+	for i: int in rows.size():
+		if rows[i].get("item") != null and (rows[i]["item"] as ItemData).id == item_id:
+			shop.select_row(i)
+			for k: int in extra:
+				shop.plus_button.pressed.emit()
+			shop.action_button.pressed.emit()
+			await wait_frames(2)
+			return
+
+
+func _boat_shop() -> void:
+	_set_hour(10.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	var shop: ShopMenu = _game.get_node("%ShopMenu")
+	var boat: Boat = _region.get_boat(&"bangka")
+	EconomyManager.earn(5000)
+	await _talk_to(&"Junjun")
+	check(shop.is_open() and shop.shop.id == &"boat_shop", "Junjun opens his boat shed")
+	await screenshot("p4_06_boat_shop")
+	var storage_before: int = InventoryManager.get_storage(&"bangka").size()
+	var money: int = EconomyManager.get_money()
+	await _buy(shop, &"boat_rack")
+	check(InventoryManager.get_storage(&"bangka").size() == storage_before + 4, "the storage rack adds 4 slots")
+	check(EconomyManager.get_money() == money - 350 and InventoryManager.bag.count_item(&"boat_rack") == 0,
+			"parts are paid for and go on the boat, not in the bag")
+	await _buy(shop, &"boat_fuel")
+	check(BoatManager.get_fuel(&"bangka") == 0.0, "no fuel without a motor")
+	await _buy(shop, &"boat_motor")
+	check(not BoatManager.has_motor(&"bangka"), "the motor needs reputation level 2")
+	ProgressionManager.add(Reputation.THRESHOLDS[2] - ProgressionManager.points)
+	shop.close()
+	await wait_frames(2)
+	await _talk_to(&"Junjun")
+	await _buy(shop, &"boat_motor")
+	check(BoatManager.has_motor(&"bangka") and BoatManager.get_fuel(&"bangka") > 0.0,
+			"Junjun installs the motor with a little fuel")
+	await _buy(shop, &"boat_fuel", 9)
+	check(is_equal_approx(BoatManager.get_fuel(&"bangka"), 15.0), "bought 10 L of fuel (%.1f)" % BoatManager.get_fuel(&"bangka"))
+	await _buy(shop, &"boat_fuel", 9)
+	check(is_equal_approx(BoatManager.get_fuel(&"bangka"), 15.0), "the 20 L tank can't overflow")
+	shop.close()
+	await wait_frames(2)
+
+	# Take her out with the motor.
+	var mooring: MooringPoint = _region.get_node("Docks/Pantalan/Mooring0")
+	_region.player.global_position = mooring.get_landing_position()
+	await wait_frames(6)
+	boat.board(_region.player)
+	await wait_frames(4)
+	check((boat.get_node("Motor") as Sprite2D).visible, "the motor shows on the bangka")
+	var start: Vector2 = boat.global_position
+	var fuel: float = BoatManager.get_fuel(&"bangka")
+	await hold(&"move_down", 90)
+	var motored: float = boat.global_position.distance_to(start)
+	check(BoatManager.get_fuel(&"bangka") < fuel, "motoring burns fuel")
+	check((boat.get_node("Wake") as CPUParticles2D).emitting or motored > 0.0, "a wake trails the motor")
+	await screenshot("p4_07_motor")
+	BoatManager.fuel[&"bangka"] = 0.0
+	start = boat.global_position
+	await hold(&"move_up", 90)
+	var rowed: float = boat.global_position.distance_to(start)
+	check(motored > rowed * 1.4, "the motor is much faster than rowing (%.0f vs %.0f px)" % [motored, rowed])
+	BoatManager.add_fuel(&"bangka", 10.0)
+
+	# Storms shove boats without the reinforced outrigger.
+	WeatherManager.set_weather(Weather.Kind.STORM)
+	boat.velocity = Vector2.ZERO
+	start = boat.global_position
+	await wait_frames(150)
+	check(boat.global_position.distance_to(start) > 2.0, "the storm pushes the boat around")
+	await _talk_parts_install(&"boat_outrigger")
+	boat.velocity = Vector2.ZERO
+	await wait_frames(30)
+	start = boat.global_position
+	await wait_frames(120)
+	check(boat.global_position.distance_to(start) < 1.0, "a reinforced outrigger keeps her steady")
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+
+	# Saving keeps parts and fuel.
+	var fuel_saved: float = BoatManager.get_fuel(&"bangka")
+	check(SaveManager.save_game(0), "save with upgrades")
+	BoatManager.reset()
+	check(await continue_game(0), "load with upgrades")
+	_bind()
+	check(BoatManager.has_motor(&"bangka") and BoatManager.has_part(&"bangka", &"boat_outrigger"), "parts restored")
+	check(is_equal_approx(BoatManager.get_fuel(&"bangka"), fuel_saved), "fuel restored")
+	check(InventoryManager.get_storage(&"bangka").size() == 10, "bigger storage restored")
+
+
+## Installs a part directly (as Junjun would) while the player is out at sea.
+func _talk_parts_install(part_id: StringName) -> void:
+	var part: BoatPartData = ContentRegistry.get_item(part_id)
+	ProgressionManager.add(maxi(0, Reputation.THRESHOLDS[3] - ProgressionManager.points))
+	check(BoatManager.install(&"bangka", part) == "", "install %s" % part_id)
+	await wait_frames(2)

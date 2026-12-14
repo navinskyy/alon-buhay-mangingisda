@@ -10,6 +10,11 @@ signal prompt_changed(prompt: String)
 
 enum State { MOORED, PILOTED, DOCKING }
 
+const HEADING_VECTORS: Dictionary = {
+	&"north": Vector2.UP, &"south": Vector2.DOWN, &"east": Vector2.RIGHT, &"west": Vector2.LEFT}
+## How far behind the boat's center the motor sits, by heading.
+const MOTOR_DISTANCE: float = 17.0
+
 @export var boat_id: StringName = &"bangka"
 @export var display_name: String = "bangka"
 @export var max_speed: float = 58.0
@@ -25,6 +30,12 @@ var nearby_dock: Dock = null
 
 var _stroke_timer: float = 0.0
 var _last_prompt: String = ""
+var _motor_sprite: Sprite2D
+var _wake: CPUParticles2D
+var _storm_warned: bool = false
+var _gust: Vector2 = Vector2.ZERO
+var _gust_timer: float = 0.0
+
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var board_interactable: Interactable = $BoardInteractable
@@ -37,6 +48,8 @@ func _ready() -> void:
 	collision_mask = PhysicsLayers.WORLD | PhysicsLayers.SHORE
 	board_interactable.prompt = "Board %s" % display_name
 	board_interactable.interacted.connect(_on_board_requested)
+	_build_motor_visuals()
+	BoatManager.boat_changed.connect(_on_boat_changed)
 	_update_animation(false)
 
 
@@ -46,18 +59,84 @@ func _physics_process(delta: float) -> void:
 	var input: Vector2 = Vector2.ZERO
 	if GameManager.is_gameplay_input_allowed():
 		input = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
-	velocity = Boat.step_velocity(velocity, input, acceleration, max_speed, water_drag, delta)
+	var motoring: bool = input != Vector2.ZERO and BoatManager.motor_running(boat_id)
+	var top_speed: float = max_speed * (BoatManager.speed_multiplier(boat_id) if motoring else 1.0)
+	var accel: float = acceleration * (1.6 if motoring else 1.0)
+	velocity = Boat.step_velocity(velocity, input, accel, top_speed, water_drag, delta)
+	velocity += _storm_push(delta)
 	if input != Vector2.ZERO:
 		heading = Direction.heading_name(input)
 		_stroke_timer -= delta
 		if _stroke_timer <= 0.0:
-			_stroke_timer = stroke_interval
-			AudioManager.play_sfx(&"paddle", 0.15)
+			_stroke_timer = 0.16 if motoring else stroke_interval
+			AudioManager.play_sfx(&"motor" if motoring else &"paddle", 0.08 if motoring else 0.15)
 	else:
 		_stroke_timer = 0.0
+	if motoring and BoatManager.burn_fuel(boat_id, delta):
+		GameManager.notify("Out of fuel! Back to rowing. Junjun sells gasolina.")
 	move_and_slide()
-	_update_animation(input != Vector2.ZERO)
+	_update_animation(input != Vector2.ZERO and not motoring)
+	_update_motor_visuals(motoring)
 	_update_prompt()
+
+
+## In a storm, gusts shove boats without a reinforced outrigger around.
+func _storm_push(delta: float) -> Vector2:
+	if not WeatherManager.is_stormy() or BoatManager.is_storm_safe(boat_id):
+		_storm_warned = false
+		return Vector2.ZERO
+	if not _storm_warned:
+		_storm_warned = true
+		GameManager.notify("The storm tosses your bangka around! Junjun can reinforce the outrigger.")
+	_gust_timer -= delta
+	if _gust_timer <= 0.0:
+		_gust_timer = randf_range(0.8, 2.0)
+		_gust = Vector2.from_angle(randf() * TAU) * randf_range(25.0, 55.0)
+	return _gust * delta
+
+
+func _build_motor_visuals() -> void:
+	_motor_sprite = Sprite2D.new()
+	_motor_sprite.name = "Motor"
+	_motor_sprite.texture = load("res://assets/sprites/boats/motor.png")
+	add_child(_motor_sprite)
+	_wake = CPUParticles2D.new()
+	_wake.name = "Wake"
+	_wake.amount = 24
+	_wake.lifetime = 0.9
+	_wake.emitting = false
+	_wake.local_coords = false
+	_wake.direction = Vector2.ZERO
+	_wake.spread = 180.0
+	_wake.initial_velocity_min = 4.0
+	_wake.initial_velocity_max = 10.0
+	_wake.gravity = Vector2.ZERO
+	_wake.scale_amount_min = 1.0
+	_wake.scale_amount_max = 2.0
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color(0.95, 1, 1, 0.9), Color(0.85, 0.95, 1, 0)])
+	_wake.color_ramp = fade
+	_wake.show_behind_parent = true
+	add_child(_wake)
+	_on_boat_changed(boat_id)
+
+
+func _update_motor_visuals(motoring: bool) -> void:
+	if _motor_sprite == null or not _motor_sprite.visible:
+		return
+	var back: Vector2 = -HEADING_VECTORS.get(heading, Vector2.DOWN)
+	_motor_sprite.position = back * MOTOR_DISTANCE + Vector2(0, -2)
+	_motor_sprite.rotation = back.angle() - PI / 2.0
+	_motor_sprite.offset = Vector2(randf_range(-0.4, 0.4), 0) if motoring else Vector2.ZERO
+	_wake.position = back * (MOTOR_DISTANCE + 5.0)
+	_wake.emitting = motoring
+
+
+func _on_boat_changed(changed_id: StringName) -> void:
+	if changed_id != boat_id or _motor_sprite == null:
+		return
+	_motor_sprite.visible = BoatManager.has_motor(boat_id)
+	_update_motor_visuals(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:

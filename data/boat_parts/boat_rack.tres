@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BoatPartData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/boat_rack.png" id="1_fidi6"]
+[ext_resource type="Script" path="res://resources/boat_part_data.gd" id="2_phdvw"]
+
+[resource]
+script = ExtResource("2_phdvw")
+slot = 1
+extra_storage = 4
+id = &"boat_rack"
+display_name = "Storage Rack"
+description = "Bamboo shelves under the seats. Room for four more catches."
+category = 5
+icon = ExtResource("1_fidi6")
+max_stack = 1
+base_price = 350

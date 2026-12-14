@@ -429,6 +429,72 @@ def butterfly_sheet() -> Canvas:
     return sheet
 
 
+# --- Boat parts (16x16 item icons) and the motor sprite ---------------------------
+
+def icon_boat_motor() -> Canvas:
+    c = Canvas(16, 16)
+    c.rect(4, 2, 8, 6, "#d8433a"); c.hline(4, 11, 2, "#f06a5a"); c.vline(11, 2, 7, "#9a2a24")
+    c.rect(5, 3, 3, 1, "#f4e9cf")
+    c.rect(7, 8, 2, 6, "#4a4e5a"); c.px(7, 8, "#6b6f7d")
+    c.rect(5, 13, 6, 1, "#4a4e5a")
+    c.px(4, 14, "#c3c8d2"); c.px(11, 14, "#c3c8d2"); c.px(4, 15, "#9aa0aa"); c.px(11, 12, "#9aa0aa")
+    c.line(12, 4, 15, 2, "#3a2412")
+    c.outline(0.45)
+    return c
+
+
+def icon_boat_rack() -> Canvas:
+    c = Canvas(16, 16)
+    for x in (2, 13):
+        c.vline(x, 2, 14, "#a88a4a"); c.vline(x + 1, 2, 14, "#8a6f3a")
+    for y in (4, 9, 14):
+        c.hline(2, 14, y, "#d6bd77"); c.hline(2, 14, y + 1, "#a88a4a")
+    c.ellipse(8, 7.5, 3, 1.2, "#9aa0aa"); c.px(10, 7, "#c3c8d2")
+    c.outline(0.45)
+    return c
+
+
+def icon_boat_icebox() -> Canvas:
+    c = Canvas(16, 16)
+    c.rect(2, 5, 12, 9, "#f4f4f0"); c.vline(13, 5, 13, "#c3c8d2"); c.hline(2, 13, 13, "#c3c8d2")
+    c.rect(1, 3, 14, 3, "#2f7fd0"); c.hline(1, 14, 3, "#5fa0e8")
+    c.rect(6, 7, 4, 2, "#2f7fd0")
+    for (x, y) in ((4, 10), (10, 11), (7, 11)):
+        c.px(x, y, "#9fd8f0")
+    c.outline(0.45)
+    return c
+
+
+def icon_boat_outrigger() -> Canvas:
+    c = Canvas(16, 16)
+    c.line(1, 11, 14, 4, "#c9b06a"); c.line(1, 12, 14, 5, "#a88a4a"); c.line(2, 13, 15, 6, "#8a6f3a")
+    for (x, y) in ((4, 11), (8, 9), (12, 7)):
+        c.px(x, y, "#9aa0aa"); c.px(x, y - 1, "#c3c8d2")
+    c.outline(0.45)
+    return c
+
+
+def icon_boat_fuel() -> Canvas:
+    c = Canvas(16, 16)
+    c.rect(3, 4, 10, 11, "#d8433a"); c.vline(12, 4, 14, "#9a2a24"); c.hline(3, 12, 14, "#9a2a24")
+    c.hline(3, 12, 4, "#f06a5a")
+    c.rect(9, 1, 3, 3, "#4a4e5a"); c.px(9, 1, "#6b6f7d")
+    c.rect(4, 2, 4, 2, "#9a2a24")
+    c.line(5, 7, 10, 12, "#9a2a24"); c.line(10, 7, 5, 12, "#9a2a24")
+    c.outline(0.45)
+    return c
+
+
+def boat_motor_sprite() -> Canvas:
+    """The outboard engine drawn at the stern of a bangka (12x12, seen from above)."""
+    c = Canvas(12, 12)
+    c.rect(3, 2, 6, 6, "#d8433a"); c.hline(3, 8, 2, "#f06a5a"); c.vline(8, 2, 7, "#9a2a24")
+    c.rect(4, 3, 2, 1, "#f4e9cf")
+    c.rect(5, 8, 2, 3, "#4a4e5a")
+    c.outline(0.45)
+    return c
+
+
 def build_detailed_props() -> None:
     palm_tree().save("assets/sprites/props/palm_tree.png")
     bush(0).save("assets/sprites/props/bush.png")
@@ -454,3 +520,9 @@ def build_detailed_props() -> None:
     chicken_sheet().save("assets/sprites/critters/chicken.png")
     seagull_sheet().save("assets/sprites/critters/seagull.png")
     butterfly_sheet().save("assets/sprites/critters/butterfly.png")
+    icon_boat_motor().save("assets/sprites/items/boat_motor.png")
+    icon_boat_rack().save("assets/sprites/items/boat_rack.png")
+    icon_boat_icebox().save("assets/sprites/items/boat_icebox.png")
+    icon_boat_outrigger().save("assets/sprites/items/boat_outrigger.png")
+    icon_boat_fuel().save("assets/sprites/items/boat_fuel.png")
+    boat_motor_sprite().save("assets/sprites/boats/motor.png")

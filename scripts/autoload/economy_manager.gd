@@ -129,11 +129,29 @@ func sell_item(shop: ShopData, inventory: Inventory, item_id: StringName, quanti
 
 func buy(entry: ShopEntry, quantity: int) -> Dictionary:
 	var item: ItemData = ContentRegistry.get_item(entry.item_id)
+	if item is BoatPartData:
+		return _buy_boat_part(entry, item as BoatPartData, quantity)
 	var result: Dictionary = ShopLogic.buy(entry, item, quantity, InventoryManager.bag, wallet,
 			ProgressionManager.get_level())
 	if result["ok"]:
 		_log(&"buy", entry.item_id, quantity, -int(result["total"]))
 	return result
+
+
+## Boat parts are installed on the player's boat instead of going into the bag.
+func _buy_boat_part(entry: ShopEntry, part: BoatPartData, quantity: int) -> Dictionary:
+	var total: int = ShopLogic.unit_price(entry, part) * quantity
+	if not ShopLogic.is_available(entry, ProgressionManager.get_level()):
+		return {"ok": false, "reason": "Needs reputation level %d" % entry.min_level, "total": total}
+	var problem: String = BoatManager.install_problem(BoatManager.PLAYER_BOAT, part, quantity)
+	if problem != "":
+		return {"ok": false, "reason": problem, "total": total}
+	if not wallet.can_afford(total):
+		return {"ok": false, "reason": "Not enough pesos", "total": total}
+	wallet.withdraw(total)
+	BoatManager.install(BoatManager.PLAYER_BOAT, part, quantity)
+	_log(&"buy", part.id, quantity, -total)
+	return {"ok": true, "reason": "", "total": total}
 
 
 func craft(recipe: RecipeData) -> Dictionary:

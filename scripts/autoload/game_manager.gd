@@ -10,6 +10,8 @@ signal dialogue_finished
 signal input_block_changed(blocked: bool)
 signal shop_requested(shop: ShopData)
 signal sleep_requested
+## A short message for the HUD toast (from systems that don't know the UI).
+signal notified(text: String)
 
 const GAME_TITLE: String = "ALON: Buhay Mangingisda"
 
@@ -58,6 +60,7 @@ func start_new_game(slot: int) -> void:
 	WeatherManager.reset()
 	ProgressionManager.reset_for_new_game()
 	EconomyManager.reset()
+	BoatManager.reset()
 	InventoryManager.reset_for_new_game()
 	FishingManager.reset_for_new_game()
 	SceneManager.change_scene(GAME_SCENE)
@@ -96,6 +99,7 @@ func apply_save_data(data: Dictionary) -> void:
 	WeatherManager.load_save_data(data.get("weather", {}))
 	ProgressionManager.load_save_data(data.get("progression", {}))
 	EconomyManager.load_save_data(data.get("economy", {}))
+	BoatManager.load_save_data(data.get("boats", {}))
 	InventoryManager.load_save_data(data.get("inventory", {}))
 	FishingManager.load_save_data(data.get("fishing", {}))
 	pending_world_data = data.get("world", {})
@@ -142,6 +146,10 @@ func request_dialogue(speaker: String, lines: PackedStringArray) -> void:
 
 func finish_dialogue() -> void:
 	dialogue_finished.emit()
+
+
+func notify(text: String) -> void:
+	notified.emit(text)
 
 
 ## Asks the game to put the player to bed until morning.

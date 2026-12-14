@@ -3,7 +3,8 @@ extends Node
 ## by id ("bangus", "bait_bulate") instead of by file path.
 
 const FISH_DIR: String = "res://data/fish"
-const ITEM_DIRS: PackedStringArray = ["res://data/items", "res://data/rods", "res://data/gear"]
+const ITEM_DIRS: PackedStringArray = [
+	"res://data/items", "res://data/rods", "res://data/gear", "res://data/boat_parts"]
 const SHOP_DIR: String = "res://data/shops"
 
 var _fish: Dictionary = {}

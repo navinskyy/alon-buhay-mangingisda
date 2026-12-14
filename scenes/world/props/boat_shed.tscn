@@ -6,14 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xh3tu"]
 size = Vector2(56, 14)
 
-[node name="BoatShed" type="StaticBody2D" unique_id=1000298025]
+[node name="BoatShed" type="StaticBody2D" unique_id=1915896968]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=195705762]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=16236014]
 texture = ExtResource("1_lqw5n")
 offset = Vector2(0, -28)
 
-[node name="NightLight" type="PointLight2D" parent="." unique_id=1643655882 groups=["night_lights"]]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=1079770736 groups=["night_lights"]]
 position = Vector2(0, -18)
 enabled = false
 color = Color(1, 0.75, 0.45, 1)
@@ -22,6 +22,6 @@ texture = ExtResource("2_ogdf4")
 texture_scale = 1.5
 metadata/night_energy = 0.6
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1014625690]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=746145863]
 position = Vector2(0, -11)
 shape = SubResource("RectangleShape2D_xh3tu")

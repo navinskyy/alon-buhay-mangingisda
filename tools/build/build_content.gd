@@ -141,6 +141,20 @@ const RECIPES: Array[Dictionary] = [
 		"inputs": {}, "fish": {&"galunggong": 1}},
 ]
 
+## Boat upgrades Junjun installs (Phase 4).
+const BOAT_PARTS: Array[Dictionary] = [
+	{"id": "boat_motor", "name": "Outboard Motor", "slot": BoatPartData.Slot.MOTOR, "price": 1500,
+		"speed": 1.9, "desc": "A secondhand 6 hp engine Junjun rebuilt himself. Putt-putt-putt!"},
+	{"id": "boat_rack", "name": "Storage Rack", "slot": BoatPartData.Slot.STORAGE, "price": 350,
+		"storage": 4, "desc": "Bamboo shelves under the seats. Room for four more catches."},
+	{"id": "boat_icebox", "name": "Icebox", "slot": BoatPartData.Slot.COOLER, "price": 450,
+		"fresh": 0.5, "desc": "A foam cooler packed with ice. Fish stored aboard keep twice as long."},
+	{"id": "boat_outrigger", "name": "Reinforced Outrigger", "slot": BoatPartData.Slot.HULL, "price": 800,
+		"storm": true, "desc": "Thick bamboo floats lashed with steel wire. Steady even in a storm."},
+	{"id": "boat_fuel", "name": "Gasolina (1 L)", "slot": BoatPartData.Slot.FUEL, "price": 15,
+		"fuel": 1.0, "desc": "Fuel for the outboard motor, poured straight into the tank."},
+]
+
 ## [id, name, owner, greeting, buys_fish, has_orders, buy_prices, stock [[item, price, level]], recipes]
 const SHOPS: Array[Array] = [
 	["palengke", "Aling Rosa's Fish Stall", "Aling Rosa",
@@ -153,6 +167,10 @@ const SHOPS: Array[Array] = [
 		"Bring me materials and I'll make you something that lasts.", false, false, {},
 		[["kawayan", 0, 0], ["yantok", 0, 0], ["lubid", 0, 0], ["alambre", 0, 0], ["matigas_na_kahoy", 0, 0],
 		["line_nylon", 0, 2], ["hook_steel", 0, 2], ["reel_metal", 0, 3], ["rod_fiberglass", 0, 3]], true],
+	["boat_shop", "Junjun's Boat Shed", "Junjun",
+		"Kuya! Your lolo's bangka is a good boat. Let's make her better.", false, false, {},
+		[["boat_fuel", 0, 0], ["boat_rack", 0, 0], ["boat_icebox", 0, 1], ["boat_motor", 0, 2],
+		["boat_outrigger", 0, 3]], false],
 ]
 
 var _force: bool = false
@@ -171,6 +189,8 @@ func _initialize() -> void:
 		_make_material(entry)
 	for entry: Dictionary in GEAR:
 		_make_gear(entry)
+	for entry: Dictionary in BOAT_PARTS:
+		_make_boat_part(entry)
 	for entry: Dictionary in RECIPES:
 		_make_recipe(entry)
 	for entry: Array in SHOPS:
@@ -291,6 +311,27 @@ func _make_gear(entry: Dictionary) -> void:
 	gear.reel_power_bonus = entry["reel"]
 	gear.rare_multiplier = entry["rare"]
 	_save(gear, path)
+
+
+func _make_boat_part(entry: Dictionary) -> void:
+	var path: String = "res://data/boat_parts/%s.tres" % entry["id"]
+	if not _should_write(path):
+		return
+	var part := BoatPartData.new()
+	part.id = StringName(entry["id"])
+	part.display_name = entry["name"]
+	part.description = entry["desc"]
+	part.category = ItemData.Category.BOAT_PART
+	part.icon = load("res://assets/sprites/items/%s.png" % entry["id"])
+	part.max_stack = 99 if entry["slot"] == BoatPartData.Slot.FUEL else 1
+	part.base_price = entry["price"]
+	part.slot = entry["slot"]
+	part.speed_multiplier = entry.get("speed", 1.0)
+	part.extra_storage = entry.get("storage", 0)
+	part.freshness_multiplier = entry.get("fresh", 1.0)
+	part.fuel_liters = entry.get("fuel", 0.0)
+	part.storm_safe = entry.get("storm", false)
+	_save(part, path)
 
 
 func _make_recipe(entry: Dictionary) -> void:

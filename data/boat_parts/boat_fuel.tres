@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BoatPartData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/boat_fuel.png" id="1_wdw4n"]
+[ext_resource type="Script" path="res://resources/boat_part_data.gd" id="2_7y8p2"]
+
+[resource]
+script = ExtResource("2_7y8p2")
+slot = 4
+fuel_liters = 1.0
+id = &"boat_fuel"
+display_name = "Gasolina (1 L)"
+description = "Fuel for the outboard motor, poured straight into the tank."
+category = 5
+icon = ExtResource("1_wdw4n")
+base_price = 15

@@ -181,9 +181,14 @@ func _collect_rows() -> Array[Dictionary]:
 					continue
 				var locked: bool = not ShopLogic.is_available(entry, ProgressionManager.get_level())
 				var price: int = ShopLogic.unit_price(entry, item)
+				var note: String = "  (Lv %d)" % entry.min_level if locked else ""
+				var part := item as BoatPartData
+				if part != null and part.slot != BoatPartData.Slot.FUEL \
+						and BoatManager.has_part(BoatManager.PLAYER_BOAT, part.id):
+					note = "  (installed)"
+					locked = true
 				rows.append({"kind": "buy", "entry": entry, "item": item, "price": price, "icon": item.icon,
-					"locked": locked, "label": "%s  %s%s" % [item.short_name(), Wallet.format_pesos(price),
-						"  (Lv %d)" % entry.min_level if locked else ""]})
+					"locked": locked, "label": "%s  %s%s" % [item.short_name(), Wallet.format_pesos(price), note]})
 		Tab.ORDERS:
 			for order: Dictionary in EconomyManager.order_board.orders:
 				var species: FishData = ContentRegistry.get_fish(StringName(order["species"]))
@@ -266,7 +271,17 @@ func _show_buy(row: Dictionary) -> void:
 	var info: String = "You have %d" % InventoryManager.bag.count_item(item.id)
 	if item is GearData or item is RodData:
 		info += "\n" + _gear_stats_text(item)
-	if row.get("locked", false):
+	var part := item as BoatPartData
+	if part != null:
+		info = part.effect_text()
+		if part.slot == BoatPartData.Slot.FUEL:
+			info += "\nTank: %.1f / %.0f L" % [BoatManager.get_fuel(BoatManager.PLAYER_BOAT), BoatManager.TANK_LITERS]
+		var problem: String = BoatManager.install_problem(BoatManager.PLAYER_BOAT, part)
+		if problem != "" and not row.get("locked", false):
+			info += "\n" + problem
+		elif BoatManager.has_part(BoatManager.PLAYER_BOAT, part.id):
+			info += "\nInstalled on your bangka"
+	if row.get("locked", false) and not (part != null and BoatManager.has_part(BoatManager.PLAYER_BOAT, part.id)):
 		info += "\nNeeds reputation level %d" % (row["entry"] as ShopEntry).min_level
 	detail_info.text = info
 	quantity_row.visible = item.max_stack > 1
@@ -375,7 +390,9 @@ func _update_quantity() -> void:
 	var total: int = int(row.get("price", 0)) * _quantity
 	match String(row["kind"]):
 		"buy":
-			action_button.text = "Buy for %s" % Wallet.format_pesos(total)
+			var part := row["item"] as BoatPartData
+			var verb: String = "Install" if part != null and part.slot != BoatPartData.Slot.FUEL else "Buy"
+			action_button.text = "%s for %s" % [verb, Wallet.format_pesos(total)]
 		"sell_item":
 			action_button.text = "Sell for %s" % Wallet.format_pesos(total)
 

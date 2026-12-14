@@ -43,6 +43,7 @@ func _ready() -> void:
 	ProgressionManager.level_up.connect(_on_level_up)
 	TimeManager.day_changed.connect(_on_day_changed)
 	GameManager.sleep_requested.connect(sleep_until_morning)
+	GameManager.notified.connect(hud.show_toast)
 	WeatherManager.weather_changed.connect(_on_weather_changed)
 	day_night = DayNight.new()
 	world.add_child(day_night)

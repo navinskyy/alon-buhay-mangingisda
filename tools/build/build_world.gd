@@ -114,6 +114,7 @@ const NPC_SHOPS: Dictionary = {
 	"aling_rosa": "res://data/shops/palengke.tres",
 	"ate_liza": "res://data/shops/sari_sari.tres",
 	"mang_tomas": "res://data/shops/workshop.tres",
+	"junjun": "res://data/shops/boat_shop.tres",
 }
 
 const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
