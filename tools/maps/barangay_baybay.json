@@ -534,6 +534,41 @@
    "radius": 160
   },
   {
+   "type": "critter",
+   "kind": "fish",
+   "x": 640,
+   "y": 560,
+   "radius": 70
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 360,
+   "y": 520,
+   "radius": 60
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 900,
+   "y": 600,
+   "radius": 80
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 1010,
+   "y": 660,
+   "radius": 50
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 200,
+   "y": 640,
+   "radius": 80
+  },
+  {
    "type": "prop",
    "prop": "reeds",
    "x": 232,

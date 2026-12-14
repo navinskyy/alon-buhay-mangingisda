@@ -201,7 +201,9 @@ def main() -> None:
     for (kind, x, y, radius) in (("chicken", 37 * T, 21 * T, 30), ("chicken", 42 * T, 21 * T + 4, 30),
                                  ("butterfly", 30 * T, 27 * T, 70), ("butterfly", 50 * T, 30 * T, 70),
                                  ("butterfly", 40 * T, 31 * T, 60), ("seagull", 40 * T, 8 * T, 220),
-                                 ("seagull", 66 * T, 20 * T, 200), ("seagull", 14 * T, 40 * T, 200)):
+                                 ("seagull", 66 * T, 20 * T, 200), ("seagull", 14 * T, 40 * T, 200),
+                                 ("fish", 64 * T, 30 * T, 80), ("fish", 16 * T, 31 * T, 80), ("fish", 40 * T, 40 * T, 70),
+                                 ("fish", 30 * T, 8 * T, 90), ("fish", 55 * T, 9 * T, 90)):
         objects.append({"type": "critter", "kind": kind, "x": x, "y": y, "radius": radius})
 
     # --- Nature: palms on the sand, a lush forest inland ---

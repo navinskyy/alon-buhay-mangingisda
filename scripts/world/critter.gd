@@ -6,12 +6,13 @@ extends Node2D
 ## Critters hide at night (chickens roost, butterflies sleep); seagulls stay home
 ## in storms. They read TimeManager and WeatherManager when those exist.
 
-enum Kind { CHICKEN, BUTTERFLY, SEAGULL }
+enum Kind { CHICKEN, BUTTERFLY, SEAGULL, FISH }
 
 const SHEETS: Dictionary = {
 	Kind.CHICKEN: ["res://assets/sprites/critters/chicken.png", 4],
 	Kind.BUTTERFLY: ["res://assets/sprites/critters/butterfly.png", 2],
 	Kind.SEAGULL: ["res://assets/sprites/critters/seagull.png", 4],
+	Kind.FISH: ["res://assets/sprites/fish/fish_galunggong.png", 1],
 }
 const BUTTERFLY_COLORS: Array[Color] = [
 	Color(1, 1, 1), Color(0.6, 0.8, 1.6), Color(1.4, 1.3, 0.5), Color(1.3, 0.7, 1.3)]
@@ -46,6 +47,10 @@ func _ready() -> void:
 			_speed = 18.0
 			_sprite.modulate = BUTTERFLY_COLORS[_rng.randi() % BUTTERFLY_COLORS.size()]
 			z_index = 5
+		Kind.FISH:
+			_sprite.visible = false
+			_wait = _rng.randf_range(1.0, 6.0)
+			z_index = 4
 		Kind.SEAGULL:
 			_speed = 34.0
 			z_index = 20
@@ -72,6 +77,8 @@ func _process(delta: float) -> void:
 			_update_butterfly(delta)
 		Kind.SEAGULL:
 			_update_seagull(delta)
+		Kind.FISH:
+			_update_fish(delta)
 
 
 func _is_out() -> bool:
@@ -81,6 +88,8 @@ func _is_out() -> bool:
 			return hour >= 5.5 and hour < 19.0
 		Kind.BUTTERFLY:
 			return hour >= 7.0 and hour < 17.5 and not _is_raining()
+		Kind.FISH:
+			return true
 		_:
 			return hour >= 5.0 and hour < 19.5 and not _is_stormy()
 
@@ -143,3 +152,32 @@ func _update_seagull(delta: float) -> void:
 		_shadow.flip_h = _sprite.flip_h
 	if _move_towards_target(delta):
 		_pick_target()
+
+
+## A fish now and then leaps out of the water in an arc and splashes back in.
+func _update_fish(delta: float) -> void:
+	if _sprite.visible:
+		return
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	_wait = _rng.randf_range(3.0, 9.0)
+	var region: Region = GameManager.current_region
+	var start: Vector2 = home + Vector2.from_angle(_rng.randf() * TAU) * _rng.randf() * roam_radius
+	var hop: Vector2 = Vector2(_rng.randf_range(14.0, 26.0) * (1.0 if _rng.randf() < 0.5 else -1.0), 0.0)
+	if region == null or not region.is_water_at(start) or not region.is_water_at(start + hop):
+		return
+	position = start
+	_sprite.visible = true
+	_sprite.flip_h = hop.x < 0.0
+	FX.splash(get_parent(), start)
+	var tween: Tween = create_tween()
+	tween.tween_method(_fish_arc.bind(hop), 0.0, 1.0, 0.65).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(func() -> void:
+		_sprite.visible = false
+		FX.splash(get_parent(), position + hop))
+
+
+func _fish_arc(k: float, hop: Vector2) -> void:
+	_sprite.position = hop * k + Vector2(0, -sin(k * PI) * 14.0)
+	_sprite.rotation = lerpf(-0.7, 0.7, k) * (1.0 if hop.x > 0.0 else -1.0)

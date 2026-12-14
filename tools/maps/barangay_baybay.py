@@ -244,7 +244,9 @@ def main() -> None:
                                  ("chicken", 980, 200, 30), ("chicken", 560, 180, 24),
                                  ("butterfly", 330, 250, 60), ("butterfly", 420, 280, 60), ("butterfly", 760, 250, 70),
                                  ("butterfly", 1100, 200, 70), ("butterfly", 90, 300, 50), ("butterfly", 620, 120, 60),
-                                 ("seagull", 300, 470, 200), ("seagull", 800, 520, 240), ("seagull", 1050, 600, 160)):
+                                 ("seagull", 300, 470, 200), ("seagull", 800, 520, 240), ("seagull", 1050, 600, 160),
+                                 ("fish", 640, 560, 70), ("fish", 360, 520, 60), ("fish", 900, 600, 80),
+                                 ("fish", 1010, 660, 50), ("fish", 200, 640, 80)):
         objects.append({"type": "critter", "kind": kind, "x": x, "y": y, "radius": radius})
 
     # Reeds around the pond.

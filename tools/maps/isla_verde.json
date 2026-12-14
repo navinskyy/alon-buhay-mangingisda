@@ -271,6 +271,41 @@
    "radius": 200
   },
   {
+   "type": "critter",
+   "kind": "fish",
+   "x": 1024,
+   "y": 480,
+   "radius": 80
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 256,
+   "y": 496,
+   "radius": 80
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 640,
+   "y": 640,
+   "radius": 70
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 480,
+   "y": 128,
+   "radius": 90
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 880,
+   "y": 144,
+   "radius": 90
+  },
+  {
    "type": "prop",
    "prop": "rocks_small",
    "x": 360,
