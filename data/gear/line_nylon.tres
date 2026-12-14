@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/line_nylon.png" id="1_j4dpa"]
+[ext_resource type="Script" path="res://resources/gear_data.gd" id="2_ugbd3"]
+
+[resource]
+script = ExtResource("2_ugbd3")
+max_weight_bonus = 8.0
+tension_bonus = 0.08
+id = &"line_nylon"
+display_name = "Nylon Line"
+description = "Thin, strong monofilament. Big fish strain it far less."
+category = 2
+icon = ExtResource("1_j4dpa")
+max_stack = 1
+base_price = 250

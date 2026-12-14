@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe_data.gd" id="1_m213l"]
+[ext_resource type="Script" path="res://resources/shop_data.gd" id="2_57ixg"]
+[ext_resource type="Script" path="res://resources/shop_entry.gd" id="3_7nes7"]
+
+[resource]
+script = ExtResource("2_57ixg")
+id = &"palengke"
+display_name = "Aling Rosa's Fish Stall"
+owner_name = "Aling Rosa"
+greeting = "Let's see what you've brought me. Fresh fish, fair price!"
+buys_fish = true
+has_orders = true

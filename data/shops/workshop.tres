@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe_data.gd" id="1_koxx1"]
+[ext_resource type="Resource" path="res://data/recipes/craft_rod_yantok.tres" id="2_2vg65"]
+[ext_resource type="Resource" path="res://data/recipes/craft_line_abaca.tres" id="3_73iik"]
+[ext_resource type="Resource" path="res://data/recipes/craft_hook_kawad.tres" id="4_xhup2"]
+[ext_resource type="Resource" path="res://data/recipes/craft_reel_kahoy.tres" id="5_1f2rk"]
+[ext_resource type="Resource" path="res://data/recipes/craft_bait_hiwa.tres" id="6_46885"]
+[ext_resource type="Script" path="res://resources/shop_data.gd" id="7_dactn"]
+[ext_resource type="Script" path="res://resources/shop_entry.gd" id="8_nfba3"]
+
+[sub_resource type="Resource" id="Resource_ch0va"]
+script = ExtResource("8_nfba3")
+item_id = &"kawayan"
+
+[sub_resource type="Resource" id="Resource_3n5eb"]
+script = ExtResource("8_nfba3")
+item_id = &"yantok"
+
+[sub_resource type="Resource" id="Resource_oqkbh"]
+script = ExtResource("8_nfba3")
+item_id = &"lubid"
+
+[sub_resource type="Resource" id="Resource_ovq50"]
+script = ExtResource("8_nfba3")
+item_id = &"alambre"
+
+[sub_resource type="Resource" id="Resource_on742"]
+script = ExtResource("8_nfba3")
+item_id = &"matigas_na_kahoy"
+
+[sub_resource type="Resource" id="Resource_18uvy"]
+script = ExtResource("8_nfba3")
+item_id = &"line_nylon"
+min_level = 2
+
+[sub_resource type="Resource" id="Resource_g77qk"]
+script = ExtResource("8_nfba3")
+item_id = &"hook_steel"
+min_level = 2
+
+[sub_resource type="Resource" id="Resource_2jnbh"]
+script = ExtResource("8_nfba3")
+item_id = &"reel_metal"
+min_level = 3
+
+[sub_resource type="Resource" id="Resource_krkqh"]
+script = ExtResource("8_nfba3")
+item_id = &"rod_fiberglass"
+min_level = 3
+
+[resource]
+script = ExtResource("7_dactn")
+id = &"workshop"
+display_name = "Mang Tomas's Workshop"
+owner_name = "Mang Tomas"
+greeting = "Bring me materials and I'll make you something that lasts."
+stock = Array[ExtResource("8_nfba3")]([SubResource("Resource_ch0va"), SubResource("Resource_3n5eb"), SubResource("Resource_oqkbh"), SubResource("Resource_ovq50"), SubResource("Resource_on742"), SubResource("Resource_18uvy"), SubResource("Resource_g77qk"), SubResource("Resource_2jnbh"), SubResource("Resource_krkqh")])
+recipes = Array[ExtResource("1_koxx1")]([ExtResource("2_2vg65"), ExtResource("3_73iik"), ExtResource("4_xhup2"), ExtResource("5_1f2rk"), ExtResource("6_46885")])

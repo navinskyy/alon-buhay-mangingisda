@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/bait_hiwa.png" id="1_1jr1f"]
+[ext_resource type="Script" path="res://resources/bait_data.gd" id="2_hdx2j"]
+
+[resource]
+script = ExtResource("2_hdx2j")
+bait_tag = &"cutbait"
+attraction = 1.35
+id = &"bait_hiwa"
+display_name = "Hiwang Isda (Cut bait)"
+description = "Chunks of galunggong. Groupers, snappers and tuna follow the scent."
+category = 0
+icon = ExtResource("1_1jr1f")
+base_price = 8

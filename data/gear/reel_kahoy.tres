@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/reel_kahoy.png" id="1_u6i4r"]
+[ext_resource type="Script" path="res://resources/gear_data.gd" id="2_x4rql"]
+
+[resource]
+script = ExtResource("2_x4rql")
+slot = 2
+reel_power_bonus = 0.08
+id = &"reel_kahoy"
+display_name = "Wooden Reel"
+description = "A carved hardwood reel. Winds the line in faster than bare hands."
+category = 2
+icon = ExtResource("1_u6i4r")
+max_stack = 1
+base_price = 120

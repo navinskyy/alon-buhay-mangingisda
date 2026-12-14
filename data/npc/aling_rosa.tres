@@ -1,13 +1,15 @@
 [gd_resource type="Resource" script_class="NPCData" format=3]
 
-[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_k6vaf"]
-[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/aling_rosa_frames.tres" id="2_5iso3"]
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_5iso3"]
+[ext_resource type="Resource" path="res://data/shops/palengke.tres" id="2_g4olr"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/aling_rosa_frames.tres" id="3_lctna"]
 
 [resource]
-script = ExtResource("1_k6vaf")
+script = ExtResource("1_5iso3")
 id = &"aling_rosa"
 display_name = "Aling Rosa"
 role = "Market vendor"
-sprite_frames = ExtResource("2_5iso3")
+sprite_frames = ExtResource("3_lctna")
 greeting_lines = PackedStringArray("Isda! Sariwang isda! Fresh fish! ...Oh, it\'s you.", "When you start bringing in a catch, bring it straight to me. Aling Rosa pays fair. Mostly.")
 help_lines = PackedStringArray()
+shop = ExtResource("2_g4olr")

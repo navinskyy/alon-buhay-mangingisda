@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe_data.gd" id="1_fetui"]
+[ext_resource type="Script" path="res://resources/shop_data.gd" id="2_6os8a"]
+[ext_resource type="Script" path="res://resources/shop_entry.gd" id="3_4fw7a"]
+
+[sub_resource type="Resource" id="Resource_gr3aq"]
+script = ExtResource("3_4fw7a")
+item_id = &"bait_tinapay"
+
+[sub_resource type="Resource" id="Resource_xubrp"]
+script = ExtResource("3_4fw7a")
+item_id = &"bait_bulate"
+
+[sub_resource type="Resource" id="Resource_oeall"]
+script = ExtResource("3_4fw7a")
+item_id = &"bait_hipon"
+
+[sub_resource type="Resource" id="Resource_thya2"]
+script = ExtResource("3_4fw7a")
+item_id = &"bait_pusit"
+min_level = 1
+
+[sub_resource type="Resource" id="Resource_i8tdv"]
+script = ExtResource("3_4fw7a")
+item_id = &"lubid"
+
+[resource]
+script = ExtResource("2_6os8a")
+id = &"sari_sari"
+display_name = "Liza's Sari-Sari Store"
+owner_name = "Ate Liza"
+greeting = "Welcome! Bait, twine, a little bit of everything."
+stock = Array[ExtResource("3_4fw7a")]([SubResource("Resource_gr3aq"), SubResource("Resource_xubrp"), SubResource("Resource_oeall"), SubResource("Resource_thya2"), SubResource("Resource_i8tdv")])
+buy_prices = {
+&"kabibe": 8
+}

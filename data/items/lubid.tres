@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/lubid.png" id="1_4amb3"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_aucyr"]
+
+[resource]
+script = ExtResource("2_aucyr")
+id = &"lubid"
+display_name = "Lubid (Abaca twine)"
+description = "Strong twine of abaca fiber. Sometimes the sea gives you some for free."
+category = 3
+icon = ExtResource("1_4amb3")
+base_price = 8

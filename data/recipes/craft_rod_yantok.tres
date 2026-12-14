@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe_data.gd" id="1_um6c1"]
+
+[resource]
+script = ExtResource("1_um6c1")
+id = &"craft_rod_yantok"
+output_id = &"rod_yantok"
+inputs = {
+&"kawayan": 2,
+&"lubid": 2,
+&"yantok": 2
+}
+fee = 60
+required_level = 1

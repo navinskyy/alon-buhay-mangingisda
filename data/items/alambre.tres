@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/alambre.png" id="1_6h6n3"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_hyjb1"]
+
+[resource]
+script = ExtResource("2_hyjb1")
+id = &"alambre"
+display_name = "Alambre (Wire)"
+description = "Stiff steel wire for hooks and reel axles."
+category = 3
+icon = ExtResource("1_6h6n3")
+base_price = 20

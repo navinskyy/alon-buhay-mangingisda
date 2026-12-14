@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/hook_steel.png" id="1_l7whk"]
+[ext_resource type="Script" path="res://resources/gear_data.gd" id="2_fl1q3"]
+
+[resource]
+script = ExtResource("2_fl1q3")
+slot = 1
+hook_window_bonus = 0.35
+rare_multiplier = 1.25
+id = &"hook_steel"
+display_name = "Steel Hook"
+description = "A barbed steel hook. More time to hook, and choosier fish take the bait."
+category = 2
+icon = ExtResource("1_l7whk")
+max_stack = 1
+base_price = 180

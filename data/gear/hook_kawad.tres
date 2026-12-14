@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/hook_kawad.png" id="1_aydv8"]
+[ext_resource type="Script" path="res://resources/gear_data.gd" id="2_pljrd"]
+
+[resource]
+script = ExtResource("2_pljrd")
+slot = 1
+hook_window_bonus = 0.2
+id = &"hook_kawad"
+display_name = "Wire Hook"
+description = "A hook bent from wire. Fish stay on a moment longer after a bite."
+category = 2
+icon = ExtResource("1_aydv8")
+max_stack = 1
+base_price = 40

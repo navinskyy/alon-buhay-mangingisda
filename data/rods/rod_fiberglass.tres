@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RodData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/rod_fiberglass.png" id="1_v00of"]
+[ext_resource type="Script" path="res://resources/rod_data.gd" id="2_f0lrl"]
+
+[resource]
+script = ExtResource("2_f0lrl")
+tier = 3
+cast_distance = 80.0
+catch_zone = 0.33
+reel_power = 1.12
+max_weight_kg = 20.0
+id = &"rod_fiberglass"
+display_name = "Fiberglass Rod"
+description = "A factory rod from Port San Isidro, light and springy. Big fish are no longer a gamble."
+category = 1
+icon = ExtResource("1_v00of")
+max_stack = 1
+base_price = 900

@@ -40,28 +40,28 @@ const FISH: Array[Dictionary] = [
 		"id": "lapu_lapu", "fil": "Lapu-lapu", "en": "Orange-spotted grouper", "rarity": FishData.Rarity.UNCOMMON,
 		"desc": "A reef grouper freckled with orange. It dives for cover the moment it is hooked.",
 		"weight": Vector2(0.6, 6.0), "length": Vector2(25, 70), "price": 180,
-		"baits": [&"shrimp", &"squid"], "habitats": [&"reef"], "hours": Vector2i(0, 24),
+		"baits": [&"shrimp", &"squid", &"cutbait"], "habitats": [&"reef"], "hours": Vector2i(0, 24),
 		"difficulty": 6, "behavior": FishData.Behavior.DIVING, "min_length": 30.0,
 	},
 	{
 		"id": "maya_maya", "fil": "Maya-maya", "en": "Red snapper", "rarity": FishData.Rarity.UNCOMMON,
 		"desc": "A prized red reef fish and the star of many fiesta tables. Livelier from late afternoon.",
 		"weight": Vector2(0.5, 5.0), "length": Vector2(25, 70), "price": 160,
-		"baits": [&"shrimp", &"squid"], "habitats": [&"reef", &"deep_sea"], "hours": Vector2i(15, 7),
+		"baits": [&"shrimp", &"squid", &"cutbait"], "habitats": [&"reef", &"deep_sea"], "hours": Vector2i(15, 7),
 		"difficulty": 5, "behavior": FishData.Behavior.DARTING, "min_length": 30.0,
 	},
 	{
 		"id": "tambakol", "fil": "Tambakol", "en": "Yellowfin tuna", "rarity": FishData.Rarity.RARE,
 		"desc": "A powerful open-ocean sprinter with bright yellow fins. Landing one on bamboo is a feat.",
 		"weight": Vector2(3.0, 30.0), "length": Vector2(50, 120), "price": 650,
-		"baits": [&"squid", &"shrimp"], "habitats": [&"deep_sea"], "hours": Vector2i(5, 19),
+		"baits": [&"squid", &"cutbait", &"shrimp"], "habitats": [&"deep_sea"], "hours": Vector2i(5, 19),
 		"difficulty": 8, "behavior": FishData.Behavior.SPRINTER, "min_length": 55.0,
 	},
 	{
 		"id": "kugtong", "fil": "Kugtong", "en": "Giant grouper", "rarity": FishData.Rarity.VERY_RARE,
 		"desc": "An enormous, slow-growing grouper of deep reefs. Protected: if you catch one, let it go.",
 		"weight": Vector2(20.0, 120.0), "length": Vector2(100, 200), "price": 0,
-		"baits": [&"squid"], "habitats": [&"reef", &"deep_sea"], "hours": Vector2i(0, 24),
+		"baits": [&"squid", &"cutbait"], "habitats": [&"reef", &"deep_sea"], "hours": Vector2i(0, 24),
 		"difficulty": 9, "behavior": FishData.Behavior.DIVING, "min_length": 0.0, "protected": true,
 	},
 ]
@@ -75,12 +75,84 @@ const BAITS: Array[Dictionary] = [
 		"desc": "Small fresh shrimp. Reef fish come running."},
 	{"id": "bait_pusit", "name": "Pusit (Squid)", "tag": &"squid", "attraction": 1.3, "price": 10,
 		"desc": "Strips of squid for the big fish of the deep."},
+	{"id": "bait_hiwa", "name": "Hiwang Isda (Cut bait)", "tag": &"cutbait", "attraction": 1.35, "price": 8,
+		"desc": "Chunks of galunggong. Groupers, snappers and tuna follow the scent."},
 ]
 
 const RODS: Array[Dictionary] = [
 	{"id": "rod_kawayan", "name": "Kawayang Pamingwit (Bamboo Rod)", "tier": 1, "cast": 56.0,
 		"zone": 0.3, "power": 1.0, "max_weight": 8.0, "price": 0,
 		"desc": "Your lolo's old bamboo rod. Light and honest, but it struggles with big fish."},
+	{"id": "rod_yantok", "name": "Pamingwit na Yantok (Rattan Rod)", "tier": 2, "cast": 68.0,
+		"zone": 0.31, "power": 1.05, "max_weight": 12.0, "price": 300,
+		"desc": "Bamboo wrapped tight in rattan by Mang Tomas. Casts farther and bends without breaking."},
+	{"id": "rod_fiberglass", "name": "Fiberglass Rod", "tier": 3, "cast": 80.0,
+		"zone": 0.33, "power": 1.12, "max_weight": 20.0, "price": 900,
+		"desc": "A factory rod from Port San Isidro, light and springy. Big fish are no longer a gamble."},
+]
+
+const MATERIALS: Array[Dictionary] = [
+	{"id": "kawayan", "name": "Kawayan (Bamboo)", "price": 12, "cat": ItemData.Category.MATERIAL,
+		"desc": "A straight, seasoned bamboo pole."},
+	{"id": "yantok", "name": "Yantok (Rattan)", "price": 15, "cat": ItemData.Category.MATERIAL,
+		"desc": "Flexible rattan strips for wrapping and binding."},
+	{"id": "lubid", "name": "Lubid (Abaca twine)", "price": 8, "cat": ItemData.Category.MATERIAL,
+		"desc": "Strong twine of abaca fiber. Sometimes the sea gives you some for free."},
+	{"id": "alambre", "name": "Alambre (Wire)", "price": 20, "cat": ItemData.Category.MATERIAL,
+		"desc": "Stiff steel wire for hooks and reel axles."},
+	{"id": "matigas_na_kahoy", "name": "Matigas na Kahoy (Hardwood)", "price": 25, "cat": ItemData.Category.MATERIAL,
+		"desc": "A dense block of hardwood, good for carving reels."},
+	{"id": "kabibe", "name": "Kabibe (Shell)", "price": 8, "cat": ItemData.Category.MISC,
+		"desc": "A pretty shell from the seabed. Ate Liza buys them for her trinkets."},
+]
+
+const GEAR: Array[Dictionary] = [
+	{"id": "line_abaca", "name": "Abaca Line", "slot": GearData.Slot.LINE, "price": 60,
+		"max_weight": 3.0, "tension": 0.04, "hook": 0.0, "reel": 0.0, "rare": 1.0,
+		"desc": "Hand-twisted abaca. Holds a heavier fish and gives you a little more time when it pulls away."},
+	{"id": "line_nylon", "name": "Nylon Line", "slot": GearData.Slot.LINE, "price": 250,
+		"max_weight": 8.0, "tension": 0.08, "hook": 0.0, "reel": 0.0, "rare": 1.0,
+		"desc": "Thin, strong monofilament. Big fish strain it far less."},
+	{"id": "hook_kawad", "name": "Wire Hook", "slot": GearData.Slot.HOOK, "price": 40,
+		"max_weight": 0.0, "tension": 0.0, "hook": 0.2, "reel": 0.0, "rare": 1.0,
+		"desc": "A hook bent from wire. Fish stay on a moment longer after a bite."},
+	{"id": "hook_steel", "name": "Steel Hook", "slot": GearData.Slot.HOOK, "price": 180,
+		"max_weight": 0.0, "tension": 0.0, "hook": 0.35, "reel": 0.0, "rare": 1.25,
+		"desc": "A barbed steel hook. More time to hook, and choosier fish take the bait."},
+	{"id": "reel_kahoy", "name": "Wooden Reel", "slot": GearData.Slot.REEL, "price": 120,
+		"max_weight": 0.0, "tension": 0.0, "hook": 0.0, "reel": 0.08, "rare": 1.0,
+		"desc": "A carved hardwood reel. Winds the line in faster than bare hands."},
+	{"id": "reel_metal", "name": "Metal Reel", "slot": GearData.Slot.REEL, "price": 400,
+		"max_weight": 2.0, "tension": 0.0, "hook": 0.0, "reel": 0.15, "rare": 1.0,
+		"desc": "A smooth geared reel. Fights end much sooner."},
+]
+
+## Crafted at Mang Tomas's workshop.
+const RECIPES: Array[Dictionary] = [
+	{"id": "craft_rod_yantok", "output": "rod_yantok", "qty": 1, "fee": 60, "level": 1,
+		"inputs": {&"kawayan": 2, &"yantok": 2, &"lubid": 2}, "fish": {}},
+	{"id": "craft_line_abaca", "output": "line_abaca", "qty": 1, "fee": 20, "level": 0,
+		"inputs": {&"lubid": 3}, "fish": {}},
+	{"id": "craft_hook_kawad", "output": "hook_kawad", "qty": 1, "fee": 10, "level": 0,
+		"inputs": {&"alambre": 1}, "fish": {}},
+	{"id": "craft_reel_kahoy", "output": "reel_kahoy", "qty": 1, "fee": 40, "level": 1,
+		"inputs": {&"matigas_na_kahoy": 2, &"alambre": 1}, "fish": {}},
+	{"id": "craft_bait_hiwa", "output": "bait_hiwa", "qty": 4, "fee": 0, "level": 0,
+		"inputs": {}, "fish": {&"galunggong": 1}},
+]
+
+## [id, name, owner, greeting, buys_fish, has_orders, buy_prices, stock [[item, price, level]], recipes]
+const SHOPS: Array[Array] = [
+	["palengke", "Aling Rosa's Fish Stall", "Aling Rosa",
+		"Let's see what you've brought me. Fresh fish, fair price!", true, true, {}, [], false],
+	["sari_sari", "Liza's Sari-Sari Store", "Ate Liza",
+		"Welcome! Bait, twine, a little bit of everything.", false, false, {&"kabibe": 8},
+		[["bait_tinapay", 0, 0], ["bait_bulate", 0, 0], ["bait_hipon", 0, 0], ["bait_pusit", 0, 1],
+		["lubid", 0, 0]], false],
+	["workshop", "Mang Tomas's Workshop", "Mang Tomas",
+		"Bring me materials and I'll make you something that lasts.", false, false, {},
+		[["kawayan", 0, 0], ["yantok", 0, 0], ["lubid", 0, 0], ["alambre", 0, 0], ["matigas_na_kahoy", 0, 0],
+		["line_nylon", 0, 2], ["hook_steel", 0, 2], ["reel_metal", 0, 3], ["rod_fiberglass", 0, 3]], true],
 ]
 
 var _force: bool = false
@@ -95,6 +167,14 @@ func _initialize() -> void:
 		_make_bait(entry)
 	for entry: Dictionary in RODS:
 		_make_rod(entry)
+	for entry: Dictionary in MATERIALS:
+		_make_material(entry)
+	for entry: Dictionary in GEAR:
+		_make_gear(entry)
+	for entry: Dictionary in RECIPES:
+		_make_recipe(entry)
+	for entry: Array in SHOPS:
+		_make_shop(entry)
 	print("build_content: done with %d error(s)" % _errors)
 	quit(0 if _errors == 0 else 1)
 
@@ -175,3 +255,78 @@ func _make_rod(entry: Dictionary) -> void:
 	rod.reel_power = entry["power"]
 	rod.max_weight_kg = entry["max_weight"]
 	_save(rod, path)
+
+
+func _make_material(entry: Dictionary) -> void:
+	var path: String = "res://data/items/%s.tres" % entry["id"]
+	if not _should_write(path):
+		return
+	var item := ItemData.new()
+	item.id = StringName(entry["id"])
+	item.display_name = entry["name"]
+	item.description = entry["desc"]
+	item.category = entry["cat"]
+	item.icon = load("res://assets/sprites/items/%s.png" % entry["id"])
+	item.max_stack = 99
+	item.base_price = entry["price"]
+	_save(item, path)
+
+
+func _make_gear(entry: Dictionary) -> void:
+	var path: String = "res://data/gear/%s.tres" % entry["id"]
+	if not _should_write(path):
+		return
+	var gear := GearData.new()
+	gear.id = StringName(entry["id"])
+	gear.display_name = entry["name"]
+	gear.description = entry["desc"]
+	gear.category = ItemData.Category.GEAR
+	gear.icon = load("res://assets/sprites/items/%s.png" % entry["id"])
+	gear.max_stack = 1
+	gear.base_price = entry["price"]
+	gear.slot = entry["slot"]
+	gear.max_weight_bonus = entry["max_weight"]
+	gear.tension_bonus = entry["tension"]
+	gear.hook_window_bonus = entry["hook"]
+	gear.reel_power_bonus = entry["reel"]
+	gear.rare_multiplier = entry["rare"]
+	_save(gear, path)
+
+
+func _make_recipe(entry: Dictionary) -> void:
+	var path: String = "res://data/recipes/%s.tres" % entry["id"]
+	if not _should_write(path):
+		return
+	var recipe := RecipeData.new()
+	recipe.id = StringName(entry["id"])
+	recipe.output_id = StringName(entry["output"])
+	recipe.output_quantity = entry["qty"]
+	recipe.inputs = entry["inputs"]
+	recipe.fish_inputs = entry["fish"]
+	recipe.fee = entry["fee"]
+	recipe.required_level = entry["level"]
+	_save(recipe, path)
+
+
+func _make_shop(entry: Array) -> void:
+	var path: String = "res://data/shops/%s.tres" % entry[0]
+	if not _should_write(path):
+		return
+	var shop := ShopData.new()
+	shop.id = StringName(entry[0])
+	shop.display_name = entry[1]
+	shop.owner_name = entry[2]
+	shop.greeting = entry[3]
+	shop.buys_fish = entry[4]
+	shop.has_orders = entry[5]
+	shop.buy_prices = entry[6]
+	for stock_row: Array in entry[7]:
+		var stock := ShopEntry.new()
+		stock.item_id = StringName(stock_row[0])
+		stock.price = stock_row[1]
+		stock.min_level = stock_row[2]
+		shop.stock.append(stock)
+	if entry[8]:
+		for recipe_entry: Dictionary in RECIPES:
+			shop.recipes.append(load("res://data/recipes/%s.tres" % recipe_entry["id"]))
+	_save(shop, path)

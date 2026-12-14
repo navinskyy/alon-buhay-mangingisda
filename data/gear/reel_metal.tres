@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/reel_metal.png" id="1_8fsns"]
+[ext_resource type="Script" path="res://resources/gear_data.gd" id="2_5w3q2"]
+
+[resource]
+script = ExtResource("2_5w3q2")
+slot = 2
+max_weight_bonus = 2.0
+reel_power_bonus = 0.15
+id = &"reel_metal"
+display_name = "Metal Reel"
+description = "A smooth geared reel. Fights end much sooner."
+category = 2
+icon = ExtResource("1_8fsns")
+max_stack = 1
+base_price = 400

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/matigas_na_kahoy.png" id="1_3bgop"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_law4v"]
+
+[resource]
+script = ExtResource("2_law4v")
+id = &"matigas_na_kahoy"
+display_name = "Matigas na Kahoy (Hardwood)"
+description = "A dense block of hardwood, good for carving reels."
+category = 3
+icon = ExtResource("1_3bgop")
+base_price = 25

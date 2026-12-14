@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/line_abaca.png" id="1_jnuf3"]
+[ext_resource type="Script" path="res://resources/gear_data.gd" id="2_xc2pp"]
+
+[resource]
+script = ExtResource("2_xc2pp")
+max_weight_bonus = 3.0
+tension_bonus = 0.04
+id = &"line_abaca"
+display_name = "Abaca Line"
+description = "Hand-twisted abaca. Holds a heavier fish and gives you a little more time when it pulls away."
+category = 2
+icon = ExtResource("1_jnuf3")
+max_stack = 1
+base_price = 60

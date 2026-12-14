@@ -13,3 +13,5 @@ extends Resource
 @export var help_item_id: StringName = &""
 @export var help_amount: int = 0
 @export var help_lines: PackedStringArray = PackedStringArray()
+## Optional: the shop that opens when you talk to them.
+@export var shop: ShopData

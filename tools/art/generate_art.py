@@ -888,6 +888,126 @@ def icon_rod_kawayan() -> Canvas:
     return c
 
 
+def icon_kawayan() -> Canvas:
+    c = Canvas(16, 16)
+    for i, x0 in enumerate((3, 6, 9)):
+        c.line(x0, 14, x0 + 5, 2, "nipa1"); c.line(x0 + 1, 14, x0 + 6, 2, "leaf2" if i == 1 else "nipa0")
+        for k in (5, 9):
+            c.px(x0 + round(5 * (14 - k) / 12), k, "wood1")
+    c.hline(4, 12, 9, "red")
+    c.outline(0.45)
+    return c
+
+
+def icon_yantok() -> Canvas:
+    c = Canvas(16, 16)
+    for r, col in ((6, "wood2"), (4.5, "wood3"), (3, "wood2")):
+        for ang in range(0, 360, 12):
+            a = math.radians(ang)
+            c.px(round(8 + math.cos(a) * r), round(8 + math.sin(a) * r * 0.8), col)
+    c.line(12, 9, 15, 13, "wood3")
+    c.outline(0.45)
+    return c
+
+
+def icon_lubid() -> Canvas:
+    c = Canvas(16, 16)
+    for r in (6, 4.5, 3):
+        for ang in range(0, 360, 10):
+            a = math.radians(ang)
+            col = "nipa1" if (ang // 30) % 2 else "nipa0"
+            c.px(round(8 + math.cos(a) * r), round(8 + math.sin(a) * r * 0.75), col)
+    c.line(13, 9, 15, 14, "nipa1")
+    c.outline(0.45)
+    return c
+
+
+def icon_alambre() -> Canvas:
+    c = Canvas(16, 16)
+    for r in (6, 5, 4):
+        for ang in range(0, 360, 10):
+            a = math.radians(ang)
+            c.px(round(8 + math.cos(a) * r), round(8 + math.sin(a) * r * 0.7), "grey3" if ang < 180 else "grey1")
+    c.line(2, 9, 0, 14, "grey2")
+    c.outline(0.45)
+    return c
+
+
+def icon_kahoy() -> Canvas:
+    c = Canvas(16, 16)
+    c.rect(1, 5, 14, 6, "wood1"); c.rect(1, 5, 14, 2, "wood2"); c.hline(1, 14, 8, "wood0")
+    c.px(5, 9, "wood0"); c.px(10, 6, "wood0"); c.ellipse(13, 8, 1.6, 2.6, "wood3"); c.px(13, 8, "wood1")
+    c.outline(0.45)
+    return c
+
+
+def icon_kabibe() -> Canvas:
+    c = Canvas(16, 16)
+    for y in range(3, 13):
+        half = round(6 * math.sin(math.pi * (y - 2) / 11))
+        for x in range(8 - half, 8 + half + 1):
+            c.px(x, y, "#f6d9c4" if (x - 8) % 3 else "#e0a088")
+    c.rect(6, 13, 5, 2, "#e0a088")
+    c.outline(0.45)
+    return c
+
+
+def icon_rod(body: str, accent: str, wraps: bool) -> Canvas:
+    c = Canvas(16, 16)
+    c.line(2, 14, 13, 2, body); c.line(3, 14, 14, 2, shade(body, 0.8))
+    if wraps:
+        for (x, y) in ((4, 12), (5, 11), (7, 9)):
+            c.px(x, y, accent); c.px(x + 1, y, accent)
+    else:
+        for (x, y) in ((6, 10), (9, 7), (12, 4)):
+            c.px(x + 1, y - 1, accent)
+    c.ellipse(5, 13, 1.8, 1.8, "grey2")
+    c.vline(14, 3, 9, "cream"); c.px(14, 10, "red")
+    c.outline(0.45)
+    return c
+
+
+def icon_spool(thread: str, shine: str) -> Canvas:
+    c = Canvas(16, 16)
+    c.rect(3, 3, 10, 2, "wood2"); c.rect(3, 11, 10, 2, "wood2")
+    c.rect(4, 5, 8, 6, thread)
+    for y in (6, 8, 10):
+        c.hline(4, 11, y, shine)
+    c.line(12, 7, 15, 9, thread)
+    c.outline(0.45)
+    return c
+
+
+def icon_hook(metal: str, shine: str, barb: bool) -> Canvas:
+    c = Canvas(16, 16)
+    c.ellipse(8, 2.5, 1.6, 1.6, metal); c.px(8, 2, (0, 0, 0, 0))
+    c.vline(8, 4, 10, metal); c.vline(9, 5, 9, shine)
+    for (x, y) in ((8, 11), (7, 12), (6, 12), (5, 11), (4, 10), (4, 9)):
+        c.px(x, y, metal)
+    c.px(4, 8, metal)
+    if barb:
+        c.px(5, 8, shine); c.px(5, 9, metal)
+    c.outline(0.45)
+    return c
+
+
+def icon_reel(body: str, rim: str, metal_handle: bool) -> Canvas:
+    c = Canvas(16, 16)
+    c.ellipse(7, 8, 5.5, 5.5, rim); c.ellipse(7, 8, 4, 4, body); c.ellipse(7, 8, 1.5, 1.5, rim)
+    c.line(7, 8, 13, 4, "grey3" if metal_handle else "wood1"); c.ellipse(13.5, 3.5, 1.4, 1.4, "red")
+    c.rect(4, 13, 7, 2, "grey1")
+    c.outline(0.45)
+    return c
+
+
+def icon_hiwa() -> Canvas:
+    c = Canvas(16, 16)
+    for (x, y) in ((4, 9), (9, 7), (8, 11)):
+        c.rect(x, y, 4, 3, "#e8a0a0"); c.hline(x, x + 3, y, "grey3"); c.px(x + 1, y + 2, "#c86a6a")
+    c.outline(0.45)
+    return c
+
+
 def bobber() -> Canvas:
     c = Canvas(8, 8)
     c.vline(4, 0, 2, "ink")
@@ -924,6 +1044,21 @@ def build_fishing() -> None:
     icon_hipon().save("assets/sprites/items/bait_hipon.png")
     icon_pusit().save("assets/sprites/items/bait_pusit.png")
     icon_rod_kawayan().save("assets/sprites/items/rod_kawayan.png")
+    icon_rod("#a8642a", "nipa1", True).save("assets/sprites/items/rod_yantok.png")
+    icon_rod("#e6eef2", "red", False).save("assets/sprites/items/rod_fiberglass.png")
+    icon_kawayan().save("assets/sprites/items/kawayan.png")
+    icon_yantok().save("assets/sprites/items/yantok.png")
+    icon_lubid().save("assets/sprites/items/lubid.png")
+    icon_alambre().save("assets/sprites/items/alambre.png")
+    icon_kahoy().save("assets/sprites/items/matigas_na_kahoy.png")
+    icon_kabibe().save("assets/sprites/items/kabibe.png")
+    icon_spool("nipa1", "nipa0").save("assets/sprites/items/line_abaca.png")
+    icon_spool("#8fd0f0", "#d8f2ff").save("assets/sprites/items/line_nylon.png")
+    icon_hook("grey1", "grey2", False).save("assets/sprites/items/hook_kawad.png")
+    icon_hook("grey2", "cream", True).save("assets/sprites/items/hook_steel.png")
+    icon_reel("wood2", "wood1", False).save("assets/sprites/items/reel_kahoy.png")
+    icon_reel("grey2", "grey1", True).save("assets/sprites/items/reel_metal.png")
+    icon_hiwa().save("assets/sprites/items/bait_hiwa.png")
     bobber().save("assets/sprites/fishing/bobber.png")
     bite_bubble().save("assets/sprites/fishing/bite_bubble.png")
     sheet = Canvas(48, 8)

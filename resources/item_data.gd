@@ -3,7 +3,7 @@ extends Resource
 ## Static definition of an inventory item (bait, rod, material...).
 ## Fish are not ItemData: a caught fish is a FishInstance of a FishData.
 
-enum Category { BAIT, ROD, MATERIAL, MISC }
+enum Category { BAIT, ROD, GEAR, MATERIAL, MISC }
 
 @export var id: StringName
 @export var display_name: String
@@ -11,5 +11,10 @@ enum Category { BAIT, ROD, MATERIAL, MISC }
 @export var category: Category = Category.MISC
 @export var icon: Texture2D
 @export var max_stack: int = 99
-## Shop value in pesos (used from Phase 3).
+## Default shop price in pesos. Shops can override it.
 @export var base_price: int = 0
+
+
+## Short name without the English translation: "Hipon (Shrimp)" -> "Hipon".
+func short_name() -> String:
+	return display_name.get_slice(" (", 0)

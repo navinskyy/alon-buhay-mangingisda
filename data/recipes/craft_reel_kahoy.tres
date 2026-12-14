@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://resources/recipe_data.gd" id="1_k7osx"]
+
+[resource]
+script = ExtResource("1_k7osx")
+id = &"craft_reel_kahoy"
+output_id = &"reel_kahoy"
+inputs = {
+&"alambre": 1,
+&"matigas_na_kahoy": 2
+}
+fee = 40
+required_level = 1

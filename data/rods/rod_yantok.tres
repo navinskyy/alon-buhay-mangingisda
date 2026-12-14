@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RodData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/rod_yantok.png" id="1_rxa53"]
+[ext_resource type="Script" path="res://resources/rod_data.gd" id="2_tha8q"]
+
+[resource]
+script = ExtResource("2_tha8q")
+tier = 2
+cast_distance = 68.0
+catch_zone = 0.31
+reel_power = 1.05
+max_weight_kg = 12.0
+id = &"rod_yantok"
+display_name = "Pamingwit na Yantok (Rattan Rod)"
+description = "Bamboo wrapped tight in rattan by Mang Tomas. Casts farther and bends without breaking."
+category = 1
+icon = ExtResource("1_rxa53")
+max_stack = 1
+base_price = 300
