@@ -8,6 +8,7 @@ extends Node
 signal dialogue_requested(speaker: String, lines: PackedStringArray)
 signal dialogue_finished
 signal input_block_changed(blocked: bool)
+signal shop_requested(shop: ShopData)
 
 const GAME_TITLE: String = "ALON: Buhay Mangingisda"
 
@@ -52,8 +53,9 @@ func start_new_game(slot: int) -> void:
 	current_region_id = DEFAULT_REGION
 	play_time_seconds = 0.0
 	pending_world_data = {}
-	EconomyManager.reset()
 	TimeManager.reset()
+	ProgressionManager.reset_for_new_game()
+	EconomyManager.reset()
 	InventoryManager.reset_for_new_game()
 	FishingManager.reset_for_new_game()
 	SceneManager.change_scene(GAME_SCENE)
@@ -88,8 +90,9 @@ func to_save_data() -> Dictionary:
 func apply_save_data(data: Dictionary) -> void:
 	play_time_seconds = float(data.get("play_time", 0.0))
 	current_region_id = StringName(data.get("region", String(DEFAULT_REGION)))
-	EconomyManager.load_save_data(data.get("economy", {}))
 	TimeManager.load_save_data(data.get("time", {}))
+	ProgressionManager.load_save_data(data.get("progression", {}))
+	EconomyManager.load_save_data(data.get("economy", {}))
 	InventoryManager.load_save_data(data.get("inventory", {}))
 	FishingManager.load_save_data(data.get("fishing", {}))
 	pending_world_data = data.get("world", {})
@@ -136,3 +139,8 @@ func request_dialogue(speaker: String, lines: PackedStringArray) -> void:
 
 func finish_dialogue() -> void:
 	dialogue_finished.emit()
+
+
+## Asks the UI to open a shop screen (from an NPC).
+func request_shop(shop: ShopData) -> void:
+	shop_requested.emit(shop)

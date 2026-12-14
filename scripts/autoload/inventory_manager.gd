@@ -1,5 +1,6 @@
 extends Node
-## The player's bag, boat storage and equipped rod/bait. Also ages caught fish.
+## The player's bag, boat storage and equipment (rod, line, hook, reel, bait).
+## Also ages caught fish.
 
 signal bag_changed
 signal storage_changed(storage_id: StringName)
@@ -22,6 +23,8 @@ var bag: Inventory
 var storages: Dictionary = {}
 var equipped_rod: StringName = STARTING_ROD
 var equipped_bait: StringName = STARTING_BAIT
+## GearData.Slot -> item id (&"" = empty)
+var equipped_gear: Dictionary = {GearData.Slot.LINE: &"", GearData.Slot.HOOK: &"", GearData.Slot.REEL: &""}
 
 var _last_decay_minute: float = -1.0
 
@@ -40,6 +43,8 @@ func reset_for_new_game() -> void:
 		bag.add_item(item_id, STARTING_ITEMS[item_id])
 	equipped_rod = STARTING_ROD
 	equipped_bait = STARTING_BAIT
+	for slot: int in equipped_gear.keys():
+		equipped_gear[slot] = &""
 	_last_decay_minute = TimeManager.total_minutes
 	equipment_changed.emit()
 
@@ -54,6 +59,62 @@ func get_storage(storage_id: StringName) -> Inventory:
 
 func get_rod() -> RodData:
 	return ContentRegistry.get_rod(equipped_rod)
+
+
+func get_gear(slot: GearData.Slot) -> GearData:
+	return ContentRegistry.get_item(equipped_gear.get(slot, &"")) as GearData
+
+
+func get_all_gear() -> Array[GearData]:
+	var result: Array[GearData] = []
+	for slot: int in equipped_gear.keys():
+		var gear: GearData = get_gear(slot)
+		if gear != null:
+			result.append(gear)
+	return result
+
+
+## Combined rod + line + hook + reel stats used by fishing.
+func get_fishing_stats() -> FishingStats:
+	return FishingStats.from_gear(get_rod(), get_all_gear())
+
+
+func is_equippable(item_id: StringName) -> bool:
+	var item: ItemData = ContentRegistry.get_item(item_id)
+	return item is RodData or item is GearData
+
+
+## Equips a rod or gear item from the bag; the one it replaces goes back into the bag.
+## Returns "" on success or the reason it failed.
+func equip(item_id: StringName) -> String:
+	var item: ItemData = ContentRegistry.get_item(item_id)
+	if not (item is RodData or item is GearData):
+		return "That can't be equipped"
+	if bag.count_item(item_id) <= 0:
+		return "It's not in your bag"
+	var previous: StringName = equipped_rod if item is RodData else equipped_gear[(item as GearData).slot]
+	bag.remove_item(item_id, 1)
+	if previous != &"" and bag.add_item(previous, 1) > 0:
+		bag.add_item(item_id, 1)
+		return "No room in your bag for the old one"
+	if item is RodData:
+		equipped_rod = item_id
+	else:
+		equipped_gear[(item as GearData).slot] = item_id
+	equipment_changed.emit()
+	return ""
+
+
+## Takes a line, hook or reel off and puts it in the bag.
+func unequip_gear(slot: GearData.Slot) -> String:
+	var current: StringName = equipped_gear.get(slot, &"")
+	if current == &"":
+		return "Nothing equipped there"
+	if bag.add_item(current, 1) > 0:
+		return "No room in your bag"
+	equipped_gear[slot] = &""
+	equipment_changed.emit()
+	return ""
 
 
 func get_bait() -> BaitData:
@@ -142,6 +203,11 @@ func to_save_data() -> Dictionary:
 		"storages": storage_data,
 		"rod": String(equipped_rod),
 		"bait": String(equipped_bait),
+		"gear": {
+			"line": String(equipped_gear[GearData.Slot.LINE]),
+			"hook": String(equipped_gear[GearData.Slot.HOOK]),
+			"reel": String(equipped_gear[GearData.Slot.REEL]),
+		},
 	}
 
 
@@ -154,6 +220,10 @@ func load_save_data(data: Dictionary) -> void:
 		get_storage(StringName(storage_id)).load_array(storage_data[storage_id])
 	equipped_rod = StringName(data.get("rod", String(STARTING_ROD)))
 	equipped_bait = StringName(data.get("bait", String(STARTING_BAIT)))
+	var gear: Dictionary = data.get("gear", {})
+	equipped_gear[GearData.Slot.LINE] = StringName(gear.get("line", ""))
+	equipped_gear[GearData.Slot.HOOK] = StringName(gear.get("hook", ""))
+	equipped_gear[GearData.Slot.REEL] = StringName(gear.get("reel", ""))
 	if bag.count_item(equipped_bait) == 0:
 		var baits: Array[StringName] = available_baits()
 		equipped_bait = baits[0] if not baits.is_empty() else &""

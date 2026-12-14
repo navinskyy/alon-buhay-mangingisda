@@ -1,18 +1,16 @@
 extends Node
-## Fishing rules and records: the catch log (seed of the Phase 4 journal),
-## conservation reputation, and the shared random generator.
-##
-## Reputation lives here until the progression system arrives in Phase 3.
+## Fishing records: the catch log (seed of the Phase 4 journal), reputation
+## rewards for discoveries and releases, and the shared random generator.
 
 signal catch_recorded(fish: FishInstance, kept: bool, result: Dictionary)
-signal reputation_changed(new_value: int)
 
 ## Reputation for releasing fish (protected species earn the most).
 const RELEASE_PROTECTED_REPUTATION: int = 3
 const RELEASE_UNDERSIZED_REPUTATION: int = 1
+## Reputation for the first catch of each species.
+const DISCOVERY_REPUTATION: int = 1
 
 var rng := RandomNumberGenerator.new()
-var reputation: int = 0
 ## species id (String) -> {"caught": int, "released": int, "best_weight": float, "best_length": float}
 var catch_log: Dictionary = {}
 ## Current weather until WeatherManager arrives in Phase 4.
@@ -24,9 +22,7 @@ func _ready() -> void:
 
 
 func reset_for_new_game() -> void:
-	reputation = 0
 	catch_log.clear()
-	reputation_changed.emit(reputation)
 
 
 func is_discovered(species_id: StringName) -> bool:
@@ -55,20 +51,19 @@ func record_catch(fish: FishInstance, kept: bool) -> Dictionary:
 		elif species != null and FishGenerator.is_undersized(species, fish):
 			gained = RELEASE_UNDERSIZED_REPUTATION
 	catch_log[key] = entry
-	if gained != 0:
-		reputation += gained
-		reputation_changed.emit(reputation)
+	if is_new:
+		gained += DISCOVERY_REPUTATION
+	ProgressionManager.add(gained)
 	var result: Dictionary = {"new_species": is_new, "new_record": new_record, "reputation_gained": gained}
 	catch_recorded.emit(fish, kept, result)
 	return result
 
 
 func to_save_data() -> Dictionary:
-	return {"reputation": reputation, "catch_log": catch_log.duplicate(true)}
+	return {"catch_log": catch_log.duplicate(true)}
 
 
 func load_save_data(data: Dictionary) -> void:
-	reputation = int(data.get("reputation", 0))
 	catch_log.clear()
 	var saved_log: Dictionary = data.get("catch_log", {})
 	for species_id: String in saved_log.keys():
@@ -80,4 +75,3 @@ func load_save_data(data: Dictionary) -> void:
 			"best_weight": float(entry.get("best_weight", 0.0)),
 			"best_length": float(entry.get("best_length", 0.0)),
 		}
-	reputation_changed.emit(reputation)

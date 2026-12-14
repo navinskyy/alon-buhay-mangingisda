@@ -4,7 +4,7 @@ extends RefCounted
 ## No file access here, so it is easy to unit test.
 
 ## Bump when the save structure changes, and add a _migrate_N_to_N+1 step.
-const FORMAT_VERSION: int = 2
+const FORMAT_VERSION: int = 3
 
 
 ## Upgrades save data from any older format to FORMAT_VERSION.
@@ -18,6 +18,8 @@ static func migrate(data: Dictionary) -> Dictionary:
 				result = _migrate_0_to_1(result)
 			1:
 				result = _migrate_1_to_2(result)
+			2:
+				result = _migrate_2_to_3(result)
 		version += 1
 		result["save_format_version"] = version
 	return result
@@ -36,6 +38,7 @@ static func summarize(data: Dictionary) -> Dictionary:
 		"region": String(data.get("region", "")),
 		"day": int(float(data.get("time", {}).get("total_minutes", 360.0)) / 1440.0) + 1,
 		"fish_caught": _count_caught(data.get("fishing", {})),
+		"reputation_level": Reputation.level_for(int(data.get("progression", {}).get("reputation", 0))),
 	}
 
 
@@ -51,6 +54,21 @@ static func _count_caught(fishing: Dictionary) -> int:
 		if entry is Dictionary:
 			total += int((entry as Dictionary).get("caught", 0))
 	return total
+
+
+## v0.2 saves (v2) kept reputation in "fishing" and had no gear slots or market.
+## The market and orders are rebuilt for the current day when loaded.
+static func _migrate_2_to_3(data: Dictionary) -> Dictionary:
+	var fishing: Dictionary = data.get("fishing", {})
+	if not data.has("progression"):
+		data["progression"] = {"reputation": int(fishing.get("reputation", 0))}
+	fishing.erase("reputation")
+	data["fishing"] = fishing
+	var inventory: Dictionary = data.get("inventory", {})
+	if not inventory.has("gear"):
+		inventory["gear"] = {"line": "", "hook": "", "reel": ""}
+	data["inventory"] = inventory
+	return data
 
 
 ## v0.1 saves (v1) had no clock, inventory or fishing records: start them with

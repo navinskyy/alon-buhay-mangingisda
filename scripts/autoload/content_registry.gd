@@ -3,10 +3,12 @@ extends Node
 ## by id ("bangus", "bait_bulate") instead of by file path.
 
 const FISH_DIR: String = "res://data/fish"
-const ITEM_DIRS: PackedStringArray = ["res://data/items", "res://data/rods"]
+const ITEM_DIRS: PackedStringArray = ["res://data/items", "res://data/rods", "res://data/gear"]
+const SHOP_DIR: String = "res://data/shops"
 
 var _fish: Dictionary = {}
 var _items: Dictionary = {}
+var _shops: Dictionary = {}
 
 
 func _ready() -> void:
@@ -16,6 +18,7 @@ func _ready() -> void:
 func reload() -> void:
 	_fish.clear()
 	_items.clear()
+	_shops.clear()
 	for resource: Resource in _load_dir(FISH_DIR):
 		var fish: FishData = resource as FishData
 		if fish != null:
@@ -25,6 +28,10 @@ func reload() -> void:
 			var item: ItemData = resource as ItemData
 			if item != null:
 				_items[item.id] = item
+	for resource: Resource in _load_dir(SHOP_DIR):
+		var shop: ShopData = resource as ShopData
+		if shop != null:
+			_shops[shop.id] = shop
 
 
 func get_fish(id: StringName) -> FishData:
@@ -49,6 +56,10 @@ func get_bait(id: StringName) -> BaitData:
 
 func get_rod(id: StringName) -> RodData:
 	return _items.get(id) as RodData
+
+
+func get_shop(id: StringName) -> ShopData:
+	return _shops.get(id)
 
 
 func has_item(id: StringName) -> bool:

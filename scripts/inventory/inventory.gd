@@ -149,6 +149,38 @@ func transfer_slot(index: int, target: Inventory) -> bool:
 	return left == 0
 
 
+func count_fish(species_id: StringName) -> int:
+	var total: int = 0
+	for stack: ItemStack in slots:
+		if stack != null and stack.is_fish() and stack.item_id == species_id:
+			total += 1
+	return total
+
+
+## Removes `count` fish of a species (all or nothing), freshest-last, and returns them.
+func remove_fish(species_id: StringName, count: int) -> Array[FishInstance]:
+	var removed: Array[FishInstance] = []
+	if count <= 0 or count_fish(species_id) < count:
+		return removed
+	for i: int in slots.size():
+		var stack: ItemStack = slots[i]
+		if stack != null and stack.is_fish() and stack.item_id == species_id:
+			removed.append(stack.fish)
+			slots[i] = null
+			if removed.size() == count:
+				break
+	changed.emit()
+	return removed
+
+
+## Index of the slot holding exactly this fish, or -1.
+func find_fish(fish: FishInstance) -> int:
+	for i: int in slots.size():
+		if slots[i] != null and slots[i].fish == fish:
+			return i
+	return -1
+
+
 func all_fish() -> Array[FishInstance]:
 	var result: Array[FishInstance] = []
 	for stack: ItemStack in slots:

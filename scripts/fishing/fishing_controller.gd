@@ -31,6 +31,7 @@ var _spot: Dictionary = {}
 var _timer: float = 0.0
 var _nibble_timer: float = 0.0
 var _species: FishData = null
+var _debris: StringName = &""
 var _fish: FishInstance = null
 var _simulation: ReelingSimulation = null
 var _reel_tick: float = 0.0
@@ -127,7 +128,7 @@ func _try_start_charging() -> bool:
 	if InventoryManager.get_bait() == null:
 		message.emit("No bait! Mang Isko might spare you some.")
 		return true
-	if _find_landing(rod.cast_distance) == Vector2.INF:
+	if _find_landing(InventoryManager.get_fishing_stats().cast_distance) == Vector2.INF:
 		message.emit("Face the water to fish.")
 		return true
 	_stop_angler()
@@ -140,10 +141,10 @@ func _try_start_charging() -> bool:
 
 
 func _release_cast() -> void:
-	var rod: RodData = InventoryManager.get_rod()
+	var stats: FishingStats = InventoryManager.get_fishing_stats()
 	var power: float = FishingController.charge_power(_charge_time)
 	_visuals.power = -1.0
-	var landing: Vector2 = _find_landing(lerpf(MIN_CAST, rod.cast_distance, power))
+	var landing: Vector2 = _find_landing(lerpf(MIN_CAST, stats.cast_distance, power))
 	if landing == Vector2.INF:
 		message.emit("The line fell short of the water.")
 		_finish()
@@ -176,9 +177,12 @@ func _begin_waiting() -> void:
 	_visuals.bobber_height = 0.0
 	_visuals.bobber_position = _landing
 	var bait: BaitData = InventoryManager.get_bait()
-	var table: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), _spot.get("habitat", &""),
-			TimeManager.get_hour(), FishingManager.weather, bait.bait_tag if bait != null else &"")
+	var habitat: StringName = _spot.get("habitat", &"")
+	var table: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), habitat,
+			TimeManager.get_hour(), FishingManager.weather, bait.bait_tag if bait != null else &"",
+			InventoryManager.get_fishing_stats().rare_multiplier)
 	_species = FishSpawner.pick(table, FishingManager.rng)
+	_debris = FishSpawner.roll_debris(FishingManager.rng, habitat) if _species != null else &""
 	# Nothing biting here and now: wait "forever" (the player can reel in).
 	_timer = INF if _species == null else FishSpawner.bite_delay(FishingManager.rng, bait.attraction)
 	_nibble_timer = 1.0
@@ -188,7 +192,7 @@ func _begin_waiting() -> void:
 
 func _start_bite() -> void:
 	InventoryManager.consume_bait()
-	_timer = FishSpawner.hook_window(_species)
+	_timer = FishSpawner.hook_window(_species, InventoryManager.get_fishing_stats().hook_window_bonus)
 	_visuals.bobber_dip = true
 	_visuals.show_bubble = true
 	_visuals.bubble_anchor = _angler_position()
@@ -200,9 +204,13 @@ func _start_bite() -> void:
 func _hook_fish() -> void:
 	_visuals.show_bubble = false
 	_visuals.bobber_dip = false
+	if _debris != &"":
+		_land_debris()
+		return
 	_fish = FishGenerator.generate(_species, FishingManager.rng, 0.0, TimeManager.total_minutes,
 			_spot.get("location_id", &""))
-	_simulation = ReelingSimulation.new(_species, InventoryManager.get_rod(), _fish.weight_kg, FishingManager.rng)
+	_simulation = ReelingSimulation.new(_species, InventoryManager.get_fishing_stats(), _fish.weight_kg,
+			FishingManager.rng)
 	_reel_tick = 0.0
 	_set_state(State.REELING)
 	_set_hint("Hold to reel. Keep the fish inside the green zone!")
@@ -246,6 +254,16 @@ func _land_fish() -> void:
 	})
 
 
+func _land_debris() -> void:
+	var item_name: String = ContentRegistry.display_name(_debris)
+	if InventoryManager.bag.add_item(_debris, 1) == 0:
+		AudioManager.play_sfx(&"bobber_land")
+		message.emit("You reeled in some %s!" % item_name.get_slice(" (", 0))
+	else:
+		message.emit("You hooked some %s, but your bag is full." % item_name.get_slice(" (", 0))
+	_finish()
+
+
 ## Called by the catch result UI once the player chooses.
 func resolve_catch(keep: bool) -> void:
 	if state != State.RESULT or _fish == null:
@@ -256,8 +274,9 @@ func resolve_catch(keep: bool) -> void:
 		stored = InventoryManager.store_fish(_fish, _boat_id())
 		kept = stored != &""
 	var result: Dictionary = FishingManager.record_catch(_fish, kept)
+	var bonus: String = " (+%d reputation)" % result["reputation_gained"] if int(result["reputation_gained"]) > 0 else ""
 	if kept:
-		message.emit("%s stored in your %s." % [_species.name_fil, "bangka" if stored == &"boat" else "bag"])
+		message.emit("%s stored in your %s.%s" % [_species.name_fil, "bangka" if stored == &"boat" else "bag", bonus])
 	elif int(result["reputation_gained"]) > 0:
 		message.emit("Released. Reputation +%d" % result["reputation_gained"])
 	else:
@@ -286,6 +305,7 @@ func _lose(text: String) -> void:
 
 func _finish() -> void:
 	_species = null
+	_debris = &""
 	_fish = null
 	_simulation = null
 	if _visuals != null:
@@ -362,7 +382,7 @@ func _find_landing(distance: float) -> Vector2:
 func _idle_hint() -> String:
 	if not _can_fish() or InventoryManager.get_rod() == null:
 		return ""
-	if _find_landing(InventoryManager.get_rod().cast_distance) == Vector2.INF:
+	if _find_landing(InventoryManager.get_fishing_stats().cast_distance) == Vector2.INF:
 		return ""
 	var bait: BaitData = InventoryManager.get_bait()
 	if bait == null:

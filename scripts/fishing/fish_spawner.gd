@@ -8,11 +8,16 @@ const PREFERRED_BAIT_BONUS: float = 2.5
 const OTHER_BAIT_FACTOR: float = 0.6
 const OFF_WEATHER_FACTOR: float = 0.3
 const BITE_DELAY_RANGE: Vector2 = Vector2(2.5, 9.0)
+## Chance that a sea bite is debris (rope, bamboo, wire, shells) instead of a fish.
+const DEBRIS_CHANCE: float = 0.08
+const DEBRIS_TABLE: Dictionary = {&"lubid": 3.0, &"kawayan": 2.0, &"alambre": 1.0, &"kabibe": 3.0}
+const SEA_HABITATS: Array[StringName] = [&"coastal", &"reef", &"deep_sea"]
 
 
 ## Returns [{"fish": FishData, "weight": float}, ...] for fish that can bite here and now.
+## `rare_multiplier` (from the hook) scales the odds of everything rarer than common.
 static func build_table(species: Array[FishData], habitat: StringName, hour: int,
-		weather: StringName, bait_tag: StringName) -> Array[Dictionary]:
+		weather: StringName, bait_tag: StringName, rare_multiplier: float = 1.0) -> Array[Dictionary]:
 	var table: Array[Dictionary] = []
 	if habitat == &"":
 		return table
@@ -20,6 +25,8 @@ static func build_table(species: Array[FishData], habitat: StringName, hour: int
 		if not fish.lives_in(habitat) or not fish.is_active_at(hour):
 			continue
 		var weight: float = RARITY_WEIGHTS[fish.rarity]
+		if fish.rarity != FishData.Rarity.COMMON:
+			weight *= rare_multiplier
 		weight *= PREFERRED_BAIT_BONUS if fish.preferred_baits.has(bait_tag) else OTHER_BAIT_FACTOR
 		if not fish.weather.is_empty() and not fish.weather.has(weather):
 			weight *= OFF_WEATHER_FACTOR
@@ -53,6 +60,21 @@ static func probabilities(table: Array[Dictionary]) -> Dictionary:
 	return result
 
 
+## Returns a debris item id when a sea bite turns out to be junk, else &"".
+static func roll_debris(rng: RandomNumberGenerator, habitat: StringName) -> StringName:
+	if not SEA_HABITATS.has(habitat) or rng.randf() >= DEBRIS_CHANCE:
+		return &""
+	var total: float = 0.0
+	for weight: float in DEBRIS_TABLE.values():
+		total += weight
+	var roll: float = rng.randf() * total
+	for item_id: StringName in DEBRIS_TABLE.keys():
+		roll -= float(DEBRIS_TABLE[item_id])
+		if roll <= 0.0:
+			return item_id
+	return DEBRIS_TABLE.keys().back()
+
+
 ## Seconds until a bite. Better bait attracts fish faster.
 static func bite_delay(rng: RandomNumberGenerator, attraction: float) -> float:
 	var base: float = rng.randf_range(BITE_DELAY_RANGE.x, BITE_DELAY_RANGE.y)
@@ -60,5 +82,6 @@ static func bite_delay(rng: RandomNumberGenerator, attraction: float) -> float:
 
 
 ## Seconds the player has to hook the fish after a bite.
-static func hook_window(fish: FishData) -> float:
-	return lerpf(1.3, 0.7, (fish.difficulty - 1) / 9.0)
+static func hook_window(fish: FishData, bonus: float = 0.0) -> float:
+	var base: float = lerpf(1.3, 0.7, (fish.difficulty - 1) / 9.0) if fish != null else 1.2
+	return base + maxf(bonus, 0.0)

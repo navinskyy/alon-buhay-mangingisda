@@ -30,19 +30,21 @@ var touched_outside: bool = false
 var _difficulty: int = 1
 var _behavior: FishData.Behavior = FishData.Behavior.STEADY
 var _reel_power: float = 1.0
+var _loss_multiplier: float = 1.0
 var _retarget_timer: float = 0.0
 var _rng: RandomNumberGenerator
 
 
-func _init(species: FishData, rod: RodData, fish_weight_kg: float, rng: RandomNumberGenerator) -> void:
+## `stats` comes from FishingStats.from_gear(); null means a basic setup.
+func _init(species: FishData, stats: FishingStats, fish_weight_kg: float, rng: RandomNumberGenerator) -> void:
 	_rng = rng
 	_difficulty = species.difficulty
 	_behavior = species.behavior
-	_reel_power = rod.reel_power if rod != null else 1.0
-	var base_zone: float = rod.catch_zone if rod != null else 0.28
-	var max_weight: float = rod.max_weight_kg if rod != null else 8.0
-	var heavy_factor: float = clampf(max_weight / maxf(fish_weight_kg, 0.01), 0.68, 1.0)
-	zone_size = clampf(base_zone * heavy_factor, 0.1, 0.5)
+	var setup: FishingStats = stats if stats != null else FishingStats.new()
+	_reel_power = setup.reel_power
+	_loss_multiplier = setup.loss_multiplier
+	var heavy_factor: float = clampf(setup.max_weight_kg / maxf(fish_weight_kg, 0.01), 0.68, 1.0)
+	zone_size = clampf(setup.catch_zone * heavy_factor, 0.1, 0.5)
 	zone_position = 0.0
 	fish_position = 0.35
 	fish_target = 0.35
@@ -68,7 +70,7 @@ func step(delta: float, holding: bool) -> Outcome:
 		progress += PROGRESS_GAIN * _reel_power * delta
 	else:
 		touched_outside = true
-		progress -= PROGRESS_LOSS * (0.6 + _difficulty * 0.08) * delta
+		progress -= PROGRESS_LOSS * (0.6 + _difficulty * 0.08) * _loss_multiplier * delta
 	if progress >= 1.0:
 		progress = 1.0
 		outcome = Outcome.CAUGHT
