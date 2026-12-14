@@ -5,13 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ulf0e"]
 size = Vector2(12, 6)
 
-[node name="FishBasket" type="StaticBody2D" unique_id=1642677261]
+[node name="FishBasket" type="StaticBody2D" unique_id=1441719608]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1871519955]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=609732867]
 texture = ExtResource("1_p40v3")
 offset = Vector2(0, -8)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=67823826]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1071359324]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_ulf0e")

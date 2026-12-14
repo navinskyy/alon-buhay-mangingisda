@@ -515,6 +515,11 @@ CHARACTERS = {
                      pants="#3f8f45", sandals="#f4e9cf", hat=None, long_hair=True),
     "mang_tomas": dict(skin="#a8704a", hair="#6b6f7d", shirt="#8a5a2b", trim="#5b3a1e",
                        pants="#3a2412", sandals="#1a1420", hat="bandana", long_hair=False),
+    # Isla Verde (Phase 4)
+    "lola_mercing": dict(skin="#a8704a", hair="#e6e6ea", shirt="#8f5fb0", trim="#f2c14e",
+                         pants="#5a3a7a", sandals="#5b3a1e", hat=None, long_hair=True, skirt=True),
+    "dodong": dict(skin="#9a6040", hair="#1a1420", shirt="#2fb39a", trim="#f4e9cf",
+                   pants="#2a3a5a", sandals="#1a1420", hat=None, long_hair=False),
 }
 
 
@@ -771,6 +776,13 @@ FISH = {
                        pattern="stripe", accent="#9ab4c6"),
     "dalag": dict(length=15, height=5, back="#4a4030", belly="#a89a70", fin="#3a3224", tail="round",
                   pattern="mottled", accent="#2a2418", big_mouth=True),
+    "bisugo": dict(length=11, height=5, back="#e8857a", belly="#f6d0c8", fin="#f2c14e", tail="fork",
+                   pattern="stripe", accent="#f2c14e"),
+    "isdang_loro": dict(length=12, height=7, back="#2fb39a", belly="#8fe8d0", fin="#e86ab0", tail="crescent",
+                        pattern="spots", accent="#f2c14e"),
+    "labahita": dict(length=11, height=7, back="#3a5aa0", belly="#7f9fe0", fin="#f2c14e", tail="crescent"),
+    "talakitok": dict(length=13, height=8, back="#5a6576", belly="#d2d8e2", fin="#2a3040", tail="fork",
+                      big_mouth=True),
     "lapu_lapu": dict(length=13, height=7, back="#8a6a4a", belly="#c8a888", fin="#6a4a30", tail="round",
                       pattern="spots", accent="#e08a3a", big_mouth=True),
     "maya_maya": dict(length=13, height=7, back="#c84a4a", belly="#f0b0a0", fin="#d86a5a", tail="square"),
@@ -1047,9 +1059,25 @@ def ripple(frame: int) -> Canvas:
     return c
 
 
+def turtle_icon() -> Canvas:
+    """The pawikan (green sea turtle), seen from above."""
+    c = Canvas(16, 16)
+    for (x, y) in ((3, 4), (12, 4), (3, 11), (12, 11)):  # flippers
+        c.ellipse(x, y, 2.2, 1.4, "#5f8a4a")
+    c.ellipse(13.5, 7.5, 2, 1.7, "#7aa05a")  # head
+    c.px(14, 7, "ink")
+    c.ellipse(7.5, 7.5, 5, 4.3, "#6a4a2a")  # shell
+    for (x, y) in ((6, 6), (9, 6), (7, 9), (5, 8), (10, 8)):
+        c.px(x, y, "#a8804a"); c.px(x + 1, y, "#8a6a3a")
+    c.px(5, 5, "#c9a26a")
+    c.outline(0.4)
+    return c
+
+
 def build_fishing() -> None:
     for fish_id, spec in FISH.items():
         fish_icon(spec).save(f"assets/sprites/fish/fish_{fish_id}.png")
+    turtle_icon().save("assets/sprites/fish/fish_pawikan.png")
     icon_tinapay().save("assets/sprites/items/bait_tinapay.png")
     icon_bulate().save("assets/sprites/items/bait_bulate.png")
     icon_hipon().save("assets/sprites/items/bait_hipon.png")

@@ -145,6 +145,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"interact") and can_dock():
 		get_viewport().set_input_as_handled()
 		dock_and_disembark()
+	elif event.is_action_pressed(&"interact") and nearby_travel_point() != null:
+		get_viewport().set_input_as_handled()
+		var point: TravelPoint = nearby_travel_point()
+		if point.is_open():
+			GameManager.request_travel(point.target_region, point.target_point)
+		else:
+			GameManager.notify("Earn reputation level %d to sail to %s." % [point.min_level, point.label])
+
+
+## The sea-route buoy the boat is floating next to, if any.
+func nearby_travel_point() -> TravelPoint:
+	for node: Node in get_tree().get_nodes_in_group(&"travel_points"):
+		var point := node as TravelPoint
+		if point != null and point.contains(global_position):
+			return point
+	return null
 
 
 ## Pure movement step, kept static so it can be unit tested.
@@ -219,6 +235,10 @@ func clear_nearby_dock(dock: Dock) -> void:
 func get_prompt() -> String:
 	if can_dock():
 		return "Dock at %s" % nearby_dock.display_name
+	if state == State.PILOTED:
+		var point: TravelPoint = nearby_travel_point()
+		if point != null:
+			return point.get_prompt()
 	return ""
 
 

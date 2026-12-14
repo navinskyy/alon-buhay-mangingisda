@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_pawikan.png" id="1_05b01"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_ej7x7"]
+
+[resource]
+script = ExtResource("2_ej7x7")
+id = &"pawikan"
+name_fil = "Pawikan"
+name_en = "Green sea turtle"
+description = "An endangered sea turtle that grazes on seagrass. Protected by law: if one bites, set it free."
+rarity = 3
+icon = ExtResource("1_05b01")
+weight_kg = Vector2(40, 150)
+length_cm = Vector2(60, 110)
+base_price = 0
+preferred_baits = Array[StringName]([&"squid", &"shrimp"])
+habitats = Array[StringName]([&"reef", &"coastal"])
+difficulty = 6
+protected = true
+regions = Array[StringName]([&"isla_verde"])

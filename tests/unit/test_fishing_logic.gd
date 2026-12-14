@@ -231,3 +231,34 @@ func test_debris_only_at_sea() -> String:
 			sea_debris += 1
 	var share: float = sea_debris / 2000.0
 	return "" if share > 0.05 and share < 0.11 else "debris share %f" % share
+
+
+func test_island_fish_stay_on_their_island() -> String:
+	var all_fish: Array[FishData] = ContentRegistry.all_fish()
+	var at_baybay: Array[Dictionary] = FishSpawner.build_table(all_fish, &"reef", 10, &"clear", &"shrimp", 1.0,
+			&"barangay_baybay")
+	var at_verde: Array[Dictionary] = FishSpawner.build_table(all_fish, &"reef", 10, &"clear", &"shrimp", 1.0,
+			&"isla_verde")
+	var ids_baybay: Array = at_baybay.map(func(row: Dictionary) -> StringName: return (row["fish"] as FishData).id)
+	var ids_verde: Array = at_verde.map(func(row: Dictionary) -> StringName: return (row["fish"] as FishData).id)
+	if ids_baybay.has(&"isdang_loro") or not ids_verde.has(&"isdang_loro"):
+		return "parrotfish in the wrong place (%s / %s)" % [ids_baybay, ids_verde]
+	if not ids_verde.has(&"lapu_lapu"):
+		return "fish without a region should live everywhere"
+	return ""
+
+
+func test_trevally_prefers_grey_weather() -> String:
+	var all_fish: Array[FishData] = ContentRegistry.all_fish()
+	var clear: float = _weight_of(FishSpawner.build_table(all_fish, &"reef", 10, &"clear", &"cutbait", 1.0,
+			&"isla_verde"), &"talakitok")
+	var rain: float = _weight_of(FishSpawner.build_table(all_fish, &"reef", 10, &"rain", &"cutbait", 1.0,
+			&"isla_verde"), &"talakitok")
+	return "" if rain > clear * 2.0 else "clear %.2f vs rain %.2f" % [clear, rain]
+
+
+func _weight_of(table: Array[Dictionary], fish_id: StringName) -> float:
+	for row: Dictionary in table:
+		if (row["fish"] as FishData).id == fish_id:
+			return float(row["weight"])
+	return 0.0

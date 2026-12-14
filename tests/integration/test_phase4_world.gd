@@ -21,6 +21,7 @@ func run() -> void:
 	await _sleeping()
 	await _weather_saves()
 	await _boat_shop()
+	await _isla_verde()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -202,7 +203,8 @@ func _boat_shop() -> void:
 	check(BoatManager.has_motor(&"bangka") and BoatManager.get_fuel(&"bangka") > 0.0,
 			"Junjun installs the motor with a little fuel")
 	await _buy(shop, &"boat_fuel", 9)
-	check(is_equal_approx(BoatManager.get_fuel(&"bangka"), 15.0), "bought 10 L of fuel (%.1f)" % BoatManager.get_fuel(&"bangka"))
+	var liters: float = BoatManager.get_fuel(&"bangka")
+	check(is_equal_approx(liters, 15.0), "bought 10 L of fuel (%.1f)" % liters)
 	await _buy(shop, &"boat_fuel", 9)
 	check(is_equal_approx(BoatManager.get_fuel(&"bangka"), 15.0), "the 20 L tank can't overflow")
 	shop.close()
@@ -260,3 +262,94 @@ func _talk_parts_install(part_id: StringName) -> void:
 	ProgressionManager.add(maxi(0, Reputation.THRESHOLDS[3] - ProgressionManager.points))
 	check(BoatManager.install(&"bangka", part) == "", "install %s" % part_id)
 	await wait_frames(2)
+
+
+# --- Isla Verde --------------------------------------------------------------------
+
+func _travel_point(point_id: StringName) -> TravelPoint:
+	for node: Node in get_tree().get_nodes_in_group(&"travel_points"):
+		if node is TravelPoint and _region.is_ancestor_of(node) and (node as TravelPoint).travel_id == point_id:
+			return node
+	return null
+
+
+func _isla_verde() -> void:
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	_set_hour(9.0)
+	ProgressionManager.reset_for_new_game()
+	var boat: Boat = _region.get_boat(&"bangka")
+	if not boat.is_piloted():
+		boat.board(_region.player)
+		await wait_frames(4)
+	var buoy: TravelPoint = _travel_point(&"baybay_south")
+	check(buoy != null and buoy.target_region == &"isla_verde", "a buoy marks the route to Isla Verde")
+	boat.global_position = buoy.global_position + Vector2(-20, 0)
+	await wait_frames(6)
+	check(boat.get_prompt().contains("needs reputation"), "the route is locked at reputation 0 (%s)" % boat.get_prompt())
+	await press(&"interact")
+	await wait_frames(20)
+	check(GameManager.current_region_id == &"barangay_baybay", "can't sail there yet")
+	ProgressionManager.add(Reputation.THRESHOLDS[1])
+	await wait_frames(2)
+	check(boat.get_prompt() == "Sail to Isla Verde", "the route opens at level 1")
+	var minutes: float = TimeManager.total_minutes
+	await press(&"interact")
+	await wait_until(func() -> bool: return GameManager.current_region_id == &"isla_verde", 8.0)
+	await wait_until(func() -> bool: return GameManager.is_gameplay_input_allowed(), 8.0)
+	_bind()
+	check(_region.region_id == &"isla_verde", "arrived at Isla Verde")
+	var verde_boat: Boat = _region.get_boat(&"bangka")
+	check(verde_boat != null and verde_boat.is_piloted(), "arrived aboard the bangka")
+	check(verde_boat.global_position.distance_to(_travel_point(&"verde_north").global_position) < 120.0,
+			"arrived by the island's buoy")
+	check(TimeManager.total_minutes >= minutes + Game.TRAVEL_MINUTES - 1.0, "the crossing takes time")
+	await wait_frames(30)
+	await screenshot("p4_08_isla_verde_arrival")
+
+	# Moor at the island dock and walk ashore.
+	var mooring: MooringPoint = _region.get_node("Docks/VerdePantalan/Mooring0")
+	verde_boat.global_position = mooring.global_position + Vector2(6, 0)
+	await wait_frames(6)
+	check(verde_boat.can_dock(), "can dock at the island pantalan")
+	await press(&"interact")
+	await wait_until(func() -> bool: return _region.player.is_on_foot(), 4.0)
+	check(_region.player.is_on_foot(), "walked ashore on Isla Verde")
+	var lola: NPC = _region.get_node("Entities/LolaMercing")
+	_region.player.global_position = lola.global_position + Vector2(0, 14)
+	_region.player.face(Vector2.UP)
+	await wait_frames(8)
+	await press(&"interact")
+	await wait_frames(6)
+	check(not GameManager.is_gameplay_input_allowed(), "Lola Mercing talks")
+	await screenshot("p4_09_lola_mercing")
+	await _close_dialogue()
+
+	# Island fish live at the reefs here.
+	var spot: Dictionary = _region.get_fishing_spot(_region.get_node("FishingZones/VerdeReefEast").global_position)
+	check(spot.get("habitat") == &"reef", "the east reef is a reef fishing spot")
+	var table: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), &"reef", 10, &"clear",
+			&"shrimp", 1.0, GameManager.current_region_id)
+	var names: Array = table.map(func(row: Dictionary) -> StringName: return (row["fish"] as FishData).id)
+	check(names.has(&"isdang_loro") and names.has(&"labahita") and names.has(&"pawikan"), "reef fish of Isla Verde")
+
+	# Save on the island and come back to it.
+	check(SaveManager.save_game(0), "save on Isla Verde")
+	check(await continue_game(0), "load")
+	_bind()
+	check(_region.region_id == &"isla_verde", "the save remembers Isla Verde")
+	await wait_frames(20)
+	await screenshot("p4_10_isla_verde_village")
+
+	# Sail home.
+	var home_boat: Boat = _region.get_boat(&"bangka")
+	_region.player.global_position = (_region.get_node("Docks/VerdePantalan/Mooring0") as MooringPoint).get_landing_position()
+	await wait_frames(6)
+	home_boat.board(_region.player)
+	await wait_frames(4)
+	home_boat.global_position = _travel_point(&"verde_north").global_position + Vector2(10, 10)
+	await wait_frames(6)
+	await press(&"interact")
+	await wait_until(func() -> bool: return GameManager.current_region_id == &"barangay_baybay", 8.0)
+	await wait_until(func() -> bool: return GameManager.is_gameplay_input_allowed(), 8.0)
+	_bind()
+	check(_region.region_id == &"barangay_baybay" and _region.get_boat(&"bangka").is_piloted(), "sailed home to Baybay")

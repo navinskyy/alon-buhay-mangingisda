@@ -495,6 +495,24 @@ def boat_motor_sprite() -> Canvas:
     return c
 
 
+def buoy_sheet() -> Canvas:
+    """2 frames (16x20): a red and white channel buoy with a little flag, bobbing."""
+    sheet = Canvas(32, 20)
+    for f in range(2):
+        c = Canvas(16, 20)
+        y0 = 4 + f
+        c.ellipse(8, y0 + 11, 5, 2, "#0d3f57", 90)
+        c.ellipse(8, y0 + 9, 4.5, 3.5, "#d8433a")
+        c.hline(4, 12, y0 + 8, "#f4e9cf"); c.hline(4, 12, y0 + 9, "#f4e9cf")
+        c.ellipse(6.8, y0 + 8, 1.4, 1.2, "#ff8a7a")
+        c.vline(8, y0, y0 + 6, "#4a4e5a")
+        c.rect(9, y0, 4, 3, "#f2c14e"); c.px(12, y0 + 1, "#d89a2a")
+        c.px(8, y0 - 1, "#ffd56b")
+        c.outline(0.45)
+        sheet.paste(c, f * 16, 0)
+    return sheet
+
+
 def build_detailed_props() -> None:
     palm_tree().save("assets/sprites/props/palm_tree.png")
     bush(0).save("assets/sprites/props/bush.png")
@@ -526,3 +544,4 @@ def build_detailed_props() -> None:
     icon_boat_outrigger().save("assets/sprites/items/boat_outrigger.png")
     icon_boat_fuel().save("assets/sprites/items/boat_fuel.png")
     boat_motor_sprite().save("assets/sprites/boats/motor.png")
+    buoy_sheet().save("assets/sprites/props/buoy.png")

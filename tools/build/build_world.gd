@@ -89,7 +89,17 @@ const NPCS: Dictionary = {
 	]],
 	"junjun": ["Junjun", "Boat mechanic", [
 		"Boss! That bangka of yours has seen better days.",
-		"Bring me materials later and I'll fix her up. Maybe even add a motor someday!",
+		"I can add a storage rack, an icebox, even a motor. Come see what I've got!",
+	]],
+	"lola_mercing": ["Lola Mercing", "Island elder", [
+		"Ay, a visitor from Baybay! Come, come. I am Lola Mercing.",
+		"Our reef feeds the whole island. We take only what we need and leave the coral be.",
+		"If a pawikan ever takes your hook, let her go gently. She is older than this village.",
+	]],
+	"dodong": ["Dodong", "Reef diver", [
+		"Pare! Welcome to Isla Verde. I dive these reefs every morning.",
+		"Parrotfish and surgeonfish feed on the reef by day. Fish the east, west or south reef.",
+		"The talakitok? He hunts when the sky turns grey. Bring cut bait and a strong line!",
 	]],
 	"kapitana_elena": ["Kapitana Elena", "Barangay captain", [
 		"Welcome to Barangay Baybay. I'm Kapitana Elena.",
@@ -135,6 +145,7 @@ func _initialize() -> void:
 	_build_theme()
 	_build_bus_layout()
 	_build_region("res://tools/maps/barangay_baybay.json", "res://scenes/world/barangay_baybay.tscn")
+	_build_region("res://tools/maps/isla_verde.json", "res://scenes/world/isla_verde.tscn")
 	print("build_world: done with %d error(s)" % _errors)
 	quit(0 if _errors == 0 else 1)
 
@@ -539,6 +550,18 @@ func _build_region(json_path: String, out_path: String) -> void:
 				prop.name = "%s%d" % [prop_name.to_pascal_case(), prop_counts[prop_name]]
 				prop.position = pos
 				entities.add_child(prop)
+			"travel":
+				var travel := Node2D.new()
+				travel.set_script(load("res://scripts/world/travel_point.gd"))
+				travel.name = String(object["id"]).to_pascal_case()
+				travel.position = pos
+				travel.set(&"travel_id", StringName(object["id"]))
+				travel.set(&"target_region", StringName(object["target_region"]))
+				travel.set(&"target_point", StringName(object["target_point"]))
+				travel.set(&"label", object["label"])
+				travel.set(&"min_level", int(object.get("min_level", 0)))
+				travel.set(&"radius", float(object.get("radius", 56.0)))
+				entities.add_child(travel)
 			"critter":
 				var critter := Node2D.new()
 				critter.set_script(load("res://scripts/world/critter.gd"))

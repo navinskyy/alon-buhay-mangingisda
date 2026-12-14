@@ -192,6 +192,9 @@ def main() -> None:
             {"x": dock_left - 13, "y": moor_y, "heading": "south", "land_x": DOCK_X[0] * T + 8, "land_y": moor_y + 4},
         ],
     })
+    objects.append({"type": "travel", "id": "baybay_south", "x": 70 * T, "y": 46 * T, "radius": 56,
+                    "target_region": "isla_verde", "target_point": "verde_north",
+                    "label": "Isla Verde", "min_level": 1})
     reserve(DOCK_X[0] - 2, 20, 6, 22)
     reserve(36, 24, 8, 4)
 

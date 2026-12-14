@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_7u3nm"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/lola_mercing_frames.tres" id="2_25ird"]
+
+[resource]
+script = ExtResource("1_7u3nm")
+id = &"lola_mercing"
+display_name = "Lola Mercing"
+role = "Island elder"
+sprite_frames = ExtResource("2_25ird")
+greeting_lines = PackedStringArray("Ay, a visitor from Baybay! Come, come. I am Lola Mercing.", "Our reef feeds the whole island. We take only what we need and leave the coral be.", "If a pawikan ever takes your hook, let her go gently. She is older than this village.")
+help_lines = PackedStringArray()

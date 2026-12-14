@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_bisugo.png" id="1_pxspe"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_iocvr"]
+
+[resource]
+script = ExtResource("2_iocvr")
+id = &"bisugo"
+name_fil = "Bisugo"
+name_en = "Threadfin bream"
+description = "A rosy little bream with yellow stripes, common over sandy patches between the coral."
+icon = ExtResource("1_pxspe")
+weight_kg = Vector2(0.1, 0.8)
+length_cm = Vector2(12, 30)
+base_price = 45
+preferred_baits = Array[StringName]([&"shrimp", &"worm"])
+habitats = Array[StringName]([&"coastal", &"reef"])
+difficulty = 2
+regions = Array[StringName]([&"isla_verde"])
+min_legal_length_cm = 15.0

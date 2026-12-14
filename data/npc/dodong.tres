@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_f0yrt"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/dodong_frames.tres" id="2_bdbyp"]
+
+[resource]
+script = ExtResource("1_f0yrt")
+id = &"dodong"
+display_name = "Dodong"
+role = "Reef diver"
+sprite_frames = ExtResource("2_bdbyp")
+greeting_lines = PackedStringArray("Pare! Welcome to Isla Verde. I dive these reefs every morning.", "Parrotfish and surgeonfish feed on the reef by day. Fish the east, west or south reef.", "The talakitok? He hunts when the sky turns grey. Bring cut bait and a strong line!")
+help_lines = PackedStringArray()

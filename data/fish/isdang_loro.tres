@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_isdang_loro.png" id="1_jwh07"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_hyfk1"]
+
+[resource]
+script = ExtResource("2_hyfk1")
+id = &"isdang_loro"
+name_fil = "Isdang Loro"
+name_en = "Parrotfish"
+description = "Bright as a parrot, it crunches coral all day and turns it into the island's white sand."
+rarity = 1
+icon = ExtResource("1_jwh07")
+weight_kg = Vector2(0.5, 4)
+length_cm = Vector2(25, 60)
+base_price = 120
+preferred_baits = Array[StringName]([&"shrimp", &"squid"])
+habitats = Array[StringName]([&"reef"])
+active_hours = Vector2i(6, 18)
+difficulty = 4
+behavior = 1
+regions = Array[StringName]([&"isla_verde"])
+min_legal_length_cm = 25.0

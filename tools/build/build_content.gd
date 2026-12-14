@@ -64,6 +64,44 @@ const FISH: Array[Dictionary] = [
 		"baits": [&"squid", &"cutbait"], "habitats": [&"reef", &"deep_sea"], "hours": Vector2i(0, 24),
 		"difficulty": 9, "behavior": FishData.Behavior.DIVING, "min_length": 0.0, "protected": true,
 	},
+	# --- Isla Verde (Phase 4) ---
+	{
+		"id": "bisugo", "fil": "Bisugo", "en": "Threadfin bream", "rarity": FishData.Rarity.COMMON,
+		"desc": "A rosy little bream with yellow stripes, common over sandy patches between the coral.",
+		"weight": Vector2(0.1, 0.8), "length": Vector2(12, 30), "price": 45,
+		"baits": [&"shrimp", &"worm"], "habitats": [&"coastal", &"reef"], "hours": Vector2i(0, 24),
+		"difficulty": 2, "behavior": FishData.Behavior.STEADY, "min_length": 15.0, "regions": [&"isla_verde"],
+	},
+	{
+		"id": "isdang_loro", "fil": "Isdang Loro", "en": "Parrotfish", "rarity": FishData.Rarity.UNCOMMON,
+		"desc": "Bright as a parrot, it crunches coral all day and turns it into the island's white sand.",
+		"weight": Vector2(0.5, 4.0), "length": Vector2(25, 60), "price": 120,
+		"baits": [&"shrimp", &"squid"], "habitats": [&"reef"], "hours": Vector2i(6, 18),
+		"difficulty": 4, "behavior": FishData.Behavior.DARTING, "min_length": 25.0, "regions": [&"isla_verde"],
+	},
+	{
+		"id": "labahita", "fil": "Labahita", "en": "Surgeonfish", "rarity": FishData.Rarity.UNCOMMON,
+		"desc": "Careful of the sharp blade by its tail! Grazes on algae in schools along the reef wall.",
+		"weight": Vector2(0.4, 3.0), "length": Vector2(20, 50), "price": 95,
+		"baits": [&"shrimp", &"bread"], "habitats": [&"reef"], "hours": Vector2i(6, 18),
+		"difficulty": 4, "behavior": FishData.Behavior.DIVING, "min_length": 20.0, "regions": [&"isla_verde"],
+	},
+	{
+		"id": "talakitok", "fil": "Talakitok", "en": "Giant trevally", "rarity": FishData.Rarity.RARE,
+		"desc": "A silver bully of the reef edge that hunts in grey weather. Every fisherman has a story about one.",
+		"weight": Vector2(3.0, 40.0), "length": Vector2(50, 150), "price": 380,
+		"baits": [&"cutbait", &"squid"], "habitats": [&"reef", &"deep_sea"], "hours": Vector2i(0, 24),
+		"difficulty": 8, "behavior": FishData.Behavior.SPRINTER, "min_length": 50.0,
+		"weather": [&"cloudy", &"rain", &"storm"], "regions": [&"isla_verde"],
+	},
+	{
+		"id": "pawikan", "fil": "Pawikan", "en": "Green sea turtle", "rarity": FishData.Rarity.VERY_RARE,
+		"desc": "An endangered sea turtle that grazes on seagrass. Protected by law: if one bites, set it free.",
+		"weight": Vector2(40.0, 150.0), "length": Vector2(60, 110), "price": 0,
+		"baits": [&"squid", &"shrimp"], "habitats": [&"reef", &"coastal"], "hours": Vector2i(0, 24),
+		"difficulty": 6, "behavior": FishData.Behavior.STEADY, "min_length": 0.0, "protected": true,
+		"regions": [&"isla_verde"],
+	},
 ]
 
 const BAITS: Array[Dictionary] = [
@@ -237,6 +275,8 @@ func _make_fish(entry: Dictionary) -> void:
 	fish.behavior = entry["behavior"]
 	fish.min_legal_length_cm = entry["min_length"]
 	fish.protected = entry.get("protected", false)
+	fish.weather.assign(entry.get("weather", []))
+	fish.regions.assign(entry.get("regions", []))
 	_save(fish, path)
 
 

@@ -10,6 +10,6 @@ id = &"junjun"
 display_name = "Junjun"
 role = "Boat mechanic"
 sprite_frames = ExtResource("3_3nnn2")
-greeting_lines = PackedStringArray("Boss! That bangka of yours has seen better days.", "Bring me materials later and I\'ll fix her up. Maybe even add a motor someday!")
+greeting_lines = PackedStringArray("Boss! That bangka of yours has seen better days.", "I can add a storage rack, an icebox, even a motor. Come see what I\'ve got!")
 help_lines = PackedStringArray()
 shop = ExtResource("2_jx5jh")

@@ -1,13 +1,18 @@
+class_name Game
 extends Node
 ## The in-game composition root: loads the current Region into World and
 ## connects it to the UI (HUD, dialogue, touch controls, pause menu).
 ## Also owns pausing and autosaving.
+
+## Game minutes a sea crossing takes.
+const TRAVEL_MINUTES: float = 45.0
 
 var region: Region = null
 var day_night: DayNight
 var weather_overlay: WeatherOverlay
 var _autosave_timer: float = 0.0
 var _sleeping: bool = false
+var _traveling: bool = false
 
 @onready var world: Node2D = %World
 @onready var hud: HUD = %HUD
@@ -44,6 +49,7 @@ func _ready() -> void:
 	TimeManager.day_changed.connect(_on_day_changed)
 	GameManager.sleep_requested.connect(sleep_until_morning)
 	GameManager.notified.connect(hud.show_toast)
+	GameManager.travel_requested.connect(travel_to)
 	WeatherManager.weather_changed.connect(_on_weather_changed)
 	day_night = DayNight.new()
 	world.add_child(day_night)
@@ -152,6 +158,35 @@ func _on_weather_changed(kind: Weather.Kind) -> void:
 		"A storm is coming! Stay close to shore."]
 	if GameManager.in_game and not _sleeping:
 		hud.show_toast(messages[kind])
+
+
+## Sails to another region: fade out, load it, arrive by boat at `point_id`, autosave.
+func travel_to(region_id: StringName, point_id: StringName) -> void:
+	if _traveling:
+		return
+	_traveling = true
+	GameManager.push_input_block(&"travel")
+	await SceneManager.fade_through(_arrive.bind(region_id, point_id))
+	GameManager.pop_input_block(&"travel")
+	_traveling = false
+
+
+func _arrive(region_id: StringName, point_id: StringName) -> void:
+	TimeManager.advance(TRAVEL_MINUTES)
+	load_region(region_id)
+	await get_tree().process_frame
+	var boat: Boat = region.get_boat(BoatManager.PLAYER_BOAT)
+	var point: TravelPoint = null
+	for node: Node in get_tree().get_nodes_in_group(&"travel_points"):
+		if node is TravelPoint and region.is_ancestor_of(node) and (node as TravelPoint).travel_id == point_id:
+			point = node
+	if boat != null:
+		if point != null:
+			boat.global_position = point.arrival_position(Vector2(region.map_size))
+		boat.board(region.player)
+		region.camera.snap_to_target()
+	if GameManager.current_slot >= 0:
+		SaveManager.save_game(GameManager.current_slot, true)
 
 
 ## Fades out, skips to 6 AM, autosaves and fades back in (from the Home bed).

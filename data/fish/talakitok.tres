@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_talakitok.png" id="1_yjcsj"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_5u37y"]
+
+[resource]
+script = ExtResource("2_5u37y")
+id = &"talakitok"
+name_fil = "Talakitok"
+name_en = "Giant trevally"
+description = "A silver bully of the reef edge that hunts in grey weather. Every fisherman has a story about one."
+rarity = 2
+icon = ExtResource("1_yjcsj")
+weight_kg = Vector2(3, 40)
+length_cm = Vector2(50, 150)
+base_price = 380
+preferred_baits = Array[StringName]([&"cutbait", &"squid"])
+habitats = Array[StringName]([&"reef", &"deep_sea"])
+weather = Array[StringName]([&"cloudy", &"rain", &"storm"])
+difficulty = 8
+behavior = 3
+regions = Array[StringName]([&"isla_verde"])
+min_legal_length_cm = 50.0

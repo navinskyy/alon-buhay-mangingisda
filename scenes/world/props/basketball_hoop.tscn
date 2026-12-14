@@ -5,13 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rvy0"]
 size = Vector2(6, 4)
 
-[node name="BasketballHoop" type="StaticBody2D" unique_id=1299979777]
+[node name="BasketballHoop" type="StaticBody2D" unique_id=1509026619]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1644697012]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=824915807]
 texture = ExtResource("1_yyygy")
 offset = Vector2(0, -26)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=398125277]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=364332319]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_3rvy0")

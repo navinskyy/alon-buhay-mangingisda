@@ -32,6 +32,8 @@ const RARITY_NAMES: PackedStringArray = ["Common", "Uncommon", "Rare", "Very rar
 @export var behavior: Behavior = Behavior.STEADY
 ## Protected species must be released.
 @export var protected: bool = false
+## Regions where it lives (region ids). Empty = anywhere with the right habitat.
+@export var regions: Array[StringName] = []
 ## Fish shorter than this (cm) are undersized and should be released. 0 = no limit.
 @export var min_legal_length_cm: float = 0.0
 
@@ -60,3 +62,7 @@ func lives_in(habitat: StringName) -> bool:
 
 func average_weight() -> float:
 	return (weight_kg.x + weight_kg.y) * 0.5
+
+
+func lives_in_region(region_id: StringName) -> bool:
+	return regions.is_empty() or region_id == &"" or regions.has(region_id)

@@ -10,6 +10,7 @@ signal dialogue_finished
 signal input_block_changed(blocked: bool)
 signal shop_requested(shop: ShopData)
 signal sleep_requested
+signal travel_requested(region_id: StringName, point_id: StringName)
 ## A short message for the HUD toast (from systems that don't know the UI).
 signal notified(text: String)
 
@@ -23,6 +24,7 @@ const GAME_SCENE: String = "res://scenes/main/game.tscn"
 const DEFAULT_REGION: StringName = &"barangay_baybay"
 const REGION_SCENES: Dictionary = {
 	&"barangay_baybay": "res://scenes/world/barangay_baybay.tscn",
+	&"isla_verde": "res://scenes/world/isla_verde.tscn",
 }
 
 var current_slot: int = -1
@@ -150,6 +152,11 @@ func finish_dialogue() -> void:
 
 func notify(text: String) -> void:
 	notified.emit(text)
+
+
+## Asks the game to sail the player's boat to another region.
+func request_travel(region_id: StringName, point_id: StringName) -> void:
+	travel_requested.emit(region_id, point_id)
 
 
 ## Asks the game to put the player to bed until morning.

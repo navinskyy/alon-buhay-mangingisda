@@ -263,6 +263,17 @@
    ]
   },
   {
+   "type": "travel",
+   "id": "baybay_south",
+   "x": 1120,
+   "y": 736,
+   "radius": 56,
+   "target_region": "isla_verde",
+   "target_point": "verde_north",
+   "label": "Isla Verde",
+   "min_level": 1
+  },
+  {
    "type": "prop",
    "prop": "fish_basket",
    "x": 484,

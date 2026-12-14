@@ -17,12 +17,13 @@ const SEA_HABITATS: Array[StringName] = [&"coastal", &"reef", &"deep_sea"]
 ## Returns [{"fish": FishData, "weight": float}, ...] for fish that can bite here and now.
 ## `rare_multiplier` (from the hook) scales the odds of everything rarer than common.
 static func build_table(species: Array[FishData], habitat: StringName, hour: int,
-		weather: StringName, bait_tag: StringName, rare_multiplier: float = 1.0) -> Array[Dictionary]:
+		weather: StringName, bait_tag: StringName, rare_multiplier: float = 1.0,
+		region_id: StringName = &"") -> Array[Dictionary]:
 	var table: Array[Dictionary] = []
 	if habitat == &"":
 		return table
 	for fish: FishData in species:
-		if not fish.lives_in(habitat) or not fish.is_active_at(hour):
+		if not fish.lives_in(habitat) or not fish.is_active_at(hour) or not fish.lives_in_region(region_id):
 			continue
 		var weight: float = RARITY_WEIGHTS[fish.rarity]
 		if fish.rarity != FishData.Rarity.COMMON:
