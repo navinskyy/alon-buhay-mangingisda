@@ -698,6 +698,150 @@ def seedling_rows() -> Canvas:
     return c
 
 
+# --- Pulo ng Parola ----------------------------------------------------------------
+
+def lighthouse() -> Canvas:
+    """A white-and-red lighthouse on a stone base, with a lantern room (52x108)."""
+    c = Canvas(52, 108)
+    shadow(c, 26, 104, 22, 4, 90)
+    for y in range(92, 105):  # stone base
+        for x in range(8, 44):
+            c.px(x, y, ("#8a8f99", "#7a7f88", "#9aa0aa")[(x // 4 + y // 3) % 3])
+        c.px(8, y, "#5a5e66"); c.px(43, y, "#5a5e66")
+    for x in range(8, 44):
+        c.px(x, 92, "#b8bcc4")
+    c.rect(22, 96, 8, 9, "#4a3020"); c.px(25, 100, "#c9a26a")  # door
+    for y in range(26, 92):  # tapering tower, red and white bands
+        t = (y - 26) / 66
+        half = round(9 + t * 7)
+        band = ((y - 26) // 11) % 2
+        for x in range(26 - half, 26 + half):
+            base = "#d8433a" if band else "#f4f4f0"
+            if x >= 26 + half - 3:
+                base = "#a82a24" if band else "#c8ccd4"
+            elif x <= 26 - half + 1:
+                base = "#f06a5a" if band else "#ffffff"
+            c.px(x, y, base)
+    for y in (48, 70):  # little windows
+        c.rect(24, y, 4, 5, "#2a3a5a"); c.px(25, y + 1, "#8fd0f0")
+    c.rect(14, 22, 24, 4, "#3a3e46")  # gallery
+    for x in range(14, 38, 3):
+        c.vline(x, 18, 21, "#4a4e5a")
+    c.hline(14, 37, 18, "#5a5e66")
+    c.rect(18, 8, 16, 10, "#f2e6a8")  # lantern glass
+    for x in (18, 22, 26, 30, 33):
+        c.vline(x, 8, 17, "#4a4e5a")
+    c.rect(20, 10, 12, 6, "#ffe98a")
+    for y in range(2, 8):  # dome
+        half = 9 - (8 - y)
+        c.hline(26 - half, 26 + half, y, "#d8433a" if y > 3 else "#a82a24")
+    c.px(26, 0, "#4a4e5a"); c.px(26, 1, "#4a4e5a")
+    c.outline(0.4)
+    return c
+
+
+def beam() -> Canvas:
+    """A long soft wedge of light for the lighthouse beam (200x40), brightest at the left."""
+    c = Canvas(200, 40)
+    for x in range(200):
+        t = x / 199
+        half = 2 + t * 17
+        fade = (1 - t) ** 1.4
+        for y in range(40):
+            d = abs(y - 19.5)
+            if d <= half:
+                a = int(255 * fade * (1 - (d / half) ** 2) * 0.55)
+                if a > 2:
+                    c.px(x, y, "#fff6c8", a)
+    return c
+
+
+def shipwreck() -> Canvas:
+    """The broken hull of an old sailing ship, listing in the shallows (104x60)."""
+    c = Canvas(104, 60)
+    rnd = random.Random(31)
+    c.ellipse(52, 52, 46, 7, "#0d3f57", 90)
+    for x in range(8, 96):  # hull, tilted
+        t = (x - 8) / 88
+        top = round(30 - t * 8 + math.sin(t * math.pi) * -4)
+        bottom = round(50 - t * 6)
+        for y in range(top, bottom):
+            col = ("#5a3a1e", "#4a2e16", "#6b4524")[(y // 3) % 3]
+            if y == top or y == top + 1:
+                col = "#7d5530"
+            if rnd.random() < 0.05:
+                col = "#2a1a0d"
+            c.px(x, y, col)
+    for x in range(30, 52):  # a hole stove into the hull
+        for y in range(36, 46):
+            if (x - 41) ** 2 / 110 + (y - 41) ** 2 / 25 < 1:
+                c.px(x, y, "#1a0e06")
+    c.vline(60, 4, 26, "#4a2e16"); c.vline(61, 4, 26, "#5a3a1e")  # broken mast
+    c.line(61, 6, 76, 14, "#5a3a1e")
+    for (x, y) in ((62, 10), (66, 12), (70, 14)):  # tattered sail
+        c.rect(x, y, 4, 6, "#d9cfb8")
+    for x in range(10, 94, 6):  # barnacles and weed at the waterline
+        c.px(x, 49 - (x - 8) // 15, "#3f7a4a"); c.px(x + 1, 49 - (x - 8) // 15, "#9a9a8a")
+    c.outline(0.4)
+    return c
+
+
+def sea_stack(variant: int = 0) -> Canvas:
+    """A pillar of weathered rock standing in the sea (36x46)."""
+    c = Canvas(36, 46)
+    rnd = random.Random(60 + variant)
+    c.ellipse(18, 42, 15, 3.5, "#e9fbf7", 200)  # foam around the base
+    for y in range(6, 43):
+        t = (y - 6) / 36
+        half = round(7 + t * 7 + math.sin(y * 0.7 + variant) * 1.5)
+        for x in range(18 - half, 18 + half):
+            col = "grey1" if x > 18 + half // 3 else ("grey2" if x > 18 - half // 2 else "grey3")
+            if rnd.random() < 0.08:
+                col = "grey0"
+            c.px(x, y, col)
+    for x in range(12, 25):  # grass tuft on top
+        c.px(x, 6, LEAF[2]); c.px(x + 1, 5, LEAF[3] if x % 3 else LEAF[1])
+    for (x, y) in ((14, 9), (20, 8)):  # nesting seabirds
+        c.px(x, y, "#f4f4f0"); c.px(x + 1, y, "#f4f4f0")
+    c.outline(0.4)
+    return c
+
+
+def sea_cave() -> Canvas:
+    """A rock arch over a dark sea cave mouth (72x48)."""
+    c = Canvas(72, 48)
+    rnd = random.Random(72)
+    for y in range(4, 46):
+        for x in range(2, 70):
+            d = ((x - 36) / 34) ** 2 + ((y - 46) / 42) ** 2
+            inner = ((x - 36) / 18) ** 2 + ((y - 46) / 26) ** 2
+            if d <= 1 and inner > 1:
+                c.px(x, y, rnd.choice(("grey1", "grey1", "grey2", "grey2", "grey0", "grey3")))
+            elif inner <= 1:
+                c.px(x, y, "#0a1420" if y < 40 else "#0d3f57")
+    for x in range(22, 50, 4):  # glints of water inside
+        c.px(x, 42, "#3fb3c0")
+    for x in range(6, 66):
+        if c.get(x, 5)[3]:
+            c.px(x, 4, LEAF[2])
+    c.outline(0.4)
+    return c
+
+
+def dolphin() -> Canvas:
+    """A dolphin mid-leap (24x14)."""
+    c = Canvas(24, 14)
+    c.ellipse(11, 7, 9, 3.5, "#6a7f98")
+    c.ellipse(11, 8, 7, 2, "#c3ccd8")
+    c.px(20, 7, "#6a7f98"); c.px(21, 7, "#6a7f98"); c.px(22, 8, "#6a7f98")  # beak
+    c.px(10, 3, "#5a6f88"); c.px(11, 2, "#5a6f88"); c.px(11, 3, "#5a6f88")  # fin
+    for (x, y) in ((1, 4), (2, 5), (1, 10), (2, 9), (3, 7)):  # tail flukes
+        c.px(x, y, "#5a6f88")
+    c.px(17, 6, "ink")
+    c.outline(0.45)
+    return c
+
+
 def sparkle_sheet() -> Canvas:
     """4 frames of 8x8: a twinkle that marks an undiscovered place."""
     sheet = Canvas(32, 8)
@@ -754,3 +898,10 @@ def build_detailed_props() -> None:
     bamboo_clump().save("assets/sprites/props/bamboo_clump.png")
     seedling_rows().save("assets/sprites/props/seedling_rows.png")
     heron_sheet().save("assets/sprites/critters/heron.png")
+    lighthouse().save("assets/sprites/props/lighthouse.png")
+    beam().save("assets/sprites/fx/beam.png")
+    shipwreck().save("assets/sprites/props/shipwreck.png")
+    sea_stack(0).save("assets/sprites/props/sea_stack.png")
+    sea_stack(1).save("assets/sprites/props/sea_stack_b.png")
+    sea_cave().save("assets/sprites/props/sea_cave.png")
+    dolphin().save("assets/sprites/critters/dolphin.png")
