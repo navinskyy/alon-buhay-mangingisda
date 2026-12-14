@@ -241,16 +241,16 @@ func _build_character_frames(png: String, out: String, with_rod: bool = false) -
 	for row: int in DIRECTIONS.size():
 		var idle: StringName = StringName("idle_" + DIRECTIONS[row])
 		frames.add_animation(idle)
-		frames.set_animation_speed(idle, 2.0)
-		for col: int in [0, 1]:
+		frames.set_animation_speed(idle, 3.0)
+		for col: int in range(0, 8):  # breathing, with a blink on the last frame
 			frames.add_frame(idle, _atlas(texture, Rect2(col * 16, row * 32, 16, 32)))
 		var walk: StringName = StringName("walk_" + DIRECTIONS[row])
 		frames.add_animation(walk)
-		frames.set_animation_speed(walk, 8.0)
-		for col: int in range(2, 6):
+		frames.set_animation_speed(walk, 12.0)  # 8 frames: one stride per 0.67 s at walking speed
+		for col: int in range(8, 16):
 			frames.add_frame(walk, _atlas(texture, Rect2(col * 16, row * 32, 16, 32)))
-		if with_rod:  # column 6: rod raised to cast, column 7: holding the line out
-			for pose: Array in [["cast_", 6], ["fish_", 7]]:
+		if with_rod:  # column 16: rod raised to cast, column 17: holding the line out
+			for pose: Array in [["cast_", 16], ["fish_", 17]]:
 				var anim: StringName = StringName(String(pose[0]) + DIRECTIONS[row])
 				frames.add_animation(anim)
 				frames.add_frame(anim, _atlas(texture, Rect2(int(pose[1]) * 16, row * 32, 16, 32)))
@@ -586,7 +586,7 @@ func _build_region(json_path: String, out_path: String) -> void:
 				prop_counts["critter"] = int(prop_counts.get("critter", 0)) + 1
 				critter.name = "Critter%d" % prop_counts["critter"]
 				critter.position = pos
-				critter.set(&"kind", ["chicken", "butterfly", "seagull"].find(String(object["kind"])))
+				critter.set(&"kind", ["chicken", "butterfly", "seagull", "fish"].find(String(object["kind"])))
 				critter.set(&"roam_radius", float(object.get("radius", 40.0)))
 				entities.add_child(critter)
 			"npc":

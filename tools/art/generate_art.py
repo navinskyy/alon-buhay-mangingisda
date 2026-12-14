@@ -541,18 +541,28 @@ def draw_rod(c: Canvas, pose: str, direction: str, skin: str) -> None:
     c.px(x0, y0, skin)
 
 
+WALK_FRAMES = 8
+IDLE_FRAMES = 8
+
+
+def gait(frame: int, walking: bool) -> dict:
+    """Body motion for a frame: an 8-frame walk cycle, or an 8-frame breathing idle with a blink."""
+    if walking:
+        t = frame / WALK_FRAMES
+        s = math.sin(2 * math.pi * t)
+        return {"bob": -1 if abs(s) < 0.45 else 0,          # highest when the feet pass each other
+                "lf": -1 if s > 0.4 else 0, "rf": -1 if s < -0.4 else 0,  # the stepping foot lifts
+                "swing": round(s * 1.3), "stride": round(s), "blink": False}
+    return {"bob": 1 if frame >= IDLE_FRAMES // 2 else 0, "lf": 0, "rf": 0, "swing": 0, "stride": 0,
+            "blink": frame == IDLE_FRAMES - 1}
+
+
 def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: str | None = None) -> Canvas:
     """A 16x32 villager with shading, rounded head, face details and lit clothing (Phase 4 pass)."""
     c = Canvas(16, 32)
     shadow(c, 8, 30, 4.5, 1.3, 80)
-    bob = 0
-    lf = rf = 0
-    if walking:
-        bob = -1 if frame in (1, 3) else 0
-        lf = -1 if frame == 0 else 0
-        rf = -1 if frame == 2 else 0
-    else:
-        bob = 1 if frame == 1 else 0
+    g = gait(frame, walking)
+    bob, lf, rf, stride, blink = g["bob"], g["lf"], g["rf"], g["stride"], g["blink"]
     skin, hair, shirt, trim, pants = pal["skin"], pal["hair"], pal["shirt"], pal["trim"], pal["pants"]
     skin_d, skin_l = shade(skin, 0.8), shade(skin, 1.1)
     shirt_d, shirt_l = shade(shirt, 0.78), shade(shirt, 1.12)
@@ -574,8 +584,8 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: s
         c.hline(5, 10, 23 + bob, trim)  # a band of pattern
         c.rect(5, 27 + lf, 2, 1, skin); c.rect(9, 27 + rf, 2, 1, skin_d)
     elif side:
-        c.rect(8, 24, 2, 4 + rf, skin_d)            # back leg
-        c.rect(6, 24, 2, 4 + lf, skin); c.px(6, 24, skin_d)
+        c.rect(8 - stride, 24, 2, 4 + rf, skin_d)            # back leg
+        c.rect(6 + stride, 24, 2, 4 + lf, skin); c.px(6 + stride, 24, skin_d)
         c.rect(5, 21 + bob, 6, 3, pants); c.vline(10, 21 + bob, 23 + bob, pants_d); c.hline(5, 10, 23 + bob, pants_d)
     else:
         c.rect(5, 24, 2, 4 + lf, skin); c.vline(6, 24, 27 + lf, skin_d)
@@ -584,8 +594,8 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: s
         c.vline(10, 21 + bob, 23 + bob, pants_d); c.hline(5, 10, 23 + bob, pants_d)
         c.px(7, 23 + bob, pants_d); c.px(8, 23 + bob, pants_d)  # leg split
     if side:
-        c.rect(5, 28 + lf, 3, 1, sandal); c.px(5, 28 + lf, sandal_d)
-        c.rect(8, 28 + rf, 2, 1, sandal_d)
+        c.rect(5 + stride, 28 + lf, 3, 1, sandal); c.px(5 + stride, 28 + lf, sandal_d)
+        c.rect(8 - stride, 28 + rf, 2, 1, sandal_d)
     else:
         c.rect(5, 28 + lf, 2, 1, sandal); c.px(6, 28 + lf, sandal_d)
         c.rect(9, 28 + rf, 2, 1, sandal); c.px(10, 28 + rf, sandal_d)
@@ -610,7 +620,7 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: s
         c.px(5, ty, skin_d)
 
     # --- arms
-    swing = (1 if frame == 0 else -1 if frame == 2 else 0) if walking else 0
+    swing = g["swing"]
     if side:
         c.rect(7, ty + 1 + swing, 2, 4, shirt_d); c.px(7, ty + 1 + swing, shirt)
         c.rect(7, ty + 5 + swing, 2, 1, skin); c.px(8, ty + 5 + swing, skin_d)
@@ -633,7 +643,10 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: s
         c.px(7, hy + 3, hair)  # fringe
         c.px(6, hy, hair_l); c.px(7, hy, hair_l); c.px(5, hy + 1, hair_l)
         c.hline(4, 11, hy + 2, hair_d) if not long_hair else None
-        c.px(6, hy + 4, "ink"); c.px(6, hy + 5, "ink"); c.px(9, hy + 4, "ink"); c.px(9, hy + 5, "ink")
+        if blink:
+            c.px(6, hy + 5, shade(skin, 0.55)); c.px(9, hy + 5, shade(skin, 0.55))
+        else:
+            c.px(6, hy + 4, "ink"); c.px(6, hy + 5, "ink"); c.px(9, hy + 4, "ink"); c.px(9, hy + 5, "ink")
         c.px(5, hy + 4, shade(skin, 0.92))  # brow shadow
         c.px(7, hy + 6, shade(skin, 0.68)); c.px(8, hy + 6, shade(skin, 0.68))  # mouth
         c.px(5, hy + 5, shade((216, 110, 100), 1.0), 140); c.px(10, hy + 5, shade((216, 110, 100), 1.0), 140)
@@ -653,7 +666,10 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: s
         c.rect(8, hy + 3, 4, 3, hair); c.px(11, hy + 6, hair_d)
         c.px(6, hy, hair_l); c.px(5, hy + 1, hair_l)
         c.px(4, hy + 3, hair)
-        c.px(5, hy + 4, "ink"); c.px(5, hy + 5, "ink")
+        if blink:
+            c.px(5, hy + 5, shade(skin, 0.55))
+        else:
+            c.px(5, hy + 4, "ink"); c.px(5, hy + 5, "ink")
         c.px(3, hy + 5, skin); c.px(3, hy + 4, skin_d)  # nose
         c.px(4, hy + 6, shade(skin, 0.7))  # mouth
         c.px(6, hy + 5, (216, 110, 100), 120)
@@ -690,18 +706,18 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: s
 
 
 def build_characters() -> None:
-    """Columns: idle0, idle1, walk0-3, and for the player also cast (6) and hold rod (7)."""
+    """Columns: idle0-7, walk0-7, and for the player also cast (16) and hold rod (17)."""
     for name, pal in CHARACTERS.items():
-        cols = 8 if name == "player" else 6
+        cols = IDLE_FRAMES + WALK_FRAMES + (2 if name == "player" else 0)
         sheet = Canvas(16 * cols, 32 * 4)
         for row, d in enumerate(("down", "up", "left", "right")):
-            for col in range(6):
-                walking = col >= 2
-                fr = col - 2 if walking else col
-                sheet.paste(draw_character(pal, d, fr, walking), col * 16, row * 32)
-            if cols == 8:
-                sheet.paste(draw_character(pal, d, 0, False, "cast"), 6 * 16, row * 32)
-                sheet.paste(draw_character(pal, d, 0, False, "hold"), 7 * 16, row * 32)
+            for f in range(IDLE_FRAMES):
+                sheet.paste(draw_character(pal, d, f, False), f * 16, row * 32)
+            for f in range(WALK_FRAMES):
+                sheet.paste(draw_character(pal, d, f, True), (IDLE_FRAMES + f) * 16, row * 32)
+            if name == "player":
+                sheet.paste(draw_character(pal, d, 0, False, "cast"), 16 * 16, row * 32)
+                sheet.paste(draw_character(pal, d, 0, False, "hold"), 17 * 16, row * 32)
         folder = "player" if name == "player" else "npcs"
         sheet.save(f"assets/sprites/{folder}/{name}.png")
 
