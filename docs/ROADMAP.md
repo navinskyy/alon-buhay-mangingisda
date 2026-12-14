@@ -54,7 +54,10 @@ Development follows milestones. Each phase ends with a runnable project, passing
 - [x] Isla Verde, the sea route to it, two islanders and five island species
 - [x] Quests (7-quest storyline), HUD tracker, villager hours and moods
 - [x] Journal: fish, quests, map, achievements
-- [ ] Remaining regions, one at a time: Lawa ng Ulap, Isla ng Kawayan, ... (each with fish, NPCs, quests, art)
+- [x] Smooth animation pass (v0.5.0): interpolated motion and camera, 8-frame walks, breathing idles, effects, wildlife, menu motion
+- [x] Discoveries: 14 places to find across the islands (v0.5.0)
+- [x] Isla ng Kawayan (mangroves, motor route) and Pulo ng Parola (lighthouse, deep sea) (v0.5.0)
+- [ ] Remaining regions, one at a time: Lawa ng Ulap, Bahura ng Liwanag, ... (each with fish, NPCs, quests, art)
 - [ ] Boat tiers beyond the bangka (fishing vessel, deep-sea boat)
 - [ ] Walking NPC schedules (villagers currently appear and disappear at their hours)
 - [ ] Main story beyond the first storyline

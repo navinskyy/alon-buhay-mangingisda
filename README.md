@@ -85,9 +85,11 @@ A floating joystick (touch anywhere on the lower left), a context action button 
 
 ## Development status
 
+**v0.5.0 — Smooth animation, discoveries and two new islands.** Movement and the camera glide smoothly. Characters have full walk cycles and breathe and blink. Dust, splashes, leaping fish and dolphins bring the islands to life. Explore for 14 hidden discoveries. Motor to **Isla ng Kawayan**, a bamboo island with a mangrove lagoon. Brave the open sea to **Pulo ng Parola**, where you repair the old lighthouse and hunt the legendary marlin.
+
 **Phase 4 — Expansion (first slice, v0.4.0).** The world got a big visual upgrade: detailed baked ground art, animated see-through water, swaying plants, chickens, butterflies and seagulls. It now has day and night with glowing lamps, plus rain and thunderstorms that change the fishing. Junjun upgrades your bangka with a motor, storage, an icebox and a storm-proof outrigger. Sail past the red buoy to **Isla Verde**, a coral-reef island with five new species. Follow a seven-quest storyline, and keep a journal of fish, quests, maps and achievements.
 
-Phases 1–3 are also complete: the village, the bangka, fishing with 8 species, the market, shops, crafting and gear. Verified on Godot 4.7.2: 106/106 unit tests, and 50/50, 54/54, 55/55 and 102/102 checks in the four playthroughs.
+Phases 1–3 are also complete: the village, the bangka, fishing with 8 species, the market, shops, crafting and gear. Verified on Godot 4.7.2: 113/113 unit tests, and 50/50, 54/54, 55/55 and 138/138 checks in the four playthroughs.
 
 All art and sound is original placeholder content, generated in code, and will be replaced by hand-drawn art.
 
@@ -120,6 +122,8 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the full milestone list.
 | | |
 |---|---|
 | ![The village at night](docs/screenshots/21_night.png) | ![A rainy morning](docs/screenshots/23_rain.png) |
+| ![The mangrove lagoon of Isla ng Kawayan](docs/screenshots/37_kawayan_mangroves.png) | ![The lighthouse at night](docs/screenshots/41_parola_lighthouse.png) |
+| ![The wreck of the San Rafael](docs/screenshots/40_parola_shipwreck.png) | ![A discovery](docs/screenshots/34_discovery.png) |
 | ![Arriving at Isla Verde](docs/screenshots/27_isla_verde_arrival.png) | ![The hamlet on Isla Verde](docs/screenshots/28_isla_verde_village.png) |
 | ![Junjun's boat shed](docs/screenshots/25_boat_shop.png) | ![The journal map](docs/screenshots/32_journal_map.png) |
 | ![Aling Rosa's fish stall](docs/screenshots/16_fish_market.png) | ![Aling Rosa's orders](docs/screenshots/17_orders.png) |

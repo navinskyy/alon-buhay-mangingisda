@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-14 — Smooth animation, discoveries, two new islands
+
+### Added
+- **Smooth animation:**
+  - Physics interpolation and a camera that blends between physics steps (with a little look-ahead), so movement glides on 120 Hz screens.
+  - 8-frame walk cycles, and idles that breathe and blink. Villagers glance around.
+  - Dust puffs, splashes and ripples; your catch leaps from the water to you.
+  - The bangka bobs on the swell. Fish and dolphins leap.
+  - Menus pop in and messages slide up.
+- **Discoveries:** 14 special places across the islands. Walk or sail close to find them; each tells a story and gives reputation. They have their own journal tab and map stars, plus 2 achievements.
+- **Isla ng Kawayan:** bamboo hills and a mangrove lagoon to weave through by boat, reached once your bangka has a motor. There's Ka Berto and his Bamboo Stall, 4 mangrove fish (kitang, igat, apahap, bulan-bulan), herons, fireflies, 4 discoveries and a quest.
+- **Pulo ng Parola:** a lighthouse island far out at sea (reputation 3 plus a reinforced outrigger). Tatay Ramon keeps the light. There are 4 deep-sea fish, including the legendary malasugi, plus sea stacks, a sea cave, the wreck of the San Rafael, dolphins, 4 discoveries, and 2 quests, one of which relights the lighthouse.
+- Sea routes can require a boat part. Each island can have its own water colors.
+- `tools/maps/maplib.py` for writing island layouts.
+- **Tests:** 113 unit tests and a 138-check Phase 4 playthrough.
+
+### Changed
+- Character sheets: columns 0–7 idle, 8–15 walk, 16–17 the player's rod poses.
+
 ## [0.4.0] — 2026-12-14 — Phase 4: Expansion (first slice)
 
 ### Added

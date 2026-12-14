@@ -72,7 +72,7 @@ Autoloads are added **only when a system needs them**, not all at once.
 | `BoatManager` | Boat parts installed per boat, fuel, storage capacity, cooler and storm safety | Phase 4 ✅ |
 | `QuestManager` | Quest offers, turn-ins and progress from game events; the HUD tracker text | Phase 4 ✅ |
 
-`ProgressionManager` also owns achievements and visited regions (Phase 4). Autoload order matters for loading saves: time, weather, progression, economy, boats, inventory, fishing, quests.
+`ProgressionManager` also owns achievements and visited regions (Phase 4), and discoveries (Phase 4.1). Autoload order matters for loading saves: time, weather, progression, economy, boats, inventory, fishing, quests.
 
 Rules:
 - Managers own **state and rules**, not presentation. UI listens to their signals.
@@ -170,6 +170,7 @@ UI never mutates state directly. Later, these commands can be routed through an 
   - `phase2_fishing.tscn`: 54 checks (cast, bite, a simulated player for the minigame, keep/release, protected species, pond/reef/boat fishing, inventory screen, freshness, bait help, save/load).
   - `phase3_economy.tscn`: 55 checks (talk to each shopkeeper, sell and demand, orders, buy with quantities, level locks, sell shells, buy materials and craft, equip gear and check stats, a debris catch, a new market day, save/load of money, reputation, gear, orders and market).
   - `phase4_world.tscn`: 102 checks (day/night tint and lights, rain and storm visuals and effects, sleeping, weather saves, Junjun's shop and every boat part, motor speed and fuel, storm gusts, the locked and open sea route, arriving at Isla Verde, island fish, Lola Mercing, saving on the island, sailing home, quests from offer to reward, villager hours and rain greetings, the journal tabs and map, achievements, J/M keys and the bag's Journal button).
+  - Phase 4.1 extends `phase4_world.tscn` to 138 checks: discoveries on foot and by boat, the Kawayan crossing (motor), mangroves, lagoon fish, Ka Berto's quest and stall, fireflies, the Parola crossing (level and outrigger), the San Rafael, dolphins, the lighthouse lamp quest and its beam at night.
   - Without `--headless` they also save screenshots.
 - `tests/unit/test_visuals.gd` checks that every tile center agrees with the baked art (water where boats float, land where you walk), so the drawn shoreline can't drift from collision.
 - Tests run as **scenes**, not with `--script`: a `--script` main loop compiles before autoload names exist, so any script using `GameManager` etc. would fail to compile.
@@ -210,3 +211,6 @@ UI never mutates state directly. Later, these commands can be routed through an 
 | ADR-022 | Weather and quests as pure rule classes plus thin managers | Same as ADR-012/017: deterministic, unit-tested, server-ready |
 | ADR-023 | Regions travel by sea routes (`TravelPoint`) and load in-place behind a fade | Keeps the Game scene, HUD and managers alive; the boat comes along |
 | ADR-024 | Boat parts are items Junjun installs, not bag items | Upgrades can't be lost, sold or dropped; buying uses the normal shop flow |
+| ADR-025 | Physics interpolation on; the camera blends its own physics samples | Smooth motion on high-refresh screens without giving up fixed-step physics; Godot 4.7 has no 2D interpolated-transform getter, so the camera keeps two samples |
+| ADR-026 | Discoveries found by proximity, defined as data | No buttons to press: exploring is the action; content lives in `data/discoveries`, placement in the map generators; a test keeps them in sync |
+| ADR-027 | `tools/maps/maplib.py` shared by island generators | Each new island is a short, readable layout script |

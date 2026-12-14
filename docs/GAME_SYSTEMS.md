@@ -148,6 +148,44 @@ A coral-reef island south-east of Baybay: white beaches, a lush forest, a freshw
 - **Fish found only here:** Bisugo (common), Isdang Loro / parrotfish and Labahita / surgeonfish (uncommon, reef, daytime), Talakitok / giant trevally (rare, difficulty 8, grey weather) and the protected Pawikan / green sea turtle.
 - Fish without a region limit (galunggong, lapu-lapu, maya-maya, tambakol, kugtong, and tilapia and dalag at the spring) live here too.
 
+### Isla ng Kawayan (Phase 4.1)
+A long island of bamboo hills east of Baybay, reached through Baybay's **east buoy once your bangka has an outboard motor**. Its south shore is a mangrove lagoon: about 70 bakawan stand in the water, and boats have to weave between them. The lagoon water is greener and the shores muddy.
+- **Islander:** Ka Berto, the mangrove warden, who runs a Bamboo Stall (cheaper bamboo, rattan and twine; he buys shells).
+- **Fish found only here:** Kitang (common), Igat / mangrove eel (night), Apahap / barramundi (rare, dusk to morning, likes grey weather) and Bulan-bulan / tarpon (rare, a leaper).
+- Herons wade in the lagoon; fireflies glow around the Alitaptap Tree at night.
+
+### Pulo ng Parola (Phase 4.1)
+A small windswept rock far out at sea, reached through **Isla Verde's south buoy at reputation 3 with a reinforced outrigger**. It has grey shingle, a lighthouse on the hill, sea stacks with nesting birds, a sea cave, the wreck of the San Rafael, and deep water all around with clearer blue water colors.
+- **Islander:** Tatay Ramon, the lighthouse keeper (Keeper's Supplies: fuel ₱25/L, squid, cut bait, wire).
+- **The lighthouse:** dark until you help repair the lamp. After that it glows and sweeps a long beam around the sea from dusk to dawn and in storms.
+- **Fish found only here:** Dalagang-bukid (common), Tanigue / Spanish mackerel, Lamadang / mahi-mahi and the legendary **Malasugi / blue marlin** (30–150 kg, difficulty 10, cloudy or stormy weather).
+- Dolphins leap in the deep water.
+
+### Sea routes
+| From | Buoy | To | Needs |
+|---|---|---|---|
+| Barangay Baybay | south-east | Isla Verde | reputation 1 |
+| Barangay Baybay | east | Isla ng Kawayan | outboard motor |
+| Isla Verde | south | Pulo ng Parola | reputation 3 + reinforced outrigger |
+
+## Discoveries — Phase 4.1 ✅
+Special places that you find by walking or sailing close. Until then, a soft twinkle marks each one. Finding one tells its story, gives reputation, and adds it to the journal's **Finds** tab (with hints for the rest) and as a star on the map. There are 14 in all:
+
+| Island | Discoveries |
+|---|---|
+| Barangay Baybay | Lolo Andres's Balete, the Tide Pools, the Wreck on the Islet (by boat) |
+| Isla Verde | the Heart of the Island (a balete), the Bukal, the Taklobo Garden (giant clams, by boat) |
+| Isla ng Kawayan | the Alitaptap Tree, the Bakawan Nursery, the Singing Grove, the Heron Shallows (by boat) |
+| Pulo ng Parola | Parola ng Liwanag, the San Rafael (by boat), Yungib ng Alon (sea cave), Dolphin Point (by boat) |
+
+## Animation — Phase 4.1 smooth pass ✅
+- **Smooth motion:** 2D physics interpolation draws moving things between the 60 Hz physics steps. The camera blends its last two samples every rendered frame, with a gentle look-ahead, so movement glides on 120 Hz screens.
+- **Characters:** 8-frame walk cycles (stepping feet, stride, arm swing, a bob timed to the steps) at 12 fps, and 8-frame idles that breathe and blink. Villagers breathe out of step with each other and glance around now and then.
+- **Effects** (`FX`): dust puffs at your feet (sand, path or grass), splashes and ripple rings where the bobber lands and when a fish bites, paddle splashes, and your catch leaping from the water to you.
+- **Boats** bob on the swell (more in rough weather), with the motor riding the hull.
+- **Wildlife:** fish leap out of the sea, dolphins in the deep, herons wading, fireflies at night.
+- **Menus** pop in with a small overshoot, and messages slide up. Closing is instant.
+
 ## Look and art — Phase 4 visual upgrade ✅
 - Each region's ground is **baked** into one detailed image (`tools/art/bake_region.py`). It has dithered grass with light and dark patches, tufts and flower clusters, sand with wet sand at the waterline, dirt paths worn lighter in the middle, pebbles, shells, starfish, washed-up seaweed and footprints. Underwater there's sea floor, seagrass and coral gardens at the reefs. Shorelines are smoothed and noise-warped instead of following 16-pixel steps. The tile map is still there, hidden, as the source of truth for collision and fishing.
 - **Water** is one animated shader over the sea floor: see-through shallows, depth colors, caustic light, a moving swell, foam bands rolling onto the beach and washing up the sand, and sun glints. Weather changes it.
@@ -168,6 +206,8 @@ A coral-reef island south-east of Baybay: white beaches, a lush forest, a freshw
 | Mang Tomas | 7 AM – 6 PM |
 | Lola Mercing (Isla Verde) | 5 AM – 9 PM |
 | Dodong (Isla Verde) | 5 AM – 7 PM |
+| Ka Berto (Isla ng Kawayan) | 5 AM – 8 PM |
+| Tatay Ramon (Pulo ng Parola) | 5 AM – 10 PM |
 
 - Talking to someone, in order: bait help if you have none → a quest turn-in or offer → their shop → "still waiting" quest lines → their greeting.
 - `QuestData` + `QuestObjective` (`catch`, `sell`, `deliver`, `talk`, `release`) with money, reputation, item and boat-part rewards and prerequisites; `QuestLog` (pure) holds state and progress; `QuestManager` feeds it events and runs offers and turn-ins. Deliveries are taken from the bag and boat storage on turn-in.
@@ -182,14 +222,17 @@ A coral-reef island south-east of Baybay: white beaches, a lush forest, a freshw
 | 5 | Sa Kabilang Isla (Lv 1) | Mang Isko | Talk to Lola Mercing on Isla Verde | ₱100, +3 |
 | 6 | Bantay-Dagat | Lola Mercing | Release 3 young or protected fish | ₱150, +6, 8 squid |
 | 7 | Ang Talakitok | Dodong | Catch a talakitok of 8 kg+ on Isla Verde | ₱500, +10, steel hook |
+| 8 | Ang Apahap ng Bakawan | Ka Berto | Catch an apahap of 3 kg+ on Isla ng Kawayan | ₱300, +8, 8 cut bait |
+| 9 | Ilaw sa Dilim | Tatay Ramon | Bring 3 wire, 2 twine (lights the lighthouse) | ₱250, +6 |
+| 10 | Alamat ng Malasugi | Tatay Ramon | Catch a malasugi | ₱800, +12, metal reel |
 
 ## Progression — Phase 3 ✅ (reputation), Phase 4 (journal, achievements)
 - `ProgressionManager` holds reputation points. `Reputation` turns them into **levels 0–10** (thresholds 0, 10, 25, 50, 80, 120, 170, 230, 300, 380, 470).
 - Earned from: first catch of a species (+1), releasing protected (+3) or undersized (+1) fish, orders (+2 to +10), and every ₱250 of sales (+1).
 - Unlocks: shop stock and recipes, boat parts, the sea route to Isla Verde (Lv 1) and quests.
 - A "Reputation level N!" message appears on level-up. The level is shown in shops, the inventory screen and save slots.
-- **Journal** (J, M for the map, or the bag's Journal button): **Fish**, the species you've discovered (13 so far), with silhouettes for the rest, records, waters, hours, favorite baits and weather. **Quests**, active and completed. **Map**, each island you've been to, with you, your boat, villagers, docks, reefs and sea routes. **Achievements.**
-- **Achievements** (`Achievements` rules, checked by `ProgressionManager` on catches, money, boat parts, quests, level-ups and region visits), 13 of them: first catch, 25 and 100 fish, every Baybay species, every Isla Verde species, a 10 kg fish, release 10 fish, free a pawikan, have ₱5,000, get the motor, sail to Isla Verde, finish 4 quests, beat Dodong's challenge.
+- **Journal** (J, M for the map, or the bag's Journal button): **Fish**, the species you've discovered (21 species), with silhouettes for the rest, records, waters, hours, favorite baits and weather. **Quests**, active and completed. **Map**, each island you've been to, with you, your boat, villagers, docks, reefs and sea routes. **Achievements.**
+- **Achievements** (`Achievements` rules, checked by `ProgressionManager` on catches, money, boat parts, quests, level-ups and region visits), 13 of them: first catch, 25 and 100 fish, every Baybay species, every Isla Verde species, a 10 kg fish, release 10 fish, free a pawikan, have ₱5,000, get the motor, sail to Isla Verde, finish 4 quests, beat Dodong's challenge, make 5 discoveries, make all of them (15 in all).
 
 ## Save — Phase 1 ✅ (format 4 in Phase 4)
 - See TECHNICAL_ARCHITECTURE.md §8. Multiple slots, autosave and manual save, versioned format, `.bak` backup.
