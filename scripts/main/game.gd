@@ -208,6 +208,7 @@ func _arrive(region_id: StringName, point_id: StringName) -> void:
 	if boat != null:
 		if point != null:
 			boat.global_position = point.arrival_position(Vector2(region.map_size))
+			boat.reset_physics_interpolation()
 		boat.board(region.player)
 		region.camera.snap_to_target()
 	if GameManager.current_slot >= 0:
