@@ -15,3 +15,16 @@ extends Resource
 @export var help_lines: PackedStringArray = PackedStringArray()
 ## Optional: the shop that opens when you talk to them.
 @export var shop: ShopData
+## Hours they are out and about (from, to); "to" may be past midnight (e.g. 20 -> 2).
+## Outside these hours they've gone home and can't be talked to.
+@export var hours: Vector2 = Vector2(0, 24)
+## Said first when it's raining (optional).
+@export var rain_line: String = ""
+## Said first in the evening, from 5 PM (optional).
+@export var evening_line: String = ""
+
+
+func is_around_at(hour: float) -> bool:
+	if hours.x <= hours.y:
+		return hour >= hours.x and hour < hours.y
+	return hour >= hours.x or hour < hours.y

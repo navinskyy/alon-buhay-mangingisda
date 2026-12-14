@@ -13,3 +13,6 @@ sprite_frames = ExtResource("3_lctna")
 greeting_lines = PackedStringArray("Isda! Sariwang isda! Fresh fish! ...Oh, it\'s you.", "When you start bringing in a catch, bring it straight to me. Aling Rosa pays fair. Mostly.")
 help_lines = PackedStringArray()
 shop = ExtResource("2_g4olr")
+hours = Vector2(5, 18)
+rain_line = "Ay, the rain! At least the fish stay cool."
+evening_line = "I'm closing up soon. Sell now if you want my prices!"

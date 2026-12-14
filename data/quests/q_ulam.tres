@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_veyn0"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_u0kay"]
+
+[sub_resource type="Resource" id="Resource_dmah0"]
+script = ExtResource("1_veyn0")
+kind = 2
+target = &"tilapia"
+count = 2
+text = "Bring 2 tilapia from the sapa"
+
+[resource]
+script = ExtResource("2_u0kay")
+id = &"q_ulam"
+order = 4
+title = "Ulam para sa Barangay (Food for the Barangay)"
+giver = &"kapitana_elena"
+summary = "The barangay feeding program needs two tilapia from the village pond."
+objectives = Array[ExtResource("1_veyn0")]([SubResource("Resource_dmah0")])
+requires = Array[StringName]([&"q_unang_huli"])
+offer_lines = PackedStringArray("The barangay feeding program is short this week.", "Could you bring two tilapia from the sapa? It\'s the village pond, west of the plaza.")
+waiting_lines = PackedStringArray("Two tilapia from the sapa, hijo. The children are counting on us.")
+done_lines = PackedStringArray("Salamat! The barangay won\'t forget this.")
+reward_money = 120
+reward_reputation = 4

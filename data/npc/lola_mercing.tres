@@ -11,3 +11,6 @@ role = "Island elder"
 sprite_frames = ExtResource("2_25ird")
 greeting_lines = PackedStringArray("Ay, a visitor from Baybay! Come, come. I am Lola Mercing.", "Our reef feeds the whole island. We take only what we need and leave the coral be.", "If a pawikan ever takes your hook, let her go gently. She is older than this village.")
 help_lines = PackedStringArray()
+hours = Vector2(5, 21)
+rain_line = "The reef drinks the rain too, apo."
+evening_line = "Sit with me and watch the sun set."

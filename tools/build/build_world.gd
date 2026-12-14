@@ -111,6 +111,20 @@ const NPCS: Dictionary = {
 	]],
 }
 
+## NPC hours (from, to) and their rain and evening lines.
+const NPC_LIFE: Dictionary = {
+	"mang_isko": [Vector2(4, 21), "Rain brings the fish up, anak. Don't waste it indoors!",
+		"The sun's going down. The dalag in the sapa wake up about now."],
+	"aling_rosa": [Vector2(5, 18), "Ay, the rain! At least the fish stay cool.",
+		"I'm closing up soon. Sell now if you want my prices!"],
+	"ate_liza": [Vector2(6, 21), "Come in, come in, out of the rain!", "Still open! Need bait for night fishing?"],
+	"kapitana_elena": [Vector2(7, 19), "Mind the storm drains, everyone!", "Long day at the barangay hall."],
+	"junjun": [Vector2(6, 20), "Rain means leaks. Leaks mean business, boss!", "Almost done for the day, boss."],
+	"mang_tomas": [Vector2(7, 18), "Wet wood is bad wood. I'm working inside today.", "My eyes are tired. Quickly now."],
+	"lola_mercing": [Vector2(5, 21), "The reef drinks the rain too, apo.", "Sit with me and watch the sun set."],
+	"dodong": [Vector2(5, 19), "Grey sky! Talakitok weather, pare!", "Last dive of the day was a good one."],
+}
+
 ## Extra NPC data: what they give a player who has run out of bait.
 const NPC_HELP: Dictionary = {
 	"mang_isko": ["bait_bulate", 5, [
@@ -343,6 +357,10 @@ func _build_npc_data() -> void:
 		data.set(&"greeting_lines", PackedStringArray(info[2]))
 		if NPC_SHOPS.has(npc_id):
 			data.set(&"shop", load(NPC_SHOPS[npc_id]))
+		if NPC_LIFE.has(npc_id):
+			data.set(&"hours", NPC_LIFE[npc_id][0])
+			data.set(&"rain_line", NPC_LIFE[npc_id][1])
+			data.set(&"evening_line", NPC_LIFE[npc_id][2])
 		if NPC_HELP.has(npc_id):
 			data.set(&"help_item_id", StringName(NPC_HELP[npc_id][0]))
 			data.set(&"help_amount", int(NPC_HELP[npc_id][1]))

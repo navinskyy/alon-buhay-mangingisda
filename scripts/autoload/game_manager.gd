@@ -65,6 +65,7 @@ func start_new_game(slot: int) -> void:
 	BoatManager.reset()
 	InventoryManager.reset_for_new_game()
 	FishingManager.reset_for_new_game()
+	QuestManager.reset()
 	SceneManager.change_scene(GAME_SCENE)
 
 
@@ -104,6 +105,7 @@ func apply_save_data(data: Dictionary) -> void:
 	BoatManager.load_save_data(data.get("boats", {}))
 	InventoryManager.load_save_data(data.get("inventory", {}))
 	FishingManager.load_save_data(data.get("fishing", {}))
+	QuestManager.load_save_data(data.get("quests", {}))
 	pending_world_data = data.get("world", {})
 
 

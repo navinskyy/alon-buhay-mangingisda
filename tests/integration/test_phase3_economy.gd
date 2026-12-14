@@ -19,6 +19,8 @@ func run() -> void:
 	await wait_frames(5)
 	await start_new_game(0)
 	_bind()
+	TimeManager.advance(3 * 60)  # 9 AM: every shop is open (Mang Tomas opens at 7)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
 
 	check(EconomyManager.get_money() == 100, "start with ₱100")
 	check(EconomyManager.order_board.orders.size() == OrderBoard.ORDERS_PER_DAY, "day 1 has orders posted")

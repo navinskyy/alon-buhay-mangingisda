@@ -6,14 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riejn"]
 size = Vector2(56, 16)
 
-[node name="NipaHutB" type="StaticBody2D" unique_id=1471487402]
+[node name="NipaHutB" type="StaticBody2D" unique_id=1326185378]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1233600545]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=309994726]
 texture = ExtResource("1_uv8k4")
 offset = Vector2(0, -32)
 
-[node name="NightLight" type="PointLight2D" parent="." unique_id=542692436 groups=["night_lights"]]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=1321632038 groups=["night_lights"]]
 position = Vector2(2, -22)
 enabled = false
 color = Color(1, 0.7, 0.38, 1)
@@ -22,6 +22,6 @@ texture = ExtResource("2_7s6vw")
 texture_scale = 1.625
 metadata/night_energy = 0.7
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1271523788]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=953441387]
 position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_riejn")

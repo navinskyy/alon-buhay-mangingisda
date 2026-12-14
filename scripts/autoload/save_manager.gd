@@ -67,6 +67,7 @@ func collect_save_data() -> Dictionary:
 		"time": TimeManager.to_save_data(),
 		"weather": WeatherManager.to_save_data(),
 		"boats": BoatManager.to_save_data(),
+		"quests": QuestManager.to_save_data(),
 		"inventory": InventoryManager.to_save_data(),
 		"fishing": FishingManager.to_save_data(),
 		"progression": ProgressionManager.to_save_data(),

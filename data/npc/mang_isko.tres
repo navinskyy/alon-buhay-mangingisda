@@ -13,3 +13,6 @@ greeting_lines = PackedStringArray("Magandang umaga, anak! Finally awake, eh?", 
 help_item_id = &"bait_bulate"
 help_amount = 5
 help_lines = PackedStringArray("Out of bait already? Hah! Every fisherman runs dry sometimes.", "Here, take some of my bulate. Ate Liza will sell you more once her store\'s stocked up.")
+hours = Vector2(4, 21)
+rain_line = "Rain brings the fish up, anak. Don't waste it indoors!"
+evening_line = "The sun's going down. The dalag in the sapa wake up about now."

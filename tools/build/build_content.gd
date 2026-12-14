@@ -193,6 +193,68 @@ const BOAT_PARTS: Array[Dictionary] = [
 		"fuel": 1.0, "desc": "Fuel for the outboard motor, poured straight into the tank."},
 ]
 
+## The Phase 4 storyline. Objectives: [kind, target, count, text, region, min_weight].
+const QUESTS: Array[Dictionary] = [
+	{"id": "q_unang_huli", "order": 1, "title": "Unang Huli (First Catch)", "giver": "mang_isko",
+		"summary": "Mang Isko wants to see you keep three fish.",
+		"objectives": [[QuestObjective.Kind.CATCH, "", 3, "Catch and keep 3 fish"]],
+		"offer": ["Your lolo would be proud to see you out here, anak.",
+			"Catch three fish and keep them. Show me you remember what he taught you."],
+		"waiting": ["Three fish, anak. Cast from the dock or the beach. Patience!"],
+		"done": ["Hah! You've got his hands. Here, a little something to start you off."],
+		"money": 50, "reputation": 2, "items": {&"bait_hipon": 5}},
+	{"id": "q_palengke", "order": 2, "title": "Para sa Palengke (For the Market)", "giver": "aling_rosa",
+		"requires": ["q_unang_huli"], "summary": "Aling Rosa needs a steady supplier for her stall.",
+		"objectives": [[QuestObjective.Kind.SELL, "", 200, "Sell fish worth"]],
+		"offer": ["You're Isko's apprentice, ha? Good. My stall needs a steady supplier.",
+			"Sell ₱200 worth of fish and I'll know you're serious."],
+		"done": ["Ay, that's a good haul! Here's a bonus. Don't tell the others."],
+		"money": 80, "reputation": 3},
+	{"id": "q_lumang_bangka", "order": 3, "title": "Ang Lumang Bangka (The Old Bangka)", "giver": "junjun",
+		"requires": ["q_unang_huli"], "summary": "Junjun will build you a storage rack from twine and bamboo.",
+		"objectives": [[QuestObjective.Kind.DELIVER, "lubid", 3, "Bring 3 abaca twine"],
+			[QuestObjective.Kind.DELIVER, "kawayan", 2, "Bring 2 bamboo poles"]],
+		"offer": ["Boss, your bangka's seats are falling apart.",
+			"Bring me 3 abaca twine and 2 bamboo poles and I'll build you a storage rack. Free!"],
+		"done": ["Perfect! Give me a minute... There! Four more slots for your catch."],
+		"reputation": 3, "boat_parts": [&"boat_rack"]},
+	{"id": "q_ulam", "order": 4, "title": "Ulam para sa Barangay (Food for the Barangay)",
+		"giver": "kapitana_elena", "requires": ["q_unang_huli"],
+		"summary": "The barangay feeding program needs two tilapia from the village pond.",
+		"objectives": [[QuestObjective.Kind.DELIVER, "tilapia", 2, "Bring 2 tilapia from the sapa"]],
+		"offer": ["The barangay feeding program is short this week.",
+			"Could you bring two tilapia from the sapa? It's the village pond, west of the plaza."],
+		"waiting": ["Two tilapia from the sapa, hijo. The children are counting on us."],
+		"done": ["Salamat! The barangay won't forget this."],
+		"money": 120, "reputation": 4},
+	{"id": "q_kabilang_isla", "order": 5, "title": "Sa Kabilang Isla (To the Other Island)", "giver": "mang_isko",
+		"requires": ["q_unang_huli"], "min_level": 1,
+		"summary": "Sail to Isla Verde and pay your respects to Lola Mercing.",
+		"objectives": [[QuestObjective.Kind.TALK, "lola_mercing", 1, "Talk to Lola Mercing on Isla Verde"]],
+		"offer": ["You're making a name for yourself. Time to see more of the sea.",
+			"Sail south-east past the red buoy to Isla Verde. Pay your respects to Lola Mercing for me."],
+		"waiting": ["The red buoy, south-east of the dock. Lola Mercing is waiting."],
+		"done": ["She's still as sharp as a hook, isn't she? Salamat for visiting her."],
+		"money": 100, "reputation": 3},
+	{"id": "q_bantay_dagat", "order": 6, "title": "Bantay-Dagat (Guardian of the Sea)", "giver": "lola_mercing",
+		"requires": ["q_kabilang_isla"], "summary": "Lola Mercing asks you to let young and protected creatures go.",
+		"objectives": [[QuestObjective.Kind.RELEASE, "", 3, "Release 3 young or protected fish"]],
+		"offer": ["Isko sent you? Then listen well, apo.",
+			"The sea gives to those who give back. Release three young or protected creatures, then tell me."],
+		"waiting": ["Let the little ones grow, apo. Three of them."],
+		"done": ["You have a good heart. Take this squid; the big ones love it."],
+		"money": 150, "reputation": 6, "items": {&"bait_pusit": 8}},
+	{"id": "q_talakitok", "order": 7, "title": "Ang Talakitok (The Giant Trevally)", "giver": "dodong",
+		"requires": ["q_kabilang_isla"], "summary": "Dodong dares you to land a talakitok over 8 kg.",
+		"objectives": [[QuestObjective.Kind.CATCH, "talakitok", 1, "Catch a talakitok of 8 kg or more",
+			"isla_verde", 8.0]],
+		"offer": ["You fish? Then here's a real challenge, pare.",
+			"Land a talakitok over 8 kilos. He feeds at the reef edge when the sky is grey. Use cut bait!"],
+		"waiting": ["Grey sky, cut bait, strong line. Good luck, pare!"],
+		"done": ["WOW! Look at that monster! You're a real mangingisda now."],
+		"money": 500, "reputation": 10, "items": {&"hook_steel": 1}},
+]
+
 ## [id, name, owner, greeting, buys_fish, has_orders, buy_prices, stock [[item, price, level]], recipes]
 const SHOPS: Array[Array] = [
 	["palengke", "Aling Rosa's Fish Stall", "Aling Rosa",
@@ -231,6 +293,8 @@ func _initialize() -> void:
 		_make_boat_part(entry)
 	for entry: Dictionary in RECIPES:
 		_make_recipe(entry)
+	for entry: Dictionary in QUESTS:
+		_make_quest(entry)
 	for entry: Array in SHOPS:
 		_make_shop(entry)
 	print("build_content: done with %d error(s)" % _errors)
@@ -372,6 +436,39 @@ func _make_boat_part(entry: Dictionary) -> void:
 	part.fuel_liters = entry.get("fuel", 0.0)
 	part.storm_safe = entry.get("storm", false)
 	_save(part, path)
+
+
+func _make_quest(entry: Dictionary) -> void:
+	var path: String = "res://data/quests/%s.tres" % entry["id"]
+	if not _should_write(path):
+		return
+	var quest := QuestData.new()
+	quest.id = StringName(entry["id"])
+	quest.order = entry["order"]
+	quest.title = entry["title"]
+	quest.giver = StringName(entry["giver"])
+	quest.summary = entry["summary"]
+	for raw: String in entry.get("requires", []):
+		quest.requires.append(StringName(raw))
+	quest.min_level = entry.get("min_level", 0)
+	for row: Array in entry["objectives"]:
+		var objective := QuestObjective.new()
+		objective.kind = row[0]
+		objective.target = StringName(row[1])
+		objective.count = row[2]
+		objective.text = row[3]
+		objective.region = StringName(row[4]) if row.size() > 4 else &""
+		objective.min_weight = row[5] if row.size() > 5 else 0.0
+		quest.objectives.append(objective)
+	quest.offer_lines = PackedStringArray(entry["offer"])
+	quest.waiting_lines = PackedStringArray(entry.get("waiting", []))
+	quest.done_lines = PackedStringArray(entry["done"])
+	quest.reward_money = entry.get("money", 0)
+	quest.reward_reputation = entry.get("reputation", 0)
+	quest.reward_items = entry.get("items", {})
+	for part_id: StringName in entry.get("boat_parts", []):
+		quest.reward_boat_parts.append(part_id)
+	_save(quest, path)
 
 
 func _make_recipe(entry: Dictionary) -> void:

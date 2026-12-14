@@ -11,3 +11,6 @@ role = "Barangay captain"
 sprite_frames = ExtResource("2_5a2yg")
 greeting_lines = PackedStringArray("Welcome to Barangay Baybay. I\'m Kapitana Elena.", "Fish all you like, but protected species go back to the sea. That\'s the rule here.")
 help_lines = PackedStringArray()
+hours = Vector2(7, 19)
+rain_line = "Mind the storm drains, everyone!"
+evening_line = "Long day at the barangay hall."

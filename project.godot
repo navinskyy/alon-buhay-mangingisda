@@ -12,7 +12,7 @@ config_version=5
 
 config/name="ALON: Buhay Mangingisda"
 config/description="A Filipino-inspired 2D pixel-art open-world fishing and exploration simulator."
-config/version="0.3.0"
+config/version="0.4.0"
 run/main_scene="res://scenes/main/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -31,6 +31,7 @@ EconomyManager="*res://scripts/autoload/economy_manager.gd"
 BoatManager="*res://scripts/autoload/boat_manager.gd"
 InventoryManager="*res://scripts/autoload/inventory_manager.gd"
 FishingManager="*res://scripts/autoload/fishing_manager.gd"
+QuestManager="*res://scripts/autoload/quest_manager.gd"
 SaveManager="*res://scripts/autoload/save_manager.gd"
 
 [display]

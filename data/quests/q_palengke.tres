@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_0wnt2"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_ag5lt"]
+
+[sub_resource type="Resource" id="Resource_7ygr3"]
+script = ExtResource("1_0wnt2")
+kind = 1
+count = 200
+text = "Sell fish worth"
+
+[resource]
+script = ExtResource("2_ag5lt")
+id = &"q_palengke"
+order = 2
+title = "Para sa Palengke (For the Market)"
+giver = &"aling_rosa"
+summary = "Aling Rosa needs a steady supplier for her stall."
+objectives = Array[ExtResource("1_0wnt2")]([SubResource("Resource_7ygr3")])
+requires = Array[StringName]([&"q_unang_huli"])
+offer_lines = PackedStringArray("You\'re Isko\'s apprentice, ha? Good. My stall needs a steady supplier.", "Sell ₱200 worth of fish and I\'ll know you\'re serious.")
+waiting_lines = PackedStringArray()
+done_lines = PackedStringArray("Ay, that\'s a good haul! Here\'s a bonus. Don\'t tell the others.")
+reward_money = 80
+reward_reputation = 3

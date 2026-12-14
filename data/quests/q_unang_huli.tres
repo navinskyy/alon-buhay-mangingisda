@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_5v4pw"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_7q0lf"]
+
+[sub_resource type="Resource" id="Resource_ci83v"]
+script = ExtResource("1_5v4pw")
+count = 3
+text = "Catch and keep 3 fish"
+
+[resource]
+script = ExtResource("2_7q0lf")
+id = &"q_unang_huli"
+order = 1
+title = "Unang Huli (First Catch)"
+giver = &"mang_isko"
+summary = "Mang Isko wants to see you keep three fish."
+objectives = Array[ExtResource("1_5v4pw")]([SubResource("Resource_ci83v")])
+offer_lines = PackedStringArray("Your lolo would be proud to see you out here, anak.", "Catch three fish and keep them. Show me you remember what he taught you.")
+waiting_lines = PackedStringArray("Three fish, anak. Cast from the dock or the beach. Patience!")
+done_lines = PackedStringArray("Hah! You\'ve got his hands. Here, a little something to start you off.")
+reward_money = 50
+reward_reputation = 2
+reward_items = {
+&"bait_hipon": 5
+}

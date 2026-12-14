@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_8x15c"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_525h6"]
+
+[sub_resource type="Resource" id="Resource_qw6wn"]
+script = ExtResource("1_8x15c")
+kind = 3
+target = &"lola_mercing"
+text = "Talk to Lola Mercing on Isla Verde"
+
+[resource]
+script = ExtResource("2_525h6")
+id = &"q_kabilang_isla"
+order = 5
+title = "Sa Kabilang Isla (To the Other Island)"
+giver = &"mang_isko"
+summary = "Sail to Isla Verde and pay your respects to Lola Mercing."
+objectives = Array[ExtResource("1_8x15c")]([SubResource("Resource_qw6wn")])
+requires = Array[StringName]([&"q_unang_huli"])
+min_level = 1
+offer_lines = PackedStringArray("You\'re making a name for yourself. Time to see more of the sea.", "Sail south-east past the red buoy to Isla Verde. Pay your respects to Lola Mercing for me.")
+waiting_lines = PackedStringArray("The red buoy, south-east of the dock. Lola Mercing is waiting.")
+done_lines = PackedStringArray("She\'s still as sharp as a hook, isn\'t she? Salamat for visiting her.")
+reward_money = 100
+reward_reputation = 3

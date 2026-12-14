@@ -4,7 +4,7 @@ extends RefCounted
 ## No file access here, so it is easy to unit test.
 
 ## Bump when the save structure changes, and add a _migrate_N_to_N+1 step.
-const FORMAT_VERSION: int = 3
+const FORMAT_VERSION: int = 4
 
 
 ## Upgrades save data from any older format to FORMAT_VERSION.
@@ -20,6 +20,8 @@ static func migrate(data: Dictionary) -> Dictionary:
 				result = _migrate_1_to_2(result)
 			2:
 				result = _migrate_2_to_3(result)
+			3:
+				result = _migrate_3_to_4(result)
 		version += 1
 		result["save_format_version"] = version
 	return result
@@ -58,6 +60,18 @@ static func _count_caught(fishing: Dictionary) -> int:
 
 ## v0.2 saves (v2) kept reputation in "fishing" and had no gear slots or market.
 ## The market and orders are rebuilt for the current day when loaded.
+## v0.4 added weather, boat upgrades and quests. Older saves start with clear
+## skies, a plain bangka and no quests taken yet.
+static func _migrate_3_to_4(data: Dictionary) -> Dictionary:
+	if not data.has("weather"):
+		data["weather"] = {"current": "clear", "next_change": 0.0}
+	if not data.has("boats"):
+		data["boats"] = {"installed": {}, "fuel": {}}
+	if not data.has("quests"):
+		data["quests"] = {"log": {}, "tracked": ""}
+	return data
+
+
 static func _migrate_2_to_3(data: Dictionary) -> Dictionary:
 	var fishing: Dictionary = data.get("fishing", {})
 	if not data.has("progression"):

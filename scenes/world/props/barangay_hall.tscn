@@ -6,14 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o84kw"]
 size = Vector2(68, 22)
 
-[node name="BarangayHall" type="StaticBody2D" unique_id=1442361099]
+[node name="BarangayHall" type="StaticBody2D" unique_id=1249053443]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1160139620]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=55378147]
 texture = ExtResource("1_prcet")
 offset = Vector2(0, -32)
 
-[node name="NightLight" type="PointLight2D" parent="." unique_id=1086608922 groups=["night_lights"]]
+[node name="NightLight" type="PointLight2D" parent="." unique_id=1342451293 groups=["night_lights"]]
 position = Vector2(0, -22)
 enabled = false
 color = Color(1, 0.86, 0.6, 1)
@@ -22,6 +22,6 @@ texture = ExtResource("2_p6ok1")
 texture_scale = 2.0
 metadata/night_energy = 0.75
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=136666642]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1604859263]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_o84kw")

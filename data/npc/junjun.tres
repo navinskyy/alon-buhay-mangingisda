@@ -13,3 +13,6 @@ sprite_frames = ExtResource("3_3nnn2")
 greeting_lines = PackedStringArray("Boss! That bangka of yours has seen better days.", "I can add a storage rack, an icebox, even a motor. Come see what I\'ve got!")
 help_lines = PackedStringArray()
 shop = ExtResource("2_jx5jh")
+hours = Vector2(6, 20)
+rain_line = "Rain means leaks. Leaks mean business, boss!"
+evening_line = "Almost done for the day, boss."

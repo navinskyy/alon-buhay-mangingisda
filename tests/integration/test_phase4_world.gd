@@ -22,6 +22,7 @@ func run() -> void:
 	await _weather_saves()
 	await _boat_shop()
 	await _isla_verde()
+	await _quests()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -342,7 +343,8 @@ func _isla_verde() -> void:
 
 	# Sail home.
 	var home_boat: Boat = _region.get_boat(&"bangka")
-	_region.player.global_position = (_region.get_node("Docks/VerdePantalan/Mooring0") as MooringPoint).get_landing_position()
+	var verde_mooring: MooringPoint = _region.get_node("Docks/VerdePantalan/Mooring0")
+	_region.player.global_position = verde_mooring.get_landing_position()
 	await wait_frames(6)
 	home_boat.board(_region.player)
 	await wait_frames(4)
@@ -353,3 +355,94 @@ func _isla_verde() -> void:
 	await wait_until(func() -> bool: return GameManager.is_gameplay_input_allowed(), 8.0)
 	_bind()
 	check(_region.region_id == &"barangay_baybay" and _region.get_boat(&"bangka").is_piloted(), "sailed home to Baybay")
+
+
+# --- Quests, hours and greetings ------------------------------------------------------
+
+func _catch(species_id: StringName, kept: bool = true, performance: float = 0.5) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var fish: FishInstance = FishGenerator.generate(ContentRegistry.get_fish(species_id), rng, performance)
+	if kept:
+		InventoryManager.bag.add_fish(fish)
+	FishingManager.record_catch(fish, kept)
+
+
+func _talk_and_close(npc_name: StringName) -> void:
+	await _talk_to(npc_name)
+	await wait_frames(4)
+	await _close_dialogue()
+	await wait_frames(4)
+
+
+func _quests() -> void:
+	_set_hour(9.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	QuestManager.reset()
+	var hud: HUD = _game.get_node("%HUD")
+	var boat: Boat = _region.get_boat(&"bangka")
+	if boat.is_piloted():
+		var mooring: MooringPoint = _region.get_node("Docks/Pantalan/Mooring0")
+		boat.global_position = mooring.global_position + Vector2(6, 0)
+		await wait_frames(4)
+		await press(&"interact")
+		await wait_until(func() -> bool: return _region.player.is_on_foot(), 4.0)
+	check(not hud.quest_panel.visible, "no quest tracker before any quest")
+
+	# Mang Isko's first quest.
+	await _talk_to(&"MangIsko")
+	check(not GameManager.is_gameplay_input_allowed(), "Mang Isko offers a quest")
+	await _close_dialogue()
+	check(QuestManager.log.get_state(&"q_unang_huli") == QuestLog.State.ACTIVE, "First Catch is active")
+	check(hud.quest_panel.visible and hud.quest_label.text.contains("(0/3)"), "the tracker shows the objective")
+	await screenshot("p4_11_quest_tracker")
+	for i: int in 3:
+		_catch(&"galunggong")
+	await wait_frames(2)
+	check(hud.quest_label.text.contains("Return to Mang Isko"), "the tracker says to go back")
+	var money: int = EconomyManager.get_money()
+	var shrimp: int = InventoryManager.bag.count_item(&"bait_hipon")
+	await _talk_and_close(&"MangIsko")
+	check(QuestManager.is_done(&"q_unang_huli"), "First Catch is complete")
+	check(EconomyManager.get_money() == money + 50 and InventoryManager.bag.count_item(&"bait_hipon") == shrimp + 5,
+			"rewarded ₱50 and 5 shrimp")
+
+	# Junjun's delivery (the rack is already installed, so he pays its value).
+	await _talk_and_close(&"Junjun")
+	check(QuestManager.log.get_state(&"q_lumang_bangka") == QuestLog.State.ACTIVE, "Junjun offers The Old Bangka")
+	InventoryManager.bag.add_item(&"lubid", 3)
+	InventoryManager.bag.add_item(&"kawayan", 2)
+	money = EconomyManager.get_money()
+	await _talk_and_close(&"Junjun")
+	check(QuestManager.is_done(&"q_lumang_bangka"), "delivered twine and bamboo")
+	check(InventoryManager.bag.count_item(&"lubid") == 0 and InventoryManager.bag.count_item(&"kawayan") == 0,
+			"the delivered items are taken")
+	check(EconomyManager.get_money() == money + 350, "already had a rack: paid its value instead")
+	(_game.get_node("%ShopMenu") as ShopMenu).close()
+	await wait_frames(2)
+
+	# Kapitana's quest shows waiting lines (she has no shop).
+	await _talk_and_close(&"KapitanaElena")
+	check(QuestManager.log.get_state(&"q_ulam") == QuestLog.State.ACTIVE, "Kapitana Elena offers Food for the Barangay")
+
+	# Villagers keep hours.
+	var rosa: NPC = _region.get_node("Entities/AlingRosa")
+	_set_hour(22.0)
+	await wait_frames(60)
+	check(not rosa.visible and not rosa.talk_interactable.enabled, "Aling Rosa goes home at night")
+	_set_hour(9.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	await wait_frames(60)
+	check(rosa.visible and rosa.talk_interactable.enabled, "and is back at her stall in the morning")
+	WeatherManager.set_weather(Weather.Kind.RAIN)
+	var isko: NPC = _region.get_node("Entities/MangIsko")
+	check(isko.greeting()[0] == isko.data.rain_line, "villagers mention the rain")
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+
+	# Quests are saved.
+	check(SaveManager.save_game(0), "save with quests")
+	QuestManager.reset()
+	check(await continue_game(0), "load with quests")
+	_bind()
+	check(QuestManager.is_done(&"q_unang_huli") and QuestManager.log.get_state(&"q_ulam") == QuestLog.State.ACTIVE,
+			"quest progress restored")

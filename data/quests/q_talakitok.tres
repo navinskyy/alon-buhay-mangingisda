@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_52e4p"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_eoalu"]
+
+[sub_resource type="Resource" id="Resource_drtta"]
+script = ExtResource("1_52e4p")
+target = &"talakitok"
+region = &"isla_verde"
+min_weight = 8.0
+text = "Catch a talakitok of 8 kg or more"
+
+[resource]
+script = ExtResource("2_eoalu")
+id = &"q_talakitok"
+order = 7
+title = "Ang Talakitok (The Giant Trevally)"
+giver = &"dodong"
+summary = "Dodong dares you to land a talakitok over 8 kg."
+objectives = Array[ExtResource("1_52e4p")]([SubResource("Resource_drtta")])
+requires = Array[StringName]([&"q_kabilang_isla"])
+offer_lines = PackedStringArray("You fish? Then here\'s a real challenge, pare.", "Land a talakitok over 8 kilos. He feeds at the reef edge when the sky is grey. Use cut bait!")
+waiting_lines = PackedStringArray("Grey sky, cut bait, strong line. Good luck, pare!")
+done_lines = PackedStringArray("WOW! Look at that monster! You\'re a real mangingisda now.")
+reward_money = 500
+reward_reputation = 10
+reward_items = {
+&"hook_steel": 1
+}

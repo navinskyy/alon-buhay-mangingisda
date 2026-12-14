@@ -13,3 +13,6 @@ sprite_frames = ExtResource("3_j1s4u")
 greeting_lines = PackedStringArray("Hmm? A new fisherman.", "A good rod is half the catch. When you\'re ready, I\'ll teach you to make one.")
 help_lines = PackedStringArray()
 shop = ExtResource("2_lvwgh")
+hours = Vector2(7, 18)
+rain_line = "Wet wood is bad wood. I'm working inside today."
+evening_line = "My eyes are tired. Quickly now."

@@ -10,6 +10,8 @@ const WEATHER_ICONS: Dictionary = {
 	"storm": preload("res://assets/ui/icon_storm.png"),
 }
 
+var quest_panel: PanelContainer
+var quest_label: Label
 var _banner_tween: Tween
 var _toast_tween: Tween
 var _fishing_hint_raw: String = ""
@@ -34,6 +36,8 @@ func _ready() -> void:
 	SettingsManager.settings_changed.connect(_refresh_key_hint)
 	TimeManager.minute_changed.connect(_on_minute_changed)
 	WeatherManager.weather_changed.connect(_on_weather_changed)
+	_build_quest_tracker()
+	QuestManager.tracker_changed.connect(refresh_quest_tracker)
 	InventoryManager.equipment_changed.connect(_refresh_bait)
 	InventoryManager.bag_changed.connect(_refresh_bait)
 	_on_money_changed(EconomyManager.get_money(), 0)
@@ -44,6 +48,27 @@ func _ready() -> void:
 	toast_label.modulate.a = 0.0
 	set_prompt("")
 	_refresh_key_hint()
+
+
+func _build_quest_tracker() -> void:
+	quest_panel = PanelContainer.new()
+	quest_panel.name = "QuestTracker"
+	quest_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	quest_panel.position = Vector2(4, 48)
+	quest_panel.modulate = Color(1, 1, 1, 0.92)
+	quest_label = Label.new()
+	quest_label.name = "QuestLabel"
+	quest_label.add_theme_constant_override(&"line_spacing", 0)
+	quest_panel.add_child(quest_label)
+	add_child(quest_panel)
+	refresh_quest_tracker()
+
+
+func refresh_quest_tracker() -> void:
+	var lines: PackedStringArray = QuestManager.tracker_lines()
+	quest_panel.visible = not lines.is_empty()
+	quest_label.text = "\n".join(lines)
+	quest_panel.reset_size()
 
 
 func set_prompt(text: String) -> void:

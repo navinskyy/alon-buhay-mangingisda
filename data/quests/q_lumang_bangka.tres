@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_j0obv"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_acx0q"]
+
+[sub_resource type="Resource" id="Resource_dl1ek"]
+script = ExtResource("1_j0obv")
+kind = 2
+target = &"lubid"
+count = 3
+text = "Bring 3 abaca twine"
+
+[sub_resource type="Resource" id="Resource_wepnu"]
+script = ExtResource("1_j0obv")
+kind = 2
+target = &"kawayan"
+count = 2
+text = "Bring 2 bamboo poles"
+
+[resource]
+script = ExtResource("2_acx0q")
+id = &"q_lumang_bangka"
+order = 3
+title = "Ang Lumang Bangka (The Old Bangka)"
+giver = &"junjun"
+summary = "Junjun will build you a storage rack from twine and bamboo."
+objectives = Array[ExtResource("1_j0obv")]([SubResource("Resource_dl1ek"), SubResource("Resource_wepnu")])
+requires = Array[StringName]([&"q_unang_huli"])
+offer_lines = PackedStringArray("Boss, your bangka\'s seats are falling apart.", "Bring me 3 abaca twine and 2 bamboo poles and I\'ll build you a storage rack. Free!")
+waiting_lines = PackedStringArray()
+done_lines = PackedStringArray("Perfect! Give me a minute... There! Four more slots for your catch.")
+reward_reputation = 3
+reward_boat_parts = Array[StringName]([&"boat_rack"])

@@ -6,10 +6,12 @@ const FISH_DIR: String = "res://data/fish"
 const ITEM_DIRS: PackedStringArray = [
 	"res://data/items", "res://data/rods", "res://data/gear", "res://data/boat_parts"]
 const SHOP_DIR: String = "res://data/shops"
+const QUEST_DIR: String = "res://data/quests"
 
 var _fish: Dictionary = {}
 var _items: Dictionary = {}
 var _shops: Dictionary = {}
+var _quests: Array[QuestData] = []
 
 
 func _ready() -> void:
@@ -33,6 +35,11 @@ func reload() -> void:
 		var shop: ShopData = resource as ShopData
 		if shop != null:
 			_shops[shop.id] = shop
+	_quests.clear()
+	for resource: Resource in _load_dir(QUEST_DIR):
+		if resource is QuestData:
+			_quests.append(resource as QuestData)
+	_quests.sort_custom(func(a: QuestData, b: QuestData) -> bool: return a.order < b.order)
 
 
 func get_fish(id: StringName) -> FishData:
@@ -57,6 +64,18 @@ func get_bait(id: StringName) -> BaitData:
 
 func get_rod(id: StringName) -> RodData:
 	return _items.get(id) as RodData
+
+
+## All quests in story order.
+func all_quests() -> Array[QuestData]:
+	return _quests.duplicate()
+
+
+func get_quest(id: StringName) -> QuestData:
+	for quest: QuestData in _quests:
+		if quest.id == id:
+			return quest
+	return null
 
 
 func get_shop(id: StringName) -> ShopData:
