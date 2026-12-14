@@ -12,6 +12,7 @@ assets/regions/<id>/:
                R = signed distance to the shore (0.5 = shore, >0.5 water),
                G = fresh water, B = deep sea.
   overlay.png  Things above the water: the dock planks and its shadow, lily pads.
+  minimap.png  The ground with the water tinted by depth, for the journal map.
 
 The tile map stays the source of truth for collision and fishing spots; the
 baked edges never move more than a few pixels from the tile edges.
@@ -325,6 +326,20 @@ def bake(json_path: str, theme_name: str | None = None) -> None:
     out_dir = os.path.join(ROOT, "assets", "regions", region_id)
     os.makedirs(out_dir, exist_ok=True)
     Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").save(os.path.join(out_dir, "ground.png"))
+
+    # Minimap (journal): the ground with the sea and ponds tinted by depth.
+    depth = np.clip(dist_in / 80.0 + ndimage.gaussian_filter(deep_t.astype(np.float32), 18.0) * 0.55, 0, 1)
+    sea_cols = np.stack([hexc(c) for c in ("#7fe0d6", "#3fb3c0", "#1b8a9a", "#14607a", "#0d3f57")])
+    idx = np.clip((depth * 5 + (dith - 0.5) * 0.5).astype(np.int32), 0, 4)
+    water_rgb = sea_cols[idx]
+    pond_rgb = np.broadcast_to(hexc("#3f8f7a"), water_rgb.shape)
+    mini = rgb.copy()
+    clarity = np.clip(0.55 + depth * 0.45, 0, 1)[..., None]
+    mini[water] = (mini * (1 - clarity) + water_rgb * clarity)[water]
+    mini[water & fresh] = (rgb * 0.35 + pond_rgb * 0.65)[water & fresh]
+    shore = water & (dist_in < 2.5) & ~fresh
+    mini[shore] = hexc("#e9fbf7")
+    Image.fromarray(np.clip(mini, 0, 255).astype(np.uint8), "RGB").save(os.path.join(out_dir, "minimap.png"))
 
     # Water data texture.
     sd = np.where(water, dist_in, -dist_out).astype(np.float32)

@@ -67,8 +67,12 @@ Autoloads are added **only when a system needs them**, not all at once.
 | `TimeManager` | Game clock (day, hour), drives fish hours and freshness | Phase 2 ✅ |
 | `ProgressionManager` | Reputation points and levels (`Reputation`), `level_up` signal | Phase 3 ✅ |
 | `InventoryManager` | Bag, per-boat storage, equipped rod, gear (line, hook, reel) and bait, combined `FishingStats`, fish freshness | Phase 2 ✅ |
-| `FishingManager` | Catch log, catch reputation rewards (via `ProgressionManager`), shared RNG, weather placeholder | Phase 2 ✅ |
-| `WeatherManager` | Weather state and forecasts | Phase 4 |
+| `FishingManager` | Catch log, catch reputation rewards (via `ProgressionManager`), shared RNG | Phase 2 ✅ |
+| `WeatherManager` | Current weather, when it next changes, the `wind` global shader parameter | Phase 4 ✅ |
+| `BoatManager` | Boat parts installed per boat, fuel, storage capacity, cooler and storm safety | Phase 4 ✅ |
+| `QuestManager` | Quest offers, turn-ins and progress from game events; the HUD tracker text | Phase 4 ✅ |
+
+`ProgressionManager` also owns achievements and visited regions (Phase 4). Autoload order matters for loading saves: time, weather, progression, economy, boats, inventory, fishing, quests.
 
 Rules:
 - Managers own **state and rules**, not presentation. UI listens to their signals.
@@ -150,9 +154,10 @@ UI never mutates state directly. Later, these commands can be routed through an 
 - Autosave on sleep and region change. Manual save from the pause menu.
 - Each system exposes `to_save_data() -> Dictionary` and `load_save_data(data: Dictionary)`.
 - Pure format logic (version, migrations, slot summaries) lives in `scripts/systems/save_data.gd` so it is unit tested.
-- Current save shape (**format 3**): `save_format_version`, `game_version`, `saved_at`, `play_time`, `region`, `economy {money, market {day, featured, demand}, orders {next_id, orders[]}, transactions[], lifetime_sales}`, `progression {reputation}`, `time {total_minutes}`, `inventory {bag[], storages{boat_id: []}, rod, bait, gear {line, hook, reel}}`, `fishing {catch_log}`, `world {region_id, player {...}, boats {...}}`. Slots are `null`, `{item, quantity}` or `{fish: {species, weight, length, quality, freshness, caught_at, location}}`.
+- Format 4 (Phase 4) adds `weather {current, next_change}`, `boats {installed {boat: {slot: part}}, fuel {boat: liters}}`, `quests {log {id: {state, progress[]}}, tracked}` and, in `progression`, `achievements[]` and `visited[]`. Migration 3→4 fills them with empty defaults.
+- Format 3 shape: `save_format_version`, `game_version`, `saved_at`, `play_time`, `region`, `economy {money, market {day, featured, demand}, orders {next_id, orders[]}, transactions[], lifetime_sales}`, `progression {reputation}`, `time {total_minutes}`, `inventory {bag[], storages{boat_id: []}, rod, bait, gear {line, hook, reel}}`, `fishing {catch_log}`, `world {region_id, player {...}, boats {...}}`. Slots are `null`, `{item, quantity}` or `{fish: {species, weight, length, quality, freshness, caught_at, location}}`.
 - Migration 1→2 gives v0.1 saves the new-game starting kit and clock. Migration 2→3 moves `fishing.reputation` to `progression.reputation` and adds empty gear slots. A v0.2 save with no market data gets a fresh market and orders for its current day.
-- Load order matters: time, progression, economy, inventory, fishing.
+- Load order matters: time, weather, progression, economy, boats, inventory (boat storage sizes come from boat parts), fishing, quests.
 
 ## 9. Testing
 
@@ -164,7 +169,9 @@ UI never mutates state directly. Later, these commands can be routed through an 
   - `phase1_playthrough.tscn`: 50 checks (menus, walking, dialogue, boat, docking, save/load, pause, touch).
   - `phase2_fishing.tscn`: 54 checks (cast, bite, a simulated player for the minigame, keep/release, protected species, pond/reef/boat fishing, inventory screen, freshness, bait help, save/load).
   - `phase3_economy.tscn`: 55 checks (talk to each shopkeeper, sell and demand, orders, buy with quantities, level locks, sell shells, buy materials and craft, equip gear and check stats, a debris catch, a new market day, save/load of money, reputation, gear, orders and market).
+  - `phase4_world.tscn`: 102 checks (day/night tint and lights, rain and storm visuals and effects, sleeping, weather saves, Junjun's shop and every boat part, motor speed and fuel, storm gusts, the locked and open sea route, arriving at Isla Verde, island fish, Lola Mercing, saving on the island, sailing home, quests from offer to reward, villager hours and rain greetings, the journal tabs and map, achievements, J/M keys and the bag's Journal button).
   - Without `--headless` they also save screenshots.
+- `tests/unit/test_visuals.gd` checks that every tile center agrees with the baked art (water where boats float, land where you walk), so the drawn shoreline can't drift from collision.
 - Tests run as **scenes**, not with `--script`: a `--script` main loop compiles before autoload names exist, so any script using `GameManager` etc. would fail to compile.
 - Every major system gets unit tests for its pure logic, plus a manual test checklist in its PR.
 
@@ -198,3 +205,8 @@ UI never mutates state directly. Later, these commands can be routed through an 
 | ADR-017 | Economy rules as pure classes (`Market`, `OrderBoard`, `ShopLogic`, `Crafting`, `Reputation`) | Same reasons as ADR-012: seeded, testable, server-ready. Commands are all-or-nothing |
 | ADR-018 | Reputation in its own `ProgressionManager` | Fishing, the economy and later quests all award it; none of them should own it |
 | ADR-019 | Equipment folds into one `FishingStats` value | Fishing code reads one object and never needs to know which gear exists |
+| ADR-020 | Bake region art to images; keep the tile map hidden for logic | Organic shores and rich detail that tiles can't give, with tile-accurate collision and fishing; a unit test keeps them in agreement |
+| ADR-021 | One water shader driven by a baked data map (shore distance, fresh, deep) | Animated, depth-aware water for a whole region in one draw call, tunable by weather |
+| ADR-022 | Weather and quests as pure rule classes plus thin managers | Same as ADR-012/017: deterministic, unit-tested, server-ready |
+| ADR-023 | Regions travel by sea routes (`TravelPoint`) and load in-place behind a fade | Keeps the Game scene, HUD and managers alive; the boat comes along |
+| ADR-024 | Boat parts are items Junjun installs, not bag items | Upgrades can't be lost, sold or dropped; buying uses the normal shop flow |

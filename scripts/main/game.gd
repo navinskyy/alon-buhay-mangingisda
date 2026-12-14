@@ -10,6 +10,7 @@ const TRAVEL_MINUTES: float = 45.0
 var region: Region = null
 var day_night: DayNight
 var weather_overlay: WeatherOverlay
+var journal_menu: JournalMenu
 var _autosave_timer: float = 0.0
 var _sleeping: bool = false
 var _traveling: bool = false
@@ -51,6 +52,11 @@ func _ready() -> void:
 	GameManager.notified.connect(hud.show_toast)
 	GameManager.travel_requested.connect(travel_to)
 	WeatherManager.weather_changed.connect(_on_weather_changed)
+	journal_menu = JournalMenu.new()
+	journal_menu.name = "JournalMenu"
+	$UI.add_child(journal_menu)
+	$UI.move_child(journal_menu, pause_menu.get_index())
+	inventory_menu.journal_requested.connect(_on_journal_from_bag)
 	day_night = DayNight.new()
 	world.add_child(day_night)
 	weather_overlay = WeatherOverlay.new()
@@ -74,6 +80,7 @@ func load_region(region_id: StringName) -> void:
 	world.add_child(region)
 	GameManager.current_region = region
 	GameManager.current_region_id = region.region_id
+	ProgressionManager.visit_region.call_deferred(region.region_id)
 	if not GameManager.pending_world_data.is_empty():
 		region.load_save_data(GameManager.pending_world_data)
 		GameManager.pending_world_data = {}
@@ -110,12 +117,30 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"pause") and not pause_menu.is_settings_open() and not inventory_menu.is_open() \
-			and not shop_menu.is_open():
+			and not shop_menu.is_open() and not journal_menu.is_open():
 		get_viewport().set_input_as_handled()
 		toggle_pause()
 	elif event.is_action_pressed(&"open_inventory") and not get_tree().paused:
 		get_viewport().set_input_as_handled()
 		open_inventory()
+	elif event.is_action_pressed(&"open_journal") and not get_tree().paused:
+		get_viewport().set_input_as_handled()
+		open_journal()
+	elif event.is_action_pressed(&"open_map") and not get_tree().paused:
+		get_viewport().set_input_as_handled()
+		open_journal(JournalMenu.Tab.MAP)
+
+
+func open_journal(tab: JournalMenu.Tab = JournalMenu.Tab.FISH) -> void:
+	if get_tree().paused or fishing.is_busy() or not GameManager.is_gameplay_input_allowed():
+		return
+	AudioManager.play_sfx(&"ui_confirm")
+	journal_menu.open(tab)
+
+
+func _on_journal_from_bag() -> void:
+	inventory_menu.close()
+	open_journal()
 
 
 func open_inventory() -> void:

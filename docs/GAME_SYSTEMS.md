@@ -12,15 +12,30 @@ How each system is meant to work, which other systems it depends on, and when it
 - **Animation:** idle, walk, cast, reel and carry, for 4 directions.
 - **Boarding:** at a dock `Interactable`, the player node is reparented to the boat and control passes to the boat controller.
 
-## Boats — Phase 1 (basic ✅), Phase 4 (upgrades)
+## Boats — Phase 1 (basic ✅), Phase 4 (upgrades ✅ for the bangka)
+**Junjun's Boat Shed (Phase 4).** Parts are installed on your bangka straight away (`BoatPartData`, `BoatManager`):
+
+| Part | Effect | Price | Level |
+|---|---|---|---|
+| Gasolina (1 L) | Fuel for the motor; 20 L tank | ₱15 | 0 |
+| Storage Rack | +4 boat storage slots (6 → 10) | ₱350 | 0 |
+| Icebox | Fish aboard lose freshness half as fast | ₱450 | 1 |
+| Outboard Motor | ×1.9 top speed while it has fuel (~0.05 L/s), comes with 5 L | ₱1,500 | 2 |
+| Reinforced Outrigger | Storms no longer shove the boat around | ₱800 | 3 |
+
+- With the motor the bangka shows an engine at the stern, a foam wake and a putt-putt sound; when the tank runs dry you're back to rowing.
+- In a storm, a boat without the reinforced outrigger gets pushed by random gusts.
+
+Planned boat tiers (later):
+
 | Boat | Speed | Storage | Fuel | Notes |
 |---|---|---|---|---|
 | Wooden bangka | Slow (paddle) | 6 slots | None | Starting boat |
 | Motorized bangka | Medium | 12 | Small tank | Reaches mangroves and the lake |
 | Fishing vessel | Medium-fast | 24 | Medium | Handles rough weather |
 | Deep-sea boat | Fast | 40 | Large | Reaches the deep ocean |
-- Durability drops in storms and on reefs. Repairs at Junjun's.
 - Docking only at dock points. The boat persists where it was left.
+- Not built yet: boat durability and repairs (open question in the GDD).
 
 ## Fishing — Phase 2 ✅
 Code: `scripts/fishing/`. The flow is run by `FishingController` (a node in the Game scene). The rules live in pure classes that are unit tested.
@@ -109,28 +124,74 @@ Items above your reputation level are listed in grey with their required level. 
 | Wooden reel | +0.08 reel power | crafted |
 | Metal reel | +0.15 reel power, +2 kg | ₱400, Lv 3 |
 
-## World — Phase 1 (base), Phase 2 (clock), Phase 4 (day/night and weather)
+## World — Phase 1 (base), Phase 2 (clock), Phase 4 (day/night, weather, regions) ✅
 - `TimeManager` (Phase 2): game clock starting at Day 1, 6:00 AM. One game minute is 0.75 real seconds, so a day is about 18 minutes. The clock pauses on menus, in dialogue and while paused. It drives fish active hours and freshness.
-- Each region is its own scene, loaded by `SceneManager` with a transition.
 - `FishingZone` areas mark where and what can be fished.
-- **Day/night:** a `CanvasModulate` color curve plus light sources (lamps, windows, lanterns on boats).
-- **Weather:** clear, cloudy, rain, storm. It changes fish tables, boat handling and visuals.
+- **Day/night** (`DayNight`, a `CanvasModulate`): night blue, warm dawn (4:30–8:00) and dusk (16:30–20:30). Lamp posts, house windows, the sari-sari store and market stalls glow (`PointLight2D`, group `night_lights`) from dusk to dawn and during storms.
+- **Weather** (`Weather` rules, `WeatherManager`): clear, cloudy, rain, storm. It changes every 3–7 game hours (a seeded Markov chain), and is saved.
 
-## NPCs and quests — Phase 1 (dialogue), Phase 4 (quests)
-- `NPCData` Resource: id, name, portrait, schedule, dialogue sets.
-- Dialogue runs from data, with a simple condition system based on flags, reputation and items.
-- `QuestData` Resource: steps (talk, catch X, deliver Y, reach place), rewards and prerequisites.
-- Quest tracker in the HUD and a quest log in the journal.
+| Weather | Bites | Look and feel |
+|---|---|---|
+| Clear | normal | sun glints on the water, light breeze |
+| Cloudy | 10% faster | drifting cloud shadows |
+| Rain | 25% faster | slanted rain, grey light, cloudy water, rain ambience |
+| Storm | 15% slower | heavy rain, lightning and thunder, rough sea, strong wind, lamps on, boats pushed around |
+
+- Some fish prefer weather (talakitok: cloudy, rain, storm); out of their weather they're 70% rarer.
+- Wind drives plant sway through the global shader parameter `wind`.
+- **Sleeping:** use your house from 6 PM to 5 AM to sleep until 6 AM. The night passes, the weather rolls, and the game autosaves.
+- **Regions:** Barangay Baybay and **Isla Verde**. Red-and-white buoys (`TravelPoint`) mark sea routes. Sail up and press the action button: the route to Isla Verde opens at reputation level 1. The crossing takes 45 game minutes; you arrive aboard by the island's buoy, and the game autosaves.
+
+### Isla Verde (Phase 4)
+A coral-reef island south-east of Baybay: white beaches, a lush forest, a freshwater spring (*bukal*), a hamlet with two homes, a north dock and three reefs (east, west, south).
+- **Islanders:** Lola Mercing (elder) and Dodong (reef diver).
+- **Fish found only here:** Bisugo (common), Isdang Loro / parrotfish and Labahita / surgeonfish (uncommon, reef, daytime), Talakitok / giant trevally (rare, difficulty 8, grey weather) and the protected Pawikan / green sea turtle.
+- Fish without a region limit (galunggong, lapu-lapu, maya-maya, tambakol, kugtong, and tilapia and dalag at the spring) live here too.
+
+## Look and art — Phase 4 visual upgrade ✅
+- Each region's ground is **baked** into one detailed image (`tools/art/bake_region.py`). It has dithered grass with light and dark patches, tufts and flower clusters, sand with wet sand at the waterline, dirt paths worn lighter in the middle, pebbles, shells, starfish, washed-up seaweed and footprints. Underwater there's sea floor, seagrass and coral gardens at the reefs. Shorelines are smoothed and noise-warped instead of following 16-pixel steps. The tile map is still there, hidden, as the source of truth for collision and fishing.
+- **Water** is one animated shader over the sea floor: see-through shallows, depth colors, caustic light, a moving swell, foam bands rolling onto the beach and washing up the sand, and sun glints. Weather changes it.
+- **Props:** a detailed palm, bushes, rocks, and 18 new pieces: banana plants, mango trees, hibiscus, reeds, tall grass, bamboo fences, laundry lines, beached bangkas, fish-drying racks, coconuts, firewood, a water pump, a basketball hoop and flower pots. Plants sway in the wind.
+- **Critters:** chickens peck around the houses, butterflies flutter over the meadows, seagulls glide over the beach (with shadows). They go home at night and in bad weather.
+- **Villagers** are redrawn with rounded heads, faces, shading, collars and better hats.
+
+## NPCs and quests — Phase 1 (dialogue), Phase 4 (quests, hours) ✅
+- `NPCData`: id, name, role, greeting, optional shop and bait help, **hours** (they go home outside them), a **rain line** and an **evening line** they open with.
+
+| Villager | Hours |
+|---|---|
+| Mang Isko | 4 AM – 9 PM |
+| Aling Rosa | 5 AM – 6 PM |
+| Ate Liza | 6 AM – 9 PM |
+| Kapitana Elena | 7 AM – 7 PM |
+| Junjun | 6 AM – 8 PM |
+| Mang Tomas | 7 AM – 6 PM |
+| Lola Mercing (Isla Verde) | 5 AM – 9 PM |
+| Dodong (Isla Verde) | 5 AM – 7 PM |
+
+- Talking to someone, in order: bait help if you have none → a quest turn-in or offer → their shop → "still waiting" quest lines → their greeting.
+- `QuestData` + `QuestObjective` (`catch`, `sell`, `deliver`, `talk`, `release`) with money, reputation, item and boat-part rewards and prerequisites; `QuestLog` (pure) holds state and progress; `QuestManager` feeds it events and runs offers and turn-ins. Deliveries are taken from the bag and boat storage on turn-in.
+- The **HUD tracker** (top left) shows the current quest and its objectives, then "Return to …".
+
+| # | Quest | From | Do | Reward |
+|---|---|---|---|---|
+| 1 | Unang Huli (First Catch) | Mang Isko | Keep 3 fish | ₱50, +2, 5 shrimp |
+| 2 | Para sa Palengke | Aling Rosa | Sell ₱200 of fish | ₱80, +3 |
+| 3 | Ang Lumang Bangka | Junjun | Bring 3 twine, 2 bamboo | Storage rack (or its value), +3 |
+| 4 | Ulam para sa Barangay | Kapitana Elena | Bring 2 tilapia | ₱120, +4 |
+| 5 | Sa Kabilang Isla (Lv 1) | Mang Isko | Talk to Lola Mercing on Isla Verde | ₱100, +3 |
+| 6 | Bantay-Dagat | Lola Mercing | Release 3 young or protected fish | ₱150, +6, 8 squid |
+| 7 | Ang Talakitok | Dodong | Catch a talakitok of 8 kg+ on Isla Verde | ₱500, +10, steel hook |
 
 ## Progression — Phase 3 ✅ (reputation), Phase 4 (journal, achievements)
 - `ProgressionManager` holds reputation points. `Reputation` turns them into **levels 0–10** (thresholds 0, 10, 25, 50, 80, 120, 170, 230, 300, 380, 470).
 - Earned from: first catch of a species (+1), releasing protected (+3) or undersized (+1) fish, orders (+2 to +10), and every ₱250 of sales (+1).
-- Unlocks so far: shop stock and recipes. Later: boats, regions and story.
+- Unlocks: shop stock and recipes, boat parts, the sea route to Isla Verde (Lv 1) and quests.
 - A "Reputation level N!" message appears on level-up. The level is shown in shops, the inventory screen and save slots.
-- Fish journal: species discovered, records, locations.
-- Achievements: data-defined, checked on signals.
+- **Journal** (J, M for the map, or the bag's Journal button): **Fish**, the species you've discovered (13 so far), with silhouettes for the rest, records, waters, hours, favorite baits and weather. **Quests**, active and completed. **Map**, each island you've been to, with you, your boat, villagers, docks, reefs and sea routes. **Achievements.**
+- **Achievements** (`Achievements` rules, checked by `ProgressionManager` on catches, money, boat parts, quests, level-ups and region visits), 13 of them: first catch, 25 and 100 fish, every Baybay species, every Isla Verde species, a 10 kg fish, release 10 fish, free a pawikan, have ₱5,000, get the motor, sail to Isla Verde, finish 4 quests, beat Dodong's challenge.
 
-## Save — Phase 1 ✅ (format 3 in Phase 3)
+## Save — Phase 1 ✅ (format 4 in Phase 4)
 - See TECHNICAL_ARCHITECTURE.md §8. Multiple slots, autosave and manual save, versioned format, `.bak` backup.
 
 ## UI — across phases

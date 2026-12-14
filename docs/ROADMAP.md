@@ -47,13 +47,17 @@ Development follows milestones. Each phase ends with a runnable project, passing
 - [x] Transaction log, save format 3 with migration
 - Moved to Phase 4: Junjun's shop (boat parts and fuel), which belongs with boat upgrades
 
-## Phase 4 — Expansion (v0.4+)
-- [ ] Isla Verde, then the remaining regions one at a time
-- [ ] Day/night cycle and weather
-- [ ] NPC schedules, dialogue and quests
-- [ ] More fish species
-- [ ] Boat upgrades (motorized, fishing vessel, deep-sea) and Junjun's boat shop
-- [ ] Fish journal, map, achievements
+## Phase 4 — Expansion (v0.4.0, first slice ✅)
+- [x] Visual upgrade: baked detailed region art, animated water, 18 new props, swaying plants, critters, redrawn villagers
+- [x] Day/night cycle with night lights; weather (clear, cloudy, rain, storm) with visuals, sound and fishing effects; sleeping
+- [x] Junjun's boat shed: motor and fuel, storage rack, icebox, reinforced outrigger
+- [x] Isla Verde, the sea route to it, two islanders and five island species
+- [x] Quests (7-quest storyline), HUD tracker, villager hours and moods
+- [x] Journal: fish, quests, map, achievements
+- [ ] Remaining regions, one at a time: Lawa ng Ulap, Isla ng Kawayan, ... (each with fish, NPCs, quests, art)
+- [ ] Boat tiers beyond the bangka (fishing vessel, deep-sea boat)
+- [ ] Walking NPC schedules (villagers currently appear and disappear at their hours)
+- [ ] Main story beyond the first storyline
 
 ## Later
 - Android export and touch polish, then iOS

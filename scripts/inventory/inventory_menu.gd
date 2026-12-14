@@ -5,6 +5,8 @@ extends Control
 ## equip rods, lines, hooks and reels.
 
 signal closed
+## The Journal button was pressed (the game closes the bag and opens the journal).
+signal journal_requested
 
 ## How close (px) the player must be to a moored boat to reach its storage.
 const BOAT_REACH: float = 40.0
@@ -52,6 +54,12 @@ func _ready() -> void:
 	use_bait_button.pressed.connect(_on_use_bait)
 	equip_button.pressed.connect(_on_equip)
 	close_button.pressed.connect(close)
+	var journal_button := Button.new()
+	journal_button.name = "JournalButton"
+	journal_button.text = "Journal"
+	journal_button.pressed.connect(func() -> void: journal_requested.emit())
+	close_button.get_parent().add_child(journal_button)
+	close_button.get_parent().move_child(journal_button, close_button.get_index())
 	InventoryManager.bag_changed.connect(_refresh)
 	InventoryManager.storage_changed.connect(func(_id: StringName) -> void: _refresh())
 	InventoryManager.equipment_changed.connect(_refresh)

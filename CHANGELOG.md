@@ -5,6 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-14 — Phase 4: Expansion (first slice)
+
+### Added
+- **Detailed visuals:** each region's ground is baked into one detailed image with organic shorelines, wet sand, worn dirt paths, flowers, pebbles, shells, seagrass and coral. Water is a single animated shader with see-through shallows, depth colors, caustics, swell, foam rolling onto the beach and sun glints. There are 18 new props with wind sway, plus chickens, butterflies and seagulls. The villagers are redrawn.
+- **Day and night:** warm dawns and dusks, blue nights, and lamps and windows that light up. **Sleep at home** from 6 PM to wake at 6 AM (with an autosave).
+- **Weather:** clear, cloudy, rain and storm, with drifting cloud shadows, rain, lightning and thunder, and rain and night ambience. It changes fish bites and which fish appear, roughens the sea, bends the plants and shoves unprotected boats in storms. A weather icon sits in the HUD.
+- **Junjun's Boat Shed:** an outboard motor (×1.9 speed, fuel), a storage rack, an icebox and a reinforced outrigger, all installed straight onto your bangka.
+- **Isla Verde:** a coral-reef island reached by sailing past the red buoy (reputation 1). It has Lola Mercing and Dodong, a spring and three reefs, plus five species found only there: bisugo, isdang loro, labahita, talakitok and the protected pawikan.
+- **Quests:** a seven-quest storyline across both islands, a HUD quest tracker, and rewards of money, reputation, items or a boat part.
+- **Villager hours and moods:** shops open and close, everyone goes home at night, and they mention the rain and the evening.
+- **Journal** (J / M / Journal button in the bag): a fish collection with records, quests, a map of each island, and 13 achievements.
+- **Tests:** 106 unit tests (35 new) and a 102-check Phase 4 playthrough.
+
+### Changed
+- Save format 4 (weather, boats, quests, achievements, visited regions) with migration from format 3.
+- The economy playthrough starts at 9 AM, when every shop is open.
+- Fish weather preferences in content are now actually loaded (they were silently ignored before).
+
+### Fixed
+- Python bytecode caches are no longer tracked in git.
+
 ## [0.3.0] — 2026-12-14 — Phase 3: Economy
 
 ### Added
