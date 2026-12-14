@@ -1,17 +1,25 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/props/palm_tree.png" id="1_aek41"]
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_rrvkv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/palm_tree.png" id="2_0p30s"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrvkv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o0k76"]
+shader = ExtResource("1_rrvkv")
+shader_parameter/strength = 1.5
+shader_parameter/wind = null
+shader_parameter/speed = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5mbr"]
 size = Vector2(6, 4)
 
-[node name="PalmTree" type="StaticBody2D" unique_id=550862056]
+[node name="PalmTree" type="StaticBody2D" unique_id=1378824502]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=2015423542]
-texture = ExtResource("1_aek41")
-offset = Vector2(0, -24)
+[node name="Sprite" type="Sprite2D" parent="." unique_id=907782647 groups=["swaying"]]
+material = SubResource("ShaderMaterial_o0k76")
+texture = ExtResource("2_0p30s")
+offset = Vector2(0, -28)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1236319549]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=372024434]
 position = Vector2(0, -2)
-shape = SubResource("RectangleShape2D_rrvkv")
+shape = SubResource("RectangleShape2D_m5mbr")

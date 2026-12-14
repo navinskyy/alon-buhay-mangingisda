@@ -22,21 +22,40 @@ const TILES_PNG: String = "res://assets/tilesets/baybay_tiles.png"
 const FONT_PATH: String = "res://assets/fonts/alon_pixel.fnt"
 
 ## name -> [footprint size, footprint center y offset from the base]
+## Prop name -> [collision size (ZERO = none), collision y offset, wind sway in px (0 = none)].
 const PROPS: Dictionary = {
-	"palm_tree": [Vector2(6, 4), -2.0],
-	"bush": [Vector2(12, 6), -3.0],
-	"rock": [Vector2(12, 6), -3.0],
-	"nipa_hut": [Vector2(56, 16), -12.0],
-	"nipa_hut_b": [Vector2(56, 16), -12.0],
-	"sari_sari_store": [Vector2(56, 14), -10.0],
-	"market_stall": [Vector2(40, 10), -11.0],
-	"barangay_hall": [Vector2(68, 22), -14.0],
-	"boat_shed": [Vector2(56, 14), -11.0],
-	"sign": [Vector2(10, 4), -2.0],
-	"fish_basket": [Vector2(12, 6), -3.0],
-	"crate": [Vector2(12, 8), -4.0],
-	"net_rack": [Vector2(28, 4), -3.0],
-	"lamp_post": [Vector2(4, 4), -2.0],
+	"palm_tree": [Vector2(6, 4), -2.0, 1.5],
+	"bush": [Vector2(14, 6), -3.0, 0.5],
+	"bush_berries": [Vector2(14, 6), -3.0, 0.5],
+	"hibiscus": [Vector2(14, 6), -3.0, 0.5],
+	"rock": [Vector2(13, 6), -3.0, 0.0],
+	"rocks_small": [Vector2(14, 5), -3.0, 0.0],
+	"banana_plant": [Vector2(6, 4), -2.0, 1.2],
+	"mango_tree": [Vector2(10, 6), -3.0, 0.8],
+	"tall_grass": [Vector2.ZERO, 0.0, 1.0],
+	"tall_grass_b": [Vector2.ZERO, 0.0, 1.0],
+	"reeds": [Vector2.ZERO, 0.0, 1.2],
+	"bamboo_fence": [Vector2(16, 4), -2.0, 0.0],
+	"laundry_line": [Vector2(44, 3), -2.0, 0.6],
+	"beached_bangka": [Vector2(44, 8), -6.0, 0.0],
+	"drying_rack": [Vector2(36, 4), -2.0, 0.0],
+	"coconut_pile": [Vector2(12, 5), -3.0, 0.0],
+	"firewood": [Vector2(14, 5), -3.0, 0.0],
+	"water_pump": [Vector2(10, 4), -3.0, 0.0],
+	"basketball_hoop": [Vector2(6, 4), -2.0, 0.0],
+	"flower_pot": [Vector2(8, 4), -2.0, 0.3],
+	"flower_pot_b": [Vector2(8, 4), -2.0, 0.3],
+	"nipa_hut": [Vector2(56, 16), -12.0, 0.0],
+	"nipa_hut_b": [Vector2(56, 16), -12.0, 0.0],
+	"sari_sari_store": [Vector2(56, 14), -10.0, 0.0],
+	"market_stall": [Vector2(40, 10), -11.0, 0.0],
+	"barangay_hall": [Vector2(68, 22), -14.0, 0.0],
+	"boat_shed": [Vector2(56, 14), -11.0, 0.0],
+	"sign": [Vector2(10, 4), -2.0, 0.0],
+	"fish_basket": [Vector2(12, 6), -3.0, 0.0],
+	"crate": [Vector2(12, 8), -4.0, 0.0],
+	"net_rack": [Vector2(28, 4), -3.0, 0.0],
+	"lamp_post": [Vector2(4, 4), -2.0, 0.0],
 }
 
 const NPCS: Dictionary = {
@@ -223,6 +242,7 @@ func _build_boat_frames() -> void:
 # --- Props and NPC data -------------------------------------------------------
 
 func _build_props() -> void:
+	var sway_shader: Shader = load("res://shaders/sway.gdshader")
 	for prop_name: String in PROPS.keys():
 		var texture: Texture2D = load("res://assets/sprites/props/%s.png" % prop_name)
 		var root := StaticBody2D.new()
@@ -233,14 +253,23 @@ func _build_props() -> void:
 		sprite.name = "Sprite"
 		sprite.texture = texture
 		sprite.offset = Vector2(0, -texture.get_height() / 2.0)
+		var sway: float = PROPS[prop_name][2]
+		if sway > 0.0:
+			var material := ShaderMaterial.new()
+			material.shader = sway_shader
+			material.set_shader_parameter(&"strength", sway)
+			sprite.material = material
+			sprite.add_to_group(&"swaying", true)
 		root.add_child(sprite)
-		var shape_node := CollisionShape2D.new()
-		shape_node.name = "Collision"
-		var shape := RectangleShape2D.new()
-		shape.size = PROPS[prop_name][0]
-		shape_node.shape = shape
-		shape_node.position = Vector2(0, PROPS[prop_name][1])
-		root.add_child(shape_node)
+		var size: Vector2 = PROPS[prop_name][0]
+		if size != Vector2.ZERO:
+			var shape_node := CollisionShape2D.new()
+			shape_node.name = "Collision"
+			var shape := RectangleShape2D.new()
+			shape.size = size
+			shape_node.shape = shape
+			shape_node.position = Vector2(0, PROPS[prop_name][1])
+			root.add_child(shape_node)
 		_own(root, root)
 		var packed := PackedScene.new()
 		packed.pack(root)
@@ -386,18 +415,6 @@ func _ground_tile(ch: String, x: int, y: int) -> Vector2i:
 	return Vector2i(v, 0)
 
 
-func _neighbor_mask(rows: PackedStringArray, x: int, y: int, matches: Callable) -> int:
-	var mask: int = 0
-	var offsets: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
-	for i: int in 4:
-		var nx: int = x + offsets[i].x
-		var ny: int = y + offsets[i].y
-		if ny >= 0 and ny < rows.size() and nx >= 0 and nx < rows[ny].length():
-			if matches.call(rows[ny][nx]):
-				mask |= 1 << i
-	return mask
-
-
 func _build_region(json_path: String, out_path: String) -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(json_path))
 	var rows := PackedStringArray(data["ground"])
@@ -412,41 +429,37 @@ func _build_region(json_path: String, out_path: String) -> void:
 	root.set(&"display_name", data["display_name"])
 	root.set(&"map_size", Vector2i(width * TILE, height * TILE))
 
+	# The tile layer is the source of truth for collision and fishing spots. It is
+	# hidden: the detailed baked art (tools/art/bake_region.py) is drawn instead.
 	var ground := TileMapLayer.new()
 	ground.name = "Ground"
 	ground.tile_set = tile_set
+	ground.visible = false
 	root.add_child(ground)
-	var edges := TileMapLayer.new()
-	edges.name = "Edges"
-	edges.tile_set = tile_set
-	edges.collision_enabled = false
-	root.add_child(edges)
-	var foam := TileMapLayer.new()
-	foam.name = "Foam"
-	foam.tile_set = tile_set
-	foam.collision_enabled = false
-	root.add_child(foam)
-
-	var is_water: Callable = func(c: String) -> bool: return c == "w" or c == "W"
-	var is_land: Callable = func(c: String) -> bool: return not (c == "w" or c == "W" or c == "F")
-	var is_grass: Callable = func(c: String) -> bool: return c == "g" or c == "f"
-	var is_shallow: Callable = func(c: String) -> bool: return c == "w"
 	for y: int in height:
 		for x: int in width:
-			var ch: String = rows[y][x]
-			ground.set_cell(Vector2i(x, y), 0, _ground_tile(ch, x, y))
-			if is_water.call(ch):
-				var land_mask: int = _neighbor_mask(rows, x, y, is_land)
-				if land_mask != 0:
-					foam.set_cell(Vector2i(x, y), 0, Vector2i(land_mask, 2))
-				if ch == "W":
-					var shallow_mask: int = _neighbor_mask(rows, x, y, is_shallow)
-					if shallow_mask != 0:
-						edges.set_cell(Vector2i(x, y), 0, Vector2i(shallow_mask, 4))
-			elif ch == "s" or ch == "h":
-				var grass_mask: int = _neighbor_mask(rows, x, y, is_grass)
-				if grass_mask != 0:
-					edges.set_cell(Vector2i(x, y), 0, Vector2i(grass_mask, 3))
+			ground.set_cell(Vector2i(x, y), 0, _ground_tile(String(rows[y][x]), x, y))
+
+	var art_dir: String = "res://assets/regions/%s/" % data["id"]
+	var ground_art := Sprite2D.new()
+	ground_art.name = "GroundArt"
+	ground_art.texture = load(art_dir + "ground.png")
+	ground_art.centered = false
+	root.add_child(ground_art)
+	var water := Sprite2D.new()
+	water.name = "Water"
+	water.texture = load(art_dir + "water.png")
+	water.centered = false
+	var water_material := ShaderMaterial.new()
+	water_material.shader = load("res://shaders/water.gdshader")
+	water.material = water_material
+	water.unique_name_in_owner = true
+	root.add_child(water)
+	var overlay := Sprite2D.new()
+	overlay.name = "WaterOverlay"
+	overlay.texture = load(art_dir + "overlay.png")
+	overlay.centered = false
+	root.add_child(overlay)
 
 	var entities := Node2D.new()
 	entities.name = "Entities"
@@ -482,6 +495,15 @@ func _build_region(json_path: String, out_path: String) -> void:
 				prop.name = "%s%d" % [prop_name.to_pascal_case(), prop_counts[prop_name]]
 				prop.position = pos
 				entities.add_child(prop)
+			"critter":
+				var critter := Node2D.new()
+				critter.set_script(load("res://scripts/world/critter.gd"))
+				prop_counts["critter"] = int(prop_counts.get("critter", 0)) + 1
+				critter.name = "Critter%d" % prop_counts["critter"]
+				critter.position = pos
+				critter.set(&"kind", ["chicken", "butterfly", "seagull"].find(String(object["kind"])))
+				critter.set(&"roam_radius", float(object.get("radius", 40.0)))
+				entities.add_child(critter)
 			"npc":
 				var npc: Node2D = npc_scene.instantiate()
 				npc.name = String(object["id"]).to_pascal_case()

@@ -1,0 +1,456 @@
+"""Detailed prop sprites (Phase 4 visual upgrade). Imported by generate_art.py.
+
+Replaces the palm tree, bush and rock with more detailed versions and adds
+village dressing: banana plants, a mango tree, hibiscus, reeds, tall grass,
+a bamboo fence, a laundry line, a beached bangka, a fish-drying rack (daing),
+coconuts, firewood, a water pump (poso), a basketball hoop, flower pots.
+Also ambient critter sheets: chicken, seagull, butterfly. All original art.
+"""
+from __future__ import annotations
+
+import math
+import random
+
+from generate_art import P, Canvas, shade, shadow  # noqa: F401  (P used via colors)
+
+
+def lerp_col(a, b, t: float):
+    from generate_art import rgba
+    ca, cb = rgba(a), rgba(b)
+    return tuple(int(ca[i] + (cb[i] - ca[i]) * t) for i in range(4))
+
+
+LEAF = ["#1d4a2a", "#2a6236", "#3a7f42", "#4f9a4b", "#6db558", "#93cf6e"]
+
+
+def frond(c: Canvas, cx: float, cy: float, ang: float, ln: float, droop: float, rnd: random.Random,
+          dark=LEAF[1], mid=LEAF[3], light=LEAF[4]) -> None:
+    """A palm frond: a curved rib with leaflets hanging off both sides."""
+    a = math.radians(ang)
+    steps = int(ln * 3)
+    for s in range(steps):
+        t = s / steps
+        x = cx + math.cos(a) * t * ln
+        y = cy + math.sin(a) * t * ln + droop * t * t
+        c.px(round(x), round(y), light if t < 0.7 else mid)
+        if s % 2 == 0 and 0.12 < t < 0.98:
+            leaflet = 1 + round((1 - abs(t - 0.45) * 1.6) * 3)
+            for side in (-1, 1):
+                nx, ny = -math.sin(a) * side, math.cos(a) * side
+                for k in range(1, leaflet + 1):
+                    lx = round(x + nx * k * 0.9 + math.cos(a) * k * 0.35)
+                    ly = round(y + ny * k * 0.9 + k * 0.55)
+                    c.px(lx, ly, dark if (side > 0 or k == leaflet) else mid)
+
+
+def palm_tree() -> Canvas:
+    c = Canvas(40, 56)
+    rnd = random.Random(5)
+    shadow(c, 20, 53, 11, 2.6, 80)
+    top_x = 0
+    for y in range(54, 18, -1):  # trunk: curved, ringed, shaded
+        t = (54 - y) / 36
+        x = 18 + round(4 * t * t)
+        top_x = x
+        ring = (y % 3 == 0)
+        c.px(x - 1, y, shade("wood3", 1.05) if not ring else "wood2")
+        c.px(x, y, "wood3" if not ring else "wood2")
+        c.px(x + 1, y, "wood2" if not ring else "wood1")
+        c.px(x + 2, y, "wood1")
+        if ring and y % 6 == 0:
+            c.px(x + 3, y, "wood1")
+    c.px(17, 54, "wood1"); c.px(22, 54, "wood1"); c.px(16, 54, "wood0")
+    cx, cy = top_x + 1, 18
+    # back fronds (darker), then front fronds
+    for ang, ln, dr in ((-150, 15, 6), (-110, 12, 3), (-60, 12, 3), (-25, 15, 6), (200, 13, 9)):
+        frond(c, cx, cy, ang, ln, dr, rnd, LEAF[0], LEAF[1], LEAF[2])
+    for ang, ln, dr in ((-175, 16, 9), (-5, 17, 10), (25, 13, 10), (150, 14, 10), (95, 9, 5), (60, 11, 8)):
+        frond(c, cx, cy, ang, ln, dr, rnd)
+    for (x, y) in ((cx - 2, cy + 1), (cx + 1, cy + 2), (cx - 1, cy + 3)):  # coconuts
+        c.ellipse(x, y, 1.7, 1.7, "#5b4220")
+        c.px(x - 1, y - 1, "#8a6a34")
+    c.outline(0.4)
+    return c
+
+
+def bush(variant: int = 0) -> Canvas:
+    c = Canvas(20, 18)
+    rnd = random.Random(30 + variant)
+    shadow(c, 10, 16, 8, 2.0, 75)
+    blobs = [(6, 11, 5), (14, 11, 5), (10, 7, 5.5), (10, 12, 5.5)]
+    for (x, y, r) in blobs:
+        c.ellipse(x, y, r, r - 0.6, LEAF[1])
+    for (x, y, r) in blobs:  # lit top-left
+        c.ellipse(x - 0.8, y - 1.2, r - 1.6, r - 2.2, LEAF[3])
+    for _ in range(26):  # leaf texture
+        x, y = rnd.randrange(2, 18), rnd.randrange(3, 15)
+        if c.get(x, y)[3]:
+            c.px(x, y, rnd.choice((LEAF[2], LEAF[4], LEAF[1])))
+    for (x, y) in ((8, 3), (9, 3), (5, 7), (12, 4), (4, 8)):
+        if c.get(x, y)[3]:
+            c.px(x, y, LEAF[5])
+    if variant == 1:  # berries
+        for (x, y) in ((6, 12), (13, 9), (10, 13), (15, 13)):
+            c.px(x, y, "#c23a3a"); c.px(x, y - 1, "#f06a5a")
+    c.outline(0.42)
+    return c
+
+
+def hibiscus() -> Canvas:
+    c = bush(2)
+    rnd = random.Random(77)
+    for _ in range(6):
+        x, y = rnd.randrange(4, 16), rnd.randrange(4, 13)
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1)):
+            c.px(x + dx, y + dy, "#e2383f" if (dx or dy) else "#ffd56b")
+        c.px(x + 1, y - 1, "#ff6b6b")
+    return c
+
+
+def rock(variant: int = 0) -> Canvas:
+    c = Canvas(18, 16)
+    shadow(c, 9, 13, 7.5, 2, 85)
+    if variant == 0:
+        pts = [(9, 9, 6.5, 4.6)]
+    else:
+        pts = [(7, 10, 5, 3.6), (12, 8.5, 4, 3.4)]
+    for (x, y, rx, ry) in pts:
+        c.ellipse(x, y, rx, ry, "grey1")
+        c.ellipse(x - 0.6, y - 1, rx - 1.2, ry - 1.4, "grey2")
+        c.ellipse(x - 1.6, y - 2, rx - 3.2, ry - 2.8, "grey3")
+        c.px(round(x + rx - 2), round(y + 1), "grey0"); c.px(round(x + rx - 3), round(y + 2), "grey0")
+    c.px(6, 9, "grey1"); c.px(7, 10, "grey1")  # crack
+    for (x, y) in ((4, 11), (5, 12), (13, 11)):  # moss
+        if c.get(x, y)[3]:
+            c.px(x, y, LEAF[2])
+    c.outline(0.4)
+    return c
+
+
+def banana_plant() -> Canvas:
+    c = Canvas(28, 34)
+    shadow(c, 14, 31, 9, 2.2, 75)
+    for y in range(31, 15, -1):  # pseudo-stem
+        c.px(13, y, "#7f9a4a"); c.px(14, y, "#6a8540"); c.px(15, y, "#4f6a30")
+    leaves = ((-160, 13, 8), (-120, 12, 3), (-60, 12, 3), (-20, 13, 8), (160, 9, 7), (20, 9, 7))
+    for ang, ln, dr in leaves:
+        a = math.radians(ang)
+        for s in range(int(ln * 3)):
+            t = s / (ln * 3)
+            x = 14 + math.cos(a) * t * ln
+            y = 16 + math.sin(a) * t * ln + dr * t * t
+            width = 2.6 * math.sin(t * math.pi) + 0.6
+            nx, ny = -math.sin(a), math.cos(a)
+            for k in range(-round(width), round(width) + 1):
+                col = "#8ccf5a" if k < 0 else "#5fa043"
+                if abs(k) == round(width):
+                    col = "#3e7a34"
+                if (s + k * 3) % 11 == 0 and k != 0:  # torn edges
+                    continue
+                c.px(round(x + nx * k * 0.8), round(y + ny * k * 0.8), col)
+            c.px(round(x), round(y), "#c7e58a")
+    for (x, y) in ((16, 19), (17, 20), (16, 21)):  # a hanging bunch
+        c.ellipse(x, y, 1.4, 1, "#c7c247")
+    c.px(18, 22, "#7a3a5a"); c.px(18, 23, "#5a2a42")  # banana flower
+    c.outline(0.42)
+    return c
+
+
+def mango_tree() -> Canvas:
+    c = Canvas(56, 64)
+    rnd = random.Random(12)
+    shadow(c, 28, 60, 20, 4, 85)
+    for y in range(61, 34, -1):  # trunk with roots
+        w = 3 + (2 if y > 57 else 0)
+        for x in range(27 - w // 2 - 1, 27 + w // 2 + 2):
+            col = "wood2" if x < 27 else "wood1"
+            if (x + y) % 5 == 0:
+                col = "wood0"
+            c.px(x, y, col)
+    c.line(27, 44, 18, 34, "wood1"); c.line(28, 42, 37, 33, "wood1")
+    blobs = [(18, 26, 11), (37, 25, 12), (27, 16, 13), (14, 33, 8), (42, 33, 8), (28, 30, 11)]
+    for (x, y, r) in blobs:
+        c.ellipse(x, y, r, r - 1, LEAF[1])
+    for (x, y, r) in blobs:
+        c.ellipse(x - 1.5, y - 2, r - 3, r - 4, LEAF[2])
+        c.ellipse(x - 3, y - 4, r - 7, r - 7.5, LEAF[3])
+    for _ in range(160):
+        x, y = rnd.randrange(2, 54), rnd.randrange(2, 44)
+        if c.get(x, y)[3] and c.get(x, y)[1] > 60:
+            c.px(x, y, rnd.choice((LEAF[0], LEAF[2], LEAF[3], LEAF[4], LEAF[1])))
+    for (x, y) in ((20, 33), (33, 36), (38, 28), (16, 24), (29, 22)):  # mangoes
+        c.ellipse(x, y, 1.6, 2, "#f2b33d")
+        c.px(x - 1, y - 1, "#ffd97a"); c.px(x, y - 2, "#4f9a4b")
+    c.outline(0.4)
+    return c
+
+
+def tall_grass(variant: int = 0) -> Canvas:
+    c = Canvas(16, 16)
+    rnd = random.Random(50 + variant)
+    for i in range(7):
+        x = 2 + i * 2 + rnd.randrange(-1, 2)
+        hgt = rnd.randrange(6, 12)
+        lean = rnd.choice((-1, 0, 1))
+        for k in range(hgt):
+            xx = x + (lean if k > hgt * 0.6 else 0)
+            c.px(xx, 15 - k, LEAF[1 + min(3, k // 3)])
+    if variant == 1:
+        for (x, y) in ((4, 5), (10, 4)):
+            c.px(x, y, "#e9d98a"); c.px(x, y - 1, "#f4e9cf")
+    c.outline(0.45)
+    return c
+
+
+def reeds() -> Canvas:
+    c = Canvas(18, 26)
+    rnd = random.Random(61)
+    for i in range(8):
+        x = 2 + i * 2
+        hgt = rnd.randrange(12, 22)
+        for k in range(hgt):
+            c.px(x + (1 if k > hgt - 4 and i % 2 else 0), 25 - k, "#5a7f3a" if k < hgt - 6 else "#7fa04a")
+        if i % 2 == 0:  # cattail heads
+            top = 25 - hgt
+            for k in range(4):
+                c.px(x, top + k, "#6a4024"); c.px(x + 1, top + k, "#4f2e18")
+    c.outline(0.45)
+    return c
+
+
+def bamboo_fence() -> Canvas:
+    c = Canvas(16, 22)
+    for x in (1, 8, 14):
+        for y in range(4, 21):
+            c.px(x, y, "#c9b06a"); c.px(x + 1, y, "#a88a4a")
+            if y % 6 == 0:
+                c.px(x, y, "#8a6f3a"); c.px(x + 1, y, "#7a5f30")
+        c.px(x, 3, "#e0c87e"); c.px(x + 1, 3, "#c9b06a")
+    for y in (8, 14):
+        for x in range(0, 16):
+            c.px(x, y, "#d6bd77"); c.px(x, y + 1, "#a88a4a")
+    c.outline(0.45)
+    return c
+
+
+def laundry_line() -> Canvas:
+    c = Canvas(48, 34)
+    shadow(c, 24, 32, 20, 1.6, 50)
+    for x in (2, 45):
+        c.vline(x, 6, 32, "wood2"); c.vline(x + 1, 6, 32, "wood1")
+    for x in range(3, 46):
+        sag = round(3 * math.sin((x - 3) / 42 * math.pi))
+        c.px(x, 7 + sag, "#f4e9cf")
+    clothes = [(7, "#d8433a", 8, 10), (17, "#2f7fd0", 7, 12), (26, "#f2c14e", 8, 9), (36, "#f4e9cf", 6, 11)]
+    for (x, col, wdt, hgt) in clothes:
+        sag = round(3 * math.sin((x + wdt / 2 - 3) / 42 * math.pi))
+        top = 8 + sag
+        c.rect(x, top, wdt, hgt, col)
+        c.vline(x + wdt - 1, top, top + hgt - 1, shade(col, 0.75))
+        c.hline(x, x + wdt - 1, top + hgt - 1, shade(col, 0.8))
+        c.px(x + 1, top, "wood3"); c.px(x + wdt - 2, top, "wood3")
+        if col == "#2f7fd0":  # shorts
+            c.rect(x + 3, top + hgt - 4, 1, 4, (0, 0, 0, 0))
+    c.outline(0.5)
+    return c
+
+
+def beached_bangka() -> Canvas:
+    c = Canvas(56, 26)
+    shadow(c, 28, 20, 24, 3, 80)
+    for x in range(6, 50):  # hull, seen from the side, tilted on the sand
+        t = (x - 6) / 44
+        top = 11 + round(2 * (abs(t - 0.5) * 2) ** 2) - 3 * (x < 9) - 3 * (x > 46)
+        bottom = 17 - round(3 * (abs(t - 0.5) * 2) ** 3)
+        for y in range(top, bottom + 1):
+            col = "#f4e9cf" if y < top + 2 else ("#2f7fd0" if y < top + 4 else "#e6dccb")
+            if y == bottom:
+                col = "#5b3a1e"
+            c.px(x, y, col)
+        if x % 7 == 3:
+            c.px(x, top + 4, "#d8433a")
+    c.line(4, 9, 52, 9, "wood2")  # outrigger poles
+    for x in (14, 40):
+        c.line(x, 9, x - 2, 14, "wood1")
+    c.line(2, 6, 54, 6, "wood3"); c.line(2, 7, 54, 7, "wood2")
+    c.outline(0.45)
+    return c
+
+
+def drying_rack() -> Canvas:
+    c = Canvas(40, 26)
+    shadow(c, 20, 24, 18, 2, 60)
+    for x in (2, 37):
+        c.vline(x, 9, 24, "wood2"); c.vline(x + 1, 9, 24, "wood1")
+    c.rect(1, 9, 38, 3, "#b8955a")  # bamboo slat bed
+    for x in range(1, 39, 2):
+        c.px(x, 9, "#d4b06a"); c.px(x, 11, "#8a6f3a")
+    for i, x in enumerate(range(4, 36, 5)):  # split dried fish (daing)
+        col = ("#c9a26a", "#b88a50", "#d4b06a")[i % 3]
+        c.ellipse(x + 1.5, 7, 2, 3.4, col)
+        c.px(x + 1, 5, shade(col, 1.2)); c.px(x + 1, 10, "#7a5a3a"); c.px(x + 2, 10, "#7a5a3a")
+        c.px(x + 1, 4, "#5b4a3a")
+    c.outline(0.45)
+    return c
+
+
+def coconut_pile() -> Canvas:
+    c = Canvas(16, 14)
+    shadow(c, 8, 12, 7, 1.6, 70)
+    for (x, y) in ((5, 10), (10, 10), (7.5, 7), (12.5, 8)):
+        c.ellipse(x, y, 2.8, 2.6, "#5b4220")
+        c.ellipse(x - 0.7, y - 0.8, 1.6, 1.3, "#8a6a34")
+        c.px(round(x) + 1, round(y) + 1, "#3a2a12")
+    c.px(3, 12, "#6db558"); c.px(4, 12, "#4f9a4b")  # one green coconut leaf
+    c.outline(0.45)
+    return c
+
+
+def firewood() -> Canvas:
+    c = Canvas(18, 14)
+    shadow(c, 9, 12, 8, 1.6, 70)
+    for row, (y, n) in enumerate(((10, 4), (7, 3), (4, 2))):
+        for i in range(n):
+            x = 2 + i * 4 + row * 2
+            c.ellipse(x + 1.5, y, 2, 1.8, "wood1")
+            c.px(x + 1, y, "wood3"); c.px(x + 2, y, "wood2"); c.px(x + 1, y - 1, "#e0c08a")
+    c.outline(0.45)
+    return c
+
+
+def water_pump() -> Canvas:
+    c = Canvas(16, 26)
+    shadow(c, 8, 24, 7, 1.8, 70)
+    c.ellipse(8, 22, 6, 2.5, "grey1"); c.ellipse(8, 21.5, 5, 1.8, "grey2")  # concrete base
+    c.ellipse(8, 21.5, 2.6, 1, "#4f8fb0")  # puddle
+    for y in range(7, 21):
+        c.px(6, y, "#3a5a6a"); c.px(7, y, "#4f7a8a"); c.px(8, y, "#2f4a58")
+    c.rect(5, 6, 5, 3, "#2f4a58"); c.px(6, 6, "#6f9aaa")
+    c.line(9, 7, 14, 3, "#3a5a6a"); c.px(14, 3, "#6f9aaa")  # handle
+    c.rect(9, 11, 3, 2, "#2f4a58"); c.px(11, 13, "#6fb8d8")  # spout and a drip
+    c.outline(0.45)
+    return c
+
+
+def basketball_hoop() -> Canvas:
+    c = Canvas(26, 52)
+    shadow(c, 12, 50, 7, 2, 70)
+    for y in range(14, 50):
+        c.px(11, y, "grey2"); c.px(12, y, "grey1"); c.px(13, y, "grey0")
+    c.rect(3, 2, 20, 13, "#f4e9cf")  # backboard
+    c.rect(3, 2, 20, 1, "grey2"); c.rect(3, 14, 20, 1, "grey1")
+    c.vline(3, 2, 14, "grey2"); c.vline(22, 2, 14, "grey1")
+    c.rect(9, 7, 8, 5, (0, 0, 0, 0)); c.rect(9, 7, 8, 5, "#f4e9cf")
+    for x in range(9, 17):
+        c.px(x, 7, "#d8433a"); c.px(x, 11, "#d8433a")
+    c.vline(9, 7, 11, "#d8433a"); c.vline(16, 7, 11, "#d8433a")
+    c.hline(8, 17, 14, "#e8743a"); c.hline(8, 17, 15, "#c25a2a")  # rim
+    for i, x in enumerate(range(9, 17, 2)):  # net
+        c.line(x, 16, x + (1 if i % 2 else -1), 20, "#f4e9cf")
+    c.outline(0.45)
+    return c
+
+
+def flower_pot(variant: int = 0) -> Canvas:
+    c = Canvas(14, 16)
+    shadow(c, 7, 14, 5, 1.4, 70)
+    c.rect(3, 9, 8, 5, "#c2643a"); c.hline(2, 11, 9, "#d97a4a"); c.vline(10, 10, 13, "#9a4a2a")
+    flower = ("#e2383f", "#f2c14e", "#c86ad0")[variant % 3]
+    for (x, y) in ((4, 6), (7, 4), (10, 6), (6, 7), (8, 7)):
+        c.px(x, y + 1, LEAF[2]); c.px(x, y + 2, LEAF[1])
+    for (x, y) in ((4, 5), (7, 3), (10, 5)):
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, -1), (0, 1)):
+            c.px(x + dx, y + dy, flower if (dx or dy) else "#ffd56b")
+    c.outline(0.45)
+    return c
+
+
+# --- Critters (sprite sheets) -------------------------------------------------
+
+def chicken_sheet() -> Canvas:
+    """4 frames of 12x12, facing right: idle, peck, walk a, walk b."""
+    sheet = Canvas(48, 12)
+    for f in range(4):
+        c = Canvas(12, 12)
+        shadow(c, 6, 11, 4, 1, 70)
+        body_y = 6 + (1 if f == 1 else 0)
+        c.ellipse(5.5, body_y + 1, 3.6, 2.6, "#f4e9cf")
+        c.ellipse(4.5, body_y + 1.5, 2, 1.4, "#d9cfb8")
+        c.px(2, body_y - 1, "#c9b08a"); c.px(1, body_y - 2, "#a88a5a")  # tail
+        hx, hy = (9, body_y - 2) if f != 1 else (10, body_y + 1)
+        c.ellipse(hx, hy, 1.7, 1.7, "#f4e9cf")
+        c.px(hx, hy - 2, "#e2383f"); c.px(hx + 1, hy - 2, "#e2383f")  # comb
+        c.px(hx + 2, hy, "#f29e4c")  # beak
+        c.px(hx + 1, hy - 1, "#1a1420")  # eye
+        c.px(hx + 1, hy + 2, "#e2383f")  # wattle
+        legs = {0: (5, 6), 1: (5, 6), 2: (4, 7), 3: (6, 5)}[f]
+        for lx in legs:
+            c.px(lx, 10, "#f29e4c")
+        c.outline(0.45)
+        sheet.paste(c, f * 12, 0)
+    return sheet
+
+
+def seagull_sheet() -> Canvas:
+    """4 frames of 16x12, flying right: wings up, mid, down, mid. No shadow (drawn separately)."""
+    sheet = Canvas(64, 12)
+    wing_y = [1, 4, 8, 4]
+    for f in range(4):
+        c = Canvas(16, 12)
+        c.ellipse(8, 6, 4, 1.6, "#f4f4f0")
+        c.px(12, 5, "#f4f4f0"); c.px(13, 5, "#f4f4f0"); c.px(14, 5, "#f2c14e")
+        c.px(13, 4, "#1a1420")
+        c.px(4, 6, "#9aa0aa"); c.px(3, 6, "#6b6f7d")
+        wy = wing_y[f]
+        for x in range(3, 12):
+            t = abs(x - 7.5) / 4.5
+            y = round(6 + (wy - 6) * t)
+            c.px(x, y, "#c3c8d2" if t < 0.8 else "#4a4e5a")
+        c.outline(0.5)
+        sheet.paste(c, f * 16, 0)
+    return sheet
+
+
+def butterfly_sheet() -> Canvas:
+    """2 frames of 8x8: wings open, wings closed."""
+    sheet = Canvas(16, 8)
+    for f in range(2):
+        c = Canvas(8, 8)
+        col, spot = "#f29e4c", "#1a1420"
+        if f == 0:
+            for (x, y) in ((1, 2), (2, 2), (1, 3), (2, 3), (2, 4), (5, 2), (6, 2), (5, 3), (6, 3), (5, 4)):
+                c.px(x, y, col)
+            c.px(1, 2, spot); c.px(6, 2, spot)
+        else:
+            for (x, y) in ((3, 1), (3, 2), (4, 1), (4, 2)):
+                c.px(x, y, col)
+        c.px(3, 3, "#3a2412"); c.px(4, 3, "#3a2412"); c.px(3, 4, "#3a2412"); c.px(4, 4, "#3a2412")
+        sheet.paste(c, f * 8, 0)
+    return sheet
+
+
+def build_detailed_props() -> None:
+    palm_tree().save("assets/sprites/props/palm_tree.png")
+    bush(0).save("assets/sprites/props/bush.png")
+    bush(1).save("assets/sprites/props/bush_berries.png")
+    hibiscus().save("assets/sprites/props/hibiscus.png")
+    rock(0).save("assets/sprites/props/rock.png")
+    rock(1).save("assets/sprites/props/rocks_small.png")
+    banana_plant().save("assets/sprites/props/banana_plant.png")
+    mango_tree().save("assets/sprites/props/mango_tree.png")
+    tall_grass(0).save("assets/sprites/props/tall_grass.png")
+    tall_grass(1).save("assets/sprites/props/tall_grass_b.png")
+    reeds().save("assets/sprites/props/reeds.png")
+    bamboo_fence().save("assets/sprites/props/bamboo_fence.png")
+    laundry_line().save("assets/sprites/props/laundry_line.png")
+    beached_bangka().save("assets/sprites/props/beached_bangka.png")
+    drying_rack().save("assets/sprites/props/drying_rack.png")
+    coconut_pile().save("assets/sprites/props/coconut_pile.png")
+    firewood().save("assets/sprites/props/firewood.png")
+    water_pump().save("assets/sprites/props/water_pump.png")
+    basketball_hoop().save("assets/sprites/props/basketball_hoop.png")
+    flower_pot(0).save("assets/sprites/props/flower_pot.png")
+    flower_pot(1).save("assets/sprites/props/flower_pot_b.png")
+    chicken_sheet().save("assets/sprites/critters/chicken.png")
+    seagull_sheet().save("assets/sprites/critters/seagull.png")
+    butterfly_sheet().save("assets/sprites/critters/butterfly.png")

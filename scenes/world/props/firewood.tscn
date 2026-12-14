@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/firewood.png" id="1_r2064"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wjt8q"]
+size = Vector2(14, 5)
+
+[node name="Firewood" type="StaticBody2D" unique_id=188225441]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1843944512]
+texture = ExtResource("1_r2064")
+offset = Vector2(0, -7)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1045110280]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_wjt8q")

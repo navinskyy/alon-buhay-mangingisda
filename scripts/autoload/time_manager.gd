@@ -55,6 +55,11 @@ func get_hour() -> int:
 	return int(fmod(total_minutes, MINUTES_PER_DAY) / 60.0)
 
 
+## Hour of the day with a fraction: 13.5 = 1:30 PM.
+func get_hour_float() -> float:
+	return fmod(total_minutes, MINUTES_PER_DAY) / 60.0
+
+
 func get_minute() -> int:
 	return int(fmod(total_minutes, 60.0))
 

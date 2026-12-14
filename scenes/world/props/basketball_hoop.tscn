@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/basketball_hoop.png" id="1_yyygy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rvy0"]
+size = Vector2(6, 4)
+
+[node name="BasketballHoop" type="StaticBody2D" unique_id=490310409]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1157961313]
+texture = ExtResource("1_yyygy")
+offset = Vector2(0, -26)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1428311803]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_3rvy0")

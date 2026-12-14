@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/rocks_small.png" id="1_gbumf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7twek"]
+size = Vector2(14, 5)
+
+[node name="RocksSmall" type="StaticBody2D" unique_id=78098468]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1994613127]
+texture = ExtResource("1_gbumf")
+offset = Vector2(0, -8)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1267059786]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_7twek")

@@ -3,15 +3,15 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/rock.png" id="1_ongfb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w4i4n"]
-size = Vector2(12, 6)
+size = Vector2(13, 6)
 
-[node name="Rock" type="StaticBody2D" unique_id=1003273191]
+[node name="Rock" type="StaticBody2D" unique_id=398206622]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=2086295682]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=650277839]
 texture = ExtResource("1_ongfb")
 offset = Vector2(0, -8)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=416089952]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=627865567]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_w4i4n")

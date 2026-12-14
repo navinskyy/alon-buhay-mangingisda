@@ -5,13 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xt08t"]
 size = Vector2(56, 16)
 
-[node name="NipaHut" type="StaticBody2D" unique_id=1120590780]
+[node name="NipaHut" type="StaticBody2D" unique_id=1538685579]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=979530012]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2005335674]
 texture = ExtResource("1_gx7b8")
 offset = Vector2(0, -32)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1933034380]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1721930688]
 position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_xt08t")

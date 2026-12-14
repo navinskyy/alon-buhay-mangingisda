@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_xb85d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/laundry_line.png" id="2_2xot4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2dbw1"]
+shader = ExtResource("1_xb85d")
+shader_parameter/strength = 0.6
+shader_parameter/wind = null
+shader_parameter/speed = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t885i"]
+size = Vector2(44, 3)
+
+[node name="LaundryLine" type="StaticBody2D" unique_id=2136510229]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2049921623 groups=["swaying"]]
+material = SubResource("ShaderMaterial_2dbw1")
+texture = ExtResource("2_2xot4")
+offset = Vector2(0, -17)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1574041035]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_t885i")

@@ -96,7 +96,13 @@ SIZES = {  # sprite sizes in pixels, for overlap checks
     "palm_tree": (32, 48), "bush": (16, 16), "rock": (16, 16), "nipa_hut": (64, 64), "nipa_hut_b": (64, 64),
     "sari_sari_store": (64, 64), "market_stall": (48, 48), "barangay_hall": (80, 64), "boat_shed": (64, 56),
     "sign": (16, 24), "fish_basket": (16, 16), "crate": (16, 16), "net_rack": (32, 24), "lamp_post": (16, 32),
+    "bush_berries": (20, 18), "hibiscus": (20, 18), "rocks_small": (18, 16), "banana_plant": (28, 34),
+    "mango_tree": (56, 64), "tall_grass": (16, 16), "tall_grass_b": (16, 16), "reeds": (18, 26),
+    "bamboo_fence": (16, 22), "laundry_line": (48, 34), "beached_bangka": (56, 26), "drying_rack": (40, 26),
+    "coconut_pile": (16, 14), "firewood": (18, 14), "water_pump": (16, 26), "basketball_hoop": (26, 52),
+    "flower_pot": (14, 16), "flower_pot_b": (14, 16),
 }
+NO_COLLISION = {"tall_grass", "tall_grass_b", "reeds"}
 
 
 def main() -> None:
@@ -203,6 +209,49 @@ def main() -> None:
     reserve(30, 14, 11, 6)
     reserve(4, 13, 6, 3)
 
+    # --- Phase 4 dressing: life around the houses, the plaza and the beach ---
+    def place(name: str, x: int, y: int, grounds: str = "gfsph") -> bool:
+        """Places a prop if the ground under its base is suitable and nothing is reserved there."""
+        tx, ty = x // T, (y - 2) // T
+        if not (0 <= tx < WIDTH and 0 <= ty < HEIGHT) or ground[ty][tx] not in grounds:
+            return False
+        if name not in NO_COLLISION and not free(tx, ty):
+            return False
+        prop(name, x, y)
+        if name not in NO_COLLISION:
+            reserve(tx, ty, 1, 1)
+        return True
+
+    for (name, x, y, grounds) in (
+            ("laundry_line", 196, 170, "gf"), ("flower_pot", 100, 184, "gfp"), ("flower_pot_b", 146, 184, "gfp"),
+            ("firewood", 82, 172, "gf"), ("banana_plant", 178, 122, "gf"),          # your home
+            ("bamboo_fence", 316, 150, "gf"), ("bamboo_fence", 332, 150, "gf"), ("bamboo_fence", 348, 150, "gf"),
+            ("coconut_pile", 228, 152, "gf"), ("banana_plant", 330, 112, "gf"),     # Mang Isko's yard
+            ("water_pump", 412, 172, "gf"), ("flower_pot", 520, 160, "gf"),        # sari-sari store
+            ("flower_pot_b", 410, 120, "gf"),
+            ("mango_tree", 640, 172, "gf"), ("basketball_hoop", 836, 156, "gf"),   # barangay hall
+            ("hibiscus", 690, 110, "gf"), ("hibiscus", 800, 110, "gf"),
+            ("firewood", 912, 184, "gf"), ("banana_plant", 1040, 140, "gf"),       # Mang Tomas
+            ("drying_rack", 300, 420, "sh"), ("drying_rack", 360, 400, "sh"),      # the beach
+            ("beached_bangka", 190, 432, "sh"), ("beached_bangka", 930, 392, "sh"),
+            ("coconut_pile", 470, 398, "sh"), ("coconut_pile", 760, 392, "sh")):
+        place(name, x, y, grounds)
+    # Critters: chickens by the houses, butterflies in the meadows, gulls over the beach.
+    for (kind, x, y, radius) in (("chicken", 150, 205, 30), ("chicken", 170, 200, 30), ("chicken", 250, 165, 26),
+                                 ("chicken", 980, 200, 30), ("chicken", 560, 180, 24),
+                                 ("butterfly", 330, 250, 60), ("butterfly", 420, 280, 60), ("butterfly", 760, 250, 70),
+                                 ("butterfly", 1100, 200, 70), ("butterfly", 90, 300, 50), ("butterfly", 620, 120, 60),
+                                 ("seagull", 300, 470, 200), ("seagull", 800, 520, 240), ("seagull", 1050, 600, 160)):
+        objects.append({"type": "critter", "kind": kind, "x": x, "y": y, "radius": radius})
+
+    # Reeds around the pond.
+    for ty in range(HEIGHT):
+        for tx in range(WIDTH):
+            if ground[ty][tx] in ("g", "f") and any(
+                    0 <= ty + dy < HEIGHT and 0 <= tx + dx < WIDTH and ground[ty + dy][tx + dx] == "F"
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) and rnd.random() < 0.35:
+                prop("reeds", tx * T + 8 + rnd.randrange(-3, 4), ty * T + 14 + rnd.randrange(-2, 3))
+
     # palms along the beach
     for x in range(2, 78, 4):
         cy = coast_y(x)
@@ -219,17 +268,29 @@ def main() -> None:
         prop("palm_tree" if x % 6 == 0 else "bush", x * T + 8 + rnd.randrange(-3, 4), 2 * T + rnd.randrange(-4, 3))
     for y in range(3, 26, 2):
         prop("bush", 8, y * T + 8)
-    for _ in range(140):
+    for _ in range(150):
         tx, ty = rnd.randrange(1, WIDTH - 1), rnd.randrange(3, 26)
         if ground[ty][tx] in ("g", "f") and free(tx, ty):
-            name = rnd.choice(("bush", "bush", "palm_tree", "rock"))
+            name = rnd.choice(("bush", "bush", "bush_berries", "hibiscus", "palm_tree", "palm_tree",
+                               "banana_plant", "rock", "rocks_small"))
             prop(name, tx * T + 8, ty * T + 14)
             reserve(tx, ty, 1, 1)
+    for _ in range(4):  # a few big shade trees in open meadow
+        tx, ty = rnd.randrange(3, WIDTH - 3), rnd.randrange(4, 24)
+        if all(ground[ty + dy][tx + dx] in ("g", "f") and free(tx + dx, ty + dy)
+               for dx in (-1, 0, 1) for dy in (-2, -1, 0)):
+            prop("mango_tree", tx * T + 8, ty * T + 14)
+            reserve(tx - 1, ty - 2, 3, 3)
+    for _ in range(260):  # tall grass (walk-through)
+        tx, ty = rnd.randrange(1, WIDTH - 1), rnd.randrange(3, 27)
+        if ground[ty][tx] in ("g", "f") and free(tx, ty):
+            prop(rnd.choice(("tall_grass", "tall_grass", "tall_grass_b")), tx * T + 8 + rnd.randrange(-4, 5),
+                 ty * T + 14 + rnd.randrange(-2, 3))
     for _ in range(14):  # beach rocks
         tx = rnd.randrange(2, WIDTH - 2)
         ty = coast_y(tx) - 1
         if ground[ty][tx] in ("s", "h") and free(tx, ty):
-            prop("rock", tx * T + 8, ty * T + 14)
+            prop(rnd.choice(("rock", "rocks_small")), tx * T + 8, ty * T + 14)
             reserve(tx, ty, 1, 1)
 
     data = {

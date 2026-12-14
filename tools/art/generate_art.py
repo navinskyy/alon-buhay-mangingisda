@@ -273,61 +273,6 @@ def build_tileset() -> None:
 # ----------------------------------------------------------------------------
 # Props
 # ----------------------------------------------------------------------------
-def palm_tree() -> Canvas:
-    c = Canvas(32, 48)
-    shadow(c, 16, 45, 9, 2.2)
-    for y in range(46, 15, -1):
-        t = (46 - y) / 30
-        x = 14 + round(3 * t * t)
-        c.px(x, y, "wood3"); c.px(x + 1, y, "wood2"); c.px(x + 2, y, "wood1")
-        if y % 3 == 0:
-            c.px(x, y, "wood2"); c.px(x + 1, y, "wood1")
-    cx, cy = 17, 15
-    for ang, ln, droop in ((-165, 13, 6), (-130, 11, 4), (-75, 9, 1), (-35, 12, 4), (5, 14, 7),
-                           (40, 11, 6), (140, 12, 7), (175, 14, 7), (95, 7, 3)):
-        a = math.radians(ang)
-        for step in range(ln * 3):
-            t = step / (ln * 3)
-            x = cx + math.cos(a) * t * ln
-            y = cy + math.sin(a) * t * ln + droop * t * t
-            wdt = 2 if t < 0.55 else 1
-            for k in range(wdt):
-                c.px(round(x), round(y) + k, "leaf1")
-            c.px(round(x), round(y) - 1, "leaf2" if t < 0.8 else "leaf1")
-            if step % 3 == 0 and 0.2 < t < 0.95:
-                c.px(round(x), round(y) + wdt, "leaf0")
-    for (x, y) in ((15, 16), (18, 17), (16, 18)):
-        c.ellipse(x, y, 1.6, 1.6, "wood1")
-        c.px(x - 1, y - 1, "wood2")
-    c.outline()
-    return c
-
-
-def bush() -> Canvas:
-    c = Canvas(16, 16)
-    shadow(c, 8, 14, 6, 1.6)
-    for (x, y, r) in ((5, 9, 4), (10, 9, 4), (8, 6, 4.5)):
-        c.ellipse(x, y, r, r - 0.5, "leaf0")
-    for (x, y, r) in ((5, 8, 3), (10, 8, 3), (8, 5, 3.5)):
-        c.ellipse(x, y, r, r - 0.5, "leaf1")
-    for (x, y) in ((6, 4), (7, 3), (4, 7), (11, 6), (9, 4)):
-        c.px(x, y, "leaf2")
-    c.px(10, 10, "red"); c.px(5, 11, "red")
-    c.outline()
-    return c
-
-
-def rock() -> Canvas:
-    c = Canvas(16, 16)
-    shadow(c, 8, 13, 6, 1.6)
-    c.ellipse(8, 9.5, 6, 4.5, "grey1")
-    c.ellipse(7.5, 8.5, 5, 3.6, "grey2")
-    c.px(5, 7, "grey3"); c.px(6, 6, "grey3"); c.px(7, 6, "grey3")
-    c.px(10, 11, "grey0"); c.px(11, 10, "grey0")
-    c.outline()
-    return c
-
-
 def thatch_roof(c: Canvas, x0: int, x1: int, y_top: int, y_bot: int, inset: int,
                 base="nipa1", dark="nipa0", seed: int = 1) -> None:
     rnd = random.Random(seed)
@@ -536,9 +481,9 @@ def lamp_post() -> Canvas:
 
 
 def build_props() -> None:
-    palm_tree().save("assets/sprites/props/palm_tree.png")
-    bush().save("assets/sprites/props/bush.png")
-    rock().save("assets/sprites/props/rock.png")
+    # Trees, bushes, rocks, village dressing and critters (Phase 4 detail pass).
+    from props_detail import build_detailed_props
+    build_detailed_props()
     nipa_hut(1).save("assets/sprites/props/nipa_hut.png")
     nipa_hut(7).save("assets/sprites/props/nipa_hut_b.png")
     sari_sari_store().save("assets/sprites/props/sari_sari_store.png")
@@ -592,6 +537,7 @@ def draw_rod(c: Canvas, pose: str, direction: str, skin: str) -> None:
 
 
 def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: str | None = None) -> Canvas:
+    """A 16x32 villager with shading, rounded head, face details and lit clothing (Phase 4 pass)."""
     c = Canvas(16, 32)
     shadow(c, 8, 30, 4.5, 1.3, 80)
     bob = 0
@@ -603,68 +549,133 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: s
     else:
         bob = 1 if frame == 1 else 0
     skin, hair, shirt, trim, pants = pal["skin"], pal["hair"], pal["shirt"], pal["trim"], pal["pants"]
+    skin_d, skin_l = shade(skin, 0.8), shade(skin, 1.1)
+    shirt_d, shirt_l = shade(shirt, 0.78), shade(shirt, 1.12)
+    pants_d = shade(pants, 0.75)
+    hair_l = shade(hair, 1.45) if rgba(hair)[0] < 120 else shade(hair, 1.15)
+    hair_d = shade(hair, 0.7)
+    sandal, sandal_d = pal["sandals"], shade(pal["sandals"], 0.7)
     skirt = pal.get("skirt", False)
     side = direction in ("left", "right")
-    # legs and sandals
+
+    # --- legs, shorts or skirt, sandals
     if skirt:
-        c.rect(5, 21 + bob, 6, 6, pants); c.rect(5, 26 + bob, 6, 1, shade(pants, 0.8))
-        c.rect(5, 27 + lf, 2, 2, skin); c.rect(9, 27 + rf, 2, 2, skin)
+        for k, y in enumerate(range(21 + bob, 27 + bob)):
+            grow = 1 if k >= 3 else 0
+            c.hline(5 - grow, 10 + grow, y, pants)
+            c.px(10 + grow, y, pants_d)
+            c.px(5 - grow, y, shade(pants, 1.12))
+        c.hline(4, 11, 26 + bob, pants_d)
+        c.hline(5, 10, 23 + bob, trim)  # a band of pattern
+        c.rect(5, 27 + lf, 2, 1, skin); c.rect(9, 27 + rf, 2, 1, skin_d)
+    elif side:
+        c.rect(8, 24, 2, 4 + rf, skin_d)            # back leg
+        c.rect(6, 24, 2, 4 + lf, skin); c.px(6, 24, skin_d)
+        c.rect(5, 21 + bob, 6, 3, pants); c.vline(10, 21 + bob, 23 + bob, pants_d); c.hline(5, 10, 23 + bob, pants_d)
     else:
-        if side:
-            c.rect(6, 24, 2, 4 + lf, skin); c.rect(8, 24, 2, 4 + rf, shade(skin, 0.85))
-        else:
-            c.rect(5, 24, 2, 4 + lf, skin); c.rect(9, 24, 2, 4 + rf, skin)
-        c.rect(5 if not side else 5, 21 + bob, 6, 4, pants)
+        c.rect(5, 24, 2, 4 + lf, skin); c.vline(6, 24, 27 + lf, skin_d)
+        c.rect(9, 24, 2, 4 + rf, skin); c.vline(10, 24, 27 + rf, skin_d)
+        c.rect(5, 21 + bob, 6, 3, pants)
+        c.vline(10, 21 + bob, 23 + bob, pants_d); c.hline(5, 10, 23 + bob, pants_d)
+        c.px(7, 23 + bob, pants_d); c.px(8, 23 + bob, pants_d)  # leg split
     if side:
-        c.rect(6, 28 + lf, 2, 1, pal["sandals"]); c.rect(8, 28 + rf, 2, 1, shade(pal["sandals"], 0.8))
+        c.rect(5, 28 + lf, 3, 1, sandal); c.px(5, 28 + lf, sandal_d)
+        c.rect(8, 28 + rf, 2, 1, sandal_d)
     else:
-        c.rect(5, 28 + lf, 2, 1, pal["sandals"]); c.rect(9, 28 + rf, 2, 1, pal["sandals"])
-    # torso
+        c.rect(5, 28 + lf, 2, 1, sandal); c.px(6, 28 + lf, sandal_d)
+        c.rect(9, 28 + rf, 2, 1, sandal); c.px(10, 28 + rf, sandal_d)
+
+    # --- torso
     ty = 15 + bob
     c.rect(4, ty, 8, 7, shirt)
-    c.hline(4, 11, ty, shade(shirt, 1.1))
+    c.px(4, ty, (0, 0, 0, 0)); c.px(11, ty, (0, 0, 0, 0))  # rounded shoulders
+    c.vline(4, ty + 1, ty + 6, shirt_l)
+    c.vline(11, ty + 1, ty + 6, shirt_d)
+    c.hline(4, 11, ty + 6, shirt_d)
     if trim != shirt:
-        c.hline(4, 11, ty + 3, trim)
-    c.rect(4, ty + 6, 8, 1, shade(shirt, 0.85))
-    # arms
-    swing = (1 if frame in (0,) else -1 if frame == 2 else 0) if walking else 0
-    if side:
-        ax = 7
-        c.rect(ax, ty + 1 + swing, 2, 5, shade(shirt, 0.9)); c.rect(ax, ty + 5 + swing, 2, 1, skin)
+        c.hline(4, 11, ty + 3, trim); c.px(11, ty + 3, shade(trim, 0.78))
+    if direction == "down":
+        c.px(7, ty, skin_d); c.px(8, ty, skin_d); c.px(7, ty + 1, shade(shirt, 0.88))  # V collar
+        c.px(8, ty + 1, shade(shirt, 0.88))
+        c.px(7, ty + 4, shirt_d)  # button
+    elif direction == "up":
+        c.px(7, ty, shade(shirt, 0.9)); c.px(8, ty, shade(shirt, 0.9))
+        c.vline(8, ty + 1, ty + 5, shade(shirt, 0.92))  # back seam
     else:
-        c.rect(3, ty + 1, 1, 4, shirt); c.rect(3, ty + 5 + swing, 1, 2, skin)
-        c.rect(12, ty + 1, 1, 4, shirt); c.rect(12, ty + 5 - swing, 1, 2, skin)
-    # head
+        c.px(5, ty, skin_d)
+
+    # --- arms
+    swing = (1 if frame == 0 else -1 if frame == 2 else 0) if walking else 0
+    if side:
+        c.rect(7, ty + 1 + swing, 2, 4, shirt_d); c.px(7, ty + 1 + swing, shirt)
+        c.rect(7, ty + 5 + swing, 2, 1, skin); c.px(8, ty + 5 + swing, skin_d)
+    else:
+        c.vline(3, ty + 1, ty + 3, shirt_l); c.vline(3, ty + 4 + swing, ty + 5 + swing, skin)
+        c.px(3, ty + 6 + swing, skin_l)
+        c.vline(12, ty + 1, ty + 3, shirt_d); c.vline(12, ty + 4 - swing, ty + 5 - swing, skin_d)
+        c.px(12, ty + 6 - swing, skin)
+
+    # --- head (8x8, rounded) and face
     hy = 7 + bob
     c.rect(4, hy, 8, 8, skin)
-    c.hline(4, 11, hy + 7, shade(skin, 0.85))
+    for (x, y) in ((4, hy), (11, hy), (4, hy + 7), (11, hy + 7)):
+        c.px(x, y, (0, 0, 0, 0))
+    c.vline(11, hy + 1, hy + 6, skin_d); c.hline(5, 10, hy + 7, skin_d)
+    long_hair = pal.get("long_hair")
     if direction == "down":
-        c.rect(4, hy, 8, 3, hair); c.px(4, hy + 3, hair); c.px(11, hy + 3, hair)
-        c.px(6, hy + 4, "ink"); c.px(9, hy + 4, "ink"); c.px(6, hy + 5, "ink"); c.px(9, hy + 5, "ink")
-        c.px(5, hy + 6, shade(skin, 0.9)); c.px(10, hy + 6, shade(skin, 0.9))
-        if pal.get("long_hair"):
-            c.rect(3, hy + 2, 1, 7, hair); c.rect(12, hy + 2, 1, 7, hair)
+        c.hline(5, 10, hy, hair); c.rect(4, hy + 1, 8, 2, hair)
+        c.px(4, hy + 3, hair); c.px(5, hy + 3, hair); c.px(10, hy + 3, hair); c.px(11, hy + 3, hair)
+        c.px(7, hy + 3, hair)  # fringe
+        c.px(6, hy, hair_l); c.px(7, hy, hair_l); c.px(5, hy + 1, hair_l)
+        c.hline(4, 11, hy + 2, hair_d) if not long_hair else None
+        c.px(6, hy + 4, "ink"); c.px(6, hy + 5, "ink"); c.px(9, hy + 4, "ink"); c.px(9, hy + 5, "ink")
+        c.px(5, hy + 4, shade(skin, 0.92))  # brow shadow
+        c.px(7, hy + 6, shade(skin, 0.68)); c.px(8, hy + 6, shade(skin, 0.68))  # mouth
+        c.px(5, hy + 5, shade((216, 110, 100), 1.0), 140); c.px(10, hy + 5, shade((216, 110, 100), 1.0), 140)
+        c.px(3, hy + 4, skin_d); c.px(12, hy + 4, skin_d)  # ears
+        if long_hair:
+            c.vline(3, hy + 1, hy + 9, hair); c.vline(12, hy + 1, hy + 9, hair_d)
+            c.px(3, hy + 2, hair_l)
     elif direction == "up":
-        c.rect(4, hy, 8, 7, hair)
-        if pal.get("long_hair"):
-            c.rect(4, hy + 6, 8, 4, hair)
-    else:
-        c.rect(4, hy, 8, 3, hair); c.rect(8, hy + 3, 4, 3, hair)
-        c.px(5, hy + 4, "ink"); c.px(5, hy + 5, "ink"); c.px(3, hy + 5, skin)
-        if pal.get("long_hair"):
-            c.rect(10, hy + 3, 3, 7, hair)
+        c.hline(5, 10, hy, hair); c.rect(4, hy + 1, 8, 6, hair)
+        c.px(6, hy, hair_l); c.px(5, hy + 1, hair_l); c.px(6, hy + 1, hair_l); c.px(5, hy + 2, hair_l)
+        c.vline(11, hy + 1, hy + 6, hair_d); c.hline(5, 10, hy + 6, hair_d)
+        c.px(3, hy + 4, skin_d); c.px(12, hy + 4, skin_d)
+        if long_hair:
+            c.rect(4, hy + 6, 8, 5, hair); c.hline(5, 10, hy + 10, hair_d); c.vline(11, hy + 6, hy + 10, hair_d)
+    else:  # facing left (right is mirrored)
+        c.hline(5, 10, hy, hair); c.rect(4, hy + 1, 8, 2, hair)
+        c.rect(8, hy + 3, 4, 3, hair); c.px(11, hy + 6, hair_d)
+        c.px(6, hy, hair_l); c.px(5, hy + 1, hair_l)
+        c.px(4, hy + 3, hair)
+        c.px(5, hy + 4, "ink"); c.px(5, hy + 5, "ink")
+        c.px(3, hy + 5, skin); c.px(3, hy + 4, skin_d)  # nose
+        c.px(4, hy + 6, shade(skin, 0.7))  # mouth
+        c.px(6, hy + 5, (216, 110, 100), 120)
+        c.px(8, hy + 4, skin_d); c.px(8, hy + 5, skin)  # ear
+        if long_hair:
+            c.rect(9, hy + 3, 4, 7, hair); c.vline(12, hy + 3, hy + 9, hair_d)
+
     hat = pal.get("hat")
-    if hat == "salakot":
-        c.rect(1, hy - 1, 14, 3, "nipa1"); c.rect(3, hy - 3, 10, 2, "nipa1"); c.rect(5, hy - 4, 6, 1, "nipa0")
-        c.hline(1, 14, hy + 1, "nipa0"); c.px(7, hy - 5, "nipa0"); c.px(8, hy - 5, "nipa0")
+    if hat == "salakot":  # conical woven hat
+        for k, (x0, x1) in enumerate(((7, 8), (6, 9), (5, 10), (3, 12), (2, 13), (1, 14))):
+            y = hy - 4 + k
+            for x in range(x0, x1 + 1):
+                c.px(x, y, "nipa1" if (x + y) % 3 else "nipa0")
+            c.px(x1, y, "nipa0")
+        c.hline(1, 14, hy + 2, shade("nipa0", 0.8)); c.px(7, hy - 4, shade("nipa1", 1.2))
     elif hat == "cap":
-        c.rect(4, hy - 1, 8, 3, "sun1"); c.hline(4, 11, hy + 1, shade("sun1", 0.8))
+        c.hline(5, 10, hy - 1, "sun1"); c.rect(4, hy, 8, 2, "sun1"); c.px(6, hy - 1, shade("sun1", 1.2))
+        c.hline(4, 11, hy + 1, shade("sun1", 0.75))
         if direction == "down":
-            c.rect(3, hy + 2, 10, 1, "sun1")
-        elif direction in ("left", "right"):
-            c.rect(1, hy + 1, 4, 1, "sun1")
+            c.hline(3, 12, hy + 2, shade("sun1", 0.85)); c.px(7, hy, "cream")
+        elif side:
+            c.hline(1, 4, hy + 1, "sun1")
     elif hat == "bandana":
-        c.rect(4, hy, 8, 2, "red"); c.px(12, hy + 2, "red")
+        c.hline(5, 10, hy, "red"); c.hline(4, 11, hy + 1, "red"); c.px(6, hy, shade("red", 1.25))
+        c.px(8, hy + 1, "cream"); c.px(5, hy + 1, "cream")
+        if direction != "down":
+            c.px(12, hy + 2, "red"); c.px(13, hy + 3, shade("red", 0.8))
     if pose:
         draw_rod(c, pose, direction, skin)
     c.outline(0.4)

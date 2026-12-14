@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_lyo7l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/tall_grass.png" id="2_qljhx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8h1m6"]
+shader = ExtResource("1_lyo7l")
+shader_parameter/strength = 1.0
+shader_parameter/wind = null
+shader_parameter/speed = null
+
+[node name="TallGrass" type="StaticBody2D" unique_id=989667669]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=913075316 groups=["swaying"]]
+material = SubResource("ShaderMaterial_8h1m6")
+texture = ExtResource("2_qljhx")
+offset = Vector2(0, -8)

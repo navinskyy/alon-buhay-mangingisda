@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_ftgos"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/flower_pot_b.png" id="2_1yp7f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ygtp"]
+shader = ExtResource("1_ftgos")
+shader_parameter/strength = 0.3
+shader_parameter/wind = null
+shader_parameter/speed = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tm7o2"]
+size = Vector2(8, 4)
+
+[node name="FlowerPotB" type="StaticBody2D" unique_id=1547196753]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=972109561 groups=["swaying"]]
+material = SubResource("ShaderMaterial_0ygtp")
+texture = ExtResource("2_1yp7f")
+offset = Vector2(0, -8)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1785988704]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tm7o2")
