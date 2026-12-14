@@ -18,6 +18,21 @@ const AMBIENCE_PATHS: Dictionary = {
 	&"rain": "res://assets/audio/ambience/rain.wav",
 	&"night": "res://assets/audio/ambience/night.wav",
 }
+## Looping soundtrack (tools/art/generate_music.py).
+const MUSIC_PATHS: Dictionary = {
+	&"title": "res://assets/audio/music/title.ogg",
+	&"baybay_day": "res://assets/audio/music/baybay_day.ogg",
+	&"baybay_night": "res://assets/audio/music/baybay_night.ogg",
+	&"verde_day": "res://assets/audio/music/verde_day.ogg",
+	&"kawayan_day": "res://assets/audio/music/kawayan_day.ogg",
+	&"parola_day": "res://assets/audio/music/parola_day.ogg",
+	&"islands_night": "res://assets/audio/music/islands_night.ogg",
+	&"bahura": "res://assets/audio/music/bahura.ogg",
+	&"fiesta": "res://assets/audio/music/fiesta.ogg",
+	&"ending": "res://assets/audio/music/ending.ogg",
+}
+const MUSIC_FADE: float = 2.5
+const SILENT_DB: float = -60.0
 const SFX_VOICES: int = 8
 
 var _sfx: Dictionary = {}
@@ -25,6 +40,11 @@ var _sfx_players: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
 var _ambience_player: AudioStreamPlayer
 var _music_player: AudioStreamPlayer
+## Two players so one track can fade out while the next fades in.
+var _music_players: Array[AudioStreamPlayer] = []
+var _music_active: int = 0
+var _current_music: StringName = &""
+var _music_tweens: Array[Tween] = [null, null]
 var _current_ambience: StringName = &""
 
 
@@ -43,9 +63,13 @@ func _ready() -> void:
 	_ambience_player.bus = &"Ambience"
 	_ambience_player.finished.connect(_on_ambience_finished)
 	add_child(_ambience_player)
-	_music_player = AudioStreamPlayer.new()
-	_music_player.bus = &"Music"
-	add_child(_music_player)
+	for i: int in 2:
+		var player := AudioStreamPlayer.new()
+		player.bus = &"Music"
+		player.volume_db = SILENT_DB
+		add_child(player)
+		_music_players.append(player)
+	_music_player = _music_players[0]
 
 
 func _exit_tree() -> void:
@@ -55,6 +79,9 @@ func _exit_tree() -> void:
 		player.stream = null
 	_ambience_player.stop()
 	_ambience_player.stream = null
+	for player: AudioStreamPlayer in _music_players:
+		player.stop()
+		player.stream = null
 
 
 func play_sfx(id: StringName, pitch_variance: float = 0.0) -> void:
@@ -76,6 +103,46 @@ func play_ambience(id: StringName) -> void:
 	_ambience_player.stream = load(path) as AudioStream if not path.is_empty() else null
 	if _ambience_player.stream != null:
 		_ambience_player.play()
+
+
+## Crossfades to a music track (no-op if it's already playing).
+func play_music(id: StringName, fade: float = MUSIC_FADE) -> void:
+	if id == _current_music:
+		return
+	_current_music = id
+	var path: String = MUSIC_PATHS.get(id, "")
+	var stream: AudioStream = load(path) as AudioStream if not path.is_empty() else null
+	if stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+	var old: int = _music_active
+	_music_active = 1 - _music_active
+	_fade_player(old, SILENT_DB, fade, true)
+	if stream != null:
+		var player: AudioStreamPlayer = _music_players[_music_active]
+		player.stream = stream
+		player.volume_db = SILENT_DB
+		player.play()
+		_fade_player(_music_active, 0.0, fade, false)
+
+
+func stop_music(fade: float = MUSIC_FADE) -> void:
+	_current_music = &""
+	_fade_player(_music_active, SILENT_DB, fade, true)
+
+
+func current_music() -> StringName:
+	return _current_music
+
+
+func _fade_player(index: int, to_db: float, time: float, stop_after: bool) -> void:
+	if _music_tweens[index] != null:
+		_music_tweens[index].kill()
+	var player: AudioStreamPlayer = _music_players[index]
+	var tween: Tween = create_tween()
+	tween.tween_property(player, ^"volume_db", to_db, maxf(time, 0.01)).set_trans(Tween.TRANS_SINE)
+	if stop_after:
+		tween.tween_callback(player.stop)
+	_music_tweens[index] = tween
 
 
 func stop_ambience() -> void:

@@ -79,6 +79,8 @@ func _day_and_night() -> void:
 	var hud: HUD = _game.get_node("%HUD")
 	check(hud.weather_icon.texture == HUD.WEATHER_ICONS["moon"], "the HUD shows the moon at night")
 	check(_game.call(&"ambience_id") == &"night", "night ambience plays")
+	await wait_frames(4)
+	check(AudioManager.current_music() == &"baybay_night", "calm night music in Baybay")
 	await screenshot("p4_01_night")
 	_set_hour(18.4)
 	await wait_frames(240)
@@ -303,6 +305,7 @@ func _isla_verde() -> void:
 	await wait_until(func() -> bool: return GameManager.is_gameplay_input_allowed(), 8.0)
 	_bind()
 	check(_region.region_id == &"isla_verde", "arrived at Isla Verde")
+	check(AudioManager.current_music() == &"verde_day", "Isla Verde has its own music")
 	var verde_boat: Boat = _region.get_boat(&"bangka")
 	check(verde_boat != null and verde_boat.is_piloted(), "arrived aboard the bangka")
 	check(verde_boat.global_position.distance_to(_travel_point(&"verde_north").global_position) < 120.0,

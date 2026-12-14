@@ -23,6 +23,7 @@ var _confirm_slot: int = -1
 func _ready() -> void:
 	get_tree().paused = false
 	AudioManager.stop_ambience()
+	AudioManager.play_music(&"title")
 	version_label.text = "v%s" % GameManager.get_version()
 	continue_button.pressed.connect(_on_continue)
 	new_game_button.pressed.connect(_open_slots.bind(SlotMode.NEW_GAME))

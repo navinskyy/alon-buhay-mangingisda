@@ -6,6 +6,13 @@ extends Node
 
 ## Game minutes a sea crossing takes.
 const TRAVEL_MINUTES: float = 45.0
+## Music for the island and the hour: each island has a day theme; nights are calm.
+const REGION_MUSIC: Dictionary = {
+	&"barangay_baybay": [&"baybay_day", &"baybay_night"],
+	&"isla_verde": [&"verde_day", &"islands_night"],
+	&"isla_ng_kawayan": [&"kawayan_day", &"islands_night"],
+	&"pulo_ng_parola": [&"parola_day", &"islands_night"],
+}
 
 var region: Region = null
 var day_night: DayNight
@@ -100,8 +107,15 @@ func ambience_id() -> StringName:
 	return &"waves"
 
 
+
+func music_id() -> StringName:
+	var tracks: Array = REGION_MUSIC.get(GameManager.current_region_id, REGION_MUSIC[&"barangay_baybay"])
+	return tracks[1] if Weather.daylight(TimeManager.get_hour_float()) < 0.3 else tracks[0]
+
+
 func _update_ambience() -> void:
 	AudioManager.play_ambience(ambience_id())
+	AudioManager.play_music(music_id())
 
 
 func _process(delta: float) -> void:
