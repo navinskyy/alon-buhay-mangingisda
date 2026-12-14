@@ -518,6 +518,8 @@ CHARACTERS = {
     # Isla Verde (Phase 4)
     "lola_mercing": dict(skin="#a8704a", hair="#e6e6ea", shirt="#8f5fb0", trim="#f2c14e",
                          pants="#5a3a7a", sandals="#5b3a1e", hat=None, long_hair=True, skirt=True),
+    "ka_berto": dict(skin="#9a6040", hair="#9aa0aa", shirt="#5f7f3a", trim="#a88a4a",
+                     pants="#4a3a2a", sandals="#3a2412", hat="salakot", long_hair=False),
     "dodong": dict(skin="#9a6040", hair="#1a1420", shirt="#2fb39a", trim="#f4e9cf",
                    pants="#2a3a5a", sandals="#1a1420", hat=None, long_hair=False),
 }
@@ -799,6 +801,12 @@ FISH = {
     "labahita": dict(length=11, height=7, back="#3a5aa0", belly="#7f9fe0", fin="#f2c14e", tail="crescent"),
     "talakitok": dict(length=13, height=8, back="#5a6576", belly="#d2d8e2", fin="#2a3040", tail="fork",
                       big_mouth=True),
+    "apahap": dict(length=13, height=7, back="#7a8a8a", belly="#d8dcd4", fin="#5a6060", tail="round",
+                   big_mouth=True),
+    "kitang": dict(length=10, height=8, back="#8a7a4a", belly="#c8b88a", fin="#5a4a2a", tail="square",
+                   pattern="spots", accent="#3a2a1a"),
+    "bulan_bulan": dict(length=13, height=6, back="#8fa0b8", belly="#eef2f6", fin="#5a6a80", tail="fork",
+                        pattern="mottled", accent="#c3ccd8"),
     "lapu_lapu": dict(length=13, height=7, back="#8a6a4a", belly="#c8a888", fin="#6a4a30", tail="round",
                       pattern="spots", accent="#e08a3a", big_mouth=True),
     "maya_maya": dict(length=13, height=7, back="#c84a4a", belly="#f0b0a0", fin="#d86a5a", tail="square"),
@@ -1090,10 +1098,22 @@ def turtle_icon() -> Canvas:
     return c
 
 
+def eel_icon() -> Canvas:
+    """The igat (mangrove eel): a long wavy body."""
+    c = Canvas(16, 16)
+    for x in range(1, 15):
+        y = round(8 + math.sin(x * 0.7) * 2)
+        c.px(x, y, "#4a4a30"); c.px(x, y + 1, "#6a6a40"); c.px(x, y - 1, "#3a3a24")
+    c.px(14, 7, "ink"); c.px(1, 8, "#2a2a1a")
+    c.outline(0.4)
+    return c
+
+
 def build_fishing() -> None:
     for fish_id, spec in FISH.items():
         fish_icon(spec).save(f"assets/sprites/fish/fish_{fish_id}.png")
     turtle_icon().save("assets/sprites/fish/fish_pawikan.png")
+    eel_icon().save("assets/sprites/fish/fish_igat.png")
     icon_tinapay().save("assets/sprites/items/bait_tinapay.png")
     icon_bulate().save("assets/sprites/items/bait_bulate.png")
     icon_hipon().save("assets/sprites/items/bait_hipon.png")

@@ -602,6 +602,102 @@ def giant_clam() -> Canvas:
     return c
 
 
+# --- Isla ng Kawayan --------------------------------------------------------------
+
+def mangrove_tree(variant: int = 0) -> Canvas:
+    """A bakawan standing in the water on arching stilt roots (44x44)."""
+    c = Canvas(44, 44)
+    rnd = random.Random(140 + variant)
+    c.ellipse(22, 40, 17, 3, "#0d3f57", 70)  # reflection shadow on the water
+    for i in range(9):  # stilt roots arching down into the water
+        x0 = 22 + rnd.randrange(-3, 4)
+        x1 = 22 + (i - 4) * 4 + rnd.randrange(-1, 2)
+        for k in range(14):
+            t = k / 13
+            x = round(x0 + (x1 - x0) * t)
+            y = round(26 + t * 13 - math.sin(t * math.pi) * 5)
+            c.px(x, y, "#6b5236" if k % 3 else "#4a3826")
+    c.vline(21, 18, 28, "#5a4430"); c.vline(22, 18, 28, "#6b5236"); c.vline(23, 18, 28, "#4a3826")
+    blobs = [(14, 14, 9), (30, 14, 9), (22, 8, 10), (22, 17, 9)]
+    for (x, y, r) in blobs:
+        c.ellipse(x, y, r, r - 1.5, "#1f4a2c")
+    for (x, y, r) in blobs:
+        c.ellipse(x - 1, y - 2, r - 3, r - 4, "#2f6a3a")
+    for _ in range(70):
+        x, y = rnd.randrange(2, 42), rnd.randrange(1, 26)
+        if c.get(x, y)[3] and c.get(x, y)[1] > 40:
+            c.px(x, y, rnd.choice(("#2a5a34", "#3f7f44", "#4f9048", "#1f4a2c")))
+    for _ in range(4):  # long propagules hanging down
+        x = rnd.randrange(10, 34)
+        c.vline(x, 20, 25, "#7a8a3a"); c.px(x, 26, "#5a4430")
+    c.outline(0.4)
+    return c
+
+
+def nipa_palm() -> Canvas:
+    """Nipa: fronds springing from the mud at the water's edge (36x30)."""
+    c = Canvas(36, 30)
+    shadow(c, 18, 27, 12, 2, 60)
+    for ang in (-160, -130, -100, -75, -45, -20, 200):
+        frond(c, 18, 26, ang, 15, -2, random.Random(ang), LEAF[1], LEAF[2], LEAF[4])
+    c.ellipse(18, 25, 3, 2, "#5a4430")
+    c.outline(0.42)
+    return c
+
+
+def bamboo_clump() -> Canvas:
+    """A tall clump of kawayan with joints and feathery leaves (34x60)."""
+    c = Canvas(34, 60)
+    rnd = random.Random(77)
+    shadow(c, 17, 57, 12, 2.5, 80)
+    stalks = [(8, 20), (13, 6), (18, 2), (23, 10), (27, 22), (16, 14)]
+    for (x, top) in stalks:
+        lean = rnd.choice((-1, 0, 1))
+        for y in range(top, 58):
+            xx = x + (lean if y < top + 12 else 0)
+            col = "#9fbf4a" if y % 9 else "#6f8f30"
+            c.px(xx, y, col); c.px(xx + 1, y, "#7f9f3a" if y % 9 else "#5a7a28")
+        for k in range(3):
+            y = top + 4 + k * 9
+            for side in (-1, 1):
+                for j in range(1, 6):
+                    c.px(x + side * j, y + j // 2, LEAF[3] if j < 4 else LEAF[4])
+    c.outline(0.42)
+    return c
+
+
+def heron_sheet() -> Canvas:
+    """2 frames of 16x22: a white egret standing in the shallows, then dipping its bill."""
+    sheet = Canvas(32, 22)
+    for f in range(2):
+        c = Canvas(16, 22)
+        c.ellipse(8, 21, 5, 1.2, "#0d3f57", 70)
+        c.vline(7, 15, 20, "#2a2a2a"); c.vline(9, 15, 20, "#2a2a2a")
+        c.ellipse(8, 12, 4, 3, "#f4f4f0"); c.px(5, 11, "#d9d9d4")
+        if f == 0:
+            c.vline(10, 5, 10, "#f4f4f0"); c.vline(11, 4, 6, "#f4f4f0")
+            c.px(11, 3, "#f4f4f0"); c.px(12, 3, "#f4f4f0")
+            c.px(13, 3, "#f2c14e"); c.px(14, 3, "#f2c14e"); c.px(12, 2, "#1a1420")
+        else:
+            c.line(10, 10, 13, 15, "#f4f4f0"); c.px(14, 16, "#f2c14e"); c.px(14, 17, "#f2c14e")
+        c.outline(0.5)
+        sheet.paste(c, f * 16, 0)
+    return sheet
+
+
+def seedling_rows() -> Canvas:
+    """A mangrove nursery: rows of seedlings in bamboo pots (44x24)."""
+    c = Canvas(44, 24)
+    shadow(c, 22, 21, 20, 2.5, 60)
+    for row, y in enumerate((9, 15, 21)):
+        for x in range(4 + row * 2, 42, 6):
+            c.rect(x - 1, y - 2, 3, 3, "#a88a4a"); c.px(x + 1, y - 2, "#8a6f3a")
+            c.vline(x, y - 7, y - 3, "#6f8f30")
+            c.px(x - 1, y - 6, LEAF[3]); c.px(x + 1, y - 7, LEAF[4]); c.px(x, y - 8, LEAF[3])
+    c.outline(0.45)
+    return c
+
+
 def sparkle_sheet() -> Canvas:
     """4 frames of 8x8: a twinkle that marks an undiscovered place."""
     sheet = Canvas(32, 8)
@@ -652,3 +748,9 @@ def build_detailed_props() -> None:
     tide_pool().save("assets/sprites/props/tide_pool.png")
     giant_clam().save("assets/sprites/props/giant_clam.png")
     sparkle_sheet().save("assets/sprites/fx/sparkle.png")
+    mangrove_tree(0).save("assets/sprites/props/mangrove_tree.png")
+    mangrove_tree(1).save("assets/sprites/props/mangrove_tree_b.png")
+    nipa_palm().save("assets/sprites/props/nipa_palm.png")
+    bamboo_clump().save("assets/sprites/props/bamboo_clump.png")
+    seedling_rows().save("assets/sprites/props/seedling_rows.png")
+    heron_sheet().save("assets/sprites/critters/heron.png")
