@@ -15,6 +15,7 @@ var _autosave_timer: float = 0.0
 @onready var reeling_minigame: ReelingMinigame = %ReelingMinigame
 @onready var catch_result: CatchResult = %CatchResult
 @onready var inventory_menu: InventoryMenu = %InventoryMenu
+@onready var shop_menu: ShopMenu = %ShopMenu
 
 
 func _ready() -> void:
@@ -35,6 +36,9 @@ func _ready() -> void:
 	fishing.reeling_ended.connect(reeling_minigame.close)
 	fishing.catch_ready.connect(catch_result.open)
 	catch_result.decided.connect(fishing.resolve_catch)
+	GameManager.shop_requested.connect(shop_menu.open)
+	ProgressionManager.level_up.connect(_on_level_up)
+	TimeManager.day_changed.connect(_on_day_changed)
 	load_region(GameManager.current_region_id)
 	GameManager.in_game = true
 
@@ -73,7 +77,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause") and not pause_menu.is_settings_open() and not inventory_menu.is_open():
+	if event.is_action_pressed(&"pause") and not pause_menu.is_settings_open() and not inventory_menu.is_open() \
+			and not shop_menu.is_open():
 		get_viewport().set_input_as_handled()
 		toggle_pause()
 	elif event.is_action_pressed(&"open_inventory") and not get_tree().paused:
@@ -104,6 +109,15 @@ func toggle_pause() -> void:
 	else:
 		AudioManager.play_sfx(&"ui_back")
 		pause_menu.close()
+
+
+func _on_level_up(level: int) -> void:
+	AudioManager.play_sfx(&"catch")
+	hud.show_toast("Reputation level %d! New goods at the shops." % level)
+
+
+func _on_day_changed(day: int) -> void:
+	hud.show_toast("Day %d. Aling Rosa has new orders." % day)
 
 
 func _on_prompt_changed(prompt: String) -> void:

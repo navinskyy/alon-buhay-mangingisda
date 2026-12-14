@@ -37,6 +37,9 @@ func _on_talk(actor: Node) -> void:
 		InventoryManager.bag.add_item(data.help_item_id, data.help_amount)
 		InventoryManager.equip_bait(data.help_item_id)
 		AudioManager.play_sfx(&"catch")
+	elif data.shop != null:
+		AudioManager.play_sfx(&"ui_confirm")
+		GameManager.request_shop(data.shop)
 	else:
 		await GameManager.request_dialogue(data.display_name, data.greeting_lines)
 	facing = _home_facing

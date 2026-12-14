@@ -106,6 +106,38 @@ texture_margin_top = 6.0
 texture_margin_right = 6.0
 texture_margin_bottom = 6.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kas6f"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+bg_color = Color(0.7882353, 0.63529414, 0.41568628, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tduvq"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9490196, 0.75686276, 0.30588236, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tt5k2"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5411765, 0.3529412, 0.16862746, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ylqgm"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+bg_color = Color(0.35686275, 0.22745098, 0.11764706, 1)
+anti_aliasing = false
+
 [resource]
 default_font = ExtResource("10_r3okg")
 default_font_size = 10
@@ -150,3 +182,8 @@ LightLabel/constants/shadow_offset_y = 1
 Panel/styles/panel = SubResource("StyleBoxTexture_r3okg")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_r3okg")
 VBoxContainer/constants/separation = 4
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_kas6f")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_tduvq")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_tt5k2")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_ylqgm")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_ylqgm")

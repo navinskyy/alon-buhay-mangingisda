@@ -78,6 +78,13 @@ const NPC_HELP: Dictionary = {
 	]],
 }
 
+## NPC id -> shop data file they run.
+const NPC_SHOPS: Dictionary = {
+	"aling_rosa": "res://data/shops/palengke.tres",
+	"ate_liza": "res://data/shops/sari_sari.tres",
+	"mang_tomas": "res://data/shops/workshop.tres",
+}
+
 const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
 const HEADINGS: Array[String] = ["east", "south", "west", "north"]
 
@@ -92,7 +99,7 @@ func _initialize() -> void:
 				"res://assets/animations/npcs/%s_frames.tres" % npc_id)
 	_build_boat_frames()
 	_build_props()
-	_build_npc_data()
+	_build_npc_data()  # needs data/shops from build_content.gd
 	_build_theme()
 	_build_bus_layout()
 	_build_region("res://tools/maps/barangay_baybay.json", "res://scenes/world/barangay_baybay.tscn")
@@ -251,6 +258,8 @@ func _build_npc_data() -> void:
 		data.set(&"role", info[1])
 		data.set(&"sprite_frames", load("res://assets/animations/npcs/%s_frames.tres" % npc_id))
 		data.set(&"greeting_lines", PackedStringArray(info[2]))
+		if NPC_SHOPS.has(npc_id):
+			data.set(&"shop", load(NPC_SHOPS[npc_id]))
 		if NPC_HELP.has(npc_id):
 			data.set(&"help_item_id", StringName(NPC_HELP[npc_id][0]))
 			data.set(&"help_amount", int(NPC_HELP[npc_id][1]))
@@ -322,6 +331,16 @@ func _build_theme() -> void:
 	theme.set_icon(&"grabber", &"HSlider", load("res://assets/ui/slider_grabber.png"))
 	theme.set_icon(&"grabber_highlight", &"HSlider", load("res://assets/ui/slider_grabber_highlight.png"))
 
+	var scroll_track: StyleBoxFlat = _flat_box(Color("5b3a1e"), 0)
+	scroll_track.content_margin_left = 2
+	scroll_track.content_margin_right = 2
+	theme.set_stylebox(&"scroll", &"VScrollBar", scroll_track)
+	theme.set_stylebox(&"scroll_focus", &"VScrollBar", scroll_track)
+	for state: Array in [[&"grabber", "c9a26a"], [&"grabber_highlight", "f2c14e"], [&"grabber_pressed", "8a5a2b"]]:
+		var grabber: StyleBoxFlat = _flat_box(Color(state[1]), 0)
+		grabber.content_margin_left = 2
+		grabber.content_margin_right = 2
+		theme.set_stylebox(state[0], &"VScrollBar", grabber)
 	theme.set_constant(&"separation", &"VBoxContainer", 4)
 	theme.set_constant(&"separation", &"HBoxContainer", 4)
 	theme.set_constant(&"h_separation", &"GridContainer", 8)

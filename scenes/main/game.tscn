@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fishing/reeling_minigame.tscn" id="7_reel"]
 [ext_resource type="PackedScene" path="res://scenes/fishing/catch_result.tscn" id="8_result"]
 [ext_resource type="PackedScene" path="res://scenes/inventory/inventory_menu.tscn" id="9_inventory"]
+[ext_resource type="PackedScene" path="res://scenes/shops/shop_menu.tscn" id="10_shop"]
 
 [node name="Game" type="Node"]
 process_mode = 3
@@ -47,6 +48,9 @@ unique_name_in_owner = true
 process_mode = 1
 
 [node name="InventoryMenu" parent="UI" instance=ExtResource("9_inventory")]
+unique_name_in_owner = true
+
+[node name="ShopMenu" parent="UI" instance=ExtResource("10_shop")]
 unique_name_in_owner = true
 
 [node name="PauseMenu" parent="UI" instance=ExtResource("5_pause")]

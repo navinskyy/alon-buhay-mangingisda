@@ -1,7 +1,8 @@
 class_name InventoryMenu
 extends Control
-## Bag and boat storage screen. Pauses the game while open.
-## Select a slot to see details; move items between bag and bangka; pick bait.
+## Bag, boat storage and equipment screen. Pauses the game while open.
+## Select a slot to see details; move items between bag and bangka; pick bait;
+## equip rods, lines, hooks and reels.
 
 signal closed
 
@@ -10,7 +11,10 @@ const BOAT_REACH: float = 40.0
 
 var _boat: Boat = null
 var _selected: SlotButton = null
+## Equipment slot selected in the gear row (-1 = rod), or null when a bag slot is selected.
+var _selected_gear: Variant = null
 var _group := ButtonGroup.new()
+var _gear_buttons: Array[Button] = []
 
 @onready var bag_grid: GridContainer = %BagGrid
 @onready var boat_title: Label = %BoatTitle
@@ -21,7 +25,9 @@ var _group := ButtonGroup.new()
 @onready var detail_stats: Label = %DetailStats
 @onready var move_button: Button = %MoveButton
 @onready var use_bait_button: Button = %UseBaitButton
-@onready var rod_label: Label = %RodLabel
+@onready var equip_button: Button = %EquipButton
+@onready var gear_row: HBoxContainer = %GearRow
+@onready var stats_label: Label = %StatsLabel
 @onready var bait_label: Label = %BaitLabel
 @onready var reputation_label: Label = %ReputationLabel
 @onready var close_button: Button = %CloseButton
@@ -32,8 +38,19 @@ func _ready() -> void:
 	hide()
 	for i: int in InventoryManager.BAG_SIZE:
 		bag_grid.add_child(_make_slot())
+	for slot: int in [-1, GearData.Slot.LINE, GearData.Slot.HOOK, GearData.Slot.REEL]:
+		var gear_button := Button.new()
+		gear_button.custom_minimum_size = SlotButton.SIZE
+		gear_button.toggle_mode = true
+		gear_button.button_group = _group
+		gear_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		gear_button.pressed.connect(_select_gear.bind(slot))
+		gear_button.focus_entered.connect(_select_gear.bind(slot))
+		gear_row.add_child(gear_button)
+		_gear_buttons.append(gear_button)
 	move_button.pressed.connect(_on_move)
 	use_bait_button.pressed.connect(_on_use_bait)
+	equip_button.pressed.connect(_on_equip)
 	close_button.pressed.connect(close)
 	InventoryManager.bag_changed.connect(_refresh)
 	InventoryManager.storage_changed.connect(func(_id: StringName) -> void: _refresh())
@@ -44,6 +61,7 @@ func _ready() -> void:
 func open(region: Region) -> void:
 	_boat = _reachable_boat(region)
 	_selected = null
+	_selected_gear = null
 	_refresh()
 	show()
 	get_tree().paused = true
@@ -106,18 +124,31 @@ func _refresh() -> void:
 		for i: int in boat_grid.get_child_count():
 			(boat_grid.get_child(i) as SlotButton).show_stack(storage, i)
 		boat_title.text = "Bangka storage"
-	var rod: RodData = InventoryManager.get_rod()
-	rod_label.text = "Rod: %s" % (rod.display_name.get_slice(" (", 0) if rod != null else "none")
+	var gear_items: Array[ItemData] = [InventoryManager.get_rod(), InventoryManager.get_gear(GearData.Slot.LINE),
+		InventoryManager.get_gear(GearData.Slot.HOOK), InventoryManager.get_gear(GearData.Slot.REEL)]
+	var slot_names: PackedStringArray = ["Rod", "Line", "Hook", "Reel"]
+	for i: int in _gear_buttons.size():
+		_gear_buttons[i].icon = gear_items[i].icon if gear_items[i] != null else null
+		var empty_text: String = "No %s" % slot_names[i].to_lower()
+		_gear_buttons[i].tooltip_text = gear_items[i].display_name if gear_items[i] != null else empty_text
+	stats_label.text = InventoryManager.get_fishing_stats().summary()
 	var bait: BaitData = InventoryManager.get_bait()
 	bait_label.text = "Bait: %s x%d" % [bait.display_name.get_slice(" (", 0), InventoryManager.bait_count()] \
 			if bait != null else "Bait: none"
-	reputation_label.text = "Reputation %d" % FishingManager.reputation
+	reputation_label.text = "Reputation %s" % Reputation.describe(ProgressionManager.points)
 	_show_details()
 
 
 func _select(slot: SlotButton) -> void:
 	_selected = slot
+	_selected_gear = null
 	slot.set_pressed_no_signal(true)
+	_show_details()
+
+
+func _select_gear(slot: int) -> void:
+	_selected = null
+	_selected_gear = slot
 	_show_details()
 
 
@@ -125,6 +156,10 @@ func _show_details() -> void:
 	var stack: ItemStack = _selected.stack if _selected != null else null
 	move_button.visible = false
 	use_bait_button.visible = false
+	equip_button.visible = false
+	if _selected_gear != null:
+		_show_gear_details(int(_selected_gear))
+		return
 	if stack == null:
 		detail_icon.texture = null
 		detail_name.text = "Your bag" if _selected == null else "Empty slot"
@@ -147,6 +182,10 @@ func _show_details() -> void:
 		detail_stats.text = "Quantity %d" % stack.quantity
 		if ContentRegistry.get_bait(stack.item_id) != null and stack.item_id != InventoryManager.equipped_bait:
 			use_bait_button.visible = true
+		if InventoryManager.is_equippable(stack.item_id) and _selected.inventory == InventoryManager.bag:
+			equip_button.visible = true
+			equip_button.text = "Equip"
+			detail_stats.text += "\n" + ShopMenu._gear_stats_text(item)
 	if _boat != null:
 		move_button.visible = true
 		move_button.text = "Move to bag" if _selected.inventory != InventoryManager.bag else "Move to bangka"
@@ -160,6 +199,38 @@ func _on_move() -> void:
 	var target: Inventory = storage if source == InventoryManager.bag else InventoryManager.bag
 	if not source.transfer_slot(_selected.slot_index, target):
 		detail_stats.text += "\nNo room there."
+	_refresh()
+
+
+func _show_gear_details(slot: int) -> void:
+	var item: ItemData = InventoryManager.get_rod() if slot < 0 else InventoryManager.get_gear(slot as GearData.Slot)
+	if item == null:
+		detail_icon.texture = null
+		detail_name.text = "No %s equipped" % GearData.SLOT_NAMES[slot].to_lower()
+		detail_text.text = "Buy or craft one at Mang Tomas's workshop."
+		detail_stats.text = ""
+		return
+	detail_icon.texture = item.icon
+	detail_name.text = item.display_name
+	detail_text.text = item.description
+	detail_stats.text = "Equipped\n" + ShopMenu._gear_stats_text(item)
+	if slot >= 0:
+		equip_button.visible = true
+		equip_button.text = "Unequip"
+
+
+func _on_equip() -> void:
+	var error: String = ""
+	if _selected_gear != null:
+		error = InventoryManager.unequip_gear(int(_selected_gear) as GearData.Slot)
+	elif _selected != null and _selected.stack != null:
+		error = InventoryManager.equip(_selected.stack.item_id)
+	if not error.is_empty():
+		detail_stats.text += "\n" + error
+	else:
+		AudioManager.play_sfx(&"board")
+		_selected = null
+		_selected_gear = null
 	_refresh()
 
 
