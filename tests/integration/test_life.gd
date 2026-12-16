@@ -19,6 +19,7 @@ func run() -> void:
 	await _cooking()
 	await _fiesta()
 	await _friends()
+	await _house()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -172,3 +173,63 @@ func _friends() -> void:
 	await screenshot("l_07_journal_friends")
 	_game.journal_menu.close()
 	await wait_frames(3)
+
+
+# --- House -------------------------------------------------------------------------
+
+func _house() -> void:
+	_set_hour(10.0)
+	var shelf: TrophyShelf = null
+	for node: Node in _region.get_node("InfoPoints").get_children():
+		if node is TrophyShelf:
+			shelf = node
+	check(shelf != null and not shelf.visible, "no trophy shelf at the old hut")
+	var home_sprite: Sprite2D = _region.find_child("PlayerHome", true, false).get_node("Sprite")
+	check(home_sprite.texture.resource_path.ends_with("nipa_hut.png"), "it starts as Lolo's bahay kubo")
+	ProgressionManager.add(maxi(0, Reputation.THRESHOLDS[4] - ProgressionManager.points))
+	EconomyManager.wallet.deposit(6000)
+	for item_id: StringName in [&"kawayan", &"lubid", &"matigas_na_kahoy", &"alambre"]:
+		InventoryManager.bag.add_item(item_id, 10)
+	var shop: ShopMenu = _game.get_node("%ShopMenu")
+	await _talk_to(&"MangTomas")
+	await _close_dialogue()
+	await wait_until(func() -> bool: return shop.is_open(), 2.0)
+	check(shop._tab_buttons[ShopMenu.Tab.HOUSE].visible, "Mang Tomas's workshop has a House tab")
+	shop._switch_tab(ShopMenu.Tab.HOUSE)
+	await wait_frames(2)
+	shop.select_row(0)
+	await wait_frames(2)
+	await screenshot("l_08_house_tab")
+	shop.action_button.pressed.emit()
+	await wait_frames(3)
+	check(HouseManager.level == 1, "he builds the porch")
+	shop.select_row(1)
+	await wait_frames(2)
+	shop.action_button.pressed.emit()
+	await wait_frames(3)
+	check(HouseManager.level == 2, "then the bahay na bato")
+	shop.close()
+	await wait_frames(4)
+	check(home_sprite.texture.resource_path.ends_with("house_bato.png"), "the house looks the part")
+	check(InventoryManager.bag.size() == InventoryManager.BAG_SIZE + 8, "the bag holds 8 more things")
+	check(shelf.visible, "a trophy shelf stands by the door")
+	var trophies: int = InventoryManager.bag.count_item(&"tropeo_ginto")
+	_region.player.global_position = shelf.global_position + Vector2(0, 12)
+	_region.player.reset_physics_interpolation()
+	_region.player.face(Vector2.UP)
+	await wait_frames(8)
+	await press(&"interact")
+	await wait_frames(6)
+	check(HouseManager.trophies.size() == trophies and trophies > 0, "the fiesta trophy goes on the shelf")
+	await _close_dialogue()
+	_region.player.global_position = shelf.global_position + Vector2(40, 40)
+	await wait_frames(20)
+	await screenshot("l_09_bahay_na_bato")
+	check(ProgressionManager.has_achievement(&"bahay_na_bato"), "achievement: Bahay na Bato")
+	check(SaveManager.save_game(0), "save")
+	check(await continue_game(0), "load")
+	_bind()
+	var reloaded: Sprite2D = _region.find_child("PlayerHome", true, false).get_node("Sprite")
+	await wait_frames(4)
+	check(HouseManager.level == 2 and reloaded.texture.resource_path.ends_with("house_bato.png"),
+			"the stone house is still there after loading")

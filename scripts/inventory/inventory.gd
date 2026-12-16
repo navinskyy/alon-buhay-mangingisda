@@ -24,6 +24,13 @@ func grow(new_size: int) -> void:
 		changed.emit()
 
 
+## Empties the inventory and sets its size (a new game's fresh bag).
+func reset(new_size: int) -> void:
+	slots.clear()
+	slots.resize(maxi(new_size, 0))
+	changed.emit()
+
+
 func size() -> int:
 	return slots.size()
 

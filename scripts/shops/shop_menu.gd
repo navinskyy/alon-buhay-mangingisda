@@ -6,9 +6,11 @@ extends Control
 
 signal closed
 
-enum Tab { SELL, BUY, ORDERS, CRAFT }
+enum Tab { SELL, BUY, ORDERS, CRAFT, HOUSE }
 
-const TAB_NAMES: PackedStringArray = ["Sell", "Buy", "Orders", "Craft"]
+const TAB_NAMES: PackedStringArray = ["Sell", "Buy", "Orders", "Craft", "House"]
+## The shop whose owner renovates your house.
+const BUILDER_SHOP: StringName = &"workshop"
 const DARK_TEXT: Color = Color("5b3a1e")
 const LOCKED_TEXT: Color = Color("6b6f7d")
 
@@ -67,7 +69,7 @@ func open(new_shop: ShopData) -> void:
 	title_label.text = shop.display_name
 	greeting_label.text = "%s: \"%s\"" % [shop.owner_name, shop.greeting]
 	var tabs: Array[bool] = [shop.buys_fish or not shop.buy_prices.is_empty(), not shop.stock.is_empty(),
-		shop.has_orders, not shop.recipes.is_empty()]
+		shop.has_orders, not shop.recipes.is_empty(), shop.id == BUILDER_SHOP]
 	var first: int = -1
 	for i: int in _tab_buttons.size():
 		_tab_buttons[i].visible = tabs[i]
@@ -135,6 +137,7 @@ func _rebuild(select_index: int) -> void:
 		button.toggle_mode = true
 		button.button_group = _row_group
 		button.custom_minimum_size = Vector2(196, 20)
+		button.add_theme_constant_override(&"icon_max_width", 16)
 		button.clip_text = true
 		if row.get("locked", false):
 			button.add_theme_color_override(&"font_color", LOCKED_TEXT)
@@ -204,6 +207,13 @@ func _collect_rows() -> Array[Dictionary]:
 					"label": "%s%s%s" % [output.short_name() if output else String(recipe.output_id),
 						" x%d" % recipe.output_quantity if recipe.output_quantity > 1 else "",
 						"  (Lv %d)" % recipe.required_level if locked_recipe else ""]})
+		Tab.HOUSE:
+			for level: int in range(1, HouseManager.LEVELS.size()):
+				var plan: Dictionary = HouseManager.LEVELS[level]
+				var built: bool = level <= HouseManager.level
+				rows.append({"kind": "house", "level": level, "locked": level > HouseManager.level + 1,
+					"icon": load(Home.HOUSE_TEXTURES[level]), "label": "%s  %s" % [plan["name"],
+						"(built)" if built else Wallet.format_pesos(int(plan["price"]))]})
 	return rows
 
 
@@ -230,12 +240,14 @@ func _select(index: int) -> void:
 			_show_order(row)
 		"craft":
 			_show_craft(row)
+		"house":
+			_show_house(row)
 
 
 func _show_empty() -> void:
 	detail_icon.texture = null
 	detail_name.text = {Tab.SELL: "Nothing to sell", Tab.BUY: "Nothing for sale", Tab.ORDERS: "No orders today",
-		Tab.CRAFT: "Nothing to craft"}[_tab]
+		Tab.CRAFT: "Nothing to craft", Tab.HOUSE: "Your house"}[_tab]
 	detail_text.text = "Bring fish from your bag, or tie up your bangka at the pantalan." if _tab == Tab.SELL \
 			else "Come back tomorrow." if _tab == Tab.ORDERS else ""
 	detail_info.text = ""
@@ -332,6 +344,31 @@ func _show_craft(row: Dictionary) -> void:
 			ProgressionManager.get_level())
 
 
+func _show_house(row: Dictionary) -> void:
+	var level: int = row["level"]
+	var plan: Dictionary = HouseManager.LEVELS[level]
+	detail_name.text = plan["name"]
+	detail_text.text = plan["desc"]
+	var lines: PackedStringArray = ["Cost: %s" % Wallet.format_pesos(int(plan["price"]))]
+	for item_id: StringName in (plan["materials"] as Dictionary).keys():
+		lines.append("%s %d/%d" % [ContentRegistry.display_name(item_id).get_slice(" (", 0),
+			InventoryManager.bag.count_item(item_id), int(plan["materials"][item_id])])
+	lines.append("Reputation Lv %d" % int(plan["reputation"]))
+	detail_info.text = "  ".join(lines)
+	action_button.text = "Build"
+	if level <= HouseManager.level:
+		detail_info.text = "Built! Mang Tomas is proud of this one."
+		action_button.disabled = true
+	elif level > HouseManager.level + 1:
+		detail_info.text += "\nBuild the %s first." % HouseManager.LEVELS[level - 1]["name"]
+		action_button.disabled = true
+	else:
+		var reasons: PackedStringArray = HouseManager.problems()
+		action_button.disabled = not reasons.is_empty()
+		if not reasons.is_empty():
+			detail_info.text += "\n" + reasons[0]
+
+
 # --- Actions --------------------------------------------------------------------------
 
 func _on_action() -> void:
@@ -357,6 +394,9 @@ func _on_action() -> void:
 		"craft":
 			result = EconomyManager.craft(row["recipe"])
 			_report(result, "Crafted %s!" % (row["item"] as ItemData).short_name())
+		"house":
+			var error: String = HouseManager.upgrade()
+			_report({"ok": error == "", "reason": error}, "Mang Tomas and his crew rebuilt your house!")
 	if ProgressionManager.get_level() > level_before:
 		status_label.text += "\nReputation level %d! New goods unlocked." % ProgressionManager.get_level()
 	_rebuild(_selected)

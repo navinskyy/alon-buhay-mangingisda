@@ -7,6 +7,25 @@ const BEDTIME_HOUR: float = 18.0
 const LATEST_SLEEP_HOUR: float = 5.0
 
 
+const HOUSE_TEXTURES: Array[String] = ["res://assets/sprites/props/nipa_hut.png",
+	"res://assets/sprites/props/house_porch.png", "res://assets/sprites/props/house_bato.png"]
+
+
+func _ready() -> void:
+	super._ready()
+	HouseManager.changed.connect(refresh_look)
+	refresh_look.call_deferred()
+
+
+## Shows the house as it is now (the map's "PlayerHome" prop).
+func refresh_look() -> void:
+	var region: Node = owner if owner != null else get_parent()
+	var house: Node = region.find_child("PlayerHome", true, false) if region != null else null
+	var sprite: Sprite2D = house.get_node_or_null(^"Sprite") as Sprite2D if house != null else null
+	if sprite != null:
+		sprite.texture = load(HOUSE_TEXTURES[HouseManager.level])
+
+
 static func can_sleep_at(hour: float) -> bool:
 	return hour >= BEDTIME_HOUR or hour < LATEST_SLEEP_HOUR
 

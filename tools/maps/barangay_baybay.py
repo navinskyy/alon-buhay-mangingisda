@@ -144,6 +144,7 @@ def main() -> None:
 
     # --- Buildings ---------------------------------------------------------
     hx, hy = building("nipa_hut", 6, 7)                 # player's home
+    objects[-1]["node_name"] = "PlayerHome"             # renovations swap its look
     info(hx - 13, hy + 4, "Enter home", "Your bahay kubo",
          ["Home, sweet home. It smells of salt and old rope."], 14, 12)
     objects[-1]["script"] = "home"
@@ -151,6 +152,9 @@ def main() -> None:
     info(hx + 40, hy - 4, "Cook (kalan)", "Kalan", ["The clay stove your lolo built."], 22, 14)
     objects[-1]["script"] = "kalan"
     reserve(10, 10, 1, 1)
+    info(hx - 44, hy + 2, "Trophy shelf", "Your trophy shelf", ["Your trophies."], 26, 16)
+    objects[-1]["script"] = "trophy_shelf"              # appears once the porch is built
+    reserve(5, 10, 1, 1)
     building("nipa_hut_b", 15, 5)                       # Mang Isko's house
     building("sari_sari_store", 27, 6)                  # Ate Liza
     building("barangay_hall", 44, 4)                    # Kapitana Elena

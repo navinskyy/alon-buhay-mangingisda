@@ -53,7 +53,7 @@ func eat(dish_id: StringName) -> String:
 	if not InventoryManager.bag.remove_item(dish_id, 1):
 		return "It's not in your bag"
 	meal_id = dish_id
-	meal_ends = TimeManager.total_minutes + dish.hours * 60.0
+	meal_ends = TimeManager.total_minutes + dish.hours * 60.0 * HouseManager.meal_multiplier()
 	InventoryManager.bag_changed.emit()
 	InventoryManager.equipment_changed.emit()  # fishing stats changed
 	meal_changed.emit()

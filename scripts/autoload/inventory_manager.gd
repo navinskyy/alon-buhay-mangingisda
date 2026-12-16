@@ -36,7 +36,7 @@ func _ready() -> void:
 
 
 func reset_for_new_game() -> void:
-	bag.clear()
+	bag.reset(BAG_SIZE)  # a new game starts in the old hut, with the small bag
 	storages.clear()  # recreated at the right size on next use
 	for item_id: StringName in STARTING_ITEMS.keys():
 		bag.add_item(item_id, STARTING_ITEMS[item_id])
@@ -219,6 +219,7 @@ func to_save_data() -> Dictionary:
 
 
 func load_save_data(data: Dictionary) -> void:
+	bag.grow((data.get("bag", []) as Array).size())  # a renovated house carries a bigger bag
 	bag.load_array(data.get("bag", []))
 	storages.clear()  # recreated at each boat's current capacity (BoatManager loads first)
 	var storage_data: Dictionary = data.get("storages", {})

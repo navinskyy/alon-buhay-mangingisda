@@ -45,7 +45,7 @@ var _gear_buttons: Array[Button] = []
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
-	for i: int in InventoryManager.BAG_SIZE:
+	for i: int in InventoryManager.bag.size():
 		bag_grid.add_child(_make_slot())
 	for slot: int in [-1, GearData.Slot.LINE, GearData.Slot.HOOK, GearData.Slot.REEL]:
 		var gear_button := Button.new()
@@ -162,6 +162,8 @@ func _make_slot() -> SlotButton:
 func _refresh() -> void:
 	if not is_node_ready():
 		return
+	while bag_grid.get_child_count() < InventoryManager.bag.size():  # the bag grows with the house
+		bag_grid.add_child(_make_slot())
 	for i: int in bag_grid.get_child_count():
 		(bag_grid.get_child(i) as SlotButton).show_stack(InventoryManager.bag, i)
 	boat_title.visible = _boat != null

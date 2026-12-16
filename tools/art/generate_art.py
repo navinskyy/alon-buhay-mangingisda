@@ -323,6 +323,56 @@ def nipa_hut(roof_seed: int = 1) -> Canvas:
     return c
 
 
+def house_porch() -> Canvas:
+    """Lolo's hut, renovated: a fresh roof, a bamboo porch rail, flower pots and a lantern."""
+    c = nipa_hut(3)
+    for x0, x1 in ((4, 12), (26, 60)):  # porch rail along the front
+        c.hline(x0, x1, 44, "nipa1"); c.hline(x0, x1, 45, "nipa0")
+        for x in range(x0, x1 + 1, 4):
+            c.vline(x, 44, 49, "nipa1")
+    for (x, col) in ((30, "red"), (44, "#ff9ec4"), (52, "yellow")):  # potted flowers on the porch
+        c.rect(x, 41, 4, 3, "#a8582e"); c.px(x + 1, 40, "leaf2"); c.px(x + 2, 39, col); c.px(x + 1, 39, col)
+    c.vline(27, 30, 34, "wood1"); c.rect(26, 35, 3, 4, "#f2c14e"); c.px(27, 36, "#fff3c0")  # lantern
+    c.outline()
+    return c
+
+
+def house_bato() -> Canvas:
+    """Bahay na bato: a stone ground floor, a wooden upper storey with capiz windows, a tiled roof."""
+    c = Canvas(64, 64)
+    c.rect(4, 60, 56, 3, "ink", 60)
+    for y in range(42, 61):  # stone ground floor
+        for x in range(5, 59):
+            block = ((x + (4 if (y // 4) % 2 else 0)) // 8, y // 4)
+            col = "grey2" if (block[0] + block[1]) % 3 else "grey3"
+            if x % 8 == (0 if (y // 4) % 2 == 0 else 4) or y % 4 == 0:
+                col = "grey1"
+            c.px(x, y, col)
+    c.rect(26, 47, 12, 13, "wood0"); c.rect(26, 46, 12, 1, "wood1")  # arched door
+    c.vline(32, 47, 59, "wood1"); c.px(30, 53, "sun1"); c.px(34, 53, "sun1")
+    c.rect(3, 40, 58, 3, "wood1"); c.hline(3, 60, 40, "wood2")
+    for y in range(22, 40):  # wooden upper storey
+        c.hline(5, 58, y, "wood2" if (y // 2) % 2 else shade("wood2", 1.1))
+    for x0 in (8, 24, 40):  # capiz windows: a grid of pale shell panes
+        c.rect(x0, 25, 14, 12, "wood1")
+        for wy in range(26, 36, 3):
+            for wx in range(x0 + 1, x0 + 13, 3):
+                c.rect(wx, wy, 2, 2, "#f4ecd8"); c.px(wx, wy, "#ffffff")
+    for y in range(4, 22):  # red clay tile roof
+        t = (y - 4) / 18
+        lx, rx = round(9 * (1 - t)), round(63 - 9 * (1 - t))
+        for x in range(lx, rx + 1):
+            col = "#a84a2e" if (x // 3 + y // 2) % 2 else "#c25a38"
+            if y % 3 == 0:
+                col = "#7a321e"
+            c.px(x, y, col)
+    c.hline(0, 63, 21, "#6a2a18")
+    for (x, col) in ((10, "red"), (50, "#ff9ec4")):  # bougainvillea pots by the door
+        c.rect(x, 55, 5, 5, "#a8582e"); c.ellipse(x + 2, 52, 3, 2.5, "leaf2"); c.px(x + 1, 51, col); c.px(x + 3, 52, col)
+    c.outline()
+    return c
+
+
 def sari_sari_store() -> Canvas:
     c = Canvas(64, 64)
     c.rect(4, 56, 56, 6, "grey2"); c.hline(4, 59, 56, "grey3"); c.rect(4, 61, 56, 1, "grey1")
@@ -486,6 +536,8 @@ def build_props() -> None:
     build_detailed_props()
     nipa_hut(1).save("assets/sprites/props/nipa_hut.png")
     nipa_hut(7).save("assets/sprites/props/nipa_hut_b.png")
+    house_porch().save("assets/sprites/props/house_porch.png")
+    house_bato().save("assets/sprites/props/house_bato.png")
     sari_sari_store().save("assets/sprites/props/sari_sari_store.png")
     market_stall().save("assets/sprites/props/market_stall.png")
     barangay_hall().save("assets/sprites/props/barangay_hall.png")

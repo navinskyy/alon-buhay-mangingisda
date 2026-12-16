@@ -609,6 +609,8 @@ func _build_region(json_path: String, out_path: String) -> void:
 				var prop: Node2D = (load("res://scenes/world/props/%s.tscn" % prop_name) as PackedScene).instantiate()
 				prop_counts[prop_name] = int(prop_counts.get(prop_name, 0)) + 1
 				prop.name = "%s%d" % [prop_name.to_pascal_case(), prop_counts[prop_name]]
+				if object.has("node_name"):  # a prop the game looks for by name (e.g. your house)
+					prop.name = String(object["node_name"])
 				prop.position = pos
 				entities.add_child(prop)
 			"travel":
@@ -685,6 +687,8 @@ func _build_region(json_path: String, out_path: String) -> void:
 						info.set_script(home_script)
 					"kalan":
 						info.set_script(load("res://scripts/world/kalan.gd"))
+					"trophy_shelf":
+						info.set_script(load("res://scripts/world/trophy_shelf.gd"))
 					_:
 						info.set_script(info_script)
 				info.name = "Info%d" % info_points.get_child_count()

@@ -61,7 +61,8 @@
    "type": "prop",
    "prop": "nipa_hut",
    "x": 128,
-   "y": 176
+   "y": 176,
+   "node_name": "PlayerHome"
   },
   {
    "type": "info",
@@ -94,6 +95,19 @@
     "The clay stove your lolo built."
    ],
    "script": "kalan"
+  },
+  {
+   "type": "info",
+   "x": 84,
+   "y": 178,
+   "w": 26,
+   "h": 16,
+   "prompt": "Trophy shelf",
+   "speaker": "Your trophy shelf",
+   "lines": [
+    "Your trophies."
+   ],
+   "script": "trophy_shelf"
   },
   {
    "type": "prop",
