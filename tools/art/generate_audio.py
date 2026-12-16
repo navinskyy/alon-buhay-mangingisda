@@ -180,6 +180,12 @@ def main() -> None:
     chomp = np.concatenate([bite, bite * 0.8])
     save("assets/audio/sfx/eat.wav", chomp, 0.45)
 
+    woof = t(0.13)  # Bantay: two quick puppy barks
+    bark = (square(np.linspace(520, 330, len(woof)), woof) * 0.5 + lowpass(rng.normal(0, 1, len(woof)), 0.4) * 0.5) \
+        * env(len(woof), 0.005, 6)
+    save("assets/audio/sfx/bark.wav", np.concatenate([lowpass(bark, 0.45), np.zeros(len(woof) // 3),
+                                                     lowpass(bark, 0.45) * 0.8]), 0.4)
+
 
 if __name__ == "__main__":
     main()

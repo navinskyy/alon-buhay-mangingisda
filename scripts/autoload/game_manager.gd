@@ -80,6 +80,7 @@ func start_new_game(slot: int) -> void:
 	FiestaManager.reset()
 	FriendshipManager.reset()
 	HouseManager.reset()
+	PetManager.reset()
 	SceneManager.change_scene(GAME_SCENE)
 
 
@@ -125,6 +126,7 @@ func apply_save_data(data: Dictionary) -> void:
 	FiestaManager.load_save_data(data.get("fiesta", {}))
 	FriendshipManager.load_save_data(data.get("friends", {}))
 	HouseManager.load_save_data(data.get("house", {}))
+	PetManager.load_save_data(data.get("pet", {}))
 	pending_world_data = data.get("world", {})
 
 

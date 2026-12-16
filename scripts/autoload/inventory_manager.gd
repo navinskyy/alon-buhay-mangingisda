@@ -77,6 +77,7 @@ func get_all_gear() -> Array[GearData]:
 func get_fishing_stats() -> FishingStats:
 	var stats: FishingStats = FishingStats.from_gear(get_rod(), get_all_gear())
 	CookingManager.apply_to(stats)  # the meal you last ate
+	PetManager.apply_to(stats)  # Bantay barks when a fish bites
 	return stats
 
 

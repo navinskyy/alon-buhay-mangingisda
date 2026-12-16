@@ -24,6 +24,7 @@ const LIST: Array[Dictionary] = [
 	{"id": &"explorer", "title": "Manlalakbay", "desc": "Make 5 discoveries."},
 	{"id": &"kaibigan", "title": "Kaibigan", "desc": "Reach 5 hearts with someone."},
 	{"id": &"matalik", "title": "Matalik na Kaibigan", "desc": "Reach 10 hearts with someone."},
+	{"id": &"bantay", "title": "Si Bantay", "desc": "Adopt the stray puppy."},
 	{"id": &"bahay_na_bato", "title": "Bahay na Bato", "desc": "Rebuild your house in stone."},
 	{"id": &"fiesta_champion", "title": "Kampeon ng Pista", "desc": "Win a fiesta fishing tournament."},
 	{"id": &"reef_of_light", "title": "Bahura ng Liwanag", "desc": "Find the Reef of Light."},
@@ -82,6 +83,8 @@ static func is_met(achievement_id: StringName, s: Dictionary, all_fish: Array[Fi
 			return int(s.get("best_hearts", 0)) >= 5
 		&"matalik":
 			return int(s.get("best_hearts", 0)) >= 10
+		&"bantay":
+			return bool(s.get("pet", false))
 		&"bahay_na_bato":
 			return int(s.get("house", 0)) >= 2
 		&"fiesta_champion":

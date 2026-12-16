@@ -764,6 +764,54 @@ def draw_character(pal: dict, direction: str, frame: int, walking: bool, pose: s
     return c
 
 
+def dog_frame(view: str, frame: int) -> Canvas:
+    """Bantay, a brown-and-white aspin. view: down/up/side; frames 0-1 idle, 2-5 walk, 6-7 bark."""
+    c = Canvas(16, 16)
+    fur, light, dark = "#b0743e", "#f4e9cf", "#6a4020"
+    walking = 2 <= frame <= 5
+    step = (frame - 2) % 4 if walking else 0
+    bob = 1 if walking and step in (1, 3) else 0
+    wag = (frame % 2) * 2 - 1
+    c.ellipse(8, 14, 5, 1.5, "ink", 60)
+    if view == "side":
+        c.ellipse(7, 10 - bob, 5, 2.6, fur); c.ellipse(7, 11 - bob, 3.5, 1.2, light)  # body
+        for i, x in enumerate((4, 6, 9, 11)):  # legs, alternating while walking
+            lift = 1 if walking and (i + step) % 2 == 0 else 0
+            c.vline(x, 12 - bob, 13 - lift, dark if i % 2 else fur)
+        c.ellipse(12, 7 - bob, 2.6, 2.4, fur); c.rect(13, 7 - bob, 3, 2, light)  # head and muzzle
+        c.px(15, 7 - bob, "ink"); c.px(12, 6 - bob, "ink")
+        c.px(11, 5 - bob, dark); c.px(11, 4 - bob, dark)  # ear
+        c.line(2, 9 - bob, 1, 7 - bob + wag, fur)  # tail
+        if frame >= 6:
+            c.px(15, 9 - bob, "#e05a6a")  # open mouth, barking
+    else:
+        c.ellipse(8, 10 - bob, 3.6, 3.2, fur)
+        if view == "down":
+            c.ellipse(8, 11 - bob, 2, 1.8, light)
+            c.ellipse(8, 6 - bob, 3, 2.6, fur); c.rect(7, 7 - bob, 3, 2, light)
+            c.px(7, 6 - bob, "ink"); c.px(9, 6 - bob, "ink"); c.px(8, 7 - bob, "ink")
+            c.px(5, 4 - bob, dark); c.px(11, 4 - bob, dark); c.px(5, 5 - bob, dark); c.px(11, 5 - bob, dark)
+            if frame >= 6:
+                c.px(8, 9 - bob, "#e05a6a")
+        else:
+            c.ellipse(8, 6 - bob, 3, 2.6, fur); c.px(5, 4 - bob, dark); c.px(11, 4 - bob, dark)
+            c.line(8, 12 - bob, 8 + wag, 14 - bob, fur)  # tail up behind
+        for i, x in enumerate((6, 10)):
+            lift = 1 if walking and (i + step) % 2 == 0 else 0
+            c.vline(x, 12 - bob, 13 - lift, fur)
+    c.outline(0.5)
+    return c
+
+
+def build_pets() -> None:
+    os.makedirs("assets/sprites/pets", exist_ok=True)
+    sheet = Canvas(16 * 8, 16 * 3)
+    for row, view in enumerate(("down", "up", "side")):
+        for frame in range(8):
+            sheet.paste(dog_frame(view, frame), frame * 16, row * 16)
+    sheet.save("assets/sprites/pets/bantay.png")
+
+
 def build_characters() -> None:
     """Columns: idle0-7, walk0-7, and for the player also cast (16) and hold rod (17)."""
     for name, pal in CHARACTERS.items():
@@ -1676,6 +1724,7 @@ if __name__ == "__main__":
     build_tileset()
     build_props()
     build_characters()
+    build_pets()
     build_bangka()
     build_fishing()
     build_ui()

@@ -73,6 +73,7 @@ func collect_save_data() -> Dictionary:
 		"fiesta": FiestaManager.to_save_data(),
 		"friends": FriendshipManager.to_save_data(),
 		"house": HouseManager.to_save_data(),
+		"pet": PetManager.to_save_data(),
 		"inventory": InventoryManager.to_save_data(),
 		"fishing": FishingManager.to_save_data(),
 		"progression": ProgressionManager.to_save_data(),

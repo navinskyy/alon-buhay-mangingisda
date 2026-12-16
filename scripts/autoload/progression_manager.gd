@@ -82,7 +82,8 @@ func snapshot() -> Dictionary:
 		"motor": BoatManager.has_motor(BoatManager.PLAYER_BOAT), "level": get_level(),
 		"released_species": released_species, "discoveries": discoveries.size(),
 		"discoveries_total": ContentRegistry.all_discoveries().size(), "fiesta_wins": FiestaManager.wins,
-		"best_hearts": FriendshipManager.best_hearts(), "house": HouseManager.level}
+		"best_hearts": FriendshipManager.best_hearts(), "house": HouseManager.level,
+		"pet": PetManager.adopted}
 
 
 ## Unlocks any achievements the current state meets. Returns the new ones.

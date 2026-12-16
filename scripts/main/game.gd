@@ -109,9 +109,25 @@ func load_region(region_id: StringName) -> void:
 		GameManager.pending_world_data = {}
 	region.prompt_changed.connect(_on_prompt_changed)
 	fishing.set_region(region)
+	_spawn_pet()
 	_on_prompt_changed(region.current_prompt())
 	hud.show_region_name(region.display_name)
 	_update_ambience()
+
+
+## Bantay: the stray at Aling Rosa's stall, or (once adopted) at your heels on every island.
+func _spawn_pet() -> void:
+	if not PetManager.adopted and region.region_id != &"barangay_baybay":
+		return
+	var pet := Pet.new()
+	pet.name = "Bantay"
+	var entities: Node = region.get_node_or_null(^"Entities")
+	(entities if entities != null else region).add_child(pet)
+	if PetManager.adopted:
+		pet.player = region.player
+		pet.global_position = region.player.global_position + Vector2(-14, 6)
+	else:
+		pet.position = Pet.STRAY_SPOT
 
 
 ## Which ambience loop fits the moment: rain, night crickets, or daytime waves.

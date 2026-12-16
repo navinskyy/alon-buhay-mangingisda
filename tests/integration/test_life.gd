@@ -20,6 +20,7 @@ func run() -> void:
 	await _fiesta()
 	await _friends()
 	await _house()
+	await _pet()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -233,3 +234,62 @@ func _house() -> void:
 	await wait_frames(4)
 	check(HouseManager.level == 2 and reloaded.texture.resource_path.ends_with("house_bato.png"),
 			"the stone house is still there after loading")
+
+
+# --- Pet --------------------------------------------------------------------------
+
+func _pet() -> void:
+	_set_hour(9.0)
+	await wait_frames(4)
+	var pet: Pet = _region.find_child("Bantay", true, false)
+	check(pet != null and pet.stray, "a stray puppy waits by Aling Rosa's stall")
+	for day: int in 3:
+		for i: int in 2:
+			_catch(&"galunggong")
+		var player: Player = _region.player
+		player.global_position = pet.global_position + Vector2(-12, 0)
+		player.reset_physics_interpolation()
+		player.face(Vector2.RIGHT)
+		await wait_frames(8)
+		await press(&"interact")
+		await wait_frames(4)
+		if day == 0:
+			await screenshot("l_10_stray")
+		await _close_dialogue()
+		check(PetManager.feedings == day + 1, "fed the puppy on day %d" % (day + 1))
+		if day < 2:
+			TimeManager.total_minutes += TimeManager.MINUTES_PER_DAY
+			TimeManager.minute_changed.emit(TimeManager.total_minutes)
+			await wait_frames(4)
+	check(PetManager.adopted and not pet.stray, "Bantay comes home with you")
+	check(ProgressionManager.has_achievement(&"bantay"), "achievement: Si Bantay")
+	var player: Player = _region.player
+	player.global_position += Vector2(90, 0)
+	player.reset_physics_interpolation()
+	await wait_frames(60)
+	check(pet.global_position.distance_to(player.global_position) < 40.0, "he trots after you")
+	PetManager.on_bite()
+	await wait_frames(2)
+	check(String(pet.get_node("Sprite").animation).begins_with("bark"), "he barks when a fish bites")
+	await screenshot("l_11_bantay_follows")
+	await _game.travel_to(&"isla_verde", &"verde_north")
+	await wait_until(func() -> bool: return GameManager.current_region_id == &"isla_verde", 8.0)
+	await wait_until(func() -> bool: return GameManager.is_gameplay_input_allowed(), 8.0)
+	_bind()
+	var verde_pet: Pet = _region.find_child("Bantay", true, false)
+	check(verde_pet != null and not verde_pet.visible, "he rides along in the bangka")
+	var boat: Boat = _region.get_boat(&"bangka")
+	var mooring: MooringPoint = _region.find_children("Mooring0", "MooringPoint", true, false)[0]
+	boat.global_position = mooring.global_position + Vector2(6, 0)
+	boat.reset_physics_interpolation()
+	await wait_frames(6)
+	await press(&"interact")
+	await wait_until(func() -> bool: return _region.player.is_on_foot(), 4.0)
+	await wait_frames(30)
+	check(verde_pet.visible and verde_pet.global_position.distance_to(_region.player.global_position) < 60.0,
+			"and hops out with you on Isla Verde")
+	await screenshot("l_12_bantay_verde")
+	check(SaveManager.save_game(0), "save")
+	check(await continue_game(0), "load")
+	_bind()
+	check(PetManager.adopted and _region.find_child("Bantay", true, false) != null, "Bantay is still yours after loading")

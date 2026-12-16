@@ -201,6 +201,7 @@ func _start_bite() -> void:
 	_visuals.show_bubble = true
 	_visuals.bubble_anchor = _angler_position()
 	AudioManager.play_sfx(&"bite")
+	PetManager.on_bite()
 	_set_state(State.BITE)
 	_set_hint("BITE! Press now!")
 
