@@ -38,6 +38,8 @@ def main() -> None:
     m.sign(40 * T, (top + 2) * T, ["PULO NG PAROLA", "Lighthouse station. Strong currents: reinforced boats only. "
                                    "Keeper: Tatay Ramon."])
     m.route("parola_north", 40 * T, 3 * T, "isla_verde", "verde_south", "Isla Verde")
+    m.route("parola_east", 77 * T, 22 * T, "bahura_ng_liwanag", "bahura_west", "Bahura ng Liwanag",
+            required_quest="q_bahura", quest_hint="ask Tatay Ramon the way")
     for (name, x, y) in (("lamp_post", 44 * T, 18 * T), ("drying_rack", 33 * T, 21 * T),
                          ("firewood", 39 * T, 18 * T + 4), ("crate", 46 * T, 22 * T + 8),
                          ("coconut_pile", 36 * T, 21 * T)):

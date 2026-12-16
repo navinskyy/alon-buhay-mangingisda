@@ -75,6 +75,18 @@ THEMES = {
         "flowers": ["#f4e9cf", "#f2c14e", "#c86ad0"],
         "coral_density": 0.3,
     },
+    "bahura": {  # Bahura ng Liwanag: white coral sand, sparse grass, the richest reef of all
+        "grass": ["#2a5a38", "#346a40", "#3f7c48", "#4f9050", "#66a85c", "#84c06c"],
+        "sand": ["#e0d8c4", "#ebe4d2", "#f3eee0", "#f9f6ec", "#fffdf6"],
+        "wet": ["#c2b89e", "#ccc3aa", "#d6ceb6"],
+        "dirt": ["#8a7a5e", "#9a8a6a", "#aa9a76", "#baaa86", "#cabb96"],
+        "mud": ["#5a5446", "#6a6452", "#7a745e"],
+        "seabed": ["#e0dcc8", "#ebe6d4", "#f2eedf", "#f8f5ea"],
+        "seagrass": ["#2d7a5c", "#3b9068", "#4fa872"],
+        "coral": ["#ff6f61", "#ffa94d", "#d65db1", "#ffd166", "#5ee0d0", "#9b7bea", "#7fe8a0", "#ff9ec4"],
+        "flowers": ["#ffffff", "#ffd166", "#ff9ec4"],
+        "coral_density": 1.5,
+    },
     "verde": {  # Isla Verde: brighter sand, lusher grass, lots of coral
         "grass": ["#1f5230", "#2a6c3a", "#368a44", "#47a24c", "#62bb58", "#88d26a"],
         "sand": ["#d9c08a", "#e6cf9c", "#f0deb0", "#f7ebc8", "#fdf6e0"],

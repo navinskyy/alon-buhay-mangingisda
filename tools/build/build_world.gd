@@ -81,6 +81,8 @@ const PROPS: Dictionary = {
 	"sea_stack": [Vector2(24, 8), -4.0, 0.0],
 	"sea_stack_b": [Vector2(24, 8), -4.0, 0.0],
 	"sea_cave": [Vector2(60, 8), -4.0, 0.0],
+	"lolo_marker": [Vector2(18, 6), -3.0, 0.0],
+	"brain_coral": [Vector2(40, 10), -5.0, 0.0],
 }
 
 const NPCS: Dictionary = {
@@ -117,6 +119,10 @@ const NPCS: Dictionary = {
 		"Forty years I've kept this light. Ships still find their way home by it.",
 		"Out here the fish are big and the sea is bigger. Respect both.",
 	]],
+	"apo_tala": ["Apo Tala", "Reef keeper", [
+		"Few boats find this reef, child. Fewer find it on purpose.",
+		"Walk softly on the sand. Everything here is alive, even the stones.",
+	]],
 	"dodong": ["Dodong", "Reef diver", [
 		"Pare! Welcome to Isla Verde. I dive these reefs every morning.",
 		"Parrotfish and surgeonfish feed on the reef by day. Fish the east, west or south reef.",
@@ -146,6 +152,8 @@ const NPC_LIFE: Dictionary = {
 	"dodong": [Vector2(5, 19), "Grey sky! Talakitok weather, pare!", "Last dive of the day was a good one."],
 	"tatay_ramon": [Vector2(5, 22), "Rain on the glass, but the light still shines.",
 		"Time to climb the tower and light the lamp."],
+	"apo_tala": [Vector2(0, 24), "The reef drinks the rain and glows all the brighter after.",
+		"Stay for the night, child. That's when the reef wakes up."],
 	"ka_berto": [Vector2(5, 20), "The lagoon loves the rain. So do the apahap.",
 		"Stay till dark. The fireflies are worth it."],
 }
@@ -189,6 +197,7 @@ func _initialize() -> void:
 	_build_region("res://tools/maps/isla_verde.json", "res://scenes/world/isla_verde.tscn")
 	_build_region("res://tools/maps/isla_ng_kawayan.json", "res://scenes/world/isla_ng_kawayan.tscn")
 	_build_region("res://tools/maps/pulo_ng_parola.json", "res://scenes/world/pulo_ng_parola.tscn")
+	_build_region("res://tools/maps/bahura_ng_liwanag.json", "res://scenes/world/bahura_ng_liwanag.tscn")
 	print("build_world: done with %d error(s)" % _errors)
 	quit(0 if _errors == 0 else 1)
 
@@ -612,6 +621,8 @@ func _build_region(json_path: String, out_path: String) -> void:
 				travel.set(&"label", object["label"])
 				travel.set(&"min_level", int(object.get("min_level", 0)))
 				travel.set(&"required_part", StringName(object.get("required_part", "")))
+				travel.set(&"required_quest", StringName(object.get("required_quest", "")))
+				travel.set(&"quest_hint", String(object.get("quest_hint", "")))
 				travel.set(&"radius", float(object.get("radius", 56.0)))
 				entities.add_child(travel)
 			"discovery":
@@ -628,6 +639,15 @@ func _build_region(json_path: String, out_path: String) -> void:
 				beacon.name = "LighthouseBeacon"
 				beacon.position = pos
 				entities.add_child(beacon)
+			"glow":
+				var glow := Node2D.new()
+				glow.set_script(load("res://scripts/world/reef_glow.gd"))
+				prop_counts["glow"] = int(prop_counts.get("glow", 0)) + 1
+				glow.name = "ReefGlow%d" % prop_counts["glow"]
+				glow.position = pos
+				glow.set(&"radius", float(object.get("radius", 80.0)))
+				glow.set(&"count", int(object.get("count", 40)))
+				entities.add_child(glow)
 			"decal":
 				pass  # baked into the ground art by tools/art/bake_region.py
 			"critter":

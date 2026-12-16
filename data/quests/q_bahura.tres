@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_43j8c"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_s5jn1"]
+
+[sub_resource type="Resource" id="Resource_0eyjw"]
+script = ExtResource("1_43j8c")
+kind = 3
+target = &"apo_tala"
+region = &"bahura_ng_liwanag"
+text = "Find whoever lives at the Reef of Light"
+
+[resource]
+script = ExtResource("2_s5jn1")
+id = &"q_bahura"
+order = 13
+title = "Bahura ng Liwanag (The Reef of Light)"
+giver = &"tatay_ramon"
+turn_in = &"apo_tala"
+summary = "Sail east from Pulo ng Parola's east buoy and find the Reef of Light."
+objectives = Array[ExtResource("1_43j8c")]([SubResource("Resource_0eyjw")])
+requires = Array[StringName]([&"q_tatlong_ilaw"])
+offer_lines = PackedStringArray("Your lolo sailed out there once. He came back quiet and never told anyone what he saw.", "I\'ll mark the way on your chart: the east buoy, past the dolphins. Take fuel. It\'s far.")
+waiting_lines = PackedStringArray("The east buoy, past the dolphins. Whatever\'s out there, come back and tell me.")
+done_lines = PackedStringArray("...A visitor. And with that face. You have his eyes, child.", "I am Tala. I keep this reef. I\'ve been waiting a long time for someone from his family.")
+reward_money = 300
+reward_reputation = 6
+reward_items = {
+&"boat_fuel": 2
+}

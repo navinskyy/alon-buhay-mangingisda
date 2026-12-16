@@ -6,8 +6,10 @@ extends Resource
 ## Story order (quests are listed and offered in this order).
 @export var order: int = 0
 @export var title: String
-## The NPC id who offers it and takes it back.
+## The NPC id who offers it.
 @export var giver: StringName
+## The NPC id who takes it back, if not the giver (e.g. "go and tell Lola Mercing").
+@export var turn_in: StringName = &""
 @export_multiline var summary: String
 @export var objectives: Array[QuestObjective] = []
 ## Quests that must be complete first.
@@ -22,4 +24,9 @@ extends Resource
 @export var reward_items: Dictionary = {}
 ## Boat part ids installed on the player's boat.
 @export var reward_boat_parts: Array[StringName] = []
+
+
+## Who the finished quest is handed in to.
+func receiver() -> StringName:
+	return turn_in if turn_in != &"" else giver
 

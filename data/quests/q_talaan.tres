@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_lt3ni"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_atdpt"]
+
+[sub_resource type="Resource" id="Resource_bwpff"]
+script = ExtResource("1_lt3ni")
+kind = 3
+target = &"lola_mercing"
+text = "Show the logbook to Lola Mercing (Isla Verde)"
+
+[resource]
+script = ExtResource("2_atdpt")
+id = &"q_talaan"
+order = 11
+title = "Ang Talaan ni Lolo (Lolo's Logbook)"
+giver = &"mang_isko"
+turn_in = &"lola_mercing"
+summary = "Mang Isko gave you your lolo's old logbook. Lola Mercing knew him longest."
+objectives = Array[ExtResource("1_lt3ni")]([SubResource("Resource_bwpff")])
+requires = Array[StringName]([&"q_malasugi"])
+offer_lines = PackedStringArray("The whole archipelago is talking about your malasugi, anak. Your lolo would be bursting.", "He left this with me before he passed. His talaan, his logbook. He said: \'When the child is ready.\'", "The last pages talk about a reef that shines at night. Bahura ng Liwanag.", "I always thought it was a story. Lola Mercing knew him longest. Show it to her.")
+waiting_lines = PackedStringArray("Lola Mercing, on Isla Verde. She\'ll know what his last pages mean.")
+done_lines = PackedStringArray("Is that... Ay. His handwriting. I\'d know it anywhere, apo.", "So he really did find it. He never told a soul, not even me.")
+reward_money = 200
+reward_reputation = 4

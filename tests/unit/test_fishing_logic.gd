@@ -262,3 +262,20 @@ func _weight_of(table: Array[Dictionary], fish_id: StringName) -> float:
 		if (row["fish"] as FishData).id == fish_id:
 			return float(row["weight"])
 	return 0.0
+
+
+func test_quest_fish_bite_more_often() -> String:
+	var table: Array[Dictionary] = [{"fish": ContentRegistry.get_fish(&"danggit"), "weight": 100.0},
+		{"fish": ContentRegistry.get_fish(&"haring_liwanag"), "weight": 1.0}]
+	FishSpawner.boost(table, [&"haring_liwanag"], FishSpawner.QUEST_BOOST)
+	if float(table[0]["weight"]) != 100.0 or float(table[1]["weight"]) != FishSpawner.QUEST_BOOST:
+		return "boost applied to the wrong fish"
+	var night: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), &"reef", 22, &"clear",
+			&"shrimp", 1.0, &"bahura_ng_liwanag")
+	var day: Array[Dictionary] = FishSpawner.build_table(ContentRegistry.all_fish(), &"reef", 12, &"clear",
+			&"shrimp", 1.0, &"bahura_ng_liwanag")
+	var at_night: Array = night.map(func(e: Dictionary) -> StringName: return (e["fish"] as FishData).id)
+	var by_day: Array = day.map(func(e: Dictionary) -> StringName: return (e["fish"] as FishData).id)
+	if not at_night.has(&"haring_liwanag") or by_day.has(&"haring_liwanag"):
+		return "the King of Light should only swim at night: %s / %s" % [at_night, by_day]
+	return "" if not at_night.has(&"isdang_loro") else "other islands' fish at the reef"

@@ -148,14 +148,19 @@ class MapBuilder:
     def discovery(self, discovery_id: str, x: int, y: int, radius: int = 40) -> None:
         self.objects.append({"type": "discovery", "id": discovery_id, "x": x, "y": y, "radius": radius})
 
+    def glow(self, x: int, y: int, radius: int, count: int = 40) -> None:
+        """Bioluminescent reef: specks of light in the water that wake up at night."""
+        self.objects.append({"type": "glow", "x": x, "y": y, "radius": radius, "count": count})
+
     def critter(self, kind: str, x: int, y: int, radius: int) -> None:
         self.objects.append({"type": "critter", "kind": kind, "x": x, "y": y, "radius": radius})
 
     def route(self, point_id: str, x: int, y: int, target_region: str, target_point: str, label: str,
-              min_level: int = 0, required_part: str = "") -> None:
+              min_level: int = 0, required_part: str = "", required_quest: str = "", quest_hint: str = "") -> None:
         self.objects.append({"type": "travel", "id": point_id, "x": x, "y": y, "radius": 56,
                              "target_region": target_region, "target_point": target_point, "label": label,
-                             "min_level": min_level, "required_part": required_part})
+                             "min_level": min_level, "required_part": required_part,
+                             "required_quest": required_quest, "quest_hint": quest_hint})
 
     def tiles(self, chars: str) -> list[tuple[int, int]]:
         cells = [(x, y) for y in range(1, self.h - 1) for x in range(1, self.w - 1) if self.g[y][x] in chars]

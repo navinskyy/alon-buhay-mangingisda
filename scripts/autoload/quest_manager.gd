@@ -18,6 +18,7 @@ func _ready() -> void:
 	FishingManager.catch_recorded.connect(_on_catch_recorded)
 	EconomyManager.transaction_recorded.connect(_on_transaction)
 	InventoryManager.bag_changed.connect(_emit_tracker)
+	ProgressionManager.discovered.connect(_on_discovered)
 
 
 func all_quests() -> Array[QuestData]:
@@ -47,6 +48,18 @@ func tracked_quest() -> QuestData:
 	return active[0] if not active.is_empty() else null
 
 
+## Species that active quests still need you to catch or release.
+func sought_species() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for quest: QuestData in active_quests():
+		for i: int in quest.objectives.size():
+			var objective: QuestObjective = quest.objectives[i]
+			var wanted: bool = objective.kind == QuestObjective.Kind.CATCH or objective.kind == QuestObjective.Kind.RELEASE
+			if wanted and objective.target != &"" and log.get_progress(quest.id, i) < objective.count:
+				result.append(objective.target)
+	return result
+
+
 ## Tracker text: the title, then one line per objective.
 func tracker_lines() -> PackedStringArray:
 	var quest: QuestData = tracked_quest()
@@ -58,7 +71,8 @@ func tracker_lines() -> PackedStringArray:
 	for i: int in quest.objectives.size():
 		lines.append("· " + log.describe(quest, i, inventories))
 	if log.is_complete(quest, inventories):
-		lines.append("· Return to %s" % _npc_name(quest.giver))
+		lines.append("· %s %s" % ["Return to" if quest.receiver() == quest.giver else "Go to",
+			_npc_name(quest.receiver())])
 	return lines
 
 
@@ -68,12 +82,15 @@ func talk_to(npc_id: StringName) -> Dictionary:
 	_record({"kind": QuestObjective.Kind.TALK, "target": npc_id, "region": GameManager.current_region_id})
 	var inventories: Array[Inventory] = _inventories()
 	for quest: QuestData in active_quests():
-		if quest.giver == npc_id and log.is_complete(quest, inventories):
-			return {"lines": _complete(quest), "event": "done", "quest": quest}
-	for quest: QuestData in all_quests():
-		if quest.giver == npc_id and log.is_available(quest, ProgressionManager.get_level()):
-			start(quest)
-			return {"lines": quest.offer_lines, "event": "offer", "quest": quest}
+		if quest.receiver() == npc_id and log.is_complete(quest, inventories):
+			var lines: PackedStringArray = _complete(quest)
+			var next: Dictionary = _offer_from(npc_id, inventories)  # the story carries straight on
+			if not next.is_empty():
+				lines.append_array(next["lines"])
+			return {"lines": lines, "event": "done", "quest": quest}
+	var offer: Dictionary = _offer_from(npc_id, inventories)
+	if not offer.is_empty():
+		return offer
 	for quest: QuestData in active_quests():
 		if quest.giver == npc_id and not quest.waiting_lines.is_empty():
 			return {"lines": quest.waiting_lines, "event": "waiting", "quest": quest}
@@ -96,6 +113,10 @@ func reward_text(quest: QuestData) -> String:
 
 func start(quest: QuestData) -> void:
 	log.start(quest)
+	for i: int in quest.objectives.size():  # places found before the quest still count
+		var objective: QuestObjective = quest.objectives[i]
+		if objective.kind == QuestObjective.Kind.DISCOVER and ProgressionManager.has_discovery(objective.target):
+			log.record([quest], {"kind": QuestObjective.Kind.DISCOVER, "target": objective.target})
 	tracked = quest.id
 	quest_started.emit(quest)
 	GameManager.notify("New quest: %s" % quest.title)
@@ -106,6 +127,19 @@ func reset() -> void:
 	log = QuestLog.new()
 	tracked = &""
 	_emit_tracker()
+
+
+## Starts the next quest `npc_id` has for the player, if any.
+func _offer_from(npc_id: StringName, inventories: Array[Inventory]) -> Dictionary:
+	for quest: QuestData in all_quests():
+		if quest.giver == npc_id and log.is_available(quest, ProgressionManager.get_level()):
+			start(quest)
+			if quest.receiver() == npc_id and log.is_complete(quest, inventories):  # a story beat: told and done
+				var lines := PackedStringArray(quest.offer_lines)
+				lines.append_array(_complete(quest))
+				return {"lines": lines, "event": "done", "quest": quest}
+			return {"lines": quest.offer_lines, "event": "offer", "quest": quest}
+	return {}
 
 
 func _complete(quest: QuestData) -> PackedStringArray:
@@ -174,7 +208,12 @@ func _on_catch_recorded(fish: FishInstance, kept: bool, _result: Dictionary) -> 
 		_record({"kind": QuestObjective.Kind.CATCH, "target": fish.species_id,
 			"region": GameManager.current_region_id, "weight": fish.weight_kg})
 	elif species != null and (species.protected or FishGenerator.is_undersized(species, fish)):
-		_record({"kind": QuestObjective.Kind.RELEASE, "target": &"", "region": GameManager.current_region_id})
+		_record({"kind": QuestObjective.Kind.RELEASE, "target": fish.species_id,
+			"region": GameManager.current_region_id})
+
+
+func _on_discovered(discovery_id: StringName) -> void:
+	_record({"kind": QuestObjective.Kind.DISCOVER, "target": discovery_id})
 
 
 func _on_transaction(entry: Dictionary) -> void:

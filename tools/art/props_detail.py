@@ -855,7 +855,50 @@ def sparkle_sheet() -> Canvas:
     return sheet
 
 
+def lolo_marker() -> Canvas:
+    """A cairn of beach stones with an old carved paddle standing in it (28x40)."""
+    c = Canvas(28, 40)
+    shadow(c, 14, 37, 11, 3)
+    for (cx, cy, rx, ry, col) in ((9, 33, 6, 4, "grey2"), (19, 33, 6, 4, "grey1"), (14, 30, 7, 4, "grey3"),
+                                  (11, 26, 5, 3, "grey2"), (17, 26, 4, 3, "grey1"), (14, 22, 4, 3, "grey3")):
+        c.ellipse(cx, cy, rx, ry, col)
+        c.ellipse(cx - 1, cy - 1, max(1, rx - 3), max(1, ry - 2), shade(col, 1.15))
+    c.rect(13, 3, 3, 21, "#7d5530")  # the paddle shaft
+    c.vline(13, 3, 23, "#5a3a1e")
+    c.ellipse(14, 6, 3.5, 5.5, "#8f6a3e")  # blade
+    c.vline(14, 2, 10, "#6b4524")
+    for y in (5, 8):  # carved marks
+        c.px(13, y, "#3a2412"); c.px(15, y, "#3a2412")
+    for (x, y, col) in ((10, 19, "#f4e9cf"), (12, 18, "#e8857a"), (16, 18, "#f4e9cf"), (18, 19, "#f2c14e")):
+        c.px(x, y, col)  # a garland of shells
+    c.outline(0.4)
+    return c
+
+
+def brain_coral() -> Canvas:
+    """A giant dome of brain coral breaking the surface, ringed with foam (52x34)."""
+    c = Canvas(52, 34)
+    c.ellipse(26, 27, 25, 6, "#e9fbf7", 170)
+    for y in range(4, 30):
+        for x in range(4, 48):
+            d = ((x - 26) / 21) ** 2 + ((y - 28) / 23) ** 2
+            if d <= 1:
+                ridge = math.sin(x * 0.75 + math.sin(y * 0.45) * 2.6 + math.cos(x * 0.2) * 1.5)
+                col = "#a86a44" if abs(ridge) < 0.28 else "#e0a870" if ridge > 0 else "#d09460"
+                if y < 12 and abs(ridge) >= 0.28:
+                    col = "#f0c890" if ridge > 0 else "#e0a870"
+                if d > 0.85 and abs(ridge) >= 0.28:
+                    col = "#b87a4e"
+                c.px(x, y, col)
+    for (x, y) in ((10, 24), (40, 22), (33, 12), (18, 10)):  # little fish nibbling
+        c.px(x, y, "#ffd166"); c.px(x + 1, y, "#ffd166")
+    c.outline(0.35)
+    return c
+
+
 def build_detailed_props() -> None:
+    lolo_marker().save("assets/sprites/props/lolo_marker.png")
+    brain_coral().save("assets/sprites/props/brain_coral.png")
     palm_tree().save("assets/sprites/props/palm_tree.png")
     bush(0).save("assets/sprites/props/bush.png")
     bush(1).save("assets/sprites/props/bush_berries.png")

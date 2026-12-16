@@ -176,7 +176,23 @@
    "target_point": "verde_south",
    "label": "Isla Verde",
    "min_level": 0,
-   "required_part": ""
+   "required_part": "",
+   "required_quest": "",
+   "quest_hint": ""
+  },
+  {
+   "type": "travel",
+   "id": "parola_east",
+   "x": 1232,
+   "y": 352,
+   "radius": 56,
+   "target_region": "bahura_ng_liwanag",
+   "target_point": "bahura_west",
+   "label": "Bahura ng Liwanag",
+   "min_level": 0,
+   "required_part": "",
+   "required_quest": "q_bahura",
+   "quest_hint": "ask Tatay Ramon the way"
   },
   {
    "type": "prop",

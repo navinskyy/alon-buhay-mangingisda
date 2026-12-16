@@ -12,6 +12,11 @@ const PANEL_SIZE: Vector2 = Vector2(470, 318)
 const MAP_SIZE: Vector2 = Vector2(400, 250)
 const INK: Color = Color(0.357, 0.227, 0.118)
 const FADED: Color = Color(0.55, 0.45, 0.35)
+## Short names for the map's island buttons.
+const MAP_TABS: Dictionary = {
+	&"barangay_baybay": "Baybay", &"isla_verde": "Verde", &"isla_ng_kawayan": "Kawayan",
+	&"pulo_ng_parola": "Parola", &"bahura_ng_liwanag": "Bahura",
+}
 
 var current_tab: Tab = Tab.FISH
 ## Region shown on the map tab.
@@ -179,8 +184,10 @@ func fish_text(fish_id: StringName) -> String:
 	var fish: FishData = ContentRegistry.get_fish(fish_id)
 	var entry: Dictionary = FishingManager.catch_log.get(String(fish_id), {})
 	if entry.is_empty():
-		var where: String = "Isla Verde" if fish.regions.has(&"isla_verde") else "around Barangay Baybay"
-		return "???\n\nNot caught yet. Lives in %s waters %s." % [", ".join(fish.habitats), where]
+		var where: String = "around Barangay Baybay"
+		if not fish.regions.is_empty():
+			where = "at " + String(GameManager.REGION_NAMES.get(fish.regions[0], fish.regions[0]))
+		return "???\n\nNot caught yet. Lives in %s waters %s." % [", ".join(fish.habitats).replace("_", " "), where]
 	var lines: PackedStringArray = [fish.get_display_name(), "", fish.description, ""]
 	if fish.protected:
 		lines.append("PROTECTED — always release.")
@@ -237,16 +244,18 @@ func quests_text() -> String:
 # --- Map ----------------------------------------------------------------------------
 
 func _build_map() -> void:
-	var regions: Array[StringName] = [&"barangay_baybay"]
-	if ProgressionManager.visited_regions.has(&"isla_verde") or GameManager.current_region_id == &"isla_verde":
-		regions.append(&"isla_verde")
+	var regions: Array[StringName] = []
+	for region_id: StringName in GameManager.REGION_SCENES.keys():
+		if region_id == &"barangay_baybay" or ProgressionManager.visited_regions.has(region_id) \
+				or GameManager.current_region_id == region_id:
+			regions.append(region_id)
 	if not regions.has(map_region):
 		map_region = GameManager.current_region_id
 	var bar := HBoxContainer.new()
 	_content.add_child(bar)
 	for region_id: StringName in regions:
 		var button := Button.new()
-		button.text = String(region_id).replace("_", " ").capitalize()
+		button.text = MAP_TABS.get(region_id, String(region_id))
 		button.toggle_mode = true
 		button.set_pressed_no_signal(region_id == map_region)
 		button.pressed.connect(_show_region.bind(region_id))
@@ -316,7 +325,7 @@ func finds_text() -> String:
 			region = discovery.region
 			if not lines.is_empty():
 				lines.append("")
-			lines.append(String(region).replace("_", " ").capitalize())
+			lines.append(String(GameManager.REGION_NAMES.get(region, region)))
 		if ProgressionManager.has_discovery(discovery.id):
 			lines.append("★ %s — %s" % [discovery.title, discovery.lines[0]])
 		else:

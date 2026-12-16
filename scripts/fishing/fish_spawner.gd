@@ -12,6 +12,8 @@ const BITE_DELAY_RANGE: Vector2 = Vector2(2.5, 9.0)
 const DEBRIS_CHANCE: float = 0.08
 const DEBRIS_TABLE: Dictionary = {&"lubid": 3.0, &"kawayan": 2.0, &"alambre": 1.0, &"kabibe": 3.0}
 const SEA_HABITATS: Array[StringName] = [&"coastal", &"reef", &"deep_sea"]
+## How much likelier a fish is to bite while an active quest asks for it.
+const QUEST_BOOST: float = 12.0
 
 
 ## Returns [{"fish": FishData, "weight": float}, ...] for fish that can bite here and now.
@@ -33,6 +35,13 @@ static func build_table(species: Array[FishData], habitat: StringName, hour: int
 			weight *= OFF_WEATHER_FACTOR
 		table.append({"fish": fish, "weight": weight})
 	return table
+
+
+## Makes the fish an active quest is looking for `factor` times likelier to bite.
+static func boost(table: Array[Dictionary], species_ids: Array[StringName], factor: float) -> void:
+	for entry: Dictionary in table:
+		if species_ids.has((entry["fish"] as FishData).id):
+			entry["weight"] = float(entry["weight"]) * factor
 
 
 ## Weighted random pick. Returns null for an empty table.

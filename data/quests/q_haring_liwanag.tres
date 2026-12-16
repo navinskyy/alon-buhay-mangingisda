@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_u3ep8"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_ojqax"]
+
+[sub_resource type="Resource" id="Resource_3gtao"]
+script = ExtResource("1_u3ep8")
+kind = 4
+target = &"haring_liwanag"
+region = &"bahura_ng_liwanag"
+text = "Catch and release the Haring Liwanag"
+
+[resource]
+script = ExtResource("2_ojqax")
+id = &"q_haring_liwanag"
+order = 14
+title = "Ang Haring Liwanag (The King of Light)"
+giver = &"apo_tala"
+summary = "Apo Tala asks you to do what your lolo did: catch the King of Light, then let it go."
+objectives = Array[ExtResource("1_u3ep8")]([SubResource("Resource_3gtao")])
+requires = Array[StringName]([&"q_bahura"])
+offer_lines = PackedStringArray("Forty years ago your lolo sat on that sandbar and cried like a baby.", "He\'d fought the Haring Liwanag all night, the golden fish that lights this reef.", "When he finally landed it, he understood: if he took it, the reef would go dark. So he let it go.", "He made me promise to wait for whoever came after him. It swims in the glowing lagoon after dark.", "Catch it, child. Then give it back to the sea.")
+waiting_lines = PackedStringArray("After dark, in the glowing lagoon. Shrimp or squid. And when you have it... let it go.")
+done_lines = PackedStringArray("Look at the reef. Brighter than I\'ve seen it in years. He\'d be so proud of you.")
+reward_money = 1000
+reward_reputation = 15

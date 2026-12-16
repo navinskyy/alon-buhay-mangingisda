@@ -10,6 +10,10 @@ extends Node2D
 @export var min_level: int = 0
 ## A boat part the player's boat needs for this crossing (e.g. &"boat_motor"), or empty.
 @export var required_part: StringName = &""
+## A quest that must be started (or done) before this route opens, or empty.
+@export var required_quest: StringName = &""
+## Who to ask about a route that's still closed.
+@export var quest_hint: String = ""
 @export var radius: float = 56.0
 
 var _time: float = 0.0
@@ -42,6 +46,8 @@ func is_open() -> bool:
 func lock_reason() -> String:
 	if ProgressionManager.get_level() < min_level:
 		return "needs reputation Lv %d" % min_level
+	if required_quest != &"" and QuestManager.log.get_state(required_quest) == QuestLog.State.NOT_STARTED:
+		return quest_hint if quest_hint != "" else "the way is unknown"
 	if required_part != &"" and not BoatManager.has_part(BoatManager.PLAYER_BOAT, required_part):
 		return "needs a %s" % ContentRegistry.display_name(required_part).to_lower()
 	return ""

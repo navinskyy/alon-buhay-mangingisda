@@ -522,6 +522,9 @@ CHARACTERS = {
                      pants="#4a3a2a", sandals="#3a2412", hat="salakot", long_hair=False),
     "tatay_ramon": dict(skin="#a8704a", hair="#e6e6ea", shirt="#2a3a5a", trim="#f2c14e",
                         pants="#4a4e5a", sandals="#1a1420", hat="cap", long_hair=False),
+    # Bahura ng Liwanag (story)
+    "apo_tala": dict(skin="#9a6040", hair="#f4f4f0", shirt="#2fa0a0", trim="#f2c14e",
+                     pants="#1f5a6a", sandals="#5b3a1e", hat=None, long_hair=True, skirt=True),
     "dodong": dict(skin="#9a6040", hair="#1a1420", shirt="#2fb39a", trim="#f4e9cf",
                    pants="#2a3a5a", sandals="#1a1420", hat=None, long_hair=False),
 }
@@ -822,6 +825,8 @@ FISH = {
     "maya_maya": dict(length=13, height=7, back="#c84a4a", belly="#f0b0a0", fin="#d86a5a", tail="square"),
     "tambakol": dict(length=15, height=6, back="#1e3a6a", belly="#d8dee6", fin="#f2c14e", tail="crescent",
                      pattern="stripe", accent="#e8c04a", finlets=True),
+    "danggit": dict(length=11, height=7, back="#8a8a5a", belly="#d8d0a0", fin="#6a6a40", tail="fork",
+                    pattern="spots", accent="#f4e9cf"),
     "kugtong": dict(length=15, height=9, back="#4a4e48", belly="#8a8a78", fin="#3a3e38", tail="round",
                     pattern="mottled", accent="#a8a890", big_mouth=True),
 }
@@ -1119,9 +1124,32 @@ def eel_icon() -> Canvas:
     return c
 
 
+def mameng_icon() -> Canvas:
+    """Humphead wrasse: a big blue-green wrasse with a bulging forehead."""
+    c = fish_icon(dict(length=14, height=9, back="#2a7a8a", belly="#6ac0b0", fin="#1a5a6a", tail="round",
+                       pattern="mottled", accent="#9ae0d0", big_mouth=True))
+    for (x, y) in ((11, 3), (12, 3), (13, 4), (12, 4), (11, 4), (13, 5)):  # the hump
+        c.px(x, y, "#2a7a8a")
+    c.px(11, 2, shade("#2a7a8a", 0.45)); c.px(12, 2, shade("#2a7a8a", 0.45)); c.px(14, 4, shade("#2a7a8a", 0.45))
+    return c
+
+
+def haring_liwanag_icon() -> Canvas:
+    """The King of Light: a golden fish with glowing fins and a soft halo."""
+    c = fish_icon(dict(length=10, height=7, back="#f2b23e", belly="#fff3c0", fin="#7fe8e0", tail="crescent",
+                       pattern="spots", accent="#ffffff"))
+    for (x, y) in ((8, 3), (10, 2), (12, 3)):  # a crown of fin rays
+        c.px(x, y, "#7fe8e0")
+    for (x, y, alpha) in ((14, 2, 230), (2, 12, 200), (13, 13, 160), (1, 3, 140)):  # it sparkles
+        c.px(x, y, "#e8ffff", alpha)
+    return c
+
+
 def build_fishing() -> None:
     for fish_id, spec in FISH.items():
         fish_icon(spec).save(f"assets/sprites/fish/fish_{fish_id}.png")
+    mameng_icon().save("assets/sprites/fish/fish_mameng.png")
+    haring_liwanag_icon().save("assets/sprites/fish/fish_haring_liwanag.png")
     turtle_icon().save("assets/sprites/fish/fish_pawikan.png")
     eel_icon().save("assets/sprites/fish/fish_igat.png")
     icon_tinapay().save("assets/sprites/items/bait_tinapay.png")

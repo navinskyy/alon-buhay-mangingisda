@@ -163,6 +163,33 @@ const FISH: Array[Dictionary] = [
 		"difficulty": 10, "behavior": FishData.Behavior.SPRINTER, "min_length": 0.0,
 		"weather": [&"cloudy", &"storm"], "regions": [&"pulo_ng_parola"],
 	},
+	# --- Bahura ng Liwanag (the story's end) ---
+	{
+		"id": "danggit", "fil": "Danggit", "en": "Rabbitfish", "rarity": FishData.Rarity.COMMON,
+		"desc": "A little reef grazer, famous split and sun-dried for breakfast with garlic rice.",
+		"weight": Vector2(0.1, 0.8), "length": Vector2(12, 30), "price": 45,
+		"baits": [&"bread", &"worm"], "habitats": [&"reef"], "hours": Vector2i(0, 24),
+		"difficulty": 2, "behavior": FishData.Behavior.DARTING, "min_length": 14.0,
+		"regions": [&"bahura_ng_liwanag"],
+	},
+	{
+		"id": "mameng", "fil": "Mameng", "en": "Humphead wrasse", "rarity": FishData.Rarity.RARE,
+		"desc": "A gentle giant with a bulging forehead and big, curious eyes. Endangered: always release it.",
+		"weight": Vector2(5.0, 60.0), "length": Vector2(60, 180), "price": 0,
+		"baits": [&"shrimp", &"squid"], "habitats": [&"reef"], "hours": Vector2i(6, 18),
+		"difficulty": 7, "behavior": FishData.Behavior.STEADY, "min_length": 0.0, "protected": true,
+		"regions": [&"bahura_ng_liwanag"],
+	},
+	{
+		"id": "haring_liwanag", "fil": "Haring Liwanag", "en": "King of Light (mythical)",
+		"rarity": FishData.Rarity.LEGENDARY,
+		"desc": "The golden fish of the old stories, said to light the reef at night. "
+			+ "Those who catch it must let it go.",
+		"weight": Vector2(8.0, 20.0), "length": Vector2(70, 120), "price": 0,
+		"baits": [&"shrimp", &"squid"], "habitats": [&"reef"], "hours": Vector2i(20, 4),
+		"difficulty": 9, "behavior": FishData.Behavior.DARTING, "min_length": 0.0, "protected": true,
+		"regions": [&"bahura_ng_liwanag"],
+	},
 ]
 
 const BAITS: Array[Dictionary] = [
@@ -312,6 +339,18 @@ const DISCOVERIES: Array[Array] = [
 		"A pod of dolphins playing in the deep water, leaping and spinning in the sun.",
 		"The old fishers say they bring luck to anyone who sees them."],
 		"Far out in the deep water south-east of the island.", 4],
+	["bahura_lolo_marker", "bahura_ng_liwanag", "Marka ni Lolo (Lolo's Marker)", [
+		"A cairn of beach stones with an old paddle standing in it. Carved on the blade: your lolo's name.",
+		"Under it, a line in his hand: 'Dito ko siya pinakawalan.' Here is where I let him go."],
+		"A cairn on the sandbar west of the islet.", 5],
+	["bahura_glowing_reef", "bahura_ng_liwanag", "Ang Kumikinang na Bahura (The Glowing Reef)", [
+		"Under the water, the coral is speckled with tiny living lights.",
+		"In the dark they wake up and the whole lagoon shines blue and green, like a sky full of stars."],
+		"The lagoon south-west of the islet. Come after dark.", 4],
+	["bahura_coral_garden", "bahura_ng_liwanag", "Hardin ng Korales (The Coral Garden)", [
+		"A brain coral bigger than a bangka, older than any village in the islands.",
+		"Apo Tala says it was already old when the first fishers sailed here."],
+		"Something huge breaks the surface east of the islet.", 4],
 ]
 
 ## The Phase 4 storyline. Objectives: [kind, target, count, text, region, min_weight].
@@ -393,6 +432,71 @@ const QUESTS: Array[Dictionary] = [
 		"waiting": ["The malasugi feeds when clouds roll in. Your best rod, your strongest line."],
 		"done": ["...You did it. You actually did it. The whole archipelago will hear this story!"],
 		"money": 800, "reputation": 12, "items": {&"reel_metal": 1}},
+	# --- The main story: Lolo's logbook and the Reef of Light ---
+	# Each step is handed in to the next person, who carries the story straight on.
+	{"id": "q_talaan", "order": 11, "title": "Ang Talaan ni Lolo (Lolo's Logbook)", "giver": "mang_isko",
+		"turn_in": "lola_mercing", "requires": ["q_malasugi"],
+		"summary": "Mang Isko gave you your lolo's old logbook. Lola Mercing knew him longest.",
+		"objectives": [[QuestObjective.Kind.TALK, "lola_mercing", 1, "Show the logbook to Lola Mercing (Isla Verde)"]],
+		"offer": ["The whole archipelago is talking about your malasugi, anak. Your lolo would be bursting.",
+			"He left this with me before he passed. His talaan, his logbook. He said: 'When the child is ready.'",
+			"The last pages talk about a reef that shines at night. Bahura ng Liwanag.",
+			"I always thought it was a story. Lola Mercing knew him longest. Show it to her."],
+		"waiting": ["Lola Mercing, on Isla Verde. She'll know what his last pages mean."],
+		"done": ["Is that... Ay. His handwriting. I'd know it anywhere, apo.",
+			"So he really did find it. He never told a soul, not even me."],
+		"money": 200, "reputation": 4},
+	{"id": "q_tatlong_ilaw", "order": 12, "title": "Ang Tatlong Ilaw (The Three Lights)", "giver": "lola_mercing",
+		"turn_in": "tatay_ramon", "requires": ["q_talaan"],
+		"summary": "Lolo's logbook says the way to the reef is marked by three lights.",
+		"objectives": [[QuestObjective.Kind.DISCOVER, "kawayan_fireflies", 1, "See the fireflies of Kawayan"],
+			[QuestObjective.Kind.DISCOVER, "parola_lighthouse", 1, "Visit the lighthouse of Parola"],
+			[QuestObjective.Kind.DISCOVER, "parola_dolphins", 1, "Find the dolphins of Parola"]],
+		"offer": ["Listen: 'The way to the Reef of Light is shown by three lights.",
+			"The light that lives in a tree, the light that men made, and the light that leaps from the sea.'",
+			"Fireflies, the lighthouse and the dolphins, I think. Find all three, apo.",
+			"Then go to Tatay Ramon. He has watched that sea for forty years."],
+		"waiting": ["The tree's light, the tower's light, the sea's light. Then Tatay Ramon, apo."],
+		"done": ["Lola Mercing sent you? With HIS logbook? Let me see...",
+			"'From the leaping light, sail toward the sunrise.' The dolphins play east of here...",
+			"Some nights I see a glow out there, past them. I never dared sail to it."],
+		"money": 250, "reputation": 5},
+	{"id": "q_bahura", "order": 13, "title": "Bahura ng Liwanag (The Reef of Light)", "giver": "tatay_ramon",
+		"turn_in": "apo_tala", "requires": ["q_tatlong_ilaw"],
+		"summary": "Sail east from Pulo ng Parola's east buoy and find the Reef of Light.",
+		"objectives": [[QuestObjective.Kind.TALK, "apo_tala", 1, "Find whoever lives at the Reef of Light",
+			"bahura_ng_liwanag"]],
+		"offer": ["Your lolo sailed out there once. He came back quiet and never told anyone what he saw.",
+			"I'll mark the way on your chart: the east buoy, past the dolphins. Take fuel. It's far."],
+		"waiting": ["The east buoy, past the dolphins. Whatever's out there, come back and tell me."],
+		"done": ["...A visitor. And with that face. You have his eyes, child.",
+			"I am Tala. I keep this reef. I've been waiting a long time for someone from his family."],
+		"money": 300, "reputation": 6, "items": {&"boat_fuel": 2}},
+	{"id": "q_haring_liwanag", "order": 14, "title": "Ang Haring Liwanag (The King of Light)",
+		"giver": "apo_tala", "requires": ["q_bahura"],
+		"summary": "Apo Tala asks you to do what your lolo did: catch the King of Light, then let it go.",
+		"objectives": [[QuestObjective.Kind.RELEASE, "haring_liwanag", 1, "Catch and release the Haring Liwanag",
+			"bahura_ng_liwanag"]],
+		"offer": ["Forty years ago your lolo sat on that sandbar and cried like a baby.",
+			"He'd fought the Haring Liwanag all night, the golden fish that lights this reef.",
+			"When he finally landed it, he understood: if he took it, the reef would go dark. So he let it go.",
+			"He made me promise to wait for whoever came after him. It swims in the glowing lagoon after dark.",
+			"Catch it, child. Then give it back to the sea."],
+		"waiting": ["After dark, in the glowing lagoon. Shrimp or squid. And when you have it... let it go."],
+		"done": ["Look at the reef. Brighter than I've seen it in years. He'd be so proud of you."],
+		"money": 1000, "reputation": 15},
+	{"id": "q_pag_uwi", "order": 15, "title": "Pag-uwi (Homecoming)", "giver": "apo_tala",
+		"turn_in": "mang_isko", "requires": ["q_haring_liwanag"],
+		"summary": "Go home and tell Mang Isko what you found at the Reef of Light.",
+		"objectives": [[QuestObjective.Kind.TALK, "mang_isko", 1, "Tell Mang Isko everything (Barangay Baybay)"]],
+		"offer": ["Now go home. Tell Isko. Tell all of them. The sea is in good hands.",
+			"And come back and visit an old woman sometimes, hm?"],
+		"waiting": ["Go home, child. They'll want to hear it from you."],
+		"done": ["Anak! You're back! Your face... you found it, didn't you?",
+			"...Hah. Ha ha! He let it go. Of course he did. That stubborn, beautiful old man.",
+			"And so did you. You're his grandchild through and through.",
+			"The whole barangay should hear this. Tonight, we celebrate!"],
+		"money": 500, "reputation": 10},
 	{"id": "q_talakitok", "order": 7, "title": "Ang Talakitok (The Giant Trevally)", "giver": "dodong",
 		"requires": ["q_kabilang_isla"], "summary": "Dodong dares you to land a talakitok over 8 kg.",
 		"objectives": [[QuestObjective.Kind.CATCH, "talakitok", 1, "Catch a talakitok of 8 kg or more",
@@ -619,11 +723,12 @@ func _make_quest(entry: Dictionary) -> void:
 	quest.order = entry["order"]
 	quest.title = entry["title"]
 	quest.giver = StringName(entry["giver"])
+	quest.turn_in = StringName(entry.get("turn_in", ""))
 	quest.summary = entry["summary"]
 	for raw: String in entry.get("requires", []):
 		quest.requires.append(StringName(raw))
 	quest.min_level = entry.get("min_level", 0)
-	for row: Array in entry["objectives"]:
+	for row: Array in entry.get("objectives", []):
 		var objective := QuestObjective.new()
 		objective.kind = row[0]
 		objective.target = StringName(row[1])

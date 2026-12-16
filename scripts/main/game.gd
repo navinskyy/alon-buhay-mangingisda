@@ -12,12 +12,15 @@ const REGION_MUSIC: Dictionary = {
 	&"isla_verde": [&"verde_day", &"islands_night"],
 	&"isla_ng_kawayan": [&"kawayan_day", &"islands_night"],
 	&"pulo_ng_parola": [&"parola_day", &"islands_night"],
+	&"bahura_ng_liwanag": [&"bahura", &"bahura"],
 }
 
 var region: Region = null
 var day_night: DayNight
 var weather_overlay: WeatherOverlay
 var journal_menu: JournalMenu
+var ending_screen: EndingScreen
+var _ending_pending: bool = false
 var _autosave_timer: float = 0.0
 var _sleeping: bool = false
 var _traveling: bool = false
@@ -64,6 +67,12 @@ func _ready() -> void:
 	$UI.add_child(journal_menu)
 	$UI.move_child(journal_menu, pause_menu.get_index())
 	inventory_menu.journal_requested.connect(_on_journal_from_bag)
+	ending_screen = EndingScreen.new()
+	ending_screen.name = "EndingScreen"
+	add_child(ending_screen)
+	ending_screen.finished.connect(_on_ending_finished)
+	QuestManager.quest_completed.connect(_on_quest_completed)
+	dialogue_box.closed.connect(_on_dialogue_closed)
 	day_night = DayNight.new()
 	world.add_child(day_night)
 	weather_overlay = WeatherOverlay.new()
@@ -182,6 +191,24 @@ func toggle_pause() -> void:
 	else:
 		AudioManager.play_sfx(&"ui_back")
 		pause_menu.close()
+
+
+func _on_quest_completed(quest: QuestData) -> void:
+	if quest.id == EndingScreen.STORY_QUEST:
+		_ending_pending = true  # rolls once Mang Isko has finished talking
+
+
+func _on_dialogue_closed() -> void:
+	if _ending_pending:
+		_ending_pending = false
+		ending_screen.play()
+
+
+func _on_ending_finished() -> void:
+	_update_ambience()
+	if GameManager.current_slot >= 0:
+		SaveManager.save_game(GameManager.current_slot, true)
+	hud.show_toast("Story complete! The sea is still yours.")
 
 
 func _on_level_up(level: int) -> void:

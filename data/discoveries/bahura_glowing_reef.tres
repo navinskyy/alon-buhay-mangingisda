@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_wwaiq"]
+
+[resource]
+script = ExtResource("1_wwaiq")
+id = &"bahura_glowing_reef"
+order = 15
+region = &"bahura_ng_liwanag"
+title = "Ang Kumikinang na Bahura (The Glowing Reef)"
+lines = PackedStringArray("Under the water, the coral is speckled with tiny living lights.", "In the dark they wake up and the whole lagoon shines blue and green, like a sky full of stars.")
+hint = "The lagoon south-west of the islet. Come after dark."
+reputation = 4

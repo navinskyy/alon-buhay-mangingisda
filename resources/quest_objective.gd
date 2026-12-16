@@ -7,11 +7,12 @@ enum Kind {
 	SELL,      ## Earn `count` pesos selling anything.
 	DELIVER,   ## Bring `count` of item or fish species `target` to the quest giver (taken on turn-in).
 	TALK,      ## Talk to NPC `target`.
-	RELEASE,   ## Release protected or undersized fish.
+	RELEASE,   ## Release protected or undersized fish (any, or species `target`).
+	DISCOVER,  ## Find discovery `target` (counts if it was already found before the quest).
 }
 
 @export var kind: Kind = Kind.CATCH
-## Species id, item id or NPC id, depending on the kind. Empty = any.
+## Species id, item id, NPC id or discovery id, depending on the kind. Empty = any.
 @export var target: StringName = &""
 @export var count: int = 1
 @export var region: StringName = &""

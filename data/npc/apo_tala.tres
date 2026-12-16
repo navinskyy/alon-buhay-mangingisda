@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_huv8v"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/apo_tala_frames.tres" id="2_h6ocr"]
+
+[resource]
+script = ExtResource("1_huv8v")
+id = &"apo_tala"
+display_name = "Apo Tala"
+role = "Reef keeper"
+sprite_frames = ExtResource("2_h6ocr")
+greeting_lines = PackedStringArray("Few boats find this reef, child. Fewer find it on purpose.", "Walk softly on the sand. Everything here is alive, even the stones.")
+help_lines = PackedStringArray()
+rain_line = "The reef drinks the rain and glows all the brighter after."
+evening_line = "Stay for the night, child. That's when the reef wakes up."

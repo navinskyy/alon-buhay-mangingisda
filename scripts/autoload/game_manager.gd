@@ -27,6 +27,12 @@ const REGION_SCENES: Dictionary = {
 	&"isla_verde": "res://scenes/world/isla_verde.tscn",
 	&"isla_ng_kawayan": "res://scenes/world/isla_ng_kawayan.tscn",
 	&"pulo_ng_parola": "res://scenes/world/pulo_ng_parola.tscn",
+	&"bahura_ng_liwanag": "res://scenes/world/bahura_ng_liwanag.tscn",
+}
+
+const REGION_NAMES: Dictionary = {
+	&"barangay_baybay": "Barangay Baybay", &"isla_verde": "Isla Verde", &"isla_ng_kawayan": "Isla ng Kawayan",
+	&"pulo_ng_parola": "Pulo ng Parola", &"bahura_ng_liwanag": "Bahura ng Liwanag",
 }
 
 var current_slot: int = -1

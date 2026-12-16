@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_0uaub"]
+
+[resource]
+script = ExtResource("1_0uaub")
+id = &"bahura_lolo_marker"
+order = 14
+region = &"bahura_ng_liwanag"
+title = "Marka ni Lolo (Lolo's Marker)"
+lines = PackedStringArray("A cairn of beach stones with an old paddle standing in it. Carved on the blade: your lolo\'s name.", "Under it, a line in his hand: \'Dito ko siya pinakawalan.\' Here is where I let him go.")
+hint = "A cairn on the sandbar west of the islet."
+reputation = 5

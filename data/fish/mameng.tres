@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_mameng.png" id="1_23hpx"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_7lesy"]
+
+[resource]
+script = ExtResource("2_7lesy")
+id = &"mameng"
+name_fil = "Mameng"
+name_en = "Humphead wrasse"
+description = "A gentle giant with a bulging forehead and big, curious eyes. Endangered: always release it."
+rarity = 2
+icon = ExtResource("1_23hpx")
+weight_kg = Vector2(5, 60)
+length_cm = Vector2(60, 180)
+base_price = 0
+preferred_baits = Array[StringName]([&"shrimp", &"squid"])
+habitats = Array[StringName]([&"reef"])
+active_hours = Vector2i(6, 18)
+difficulty = 7
+protected = true
+regions = Array[StringName]([&"bahura_ng_liwanag"])

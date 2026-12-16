@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_danggit.png" id="1_ytuh6"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_d212c"]
+
+[resource]
+script = ExtResource("2_d212c")
+id = &"danggit"
+name_fil = "Danggit"
+name_en = "Rabbitfish"
+description = "A little reef grazer, famous split and sun-dried for breakfast with garlic rice."
+icon = ExtResource("1_ytuh6")
+weight_kg = Vector2(0.1, 0.8)
+length_cm = Vector2(12, 30)
+base_price = 45
+preferred_baits = Array[StringName]([&"bread", &"worm"])
+habitats = Array[StringName]([&"reef"])
+difficulty = 2
+behavior = 1
+regions = Array[StringName]([&"bahura_ng_liwanag"])
+min_legal_length_cm = 14.0

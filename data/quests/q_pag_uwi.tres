@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_w3fo1"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_pv3on"]
+
+[sub_resource type="Resource" id="Resource_qvltv"]
+script = ExtResource("1_w3fo1")
+kind = 3
+target = &"mang_isko"
+text = "Tell Mang Isko everything (Barangay Baybay)"
+
+[resource]
+script = ExtResource("2_pv3on")
+id = &"q_pag_uwi"
+order = 15
+title = "Pag-uwi (Homecoming)"
+giver = &"apo_tala"
+turn_in = &"mang_isko"
+summary = "Go home and tell Mang Isko what you found at the Reef of Light."
+objectives = Array[ExtResource("1_w3fo1")]([SubResource("Resource_qvltv")])
+requires = Array[StringName]([&"q_haring_liwanag"])
+offer_lines = PackedStringArray("Now go home. Tell Isko. Tell all of them. The sea is in good hands.", "And come back and visit an old woman sometimes, hm?")
+waiting_lines = PackedStringArray("Go home, child. They\'ll want to hear it from you.")
+done_lines = PackedStringArray("Anak! You\'re back! Your face... you found it, didn\'t you?", "...Hah. Ha ha! He let it go. Of course he did. That stubborn, beautiful old man.", "And so did you. You\'re his grandchild through and through.", "The whole barangay should hear this. Tonight, we celebrate!")
+reward_money = 500
+reward_reputation = 10

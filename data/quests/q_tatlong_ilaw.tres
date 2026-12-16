@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_r3ck7"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_g3riv"]
+
+[sub_resource type="Resource" id="Resource_x746j"]
+script = ExtResource("1_r3ck7")
+kind = 5
+target = &"kawayan_fireflies"
+text = "See the fireflies of Kawayan"
+
+[sub_resource type="Resource" id="Resource_ybbcd"]
+script = ExtResource("1_r3ck7")
+kind = 5
+target = &"parola_lighthouse"
+text = "Visit the lighthouse of Parola"
+
+[sub_resource type="Resource" id="Resource_cwv2s"]
+script = ExtResource("1_r3ck7")
+kind = 5
+target = &"parola_dolphins"
+text = "Find the dolphins of Parola"
+
+[resource]
+script = ExtResource("2_g3riv")
+id = &"q_tatlong_ilaw"
+order = 12
+title = "Ang Tatlong Ilaw (The Three Lights)"
+giver = &"lola_mercing"
+turn_in = &"tatay_ramon"
+summary = "Lolo's logbook says the way to the reef is marked by three lights."
+objectives = Array[ExtResource("1_r3ck7")]([SubResource("Resource_x746j"), SubResource("Resource_ybbcd"), SubResource("Resource_cwv2s")])
+requires = Array[StringName]([&"q_talaan"])
+offer_lines = PackedStringArray("Listen: \'The way to the Reef of Light is shown by three lights.", "The light that lives in a tree, the light that men made, and the light that leaps from the sea.\'", "Fireflies, the lighthouse and the dolphins, I think. Find all three, apo.", "Then go to Tatay Ramon. He has watched that sea for forty years.")
+waiting_lines = PackedStringArray("The tree\'s light, the tower\'s light, the sea\'s light. Then Tatay Ramon, apo.")
+done_lines = PackedStringArray("Lola Mercing sent you? With HIS logbook? Let me see...", "\'From the leaping light, sail toward the sunrise.\' The dolphins play east of here...", "Some nights I see a glow out there, past them. I never dared sail to it.")
+reward_money = 250
+reward_reputation = 5

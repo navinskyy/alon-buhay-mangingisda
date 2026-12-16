@@ -2,7 +2,8 @@ extends RefCounted
 ## The Phase 4 art layers: baked region art, the water shader, props and critters.
 
 const REGIONS: Array[String] = ["res://scenes/world/barangay_baybay.tscn", "res://scenes/world/isla_verde.tscn",
-	"res://scenes/world/isla_ng_kawayan.tscn", "res://scenes/world/pulo_ng_parola.tscn"]
+	"res://scenes/world/isla_ng_kawayan.tscn", "res://scenes/world/pulo_ng_parola.tscn",
+	"res://scenes/world/bahura_ng_liwanag.tscn"]
 const WATER_CHARS: Array[Vector2i] = [Vector2i(0, 1), Vector2i(4, 1), Vector2i(8, 1)]
 
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_gbrs7"]
+
+[resource]
+script = ExtResource("1_gbrs7")
+id = &"bahura_coral_garden"
+order = 16
+region = &"bahura_ng_liwanag"
+title = "Hardin ng Korales (The Coral Garden)"
+lines = PackedStringArray("A brain coral bigger than a bangka, older than any village in the islands.", "Apo Tala says it was already old when the first fishers sailed here.")
+hint = "Something huge breaks the surface east of the islet."
+reputation = 4

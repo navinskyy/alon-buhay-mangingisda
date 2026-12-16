@@ -107,8 +107,9 @@ func test_storyline_content() -> String:
 		var quest: QuestData = quests[i]
 		if i > 0 and quest.order <= quests[i - 1].order:
 			return "quests out of order"
-		if not ResourceLoader.exists("res://data/npc/%s.tres" % quest.giver):
-			return "%s: unknown giver %s" % [quest.id, quest.giver]
+		for npc_id: StringName in [quest.giver, quest.receiver()]:
+			if not ResourceLoader.exists("res://data/npc/%s.tres" % npc_id):
+				return "%s: unknown NPC %s" % [quest.id, npc_id]
 		for item_id: StringName in quest.reward_items.keys():
 			if not ContentRegistry.has_item(item_id):
 				return "%s: unknown reward %s" % [quest.id, item_id]
@@ -127,3 +128,49 @@ func test_npc_hours_wrap_past_midnight() -> String:
 		return "wrapping hours wrong"
 	data.hours = Vector2(7, 18)
 	return "" if data.is_around_at(7.0) and not data.is_around_at(18.0) else "day hours wrong"
+
+
+func test_discover_objectives_count_earlier_finds() -> String:
+	var quest: QuestData = _quest(&"t_three_lights", [_objective(QuestObjective.Kind.DISCOVER, &"spot_a"),
+		_objective(QuestObjective.Kind.DISCOVER, &"spot_b")])
+	var log := QuestLog.new()
+	log.start(quest)
+	log.record([quest], {"kind": QuestObjective.Kind.DISCOVER, "target": &"spot_b"})
+	log.record([quest], {"kind": QuestObjective.Kind.DISCOVER, "target": &"spot_c"})
+	if log.get_progress(quest.id, 0) != 0 or log.get_progress(quest.id, 1) != 1:
+		return "wrong discovery counted"
+	log.record([quest], {"kind": QuestObjective.Kind.DISCOVER, "target": &"spot_a"})
+	return "" if log.is_complete(quest, []) else "all found but not complete"
+
+
+func test_release_objective_for_one_species() -> String:
+	var quest: QuestData = _quest(&"t_release", [_objective(QuestObjective.Kind.RELEASE, &"haring_liwanag", 1,
+		&"bahura_ng_liwanag")])
+	var log := QuestLog.new()
+	log.start(quest)
+	log.record([quest], {"kind": QuestObjective.Kind.RELEASE, "target": &"mameng", "region": &"bahura_ng_liwanag"})
+	if log.get_progress(quest.id, 0) != 0:
+		return "another species counted"
+	log.record([quest], {"kind": QuestObjective.Kind.RELEASE, "target": &"haring_liwanag",
+		"region": &"bahura_ng_liwanag"})
+	return "" if log.is_complete(quest, []) else "the right release didn't count"
+
+
+func test_main_story_chain() -> String:
+	var chain: Array[StringName] = [&"q_malasugi", &"q_talaan", &"q_tatlong_ilaw", &"q_bahura",
+		&"q_haring_liwanag", &"q_pag_uwi"]
+	for i: int in range(1, chain.size()):
+		var quest: QuestData = ContentRegistry.get_quest(chain[i])
+		if quest == null:
+			return "missing %s" % chain[i]
+		if not quest.requires.has(chain[i - 1]):
+			return "%s doesn't follow %s" % [chain[i], chain[i - 1]]
+	var finale: QuestData = ContentRegistry.get_quest(&"q_haring_liwanag")
+	var fish: FishData = ContentRegistry.get_fish(&"haring_liwanag")
+	if fish == null or not fish.protected or not fish.regions.has(&"bahura_ng_liwanag"):
+		return "the King of Light must be protected and live at the reef"
+	if finale.objectives[0].kind != QuestObjective.Kind.RELEASE:
+		return "the finale should be a release"
+	if ContentRegistry.get_quest(&"q_pag_uwi").receiver() != &"mang_isko":
+		return "the homecoming should end with Mang Isko"
+	return "" if ContentRegistry.get_quest(&"q_pag_uwi").id == EndingScreen.STORY_QUEST else "ending quest mismatch"
