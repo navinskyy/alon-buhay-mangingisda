@@ -5,6 +5,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-16 — The story, and life in the islands
+
+### Added
+- **Music:** an original soundtrack, one track per island for day and night, plus title, Bahura, Lawa ng Ulap, fiesta and ending themes, with crossfades.
+- **Tutorial:** Mang Isko's step-by-step tips for new players (walk, talk, cast, hook, reel, keep, quest, sell, boat, journal). They show keyboard or touch controls and can be skipped; old saves don't show them.
+- **Main story and ending:** five quests from Lolo's logbook through the three lights (fireflies, lighthouse, dolphins) to **Bahura ng Liwanag**. That's a new coral islet whose reef glows at night, with Apo Tala the reef keeper, Lolo's marker and three discoveries. Catch and release the mythical **Haring Liwanag**, then tell Mang Isko. An epilogue over a hand-drawn night beach and rolling credits follow, and the game carries on.
+- **Cooking:** a kalan beside your house, 6 ingredients at Ate Liza's store, and 6 dishes (inihaw, sinangag, kinilaw, paksiw, sinigang, ginataan). Each gives a buff for some hours, one meal at a time, shown in the HUD.
+- **Fiesta:** every 7th day. Banderitas go up, the fiesta music plays, and Kapitana Elena runs the Paligsahan fishing tournament against three rivals, with prizes and gold, silver and bronze trophies.
+- **Friendships:** 0–10 hearts with everyone. Daily chats count, and so do gifts from your bag (one a day, with each person's loves and dislikes). Friends give presents at 2, 5 and 8 hearts. The journal has a Friends tab.
+- **House:** Mang Tomas renovates your hut into a Bahay Kubo na may Balkonahe, then a Bahay na Bato. You get bigger bags, longer-lasting meals and a trophy shelf showing trophies and your heaviest catches.
+- **Bantay:** a stray aspin to adopt with three days of fish. He follows you to every island, rides in the boat, barks at bites (more time to hook) and digs up little gifts.
+- **Lawa ng Ulap:** a misty highland island with a crater lake (reputation Lv 4 and the motor). It has 5 freshwater fish, including the legendary Haring Dalag, Lolo Ambo and his quest, pine forests, dawn mist and 3 discoveries.
+- **Bigger boats:** the lantsa (Lv 5) and the basnig (Lv 7), with their own engines, holds, tanks and sprites.
+- Quest objectives for discoveries. Quests can be handed in to the next person in the story, and sea routes can wait for a quest.
+- 9 new achievements, the ♥/♡ font glyphs, and many new sprites and sounds (sizzle, eating, barking).
+- **Tests:** 142 unit tests, plus new tutorial (19), story (40) and life (71) playthroughs.
+
+### Changed
+- Fish that an active quest asks for bite 12× more often.
+- The journal map lists every island you've visited.
+
+### Fixed
+- Starting a new game after renovating in the same session kept the bigger bag.
+- Shop row icons are capped at 16 px.
+
 ## [0.5.0] — 2026-12-14 — Smooth animation, discoveries, two new islands
 
 ### Added

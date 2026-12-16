@@ -57,10 +57,23 @@ Development follows milestones. Each phase ends with a runnable project, passing
 - [x] Smooth animation pass (v0.5.0): interpolated motion and camera, 8-frame walks, breathing idles, effects, wildlife, menu motion
 - [x] Discoveries: 14 places to find across the islands (v0.5.0)
 - [x] Isla ng Kawayan (mangroves, motor route) and Pulo ng Parola (lighthouse, deep sea) (v0.5.0)
-- [ ] Remaining regions, one at a time: Lawa ng Ulap, Bahura ng Liwanag, ... (each with fish, NPCs, quests, art)
-- [ ] Boat tiers beyond the bangka (fishing vessel, deep-sea boat)
 - [ ] Walking NPC schedules (villagers currently appear and disappear at their hours)
-- [ ] Main story beyond the first storyline
+
+## Phase 5 — The story and life in the islands ✅ (v0.6.0)
+- [x] Original soundtrack: a track per island, day and night, plus title, fiesta and ending
+- [x] First-time tutorial with Mang Isko
+- [x] Main story: Lolo's logbook, the three lights, Bahura ng Liwanag, the Haring Liwanag, epilogue and credits
+- [x] Cooking at the kalan: 6 dishes, ingredients, meal buffs
+- [x] Fiesta every 7th day and the Paligsahan fishing tournament
+- [x] Friendships: hearts, daily chats, gifts, thank-you presents, journal Friends tab
+- [x] House renovations (porch, bahay na bato) and the trophy shelf
+- [x] Bantay, the adoptable aspin
+- [x] Lawa ng Ulap: the misty crater-lake island with freshwater fish and Lolo Ambo
+- [x] Bigger boats: the lantsa and the basnig
+
+## Phase 6 — Polish and release
+- [ ] Playtesting and balance (prices, rival catches, bite odds)
+- [ ] Android export and touch polish
 
 ## Later
 - Android export and touch polish, then iOS
