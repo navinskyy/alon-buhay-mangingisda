@@ -27,10 +27,20 @@ script = ExtResource("3_h64wy")
 item_id = &"boat_outrigger"
 min_level = 3
 
+[sub_resource type="Resource" id="Resource_pr5gw"]
+script = ExtResource("3_h64wy")
+item_id = &"boat_lantsa"
+min_level = 5
+
+[sub_resource type="Resource" id="Resource_edg5k"]
+script = ExtResource("3_h64wy")
+item_id = &"boat_basnig"
+min_level = 7
+
 [resource]
 script = ExtResource("2_tq3tg")
 id = &"boat_shop"
 display_name = "Junjun's Boat Shed"
 owner_name = "Junjun"
 greeting = "Kuya! Your lolo's bangka is a good boat. Let's make her better."
-stock = Array[ExtResource("3_h64wy")]([SubResource("Resource_uqvot"), SubResource("Resource_rpxbq"), SubResource("Resource_swu12"), SubResource("Resource_n0aab"), SubResource("Resource_5krja")])
+stock = Array[ExtResource("3_h64wy")]([SubResource("Resource_uqvot"), SubResource("Resource_rpxbq"), SubResource("Resource_swu12"), SubResource("Resource_n0aab"), SubResource("Resource_5krja"), SubResource("Resource_pr5gw"), SubResource("Resource_edg5k")])

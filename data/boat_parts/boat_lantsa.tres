@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BoatPartData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/boat_lantsa.png" id="1_apa3t"]
+[ext_resource type="Script" path="res://resources/boat_part_data.gd" id="2_xladd"]
+
+[resource]
+script = ExtResource("2_xladd")
+slot = 5
+speed_multiplier = 2.3
+extra_storage = 6
+storm_safe = true
+vessel_tier = 1
+tank_liters = 35.0
+id = &"boat_lantsa"
+display_name = "Lantsa (Motor boat)"
+description = "A long motor banca with a striped awning and a proper inboard engine. Junjun trades in Lolo's bangka... no, he'd never. He builds it around her."
+category = 5
+icon = ExtResource("1_apa3t")
+max_stack = 1
+base_price = 6000

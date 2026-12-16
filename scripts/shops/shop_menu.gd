@@ -288,7 +288,8 @@ func _show_buy(row: Dictionary) -> void:
 	if part != null:
 		info = part.effect_text()
 		if part.slot == BoatPartData.Slot.FUEL:
-			info += "\nTank: %.1f / %.0f L" % [BoatManager.get_fuel(BoatManager.PLAYER_BOAT), BoatManager.TANK_LITERS]
+			info += "\nTank: %.1f / %.0f L" % [BoatManager.get_fuel(BoatManager.PLAYER_BOAT),
+				BoatManager.tank_size(BoatManager.PLAYER_BOAT)]
 		var problem: String = BoatManager.install_problem(BoatManager.PLAYER_BOAT, part)
 		if problem != "" and not row.get("locked", false):
 			info += "\n" + problem

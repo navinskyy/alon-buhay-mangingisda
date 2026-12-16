@@ -1,0 +1,178 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/boats/basnig.png" id="1_qst0h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18nue"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1lf2"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1v8f"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4gun"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhhd5"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n04l"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2mfu"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_633km"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dr08q"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0au2"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pahg"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvt5i"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ss3m4"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_070ey"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xihy"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kc1gk"]
+atlas = ExtResource("1_qst0h")
+region = Rect2(128, 128, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18nue")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1lf2")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1v8f")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4gun")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhhd5")
+}],
+"loop": 1,
+"name": &"moored_east",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n04l")
+}],
+"loop": 1,
+"name": &"moored_north",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2mfu")
+}],
+"loop": 1,
+"name": &"moored_south",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_633km")
+}],
+"loop": 1,
+"name": &"moored_west",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dr08q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0au2")
+}],
+"loop": 1,
+"name": &"row_east",
+"speed": 3.4
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pahg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvt5i")
+}],
+"loop": 1,
+"name": &"row_north",
+"speed": 3.4
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ss3m4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_070ey")
+}],
+"loop": 1,
+"name": &"row_south",
+"speed": 3.4
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xihy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kc1gk")
+}],
+"loop": 1,
+"name": &"row_west",
+"speed": 3.4
+}]

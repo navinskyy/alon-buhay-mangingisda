@@ -880,6 +880,88 @@ def bangka_east(occupied: bool, stroke: int) -> Canvas:
     return c
 
 
+def vessel_east(kind: str, occupied: bool, stroke: int) -> Canvas:
+    """A bigger boat seen from above, bow to the east (64x64).
+    kind 'lantsa': a long motor banca with a canvas awning; 'basnig': a deep-sea boat with a wheelhouse."""
+    c = Canvas(64, 64)
+    big = kind == "basnig"
+    length, beam = (54, 8.5) if big else (48, 6.0)
+    x0 = (64 - length) // 2
+    cy = 32
+    hull, trim, deck = ("#2a5a9a", "#f4f1e8", "#a8723e") if big else ("#f4f1e8", "#2a6ad0", "#c8945a")
+    for x in range(x0 + 3, x0 + length - 3):  # shadow on the water
+        c.px(x, cy + round(beam) + 3, "ink", 50)
+    reach = 4 if big else 6
+    for y_k in (cy - round(beam) - reach, cy + round(beam) + reach):  # long outriggers
+        c.hline(x0 + 6, x0 + length - 8, y_k, "nipa1"); c.hline(x0 + 6, x0 + length - 8, y_k + 1, "nipa0")
+    for x_b in (x0 + 14, x0 + length - 18):  # cross beams
+        c.vline(x_b, cy - round(beam) - reach, cy + round(beam) + reach + 1, "wood1")
+    for x in range(x0, x0 + length):  # hull
+        t = (x - x0) / (length - 1)
+        half = beam * math.sin(math.pi * min(1.0, t) ** 0.75)
+        if t > 0.85:
+            half *= (1.0 - t) / 0.15
+        hi = round(half)
+        if hi <= 0:
+            c.px(x, cy, trim)
+            continue
+        for y in range(cy - hi, cy + hi + 1):
+            c.px(x, y, hull)
+        c.px(x, cy - hi, shade(hull, 1.1)); c.px(x, cy + hi, shade(hull, 0.7))
+        if hi >= 2:
+            c.px(x, cy - hi + 1, trim); c.px(x, cy + hi - 1, trim)
+        if hi >= 4:
+            for y in range(cy - hi + 2, cy + hi - 1):
+                c.px(x, y, deck)
+    c.px(x0 + length - 1, cy, "red"); c.px(x0 + length, cy, "red")
+    if big:  # wheelhouse with windows, a mast with lamps, and nets piled aft
+        c.rect(x0 + 20, cy - 5, 14, 11, "#f4f1e8"); c.rect(x0 + 20, cy - 5, 14, 2, "#c25a38")
+        for wx in (x0 + 22, x0 + 26, x0 + 30):
+            c.rect(wx, cy - 1, 2, 2, "#8fd0f0")
+        c.ellipse(x0 + 40, cy, 2, 2, "wood1"); c.px(x0 + 40, cy, "#ffd166")
+        c.line(x0 + 36, cy, x0 + 46, cy - 5, "grey2"); c.line(x0 + 36, cy, x0 + 46, cy + 5, "grey2")
+        for (nx, ny) in ((x0 + 8, cy - 2), (x0 + 10, cy + 1), (x0 + 12, cy - 1), (x0 + 9, cy + 3)):
+            c.px(nx, ny, "#3a8a6a"); c.px(nx + 1, ny, "#2a6a5a")
+    else:  # a striped canvas awning and the engine box
+        for x in range(x0 + 16, x0 + 32):
+            stripe = "#e63946" if (x // 3) % 2 else "#f4f1e8"
+            for y in range(cy - 4, cy + 5):
+                c.px(x, y, stripe)
+        c.rect(x0 + 6, cy - 2, 6, 5, "grey1"); c.rect(x0 + 7, cy - 1, 4, 3, "grey2")
+    exhaust_x = x0 + (8 if big else 7)
+    if stroke == 1:  # puffs from the engine while under way
+        c.px(exhaust_x - 3, cy - 1, "#dddddd", 160); c.px(exhaust_x - 5, cy - 2, "#dddddd", 110)
+    elif occupied:
+        c.px(exhaust_x - 2, cy, "#dddddd", 140)
+    if occupied:  # you, at the helm
+        hx = x0 + (27 if big else 34)
+        c.ellipse(hx, cy, 2.4, 2.4, "#2a1d1a"); c.px(hx + 1, cy, "#c68a5e")
+    c.outline(0.5)
+    return c
+
+
+def build_vessels() -> None:
+    for kind in ("lantsa", "basnig"):
+        sheet = Canvas(64 * 3, 64 * 4)
+        for col, fr in enumerate((vessel_east(kind, False, 0), vessel_east(kind, True, 0), vessel_east(kind, True, 1))):
+            east = fr.img
+            for row, im in enumerate((east, east.rotate(-90), east.transpose(Image.FLIP_LEFT_RIGHT), east.rotate(90))):
+                sheet.img.alpha_composite(im, (col * 64, row * 64))
+        sheet.save(f"assets/sprites/boats/{kind}.png")
+    icon = Canvas(16, 16)  # shop icons: a tiny boat each
+    for kind, hull, trim in (("lantsa", "#f4f1e8", "#2a6ad0"), ("basnig", "#2a5a9a", "#f4f1e8")):
+        icon = Canvas(16, 16)
+        icon.hline(2, 13, 3, "nipa1"); icon.hline(2, 13, 12, "nipa1")
+        for x in range(1, 15):
+            hi = 2 if 3 < x < 13 else 1
+            for y in range(8 - hi, 8 + hi + 1):
+                icon.px(x, y, hull)
+            icon.px(x, 8 + hi, trim)
+        icon.rect(6, 6, 4, 3, "#e63946" if kind == "lantsa" else "#f4f1e8")
+        icon.outline(0.45)
+        icon.save(f"assets/sprites/items/boat_{kind}.png")
+
+
 def build_bangka() -> None:
     sheet = Canvas(48 * 3, 48 * 4)
     frames = [bangka_east(False, 0), bangka_east(True, 0), bangka_east(True, 1)]
@@ -1754,6 +1836,7 @@ if __name__ == "__main__":
     build_characters()
     build_pets()
     build_bangka()
+    build_vessels()
     build_fishing()
     build_ui()
     build_font()

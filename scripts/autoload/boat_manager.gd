@@ -37,8 +37,29 @@ func get_fuel(boat_id: StringName) -> float:
 	return float(fuel.get(boat_id, 0.0))
 
 
+## The bigger boat you've bought (lantsa or basnig), or null for Lolo's bangka.
+func vessel(boat_id: StringName) -> BoatPartData:
+	return get_part(boat_id, BoatPartData.Slot.VESSEL)
+
+
+## 0 = the wooden bangka, 1 = lantsa, 2 = basnig.
+func tier(boat_id: StringName) -> int:
+	var hull: BoatPartData = vessel(boat_id)
+	return hull.vessel_tier if hull != null else 0
+
+
+## Which sprite set the boat uses.
+func look(boat_id: StringName) -> StringName:
+	return [&"bangka", &"lantsa", &"basnig"][tier(boat_id)]
+
+
+func tank_size(boat_id: StringName) -> float:
+	var hull: BoatPartData = vessel(boat_id)
+	return hull.tank_liters if hull != null and hull.tank_liters > 0.0 else TANK_LITERS
+
+
 func has_motor(boat_id: StringName) -> bool:
-	return get_part(boat_id, BoatPartData.Slot.MOTOR) != null
+	return get_part(boat_id, BoatPartData.Slot.MOTOR) != null or vessel(boat_id) != null
 
 
 func motor_running(boat_id: StringName) -> bool:
@@ -46,22 +67,33 @@ func motor_running(boat_id: StringName) -> bool:
 
 
 func speed_multiplier(boat_id: StringName) -> float:
-	return get_part(boat_id, BoatPartData.Slot.MOTOR).speed_multiplier if motor_running(boat_id) else 1.0
+	if not motor_running(boat_id):
+		return 1.0
+	var best: float = 1.0
+	for slot: BoatPartData.Slot in [BoatPartData.Slot.MOTOR, BoatPartData.Slot.VESSEL]:
+		var part: BoatPartData = get_part(boat_id, slot)
+		if part != null:
+			best = maxf(best, part.speed_multiplier)
+	return best
 
 
 func storage_capacity(boat_id: StringName) -> int:
 	var part: BoatPartData = get_part(boat_id, BoatPartData.Slot.STORAGE)
-	return int(BASE_STORAGE.get(boat_id, 6)) + (part.extra_storage if part != null else 0)
+	var hull: BoatPartData = vessel(boat_id)
+	return int(BASE_STORAGE.get(boat_id, 6)) + (part.extra_storage if part != null else 0) \
+			+ (hull.extra_storage if hull != null else 0)
 
 
 func freshness_multiplier(boat_id: StringName) -> float:
 	var part: BoatPartData = get_part(boat_id, BoatPartData.Slot.COOLER)
-	return part.freshness_multiplier if part != null else 1.0
+	var hull: BoatPartData = vessel(boat_id)
+	return minf(part.freshness_multiplier if part != null else 1.0, hull.freshness_multiplier if hull != null else 1.0)
 
 
 func is_storm_safe(boat_id: StringName) -> bool:
 	var part: BoatPartData = get_part(boat_id, BoatPartData.Slot.HULL)
-	return part != null and part.storm_safe
+	var hull: BoatPartData = vessel(boat_id)
+	return (part != null and part.storm_safe) or (hull != null and hull.storm_safe)
 
 
 ## Why `quantity` of `part` can't be put on the boat right now ("" = it can).
@@ -71,8 +103,8 @@ func install_problem(boat_id: StringName, part: BoatPartData, quantity: int = 1)
 	if part.slot == BoatPartData.Slot.FUEL:
 		if not has_motor(boat_id):
 			return "You need a motor first"
-		if get_fuel(boat_id) + part.fuel_liters * quantity > TANK_LITERS + 0.01:
-			return "The tank only holds %.0f L" % TANK_LITERS
+		if get_fuel(boat_id) + part.fuel_liters * quantity > tank_size(boat_id) + 0.01:
+			return "The tank only holds %.0f L" % tank_size(boat_id)
 		return ""
 	if quantity != 1:
 		return "Junjun installs one at a time"
@@ -97,12 +129,15 @@ func install(boat_id: StringName, part: BoatPartData, quantity: int = 1) -> Stri
 	installed[boat_id][_slot_key(part.slot)] = part.id
 	if part.slot == BoatPartData.Slot.MOTOR and get_fuel(boat_id) <= 0.0:
 		add_fuel(boat_id, 5.0)  # Junjun tops it up so you can try it out
+	if part.slot == BoatPartData.Slot.VESSEL:
+		add_fuel(boat_id, part.tank_liters)  # a new boat comes with a full tank
+		GameManager.notify("Your new %s is waiting at the pantalan!" % part.short_name())
 	boat_changed.emit(boat_id)
 	return ""
 
 
 func add_fuel(boat_id: StringName, liters: float) -> void:
-	fuel[boat_id] = clampf(get_fuel(boat_id) + liters, 0.0, TANK_LITERS)
+	fuel[boat_id] = clampf(get_fuel(boat_id) + liters, 0.0, tank_size(boat_id))
 	fuel_changed.emit(boat_id, get_fuel(boat_id))
 
 
@@ -117,7 +152,7 @@ func burn_fuel(boat_id: StringName, seconds: float) -> bool:
 
 
 func _slot_key(slot: BoatPartData.Slot) -> String:
-	return ["motor", "storage", "cooler", "hull", "fuel"][slot]
+	return ["motor", "storage", "cooler", "hull", "fuel", "vessel"][slot]
 
 
 func to_save_data() -> Dictionary:
@@ -145,5 +180,5 @@ func load_save_data(data: Dictionary) -> void:
 		installed[StringName(boat_id)] = slots
 	var tanks: Dictionary = data.get("fuel", {})
 	for boat_id: String in tanks.keys():
-		fuel[StringName(boat_id)] = clampf(float(tanks[boat_id]), 0.0, TANK_LITERS)
+		fuel[StringName(boat_id)] = clampf(float(tanks[boat_id]), 0.0, tank_size(StringName(boat_id)))
 	boat_changed.emit(PLAYER_BOAT)

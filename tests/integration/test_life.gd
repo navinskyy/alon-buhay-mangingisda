@@ -22,6 +22,7 @@ func run() -> void:
 	await _house()
 	await _pet()
 	await _ulap()
+	await _boats()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -343,3 +344,60 @@ func _ulap() -> void:
 	await wait_frames(30)
 	await screenshot("l_14_ulap_noon")
 	check(mist.density() < 0.3, "by noon the mist has lifted")
+
+
+# --- Bigger boats ---------------------------------------------------------------------
+
+func _boats() -> void:
+	_set_hour(10.0)
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	await _game.travel_to(&"barangay_baybay", &"baybay_south")
+	await wait_until(func() -> bool: return GameManager.current_region_id == &"barangay_baybay", 8.0)
+	await wait_until(func() -> bool: return GameManager.is_gameplay_input_allowed(), 8.0)
+	_bind()
+	var boat: Boat = _region.get_boat(&"bangka")
+	if boat.is_piloted():
+		var mooring: MooringPoint = _region.get_node("Docks/Pantalan/Mooring0")
+		boat.global_position = mooring.global_position + Vector2(6, 0)
+		boat.reset_physics_interpolation()
+		await wait_frames(6)
+		await press(&"interact")
+		await wait_until(func() -> bool: return _region.player.is_on_foot(), 4.0)
+	ProgressionManager.add(maxi(0, Reputation.THRESHOLDS[7] - ProgressionManager.points))
+	EconomyManager.wallet.deposit(25000)
+	var shop: ShopMenu = _game.get_node("%ShopMenu")
+	await _talk_to(&"Junjun")
+	await _close_dialogue()
+	await wait_until(func() -> bool: return shop.is_open(), 2.0)
+	shop._switch_tab(ShopMenu.Tab.BUY)
+	await wait_frames(2)
+	await _buy(shop, &"boat_lantsa")
+	check(BoatManager.look(&"bangka") == &"lantsa", "Junjun builds you a lantsa")
+	await screenshot("l_15_boat_shop")
+	shop.close()
+	await wait_frames(4)
+	check(boat.sprite.sprite_frames.resource_path.ends_with("lantsa_frames.tres"), "the lantsa waits at the pantalan")
+	var player: Player = _region.player
+	player.global_position = boat.global_position + Vector2(0, -16)
+	boat.board(player)
+	await wait_frames(4)
+	send_action(&"move_down", true)
+	await wait_frames(150)  # 2.5 s under way, heading out to sea
+	var speed: float = boat.velocity.length()
+	send_action(&"move_down", false)
+	check(speed > boat.max_speed * 1.3, "she's fast: %.0f px/s (a paddled bangka tops out at %.0f)" % [speed,
+		boat.max_speed])
+	await screenshot("l_16_lantsa")
+	BoatManager.install(&"bangka", ContentRegistry.get_item(&"boat_basnig"))
+	await wait_frames(3)
+	check(boat.sprite.sprite_frames.resource_path.ends_with("basnig_frames.tres"), "and later, a deep-sea basnig")
+	check(ProgressionManager.has_achievement(&"kapitan"), "achievement: Kapitan")
+	await hold(&"move_right", 40)
+	await screenshot("l_17_basnig")
+	check(SaveManager.save_game(0), "save")
+	check(await continue_game(0), "load")
+	_bind()
+	await wait_frames(4)
+	var reloaded: Boat = _region.get_boat(&"bangka")
+	check(BoatManager.tier(&"bangka") == 2 and reloaded.sprite.sprite_frames.resource_path.ends_with("basnig_frames.tres"),
+			"the basnig is still yours after loading")

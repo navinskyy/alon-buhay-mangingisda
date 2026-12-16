@@ -307,23 +307,30 @@ func _build_character_frames(png: String, out: String, with_rod: bool = false) -
 
 
 func _build_boat_frames() -> void:
-	var texture: Texture2D = load("res://assets/sprites/boats/bangka_wooden.png")
+	_build_hull_frames("res://assets/sprites/boats/bangka_wooden.png", 48, "res://assets/animations/bangka_frames.tres")
+	_build_hull_frames("res://assets/sprites/boats/lantsa.png", 64, "res://assets/animations/lantsa_frames.tres")
+	_build_hull_frames("res://assets/sprites/boats/basnig.png", 64, "res://assets/animations/basnig_frames.tres")
+
+
+## One boat's sheet: columns moored / idle / under way, rows by heading.
+func _build_hull_frames(sheet_path: String, cell: int, out: String) -> void:
+	var texture: Texture2D = load(sheet_path)
 	var frames := SpriteFrames.new()
 	frames.remove_animation(&"default")
 	for row: int in HEADINGS.size():
 		var heading: String = HEADINGS[row]
 		var moored: StringName = StringName("moored_" + heading)
 		frames.add_animation(moored)
-		frames.add_frame(moored, _atlas(texture, Rect2(0, row * 48, 48, 48)))
+		frames.add_frame(moored, _atlas(texture, Rect2(0, row * cell, cell, cell)))
 		var idle: StringName = StringName("idle_" + heading)
 		frames.add_animation(idle)
-		frames.add_frame(idle, _atlas(texture, Rect2(48, row * 48, 48, 48)))
+		frames.add_frame(idle, _atlas(texture, Rect2(cell, row * cell, cell, cell)))
 		var rowing: StringName = StringName("row_" + heading)
 		frames.add_animation(rowing)
 		frames.set_animation_speed(rowing, 3.4)
 		for col: int in [1, 2]:
-			frames.add_frame(rowing, _atlas(texture, Rect2(col * 48, row * 48, 48, 48)))
-	_save(frames, "res://assets/animations/bangka_frames.tres")
+			frames.add_frame(rowing, _atlas(texture, Rect2(col * cell, row * cell, cell, cell)))
+	_save(frames, out)
 
 
 # --- Props and NPC data -------------------------------------------------------

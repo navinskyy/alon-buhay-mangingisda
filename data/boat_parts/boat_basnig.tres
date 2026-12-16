@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BoatPartData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/boat_basnig.png" id="1_4x7ke"]
+[ext_resource type="Script" path="res://resources/boat_part_data.gd" id="2_nucw4"]
+
+[resource]
+script = ExtResource("2_nucw4")
+slot = 5
+speed_multiplier = 2.8
+extra_storage = 14
+freshness_multiplier = 0.4
+storm_safe = true
+vessel_tier = 2
+tank_liters = 60.0
+id = &"boat_basnig"
+display_name = "Basnig (Deep-sea boat)"
+description = "A deep-sea fishing boat with a wheelhouse, a mast lamp and an ice hold. The open sea is yours."
+category = 5
+icon = ExtResource("1_4x7ke")
+max_stack = 1
+base_price = 15000

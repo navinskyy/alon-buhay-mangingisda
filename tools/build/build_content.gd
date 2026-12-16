@@ -357,6 +357,13 @@ const BOAT_PARTS: Array[Dictionary] = [
 		"fresh": 0.5, "desc": "A foam cooler packed with ice. Fish stored aboard keep twice as long."},
 	{"id": "boat_outrigger", "name": "Reinforced Outrigger", "slot": BoatPartData.Slot.HULL, "price": 800,
 		"storm": true, "desc": "Thick bamboo floats lashed with steel wire. Steady even in a storm."},
+	{"id": "boat_lantsa", "name": "Lantsa (Motor boat)", "slot": BoatPartData.Slot.VESSEL, "price": 6000,
+		"tier": 1, "speed": 2.3, "storage": 6, "storm": true, "tank": 35.0,
+		"desc": "A long motor banca with a striped awning and a proper inboard engine. Junjun trades in Lolo's "
+			+ "bangka... no, he'd never. He builds it around her."},
+	{"id": "boat_basnig", "name": "Basnig (Deep-sea boat)", "slot": BoatPartData.Slot.VESSEL, "price": 15000,
+		"tier": 2, "speed": 2.8, "storage": 14, "storm": true, "tank": 60.0, "fresh": 0.4,
+		"desc": "A deep-sea fishing boat with a wheelhouse, a mast lamp and an ice hold. The open sea is yours."},
 	{"id": "boat_fuel", "name": "Gasolina (1 L)", "slot": BoatPartData.Slot.FUEL, "price": 15,
 		"fuel": 1.0, "desc": "Fuel for the outboard motor, poured straight into the tank."},
 ]
@@ -632,7 +639,7 @@ const SHOPS: Array[Array] = [
 	["boat_shop", "Junjun's Boat Shed", "Junjun",
 		"Kuya! Your lolo's bangka is a good boat. Let's make her better.", false, false, {},
 		[["boat_fuel", 0, 0], ["boat_rack", 0, 0], ["boat_icebox", 0, 1], ["boat_motor", 0, 2],
-		["boat_outrigger", 0, 3]], false],
+		["boat_outrigger", 0, 3], ["boat_lantsa", 0, 5], ["boat_basnig", 0, 7]], false],
 ]
 
 var _force: bool = false
@@ -821,6 +828,8 @@ func _make_boat_part(entry: Dictionary) -> void:
 	part.freshness_multiplier = entry.get("fresh", 1.0)
 	part.fuel_liters = entry.get("fuel", 0.0)
 	part.storm_safe = entry.get("storm", false)
+	part.vessel_tier = entry.get("tier", 0)
+	part.tank_liters = entry.get("tank", 0.0)
 	_save(part, path)
 
 

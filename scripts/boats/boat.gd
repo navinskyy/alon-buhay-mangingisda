@@ -147,7 +147,14 @@ func _update_motor_visuals(motoring: bool) -> void:
 func _on_boat_changed(changed_id: StringName) -> void:
 	if changed_id != boat_id or _motor_sprite == null:
 		return
-	_motor_sprite.visible = BoatManager.has_motor(boat_id)
+	# A lantsa or basnig has its own engine inside; the outboard is only for the bangka.
+	_motor_sprite.visible = BoatManager.get_part(boat_id, BoatPartData.Slot.MOTOR) != null \
+			and BoatManager.vessel(boat_id) == null
+	var frames_path: String = "res://assets/animations/%s_frames.tres" % BoatManager.look(boat_id)
+	if sprite.sprite_frames.resource_path != frames_path and ResourceLoader.exists(frames_path):
+		var animation: StringName = sprite.animation
+		sprite.sprite_frames = load(frames_path)
+		sprite.play(animation)
 	_update_motor_visuals(false)
 
 
