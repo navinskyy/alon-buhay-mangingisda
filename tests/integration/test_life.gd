@@ -17,6 +17,7 @@ func run() -> void:
 	WeatherManager.set_weather(Weather.Kind.CLEAR)
 	_set_hour(9.0)
 	await _cooking()
+	await _fiesta()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -95,3 +96,40 @@ func _cooking() -> void:
 
 func _hud() -> Control:
 	return _game.find_child("HUD", true, false)
+
+
+# --- Fiesta --------------------------------------------------------------------
+
+func _fiesta() -> void:
+	var start_day: int = TimeManager.get_day()
+	var day: int = FiestaManager.next_fiesta_day()
+	if day == start_day:
+		day += FiestaManager.EVERY_DAYS
+	TimeManager.total_minutes = (day - 1) * TimeManager.MINUTES_PER_DAY + 8 * 60.0
+	TimeManager.day_changed.emit(day)
+	TimeManager.minute_changed.emit(TimeManager.total_minutes)
+	await wait_frames(40)
+	var bunting: Node2D = _region.find_child("Bunting1", true, false)
+	check(bunting != null and bunting.visible, "banderitas go up on fiesta day")
+	check(AudioManager.current_music() == &"fiesta", "the fiesta music plays")
+	var elena: NPC = _region.get_node("Entities/KapitanaElena")
+	var money: int = EconomyManager.get_money()
+	await _talk_and_close(&"KapitanaElena")
+	check(FiestaManager.is_registered() and EconomyManager.get_money() == money - FiestaManager.ENTRY_FEE,
+			"Kapitana Elena signs you up for the Paligsahan")
+	_region.player.global_position = Vector2(33 * 16, 13 * 16)
+	_region.player.reset_physics_interpolation()
+	await wait_frames(20)
+	await screenshot("l_04_fiesta")
+	_catch(&"tanigue", false, 1.0)
+	check(FiestaManager.best_species == &"tanigue", "a big tanigue counts for the tournament")
+	_set_hour(17.5)
+	await _talk_and_close(&"KapitanaElena")
+	check(FiestaManager.claimed_day == day, "the results are announced after 5 PM")
+	check(FiestaManager.place() == 1 and InventoryManager.bag.count_item(&"tropeo_ginto") == 1,
+			"first place wins the gold trophy")
+	check(ProgressionManager.has_achievement(&"fiesta_champion"), "achievement: Kampeon ng Pista")
+	TimeManager.total_minutes += TimeManager.MINUTES_PER_DAY
+	TimeManager.minute_changed.emit(TimeManager.total_minutes)
+	await wait_frames(4)
+	check(not bunting.visible and elena.is_around(), "the bunting comes down the next day")

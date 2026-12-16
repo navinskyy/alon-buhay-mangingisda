@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/tropeo_pilak.png" id="1_moaib"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_cxw5j"]
+
+[resource]
+script = ExtResource("2_cxw5j")
+id = &"tropeo_pilak"
+display_name = "Silver Trophy (Paligsahan)"
+description = "Second place in the fiesta fishing tournament. So close!"
+icon = ExtResource("1_moaib")

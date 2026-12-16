@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/tropeo_tanso.png" id="1_lswku"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_y7eu6"]
+
+[resource]
+script = ExtResource("2_y7eu6")
+id = &"tropeo_tanso"
+display_name = "Bronze Trophy (Paligsahan)"
+description = "Third place in the fiesta fishing tournament. A start!"
+icon = ExtResource("1_lswku")

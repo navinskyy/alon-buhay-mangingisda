@@ -109,8 +109,11 @@ func _on_talk(actor: Node) -> void:
 		return
 	var quest_talk: Dictionary = QuestManager.talk_to(data.id)
 	var quest_event: String = quest_talk.get("event", "")
+	var fiesta_talk: PackedStringArray = FiestaManager.talk_to(data.id)
 	if quest_event == "offer" or quest_event == "done" or (quest_event == "waiting" and data.shop == null):
 		await GameManager.request_dialogue(data.display_name, quest_talk["lines"])
+	elif not fiesta_talk.is_empty():
+		await GameManager.request_dialogue(data.display_name, fiesta_talk)
 	elif data.shop != null:
 		AudioManager.play_sfx(&"ui_confirm")
 		GameManager.request_shop(data.shop)
@@ -124,7 +127,9 @@ func _on_talk(actor: Node) -> void:
 ## Their greeting, opening with a word about the rain or the evening.
 func greeting() -> PackedStringArray:
 	var lines := PackedStringArray(data.greeting_lines)
-	if WeatherManager.is_raining() and data.rain_line != "":
+	if FiestaManager.is_today() and GameManager.current_region_id == &"barangay_baybay":
+		lines.insert(0, "Maligayang pista! Happy fiesta! Kapitana Elena is running the Paligsahan today.")
+	elif WeatherManager.is_raining() and data.rain_line != "":
 		lines.insert(0, data.rain_line)
 	elif TimeManager.get_hour_float() >= 17.0 and data.evening_line != "":
 		lines.insert(0, data.evening_line)

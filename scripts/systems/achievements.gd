@@ -22,6 +22,7 @@ const LIST: Array[Dictionary] = [
 	{"id": &"storyteller", "title": "Kuwentista", "desc": "Complete 4 quests."},
 	{"id": &"legend", "title": "Alamat ng Talakitok", "desc": "Complete Dodong's giant trevally challenge."},
 	{"id": &"explorer", "title": "Manlalakbay", "desc": "Make 5 discoveries."},
+	{"id": &"fiesta_champion", "title": "Kampeon ng Pista", "desc": "Win a fiesta fishing tournament."},
 	{"id": &"reef_of_light", "title": "Bahura ng Liwanag", "desc": "Find the Reef of Light."},
 	{"id": &"story_complete", "title": "Apo ng Dagat", "desc": "Finish your lolo's story."},
 	{"id": &"all_discoveries", "title": "Tagatuklas", "desc": "Make every discovery in the islands."},
@@ -74,6 +75,8 @@ static func is_met(achievement_id: StringName, s: Dictionary, all_fish: Array[Fi
 			return (s.get("quests_done", []) as Array).size() >= 4
 		&"legend":
 			return (s.get("quests_done", []) as Array).has(&"q_talakitok")
+		&"fiesta_champion":
+			return int(s.get("fiesta_wins", 0)) >= 1
 		&"reef_of_light":
 			return (s.get("visited", []) as Array).has(&"bahura_ng_liwanag")
 		&"story_complete":

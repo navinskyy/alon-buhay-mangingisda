@@ -1145,7 +1145,22 @@ def icon_dish(soup: str, chunks: list[tuple[int, int, str]], plate: bool = False
     return c
 
 
+def icon_trophy(metal: str, shine: str) -> Canvas:
+    c = Canvas(16, 16)
+    c.rect(4, 3, 8, 5, metal); c.ellipse(8, 7, 4, 3, metal)  # the cup
+    c.vline(5, 4, 7, shine); c.px(6, 3, shine)
+    c.rect(2, 4, 2, 3, metal); c.rect(12, 4, 2, 3, metal)  # handles
+    c.px(2, 4, shade(metal, 0.7)); c.px(13, 6, shade(metal, 0.7))
+    c.rect(7, 10, 2, 2, metal); c.rect(5, 12, 6, 2, "#6b4524"); c.hline(5, 10, 12, "#8a5a30")
+    c.px(8, 5, "#3a8ad8")  # a little fish engraved
+    c.outline(0.45)
+    return c
+
+
 def build_kitchen_icons() -> None:
+    icon_trophy("#f2c14e", "#fff3c0").save("assets/sprites/items/tropeo_ginto.png")
+    icon_trophy("#c8d0d8", "#ffffff").save("assets/sprites/items/tropeo_pilak.png")
+    icon_trophy("#c8844a", "#f0c08a").save("assets/sprites/items/tropeo_tanso.png")
     for name, fn in (("bigas", icon_bigas), ("kamatis", icon_kamatis), ("sampalok", icon_sampalok),
                      ("suka", icon_suka), ("gata", icon_gata), ("kalamansi", icon_kalamansi)):
         fn().save(f"assets/sprites/items/{name}.png")

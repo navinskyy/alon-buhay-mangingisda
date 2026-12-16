@@ -125,6 +125,9 @@ func ambience_id() -> StringName:
 
 func music_id() -> StringName:
 	var tracks: Array = REGION_MUSIC.get(GameManager.current_region_id, REGION_MUSIC[&"barangay_baybay"])
+	var daytime: bool = Weather.daylight(TimeManager.get_hour_float()) >= 0.3
+	if daytime and FiestaManager.is_today() and GameManager.current_region_id == &"barangay_baybay":
+		return &"fiesta"
 	return tracks[1] if Weather.daylight(TimeManager.get_hour_float()) < 0.3 else tracks[0]
 
 

@@ -640,6 +640,16 @@ func _build_region(json_path: String, out_path: String) -> void:
 				beacon.name = "LighthouseBeacon"
 				beacon.position = pos
 				entities.add_child(beacon)
+			"bunting":
+				var bunting := Node2D.new()
+				bunting.set_script(load("res://scripts/world/bunting.gd"))
+				prop_counts["bunting"] = int(prop_counts.get("bunting", 0)) + 1
+				bunting.name = "Bunting%d" % prop_counts["bunting"]
+				var corners := PackedVector2Array()
+				for corner: Array in object["points"]:
+					corners.append(Vector2(float(corner[0]), float(corner[1])))
+				bunting.set(&"points", corners)
+				entities.add_child(bunting)
 			"glow":
 				var glow := Node2D.new()
 				glow.set_script(load("res://scripts/world/reef_glow.gd"))

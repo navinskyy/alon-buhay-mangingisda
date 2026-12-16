@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/tropeo_ginto.png" id="1_ebhjo"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_wbx0f"]
+
+[resource]
+script = ExtResource("2_wbx0f")
+id = &"tropeo_ginto"
+display_name = "Gold Trophy (Paligsahan)"
+description = "First place in the fiesta fishing tournament! Kapitana Elena polished it herself."
+icon = ExtResource("1_ebhjo")

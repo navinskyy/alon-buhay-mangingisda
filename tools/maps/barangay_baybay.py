@@ -318,6 +318,10 @@ def main() -> None:
             prop(rnd.choice(("rock", "rocks_small")), tx * T + 8, ty * T + 14)
             reserve(tx, ty, 1, 1)
 
+    # Fiesta banderitas over the road and the market (shown only on fiesta day).
+    objects.append({"type": "bunting", "points": [[20 * T, 11 * T + 4], [33 * T, 11 * T], [46 * T, 11 * T + 4]]})
+    objects.append({"type": "bunting", "points": [[29 * T, 14 * T + 6], [40 * T, 14 * T + 6]]})
+
     data = {
         "id": "barangay_baybay",
         "display_name": "Barangay Baybay",

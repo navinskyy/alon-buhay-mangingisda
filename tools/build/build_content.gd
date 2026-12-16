@@ -230,6 +230,13 @@ const MATERIALS: Array[Dictionary] = [
 		"desc": "A dense block of hardwood, good for carving reels."},
 	{"id": "kabibe", "name": "Kabibe (Shell)", "price": 8, "cat": ItemData.Category.MISC,
 		"desc": "A pretty shell from the seabed. Ate Liza buys them for her trinkets."},
+	# Fiesta tournament trophies (they'll stand in your house).
+	{"id": "tropeo_ginto", "name": "Gold Trophy (Paligsahan)", "price": 0, "cat": ItemData.Category.MISC,
+		"desc": "First place in the fiesta fishing tournament! Kapitana Elena polished it herself."},
+	{"id": "tropeo_pilak", "name": "Silver Trophy (Paligsahan)", "price": 0, "cat": ItemData.Category.MISC,
+		"desc": "Second place in the fiesta fishing tournament. So close!"},
+	{"id": "tropeo_tanso", "name": "Bronze Trophy (Paligsahan)", "price": 0, "cat": ItemData.Category.MISC,
+		"desc": "Third place in the fiesta fishing tournament. A start!"},
 	# Ingredients for the kalan (Ate Liza's store).
 	{"id": "bigas", "name": "Bigas (Rice)", "price": 10, "cat": ItemData.Category.FOOD,
 		"desc": "A little sack of rice. With garlic and a hot pan, it becomes sinangag."},
