@@ -915,7 +915,52 @@ def kalan() -> Canvas:
     return c
 
 
+def pine_tree(seed: int = 3) -> Canvas:
+    """A highland pine (Benguet pine): a straight trunk and layered, drooping tiers (32x56)."""
+    c = Canvas(32, 56)
+    rnd = random.Random(seed)
+    shadow(c, 16, 53, 9, 2.4, 80)
+    c.rect(15, 38, 3, 16, "wood2"); c.vline(15, 38, 53, "wood3"); c.vline(17, 38, 53, "wood1")
+    greens = ("#1f4a3a", "#2a5e44", "#38724e", "#4a8a5a")
+    for i, (cy, half) in enumerate(((40, 12), (32, 11), (24, 9), (16, 7), (9, 5), (4, 3))):
+        for y in range(cy - 5, cy + 1):
+            t = (y - (cy - 5)) / 5
+            w = round(half * (0.35 + 0.65 * t))
+            for x in range(16 - w, 17 + w):
+                edge = abs(x - 16) >= w - 1
+                col = greens[1] if edge else greens[2 if (x + y + i) % 3 else 3]
+                if y == cy and rnd.random() < 0.35:
+                    col = greens[0]
+                c.px(x, y, col)
+        c.hline(16 - half, 16 + half, cy, greens[0])
+    c.px(16, 1, greens[2]); c.px(16, 0, greens[1])
+    c.outline(0.4)
+    return c
+
+
+def old_canoe() -> Canvas:
+    """A mossy dugout canoe pulled up on the shore (44x16)."""
+    c = Canvas(44, 16)
+    shadow(c, 22, 13, 20, 2, 70)
+    for x in range(3, 41):
+        t = abs(x - 22) / 19
+        top = 5 + round(2 * t * t)
+        bot = 11 - round(2 * t * t)
+        for y in range(top, bot + 1):
+            c.px(x, y, "#6b4524" if y > top + 1 else "#8a5a30")
+        c.px(x, top, "#a8723e")
+    c.rect(8, 7, 28, 2, "#3a2412")  # the hollow
+    for (x, y) in ((6, 9), (10, 10), (15, 6), (30, 10), (36, 8), (24, 11), (19, 10)):
+        c.px(x, y, "#4a8a3a"); c.px(x + 1, y, "#6aa84a")  # moss
+    c.line(30, 4, 40, 1, "wood1")  # an old paddle leaning on it
+    c.outline(0.4)
+    return c
+
+
 def build_detailed_props() -> None:
+    pine_tree(3).save("assets/sprites/props/pine_tree.png")
+    pine_tree(11).save("assets/sprites/props/pine_tree_b.png")
+    old_canoe().save("assets/sprites/props/old_canoe.png")
     kalan().save("assets/sprites/props/kalan.png")
     lolo_marker().save("assets/sprites/props/lolo_marker.png")
     brain_coral().save("assets/sprites/props/brain_coral.png")

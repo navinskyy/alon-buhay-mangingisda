@@ -158,7 +158,23 @@
    "target_point": "baybay_east",
    "label": "Barangay Baybay",
    "min_level": 0,
-   "required_part": ""
+   "required_part": "",
+   "required_quest": "",
+   "quest_hint": ""
+  },
+  {
+   "type": "travel",
+   "id": "kawayan_east",
+   "x": 1232,
+   "y": 224,
+   "radius": 56,
+   "target_region": "lawa_ng_ulap",
+   "target_point": "ulap_west",
+   "label": "Lawa ng Ulap",
+   "min_level": 4,
+   "required_part": "boat_motor",
+   "required_quest": "",
+   "quest_hint": ""
   },
   {
    "type": "zone",

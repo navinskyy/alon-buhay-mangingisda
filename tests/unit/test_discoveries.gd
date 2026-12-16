@@ -7,6 +7,7 @@ const REGION_SCENES: Dictionary = {
 	&"isla_ng_kawayan": "res://scenes/world/isla_ng_kawayan.tscn",
 	&"pulo_ng_parola": "res://scenes/world/pulo_ng_parola.tscn",
 	&"bahura_ng_liwanag": "res://scenes/world/bahura_ng_liwanag.tscn",
+	&"lawa_ng_ulap": "res://scenes/world/lawa_ng_ulap.tscn",
 }
 
 

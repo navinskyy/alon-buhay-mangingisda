@@ -1,0 +1,1361 @@
+{
+ "id": "lawa_ng_ulap",
+ "display_name": "Lawa ng Ulap",
+ "theme": "ulap",
+ "water": {
+  "shallow_color": [
+   0.36,
+   0.56,
+   0.6
+  ],
+  "reef_color": [
+   0.24,
+   0.44,
+   0.5
+  ],
+  "mid_color": [
+   0.12,
+   0.3,
+   0.42
+  ],
+  "deep_color": [
+   0.05,
+   0.16,
+   0.28
+  ],
+  "fresh_shallow": [
+   0.3,
+   0.52,
+   0.62
+  ],
+  "fresh_deep": [
+   0.14,
+   0.32,
+   0.46
+  ]
+ },
+ "width": 80,
+ "height": 50,
+ "tile_size": 16,
+ "ground": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwDDwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwddwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwddwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwddwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwddwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwddwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwssppsssssswwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWwwwwwwwwwwwwwsssssppssssssssswwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWwwwwwwwwwwwwssssssggppggffggssssswwwwwwwwWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWwwwwwwwwwwwsssssfffggppgggggggggssswwwwwwwwWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWwwwwwwwwwwwsssggggggfgppgggfgggggggssswwwwwwwwWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWwwwwwwwwwwsssggggggggggppgggggggggfggssswwwwwwwwwwwWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWwwwwwwwwwssssgggggggggggppggggfggggggfgsswwwwwwwwwwwwwwWWWWWWWWWWWWW",
+  "WWWWWWWWWWWwwwwwwwwssssgggfgggggfgggppggggggggggggggsswwwwwwwwwwwwwwwwWWWWWWWWWW",
+  "WWWWWWWWWWwwwwwwwssssgggggggggggggggppggggggggggfggggsswwwwwwwwwwwwwwwwwWWWWWWWW",
+  "WWWWWWWWWwwwwwwwsssgggggggggggggggggppggggggggggggggggssswwwwwwwwwwwwwwwwwWWWWWW",
+  "WWWWWWWWwwwwwwwssggggfgggggggggggggfppgggggggggggggggggsssswwwwwwwwwwwwwwwwWWWWW",
+  "WWWWWWWwwwwwwwssggggggggggggggggggggppgggfgggfgggggggggggsssssswwwwwwwwwwwwwWWWW",
+  "WWWWWWwwwwwwwssggggggggfgggggfggggggppggggggggggggggggfggggssssssswwwwwwwwwwwWWW",
+  "WWWWWWwwwwwwssggggfgggggggggggggggggppgfgggffggggggggggggggggggsssssswwwwwwwwwWW",
+  "WWWWWWwwwwwwssggggggggggggggggggggggppggggggggggggggggggggggggggggssssswwwwwwwwW",
+  "WWWWWWwwwwwwssggggggggggggggggppppppppgggfgFFgggggggggggggggffggggfggsssswwwwwww",
+  "WWWWWWwwwwwwssggggggggggggggggppppppppggFFFFFFFgggggggggggggggfggggggggssswwwwww",
+  "WWWWWWwwwwwwssggggggfggggggggggfgggfgggFFFFFFFFFggggggggggggggggggggggggsswwwwww",
+  "WWWWWWwwwwwwwssggggggfgggggggggfggggfFFFFFFFFFFFFgggggggggggfggggggggggggsswwwww",
+  "WWWWWWWwwwwwwssgggggggggggggggggggfgFFFFFFFFFFFFFFFFFggggggggggggggggggggsswwwww",
+  "WWWWWWWwwwwwwssgggggggggggggfgfggggFFFFFFFFFFFFFFFFFFFFFgggggggggggggggggsswwwww",
+  "WWWWWWWwwwwwwssfggggfggggggggggfgggFFFFFFFFFFFFFFFFFFFFFFgggggggggggggggsswwwwww",
+  "WWWWWWwwwwwwwssggggggggggggggggggggFFFFFFFFFFFFFFFFFFFFFFggfggggggggggggsswwwwww",
+  "WWWWWWwwwwwwssggggggggggggggggfggggfFFFFFFFFFFFFFFFFFFFFFgggggggggfggggsswwwwwww",
+  "WWWWWWwwwwwwssggggggggggggggggfgggfgFFFFFFFFFFFFFFFFFFFFgfgfgggfggggggsswwwwwwwW",
+  "WWWWWwwwwwwwssgggggggggfgggggggggggFFFFFFFFFFFFFFFFFFFFFgggggggggggggsswwwwwwwWW",
+  "WWWWWwwwwwwssgggggggggggggggggffgggFFFFFFFFFFFFFFFFFFFFggggggggfggggsswwwwwwwWWW",
+  "WWWWWwwwwwwssgfgggggggfggggggggggggFFFFFFFFFFFFFFFFFFggggggggggggggsswwwwwwwWWWW",
+  "WWWWWwwwwwwssggggggggFFFFgggggggggggFFFFFFFFFggggggggggfgfgggggggssswwwwwwwWWWWW",
+  "WWWWWwwwwwwssggggggggFFFFggggfggfggggFFFFFggfggggggggfgggggggfggssswwwwwwwWWWWWW",
+  "WWWWWwwwwwwssggggggggggfffgggfgfgfggggggfgggggggggggggggggfgggssswwwwwwwwWWWWWWW",
+  "WWWWWwwwwwwssgggggggggggggggggggggggggggggggggggggggggggggggsssswwwwwwwwWWWWWWWW",
+  "WWWWWwwwwwwwssgggggggfgggfgggfgggggggggggggggggggggggggggssssswwwwwwwwwWWWWWWWWW",
+  "WWWWWWwwwwwwsssggggggfggggggggggfggssssssssssssssssssssssssswwwwwwwwwwWWWWWWWWWW",
+  "WWWWWWwwwwwwwwssssggggggggggggssssssssssssssssssssssssssswwwwwwwwwwwwWWWWWWWWWWW",
+  "WWWWWWWwwwwwwwwsssssssssssssssssssswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWW",
+  "WWWWWWWWwwwwwwwwwwsssssssssssswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWW",
+  "WWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWwwwwwwwwwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWwwwwwwwwwwwwwwWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+ ],
+ "objects": [
+  {
+   "type": "dock",
+   "id": "lawa_ng_ulap_pantalan",
+   "x": 536,
+   "y": 0,
+   "w": 112,
+   "h": 144,
+   "moorings": [
+    {
+     "x": 621,
+     "y": 64,
+     "heading": "north",
+     "land_x": 600,
+     "land_y": 68
+    },
+    {
+     "x": 563,
+     "y": 64,
+     "heading": "north",
+     "land_x": 584,
+     "land_y": 68
+    }
+   ]
+  },
+  {
+   "type": "boat",
+   "id": "bangka",
+   "x": 621,
+   "y": 64,
+   "heading": "north"
+  },
+  {
+   "type": "prop",
+   "prop": "nipa_hut_b",
+   "x": 480,
+   "y": 352
+  },
+  {
+   "type": "npc",
+   "id": "lolo_ambo",
+   "x": 528,
+   "y": 404,
+   "facing": "right"
+  },
+  {
+   "type": "player_spawn",
+   "x": 584,
+   "y": 136
+  },
+  {
+   "type": "prop",
+   "prop": "sign",
+   "x": 624,
+   "y": 160
+  },
+  {
+   "type": "info",
+   "x": 624,
+   "y": 162,
+   "w": 20,
+   "h": 14,
+   "prompt": "Read sign",
+   "speaker": "Signboard",
+   "lines": [
+    "LAWA NG ULAP",
+    "The Lake of Clouds. Fresh water only: ayungin, biya, kanduli... and at dawn, the tawilis rise."
+   ]
+  },
+  {
+   "type": "prop",
+   "prop": "drying_rack",
+   "x": 416,
+   "y": 368
+  },
+  {
+   "type": "prop",
+   "prop": "lamp_post",
+   "x": 560,
+   "y": 352
+  },
+  {
+   "type": "prop",
+   "prop": "old_canoe",
+   "x": 924,
+   "y": 458
+  },
+  {
+   "type": "discovery",
+   "id": "ulap_lumang_bangka",
+   "x": 920,
+   "y": 456,
+   "radius": 44
+  },
+  {
+   "type": "discovery",
+   "id": "ulap_dagat_ng_ulap",
+   "x": 960,
+   "y": 224,
+   "radius": 44
+  },
+  {
+   "type": "discovery",
+   "id": "ulap_bukal",
+   "x": 368,
+   "y": 576,
+   "radius": 40
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 336,
+   "y": 560
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 400,
+   "y": 592
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 352,
+   "y": 608
+  },
+  {
+   "type": "zone",
+   "id": "ulap_lake",
+   "name": "Lawa ng Ulap",
+   "habitat": "freshwater",
+   "x": 720,
+   "y": 480,
+   "radius": 176
+  },
+  {
+   "type": "zone",
+   "id": "ulap_spring",
+   "name": "The spring",
+   "habitat": "freshwater",
+   "x": 368,
+   "y": 576,
+   "radius": 48
+  },
+  {
+   "type": "zone",
+   "id": "ulap_coast",
+   "name": "Highland coast",
+   "habitat": "coastal",
+   "x": 576,
+   "y": 112,
+   "radius": 128
+  },
+  {
+   "type": "zone",
+   "id": "ulap_deep",
+   "name": "Cold deep",
+   "habitat": "deep_sea",
+   "x": 1184,
+   "y": 704,
+   "radius": 160
+  },
+  {
+   "type": "travel",
+   "id": "ulap_west",
+   "x": 48,
+   "y": 256,
+   "radius": 56,
+   "target_region": "isla_ng_kawayan",
+   "target_point": "kawayan_east",
+   "label": "Isla ng Kawayan",
+   "min_level": 0,
+   "required_part": "",
+   "required_quest": "",
+   "quest_hint": ""
+  },
+  {
+   "type": "mist",
+   "w": 1280,
+   "h": 800
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 229,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 373,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 326,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 520,
+   "y": 606
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 550,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 792,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 455,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 249,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 869,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 694,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 474,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 727,
+   "y": 638
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 789,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 295,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 1067,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 229,
+   "y": 606
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 869,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 651,
+   "y": 238
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 261,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 856,
+   "y": 606
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 315,
+   "y": 670
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 392,
+   "y": 654
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 537,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 390,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 1015,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 747,
+   "y": 174
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 534,
+   "y": 638
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 887,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 315,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 373,
+   "y": 238
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 825,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 855,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 1014,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 648,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 266,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 379,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 635,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 1061,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 422,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 711,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 298,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 919,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 662,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 555,
+   "y": 606
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 293,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 1130,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 582,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 471,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 725,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 427,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 551,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 566,
+   "y": 638
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 793,
+   "y": 222
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 1066,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 939,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 406,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 503,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 549,
+   "y": 190
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 987,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 363,
+   "y": 654
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 839,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 329,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 440,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 939,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 757,
+   "y": 222
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 506,
+   "y": 654
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 955,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 567,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 471,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 758,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 346,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 901,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 314,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 363,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 295,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 811,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 263,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 1113,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 1000,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 1161,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 376,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 535,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 614,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 552,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 939,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 359,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 475,
+   "y": 654
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 1083,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 1017,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 490,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 758,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 277,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 677,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 427,
+   "y": 222
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 967,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 761,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 263,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 982,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 395,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 1130,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 774,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 761,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 793,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 936,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "bush",
+   "x": 391,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree_b",
+   "x": 438,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "pine_tree",
+   "x": 762,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 715,
+   "y": 190
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 662,
+   "y": 206
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 715,
+   "y": 174
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 728,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 727,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 264,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 410,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 616,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 1066,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 792,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 997,
+   "y": 446
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 267,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 933,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 775,
+   "y": 190
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 505,
+   "y": 478
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 346,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 613,
+   "y": 638
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 519,
+   "y": 542
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 440,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 823,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 679,
+   "y": 270
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 520,
+   "y": 510
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 981,
+   "y": 462
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 1095,
+   "y": 526
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 248,
+   "y": 654
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 294,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 888,
+   "y": 382
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 741,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 550,
+   "y": 222
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 917,
+   "y": 334
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 825,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 347,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 615,
+   "y": 302
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 422,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 613,
+   "y": 366
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 789,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 808,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 839,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 681,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 1110,
+   "y": 430
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 345,
+   "y": 350
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 823,
+   "y": 622
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 599,
+   "y": 606
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 923,
+   "y": 318
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 906,
+   "y": 414
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 502,
+   "y": 222
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 217,
+   "y": 558
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 342,
+   "y": 398
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 840,
+   "y": 574
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass_b",
+   "x": 1094,
+   "y": 494
+  },
+  {
+   "type": "prop",
+   "prop": "tall_grass",
+   "x": 426,
+   "y": 254
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 507,
+   "y": 686
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 458,
+   "y": 158
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 553,
+   "y": 686
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 235,
+   "y": 670
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 407,
+   "y": 702
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 426,
+   "y": 174
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 438,
+   "y": 686
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 699,
+   "y": 142
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 1048,
+   "y": 590
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 789,
+   "y": 654
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 682,
+   "y": 670
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 934,
+   "y": 286
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 362,
+   "y": 702
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 875,
+   "y": 654
+  },
+  {
+   "type": "prop",
+   "prop": "rocks_small",
+   "x": 185,
+   "y": 606
+  },
+  {
+   "type": "critter",
+   "kind": "heron",
+   "x": 608,
+   "y": 528,
+   "radius": 40
+  },
+  {
+   "type": "critter",
+   "kind": "heron",
+   "x": 832,
+   "y": 432,
+   "radius": 30
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 720,
+   "y": 480,
+   "radius": 90
+  },
+  {
+   "type": "critter",
+   "kind": "fish",
+   "x": 768,
+   "y": 512,
+   "radius": 70
+  },
+  {
+   "type": "critter",
+   "kind": "butterfly",
+   "x": 480,
+   "y": 384,
+   "radius": 60
+  },
+  {
+   "type": "critter",
+   "kind": "firefly",
+   "x": 672,
+   "y": 384,
+   "radius": 90
+  },
+  {
+   "type": "critter",
+   "kind": "seagull",
+   "x": 576,
+   "y": 96,
+   "radius": 160
+  }
+ ]
+}

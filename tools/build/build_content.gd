@@ -190,6 +190,44 @@ const FISH: Array[Dictionary] = [
 		"difficulty": 9, "behavior": FishData.Behavior.DARTING, "min_length": 0.0, "protected": true,
 		"regions": [&"bahura_ng_liwanag"],
 	},
+	# --- Lawa ng Ulap (the misty crater lake) ---
+	{
+		"id": "ayungin", "fil": "Ayungin", "en": "Silver perch", "rarity": FishData.Rarity.COMMON,
+		"desc": "A small striped perch of the highland lakes. Lolo Ambo says it's the sweetest fish there is.",
+		"weight": Vector2(0.05, 0.3), "length": Vector2(8, 20), "price": 35,
+		"baits": [&"worm", &"bread"], "habitats": [&"freshwater"], "hours": Vector2i(0, 24),
+		"difficulty": 1, "behavior": FishData.Behavior.DARTING, "min_length": 10.0, "regions": [&"lawa_ng_ulap"],
+	},
+	{
+		"id": "biya", "fil": "Biya", "en": "Goby", "rarity": FishData.Rarity.COMMON,
+		"desc": "A little goby that sits on the stones of the lake bed and gulps whatever drifts by.",
+		"weight": Vector2(0.03, 0.2), "length": Vector2(6, 16), "price": 25,
+		"baits": [&"worm"], "habitats": [&"freshwater"], "hours": Vector2i(0, 24),
+		"difficulty": 1, "behavior": FishData.Behavior.STEADY, "min_length": 8.0, "regions": [&"lawa_ng_ulap"],
+	},
+	{
+		"id": "kanduli", "fil": "Kanduli", "en": "Lake catfish", "rarity": FishData.Rarity.UNCOMMON,
+		"desc": "A whiskered catfish that prowls the muddy bottom after dark. Mind the spines!",
+		"weight": Vector2(0.5, 4.0), "length": Vector2(30, 70), "price": 90,
+		"baits": [&"worm", &"cut"], "habitats": [&"freshwater"], "hours": Vector2i(18, 6),
+		"difficulty": 4, "behavior": FishData.Behavior.DIVING, "min_length": 30.0, "regions": [&"lawa_ng_ulap"],
+	},
+	{
+		"id": "tawilis", "fil": "Tawilis", "en": "Freshwater sardine", "rarity": FishData.Rarity.RARE,
+		"desc": "The only sardine in the world that lives in fresh water. Schools rise to the surface in the morning mist.",
+		"weight": Vector2(0.02, 0.08), "length": Vector2(8, 15), "price": 160,
+		"baits": [&"bread", &"shrimp"], "habitats": [&"freshwater"], "hours": Vector2i(4, 10),
+		"difficulty": 3, "behavior": FishData.Behavior.SPRINTER, "min_length": 0.0, "regions": [&"lawa_ng_ulap"],
+		"weather": [&"clear", &"cloudy"],
+	},
+	{
+		"id": "haring_dalag", "fil": "Haring Dalag", "en": "King of the Mudfish (legendary)",
+		"rarity": FishData.Rarity.LEGENDARY,
+		"desc": "A giant golden-scaled snakehead that hunts in the dawn mist. Lolo Ambo has chased it for fifty years.",
+		"weight": Vector2(6.0, 14.0), "length": Vector2(90, 130), "price": 2500,
+		"baits": [&"cut", &"worm"], "habitats": [&"freshwater"], "hours": Vector2i(4, 8),
+		"difficulty": 9, "behavior": FishData.Behavior.DIVING, "min_length": 0.0, "regions": [&"lawa_ng_ulap"],
+	},
 ]
 
 const BAITS: Array[Dictionary] = [
@@ -393,6 +431,18 @@ const DISCOVERIES: Array[Array] = [
 		"A brain coral bigger than a bangka, older than any village in the islands.",
 		"Apo Tala says it was already old when the first fishers sailed here."],
 		"Something huge breaks the surface east of the islet.", 4],
+	["ulap_dagat_ng_ulap", "lawa_ng_ulap", "Dagat ng Ulap (The Sea of Clouds)", [
+		"From the ridge you look down on a white sea of clouds, the lake hidden somewhere beneath.",
+		"For a moment it feels like you could step off and walk across it."],
+		"The high ridge north-east of the lake, best at dawn.", 4],
+	["ulap_lumang_bangka", "lawa_ng_ulap", "Ang Lumang Bangka (The Old Dugout)", [
+		"A dugout canoe carved from a single trunk, green with moss, pulled up on the lakeshore.",
+		"Lolo Ambo's father carved it. 'It caught more ayungin than any boat on the lake,' he says."],
+		"On the east shore of the lake.", 3],
+	["ulap_bukal", "lawa_ng_ulap", "Ang Bukal (The Spring)", [
+		"Cold, clear water bubbles up between mossy stones and runs down to the lake.",
+		"The whole lake starts here, one bubble at a time."],
+		"A spring among the pines, south-west of the lake.", 3],
 ]
 
 ## The Phase 4 storyline. Objectives: [kind, target, count, text, region, min_weight].
@@ -539,6 +589,16 @@ const QUESTS: Array[Dictionary] = [
 			"And so did you. You're his grandchild through and through.",
 			"The whole barangay should hear this. Tonight, we celebrate!"],
 		"money": 500, "reputation": 10},
+	{"id": "q_ayungin", "order": 16, "title": "Ang Ayungin ni Lolo Ambo", "giver": "lolo_ambo", "min_level": 4,
+		"summary": "Lolo Ambo's hands are too stiff for the morning catch. He needs ayungin for his sinigang.",
+		"objectives": [[QuestObjective.Kind.DELIVER, "ayungin", 5, "Bring 5 ayungin", "lawa_ng_ulap"]],
+		"offer": ["Ah, a visitor from the sea! Welcome to Lawa ng Ulap. The mist brought you, eh?",
+			"My hands are too stiff for the morning catch now. Five ayungin would make an old man very happy.",
+			"Worms or bread, anywhere in the lake. They're quick little things."],
+		"waiting": ["Five ayungin, anak. Worms or bread."],
+		"done": ["Look at them, shining like coins! Sinigang na ayungin tonight.",
+			"Come back at dawn sometime. In the mist, the tawilis rise... and something bigger, too."],
+		"money": 400, "reputation": 6, "items": {&"bait_bulate": 10}},
 	{"id": "q_talakitok", "order": 7, "title": "Ang Talakitok (The Giant Trevally)", "giver": "dodong",
 		"requires": ["q_kabilang_isla"], "summary": "Dodong dares you to land a talakitok over 8 kg.",
 		"objectives": [[QuestObjective.Kind.CATCH, "talakitok", 1, "Catch a talakitok of 8 kg or more",

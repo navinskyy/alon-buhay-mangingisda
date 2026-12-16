@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_j7fvu"]
+
+[resource]
+script = ExtResource("1_j7fvu")
+id = &"ulap_dagat_ng_ulap"
+order = 17
+region = &"lawa_ng_ulap"
+title = "Dagat ng Ulap (The Sea of Clouds)"
+lines = PackedStringArray("From the ridge you look down on a white sea of clouds, the lake hidden somewhere beneath.", "For a moment it feels like you could step off and walk across it.")
+hint = "The high ridge north-east of the lake, best at dawn."
+reputation = 4

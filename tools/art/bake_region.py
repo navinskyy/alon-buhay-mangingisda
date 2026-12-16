@@ -75,6 +75,18 @@ THEMES = {
         "flowers": ["#f4e9cf", "#f2c14e", "#c86ad0"],
         "coral_density": 0.3,
     },
+    "ulap": {  # Lawa ng Ulap: cool highland greens, dark soil, grey pebble shores
+        "grass": ["#1f4030", "#27503a", "#2f5e42", "#3a6e4c", "#4a8058", "#5e9468"],
+        "sand": ["#8a8a84", "#9a9a92", "#aaa9a0", "#bab9ae", "#c8c7bc"],
+        "wet": ["#6a6a66", "#76766f", "#82827a"],
+        "dirt": ["#5a4632", "#6a543c", "#7a6246", "#8a7052", "#9a805e"],
+        "mud": ["#3a3a30", "#46463a", "#525244"],
+        "seabed": ["#7a8a84", "#8a9a92", "#9aa8a0", "#a8b4ac"],
+        "seagrass": ["#2d5a4c", "#3b6a58", "#4a7a64"],
+        "coral": ["#8a9aa4", "#6a7a84", "#aab4b8"],
+        "flowers": ["#ffffff", "#d8c8f0", "#ffd166"],
+        "coral_density": 0.2,
+    },
     "bahura": {  # Bahura ng Liwanag: white coral sand, sparse grass, the richest reef of all
         "grass": ["#2a5a38", "#346a40", "#3f7c48", "#4f9050", "#66a85c", "#84c06c"],
         "sand": ["#e0d8c4", "#ebe4d2", "#f3eee0", "#f9f6ec", "#fffdf6"],

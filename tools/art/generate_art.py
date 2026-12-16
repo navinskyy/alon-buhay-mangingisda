@@ -574,6 +574,9 @@ CHARACTERS = {
                      pants="#4a3a2a", sandals="#3a2412", hat="salakot", long_hair=False),
     "tatay_ramon": dict(skin="#a8704a", hair="#e6e6ea", shirt="#2a3a5a", trim="#f2c14e",
                         pants="#4a4e5a", sandals="#1a1420", hat="cap", long_hair=False),
+    # Lawa ng Ulap
+    "lolo_ambo": dict(skin="#8a5638", hair="#d8d8dc", shirt="#a83a2e", trim="#1a1420",
+                      pants="#2a2a34", sandals="#3a2a1e", hat=None, long_hair=False),
     # Bahura ng Liwanag (story)
     "apo_tala": dict(skin="#9a6040", hair="#f4f4f0", shirt="#2fa0a0", trim="#f2c14e",
                      pants="#1f5a6a", sandals="#5b3a1e", hat=None, long_hair=True, skirt=True),
@@ -925,6 +928,14 @@ FISH = {
     "maya_maya": dict(length=13, height=7, back="#c84a4a", belly="#f0b0a0", fin="#d86a5a", tail="square"),
     "tambakol": dict(length=15, height=6, back="#1e3a6a", belly="#d8dee6", fin="#f2c14e", tail="crescent",
                      pattern="stripe", accent="#e8c04a", finlets=True),
+    "ayungin": dict(length=9, height=5, back="#8a9aa4", belly="#e6eef2", fin="#c8d0d8", tail="fork",
+                    pattern="bars", accent="#5a6a74"),
+    "biya": dict(length=8, height=4, back="#7a6a4a", belly="#c8b890", fin="#5a4a30", tail="round",
+                 pattern="spots", accent="#4a3a20", big_mouth=True),
+    "kanduli": dict(length=14, height=5, back="#5a5a64", belly="#b8b8c0", fin="#3a3a44", tail="fork",
+                    pattern="plain", accent="#2a2a34", big_mouth=True),
+    "tawilis": dict(length=10, height=4, back="#4a7a9a", belly="#f4f8fa", fin="#c8d8e0", tail="fork",
+                    pattern="plain", accent="#2a5a7a"),
     "danggit": dict(length=11, height=7, back="#8a8a5a", belly="#d8d0a0", fin="#6a6a40", tail="fork",
                     pattern="spots", accent="#f4e9cf"),
     "kugtong": dict(length=15, height=9, back="#4a4e48", belly="#8a8a78", fin="#3a3e38", tail="round",
@@ -1363,11 +1374,28 @@ def haring_liwanag_icon() -> Canvas:
     return c
 
 
+def haring_dalag_icon() -> Canvas:
+    """The King of the Mudfish: a huge snakehead with golden scales."""
+    c = fish_icon(dict(length=15, height=6, back="#8a6a20", belly="#f2d890", fin="#5a4010", tail="round",
+                       pattern="mottled", accent="#f2c14e", big_mouth=True))
+    for (x, y, alpha) in ((14, 3, 220), (2, 12, 180), (12, 13, 150)):
+        c.px(x, y, "#fff3c0", alpha)
+    return c
+
+
+def kanduli_whiskers(c: Canvas) -> Canvas:
+    for (x, y) in ((14, 9), (15, 10), (14, 10), (15, 11)):
+        c.px(x, y, "#2a2a34")
+    return c
+
+
 def build_fishing() -> None:
     for fish_id, spec in FISH.items():
         fish_icon(spec).save(f"assets/sprites/fish/fish_{fish_id}.png")
     mameng_icon().save("assets/sprites/fish/fish_mameng.png")
     haring_liwanag_icon().save("assets/sprites/fish/fish_haring_liwanag.png")
+    haring_dalag_icon().save("assets/sprites/fish/fish_haring_dalag.png")
+    kanduli_whiskers(fish_icon(FISH["kanduli"])).save("assets/sprites/fish/fish_kanduli.png")
     turtle_icon().save("assets/sprites/fish/fish_pawikan.png")
     eel_icon().save("assets/sprites/fish/fish_igat.png")
     icon_tinapay().save("assets/sprites/items/bait_tinapay.png")

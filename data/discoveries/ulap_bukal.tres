@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_11m0f"]
+
+[resource]
+script = ExtResource("1_11m0f")
+id = &"ulap_bukal"
+order = 19
+region = &"lawa_ng_ulap"
+title = "Ang Bukal (The Spring)"
+lines = PackedStringArray("Cold, clear water bubbles up between mossy stones and runs down to the lake.", "The whole lake starts here, one bubble at a time.")
+hint = "A spring among the pines, south-west of the lake."
+reputation = 3

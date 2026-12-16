@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_ifbhk"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_j7m08"]
+
+[sub_resource type="Resource" id="Resource_kmu4w"]
+script = ExtResource("1_ifbhk")
+kind = 2
+target = &"ayungin"
+count = 5
+region = &"lawa_ng_ulap"
+text = "Bring 5 ayungin"
+
+[resource]
+script = ExtResource("2_j7m08")
+id = &"q_ayungin"
+order = 16
+title = "Ang Ayungin ni Lolo Ambo"
+giver = &"lolo_ambo"
+summary = "Lolo Ambo's hands are too stiff for the morning catch. He needs ayungin for his sinigang."
+objectives = Array[ExtResource("1_ifbhk")]([SubResource("Resource_kmu4w")])
+min_level = 4
+offer_lines = PackedStringArray("Ah, a visitor from the sea! Welcome to Lawa ng Ulap. The mist brought you, eh?", "My hands are too stiff for the morning catch now. Five ayungin would make an old man very happy.", "Worms or bread, anywhere in the lake. They\'re quick little things.")
+waiting_lines = PackedStringArray("Five ayungin, anak. Worms or bread.")
+done_lines = PackedStringArray("Look at them, shining like coins! Sinigang na ayungin tonight.", "Come back at dawn sometime. In the mist, the tawilis rise... and something bigger, too.")
+reward_money = 400
+reward_reputation = 6
+reward_items = {
+&"bait_bulate": 10
+}

@@ -15,7 +15,7 @@ const FADED: Color = Color(0.55, 0.45, 0.35)
 ## Short names for the map's island buttons.
 const MAP_TABS: Dictionary = {
 	&"barangay_baybay": "Baybay", &"isla_verde": "Verde", &"isla_ng_kawayan": "Kawayan",
-	&"pulo_ng_parola": "Parola", &"bahura_ng_liwanag": "Bahura",
+	&"pulo_ng_parola": "Parola", &"bahura_ng_liwanag": "Bahura", &"lawa_ng_ulap": "Ulap",
 }
 
 var current_tab: Tab = Tab.FISH

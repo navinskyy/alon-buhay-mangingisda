@@ -38,6 +38,8 @@ def main() -> None:
     m.sign(43 * T, 17 * T, ["ISLA NG KAWAYAN", "Bamboo on the hills, bakawan in the lagoon. "
                             "Please don't cut the mangroves: they're the nursery of the sea."])
     m.route("kawayan_west", 4 * T, 12 * T, "barangay_baybay", "baybay_east", "Barangay Baybay")
+    m.route("kawayan_east", 77 * T, 14 * T, "lawa_ng_ulap", "ulap_west", "Lawa ng Ulap", min_level=4,
+            required_part="boat_motor")
 
     # --- Fishing ---
     lagoon_x, lagoon_y = m.find_water((40, 34), 2)

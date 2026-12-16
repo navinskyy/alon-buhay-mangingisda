@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sway.gdshader" id="1_0g8my"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/pine_tree.png" id="2_n32fv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5bl1l"]
+shader = ExtResource("1_0g8my")
+shader_parameter/strength = 1.0
+shader_parameter/speed = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kpwtq"]
+size = Vector2(6, 4)
+
+[node name="PineTree" type="StaticBody2D" unique_id=321651414]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1542826460 groups=["swaying"]]
+material = SubResource("ShaderMaterial_5bl1l")
+texture = ExtResource("2_n32fv")
+offset = Vector2(0, -28)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=703212153]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_kpwtq")

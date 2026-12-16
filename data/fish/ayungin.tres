@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_ayungin.png" id="1_wqvey"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_qev7q"]
+
+[resource]
+script = ExtResource("2_qev7q")
+id = &"ayungin"
+name_fil = "Ayungin"
+name_en = "Silver perch"
+description = "A small striped perch of the highland lakes. Lolo Ambo says it's the sweetest fish there is."
+icon = ExtResource("1_wqvey")
+weight_kg = Vector2(0.05, 0.3)
+length_cm = Vector2(8, 20)
+base_price = 35
+preferred_baits = Array[StringName]([&"worm", &"bread"])
+habitats = Array[StringName]([&"freshwater"])
+difficulty = 1
+behavior = 1
+regions = Array[StringName]([&"lawa_ng_ulap"])
+min_legal_length_cm = 10.0

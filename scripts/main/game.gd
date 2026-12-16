@@ -13,6 +13,7 @@ const REGION_MUSIC: Dictionary = {
 	&"isla_ng_kawayan": [&"kawayan_day", &"islands_night"],
 	&"pulo_ng_parola": [&"parola_day", &"islands_night"],
 	&"bahura_ng_liwanag": [&"bahura", &"bahura"],
+	&"lawa_ng_ulap": [&"ulap", &"islands_night"],
 }
 
 var region: Region = null

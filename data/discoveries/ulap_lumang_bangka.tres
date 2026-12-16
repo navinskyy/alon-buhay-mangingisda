@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DiscoveryData" format=3]
+
+[ext_resource type="Script" path="res://resources/discovery_data.gd" id="1_oy4o6"]
+
+[resource]
+script = ExtResource("1_oy4o6")
+id = &"ulap_lumang_bangka"
+order = 18
+region = &"lawa_ng_ulap"
+title = "Ang Lumang Bangka (The Old Dugout)"
+lines = PackedStringArray("A dugout canoe carved from a single trunk, green with moss, pulled up on the lakeshore.", "Lolo Ambo\'s father carved it. \'It caught more ayungin than any boat on the lake,\' he says.")
+hint = "On the east shore of the lake."
+reputation = 3

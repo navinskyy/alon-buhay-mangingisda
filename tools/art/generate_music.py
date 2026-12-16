@@ -297,6 +297,7 @@ TRACKS = [
     ("parola_day", 51, "F", "major", 100, [0, 4, 0, 3, 0, 5, 4, 0], "accordion", "shanty", False),
     ("islands_night", 61, "C", "major", 62, [5, 3, 0, 4], "pluck", "reef", True),
     ("bahura", 71, "B", "dorian", 72, [0, 6, 5, 6, 0, 3, 4, 0], "marimba", "gongs", True),
+    ("ulap", 101, "G", "minor", 64, [0, 5, 3, 6, 0, 3, 4, 0], "flute", "gongs", True),
     ("fiesta", 81, "C", "major", 120, [0, 3, 4, 0, 0, 3, 4, 0], "bandurria", "village", False),
     ("ending", 91, "D", "major", 70, [0, 4, 5, 3, 0, 3, 4, 0], "flute", "village", True),
 ]

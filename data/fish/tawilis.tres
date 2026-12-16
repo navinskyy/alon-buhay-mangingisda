@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_tawilis.png" id="1_lj4fx"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_qu2xr"]
+
+[resource]
+script = ExtResource("2_qu2xr")
+id = &"tawilis"
+name_fil = "Tawilis"
+name_en = "Freshwater sardine"
+description = "The only sardine in the world that lives in fresh water. Schools rise to the surface in the morning mist."
+rarity = 2
+icon = ExtResource("1_lj4fx")
+weight_kg = Vector2(0.02, 0.08)
+length_cm = Vector2(8, 15)
+base_price = 160
+preferred_baits = Array[StringName]([&"bread", &"shrimp"])
+habitats = Array[StringName]([&"freshwater"])
+active_hours = Vector2i(4, 10)
+weather = Array[StringName]([&"clear", &"cloudy"])
+behavior = 3
+regions = Array[StringName]([&"lawa_ng_ulap"])

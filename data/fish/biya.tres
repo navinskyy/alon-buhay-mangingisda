@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/fish_biya.png" id="1_md2s0"]
+[ext_resource type="Script" path="res://resources/fish_data.gd" id="2_3cpwi"]
+
+[resource]
+script = ExtResource("2_3cpwi")
+id = &"biya"
+name_fil = "Biya"
+name_en = "Goby"
+description = "A little goby that sits on the stones of the lake bed and gulps whatever drifts by."
+icon = ExtResource("1_md2s0")
+weight_kg = Vector2(0.03, 0.2)
+length_cm = Vector2(6, 16)
+base_price = 25
+preferred_baits = Array[StringName]([&"worm"])
+habitats = Array[StringName]([&"freshwater"])
+difficulty = 1
+regions = Array[StringName]([&"lawa_ng_ulap"])
+min_legal_length_cm = 8.0

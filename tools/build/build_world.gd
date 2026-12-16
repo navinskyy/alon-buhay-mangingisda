@@ -83,6 +83,9 @@ const PROPS: Dictionary = {
 	"sea_cave": [Vector2(60, 8), -4.0, 0.0],
 	"lolo_marker": [Vector2(18, 6), -3.0, 0.0],
 	"kalan": [Vector2(18, 6), -3.0, 0.0],
+	"pine_tree": [Vector2(6, 4), -2.0, 1.0],
+	"pine_tree_b": [Vector2(6, 4), -2.0, 1.0],
+	"old_canoe": [Vector2(36, 6), -3.0, 0.0],
 	"brain_coral": [Vector2(40, 10), -5.0, 0.0],
 }
 
@@ -120,6 +123,10 @@ const NPCS: Dictionary = {
 		"Forty years I've kept this light. Ships still find their way home by it.",
 		"Out here the fish are big and the sea is bigger. Respect both.",
 	]],
+	"lolo_ambo": ["Lolo Ambo", "Lake fisherman", [
+		"Fifty years I've fished this lake. Every morning the mist, every morning the ayungin.",
+		"The tawilis rise at dawn, when you can't see your own paddle. That's when to fish.",
+	]],
 	"apo_tala": ["Apo Tala", "Reef keeper", [
 		"Few boats find this reef, child. Fewer find it on purpose.",
 		"Walk softly on the sand. Everything here is alive, even the stones.",
@@ -153,6 +160,8 @@ const NPC_LIFE: Dictionary = {
 	"dodong": [Vector2(5, 19), "Grey sky! Talakitok weather, pare!", "Last dive of the day was a good one."],
 	"tatay_ramon": [Vector2(5, 22), "Rain on the glass, but the light still shines.",
 		"Time to climb the tower and light the lamp."],
+	"lolo_ambo": [Vector2(5, 20), "Rain on the lake! The kanduli love it. So do my knees... not.",
+		"The mist is coming back up. Go carefully on the paths, anak."],
 	"apo_tala": [Vector2(0, 24), "The reef drinks the rain and glows all the brighter after.",
 		"Stay for the night, child. That's when the reef wakes up."],
 	"ka_berto": [Vector2(5, 20), "The lagoon loves the rain. So do the apahap.",
@@ -199,6 +208,7 @@ func _initialize() -> void:
 	_build_region("res://tools/maps/isla_ng_kawayan.json", "res://scenes/world/isla_ng_kawayan.tscn")
 	_build_region("res://tools/maps/pulo_ng_parola.json", "res://scenes/world/pulo_ng_parola.tscn")
 	_build_region("res://tools/maps/bahura_ng_liwanag.json", "res://scenes/world/bahura_ng_liwanag.tscn")
+	_build_region("res://tools/maps/lawa_ng_ulap.json", "res://scenes/world/lawa_ng_ulap.tscn")
 	print("build_world: done with %d error(s)" % _errors)
 	quit(0 if _errors == 0 else 1)
 
@@ -642,6 +652,12 @@ func _build_region(json_path: String, out_path: String) -> void:
 				beacon.name = "LighthouseBeacon"
 				beacon.position = pos
 				entities.add_child(beacon)
+			"mist":
+				var mist := Node2D.new()
+				mist.set_script(load("res://scripts/world/mist.gd"))
+				mist.name = "Mist"
+				mist.set(&"area", Vector2(float(object["w"]), float(object["h"])))
+				entities.add_child(mist)
 			"bunting":
 				var bunting := Node2D.new()
 				bunting.set_script(load("res://scripts/world/bunting.gd"))

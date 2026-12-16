@@ -31,6 +31,7 @@ const MUSIC_PATHS: Dictionary = {
 	&"parola_day": "res://assets/audio/music/parola_day.ogg",
 	&"islands_night": "res://assets/audio/music/islands_night.ogg",
 	&"bahura": "res://assets/audio/music/bahura.ogg",
+	&"ulap": "res://assets/audio/music/ulap.ogg",
 	&"fiesta": "res://assets/audio/music/fiesta.ogg",
 	&"ending": "res://assets/audio/music/ending.ogg",
 }

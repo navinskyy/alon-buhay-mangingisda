@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_4etvp"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/npcs/lolo_ambo_frames.tres" id="2_6orpe"]
+
+[resource]
+script = ExtResource("1_4etvp")
+id = &"lolo_ambo"
+display_name = "Lolo Ambo"
+role = "Lake fisherman"
+sprite_frames = ExtResource("2_6orpe")
+greeting_lines = PackedStringArray("Fifty years I\'ve fished this lake. Every morning the mist, every morning the ayungin.", "The tawilis rise at dawn, when you can\'t see your own paddle. That\'s when to fish.")
+help_lines = PackedStringArray()
+hours = Vector2(5, 20)
+rain_line = "Rain on the lake! The kanduli love it. So do my knees... not."
+evening_line = "The mist is coming back up. Go carefully on the paths, anak."

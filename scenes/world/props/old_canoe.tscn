@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/old_canoe.png" id="1_l0rwd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvwoc"]
+size = Vector2(36, 6)
+
+[node name="OldCanoe" type="StaticBody2D" unique_id=914976833]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1765993879]
+texture = ExtResource("1_l0rwd")
+offset = Vector2(0, -8)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=458923915]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_pvwoc")
