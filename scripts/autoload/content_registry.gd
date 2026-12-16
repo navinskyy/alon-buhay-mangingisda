@@ -4,7 +4,7 @@ extends Node
 
 const FISH_DIR: String = "res://data/fish"
 const ITEM_DIRS: PackedStringArray = [
-	"res://data/items", "res://data/rods", "res://data/gear", "res://data/boat_parts"]
+	"res://data/items", "res://data/rods", "res://data/gear", "res://data/boat_parts", "res://data/dishes"]
 const SHOP_DIR: String = "res://data/shops"
 const QUEST_DIR: String = "res://data/quests"
 const DISCOVERY_DIR: String = "res://data/discoveries"
@@ -63,6 +63,15 @@ func all_fish() -> Array[FishData]:
 
 func get_item(id: StringName) -> ItemData:
 	return _items.get(id)
+
+
+## Every item (bait, rods, gear, materials, boat parts, dishes), by id.
+func all_items() -> Array[ItemData]:
+	var result: Array[ItemData] = []
+	for item: ItemData in _items.values():
+		result.append(item)
+	result.sort_custom(func(a: ItemData, b: ItemData) -> bool: return String(a.id) < String(b.id))
+	return result
 
 
 func get_bait(id: StringName) -> BaitData:

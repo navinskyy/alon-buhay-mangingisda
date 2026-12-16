@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/kinilaw.png" id="1_vqr7j"]
+[ext_resource type="Script" path="res://resources/dish_data.gd" id="2_8g37l"]
+
+[resource]
+script = ExtResource("2_8g37l")
+ingredients = {
+&"kalamansi": 1,
+&"suka": 1
+}
+fish_needed = 1
+buff = 1
+strength = 0.04
+id = &"kinilaw"
+display_name = "Kinilaw (Fish ceviche)"
+description = "Raw fish 'cooked' in vinegar and kalamansi. Cool and clean. Steadies the hands."
+category = 6
+icon = ExtResource("1_vqr7j")
+max_stack = 10
+base_price = 35

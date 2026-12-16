@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/kalan.png" id="1_o2waf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0m42i"]
+size = Vector2(18, 6)
+
+[node name="Kalan" type="StaticBody2D" unique_id=1194878270]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=882834288]
+texture = ExtResource("1_o2waf")
+offset = Vector2(0, -14)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1226988455]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_0m42i")

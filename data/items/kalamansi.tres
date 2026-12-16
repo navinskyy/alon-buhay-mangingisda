@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/kalamansi.png" id="1_f6pm7"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_3frli"]
+
+[resource]
+script = ExtResource("2_3frli")
+id = &"kalamansi"
+display_name = "Kalamansi"
+description = "Tiny, fragrant limes. A squeeze makes anything better."
+category = 6
+icon = ExtResource("1_f6pm7")
+base_price = 5

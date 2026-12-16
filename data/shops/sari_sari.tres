@@ -25,13 +25,37 @@ min_level = 1
 script = ExtResource("3_4fw7a")
 item_id = &"lubid"
 
+[sub_resource type="Resource" id="Resource_uahoc"]
+script = ExtResource("3_4fw7a")
+item_id = &"bigas"
+
+[sub_resource type="Resource" id="Resource_mvew2"]
+script = ExtResource("3_4fw7a")
+item_id = &"kamatis"
+
+[sub_resource type="Resource" id="Resource_twire"]
+script = ExtResource("3_4fw7a")
+item_id = &"sampalok"
+
+[sub_resource type="Resource" id="Resource_b8p43"]
+script = ExtResource("3_4fw7a")
+item_id = &"suka"
+
+[sub_resource type="Resource" id="Resource_dmnpa"]
+script = ExtResource("3_4fw7a")
+item_id = &"gata"
+
+[sub_resource type="Resource" id="Resource_bka04"]
+script = ExtResource("3_4fw7a")
+item_id = &"kalamansi"
+
 [resource]
 script = ExtResource("2_6os8a")
 id = &"sari_sari"
 display_name = "Liza's Sari-Sari Store"
 owner_name = "Ate Liza"
 greeting = "Welcome! Bait, twine, a little bit of everything."
-stock = Array[ExtResource("3_4fw7a")]([SubResource("Resource_gr3aq"), SubResource("Resource_xubrp"), SubResource("Resource_oeall"), SubResource("Resource_thya2"), SubResource("Resource_i8tdv")])
+stock = Array[ExtResource("3_4fw7a")]([SubResource("Resource_gr3aq"), SubResource("Resource_xubrp"), SubResource("Resource_oeall"), SubResource("Resource_thya2"), SubResource("Resource_i8tdv"), SubResource("Resource_uahoc"), SubResource("Resource_mvew2"), SubResource("Resource_twire"), SubResource("Resource_b8p43"), SubResource("Resource_dmnpa"), SubResource("Resource_bka04")])
 buy_prices = {
 &"kabibe": 8
 }

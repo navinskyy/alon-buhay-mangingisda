@@ -896,7 +896,27 @@ def brain_coral() -> Canvas:
     return c
 
 
+def kalan() -> Canvas:
+    """A clay stove with a pot on it and a little fire (24x28)."""
+    c = Canvas(24, 28)
+    shadow(c, 12, 26, 10, 2)
+    c.rect(3, 15, 18, 10, "#a8582e"); c.rect(3, 15, 18, 2, "#c8784a"); c.hline(3, 20, 24, "#7a3a1e")
+    c.rect(8, 19, 8, 5, "#3a1e10")  # the fire mouth
+    for (x, y, col) in ((10, 22, "#ffd166"), (12, 21, "#ff9a3c"), (13, 22, "#ffd166"), (11, 20, "#ff6a2a"),
+                        (9, 23, "#ff9a3c"), (14, 23, "#ff6a2a")):
+        c.px(x, y, col)
+    c.ellipse(12, 11, 8, 4.5, "#3a3a44"); c.ellipse(12, 9, 7, 2, "#55555f")  # the kaldero
+    c.hline(5, 19, 12, "#24242c")
+    c.rect(2, 9, 2, 2, "#24242c"); c.rect(20, 9, 2, 2, "#24242c")  # handles
+    c.ellipse(12, 8, 5, 1.2, "#e8c070")  # sinigang bubbling
+    for (x, y) in ((10, 4), (11, 2), (14, 5), (15, 3), (13, 1)):
+        c.px(x, y, "#ffffff", 140)
+    c.outline(0.4)
+    return c
+
+
 def build_detailed_props() -> None:
+    kalan().save("assets/sprites/props/kalan.png")
     lolo_marker().save("assets/sprites/props/lolo_marker.png")
     brain_coral().save("assets/sprites/props/brain_coral.png")
     palm_tree().save("assets/sprites/props/palm_tree.png")

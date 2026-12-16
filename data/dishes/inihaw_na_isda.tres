@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/inihaw_na_isda.png" id="1_1j18o"]
+[ext_resource type="Script" path="res://resources/dish_data.gd" id="2_dylpa"]
+
+[resource]
+script = ExtResource("2_dylpa")
+ingredients = {
+&"kalamansi": 1
+}
+fish_needed = 1
+buff = 3
+strength = 0.15
+hours = 4.0
+id = &"inihaw_na_isda"
+display_name = "Inihaw na Isda (Grilled fish)"
+description = "Fish grilled whole over coconut husks, with a squeeze of kalamansi. Sharpens the reflexes."
+category = 6
+icon = ExtResource("1_1j18o")
+max_stack = 10
+base_price = 20

@@ -191,6 +191,11 @@ func _show_details() -> void:
 		detail_stats.text = "Quantity %d" % stack.quantity
 		if ContentRegistry.get_bait(stack.item_id) != null and stack.item_id != InventoryManager.equipped_bait:
 			use_bait_button.visible = true
+		if item is DishData:
+			detail_stats.text += "\n" + (item as DishData).buff_text()
+			if _selected.inventory == InventoryManager.bag:
+				equip_button.visible = true
+				equip_button.text = "Eat"
 		if InventoryManager.is_equippable(stack.item_id) and _selected.inventory == InventoryManager.bag:
 			equip_button.visible = true
 			equip_button.text = "Equip"
@@ -232,6 +237,12 @@ func _on_equip() -> void:
 	var error: String = ""
 	if _selected_gear != null:
 		error = InventoryManager.unequip_gear(int(_selected_gear) as GearData.Slot)
+	elif _selected != null and _selected.stack != null and ContentRegistry.get_item(_selected.stack.item_id) is DishData:
+		error = CookingManager.eat(_selected.stack.item_id)
+		if error.is_empty():
+			_selected = null
+			_refresh()
+			return
 	elif _selected != null and _selected.stack != null:
 		error = InventoryManager.equip(_selected.stack.item_id)
 	if not error.is_empty():

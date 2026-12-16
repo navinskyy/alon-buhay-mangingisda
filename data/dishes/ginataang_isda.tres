@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/ginataang_isda.png" id="1_o1x4j"]
+[ext_resource type="Script" path="res://resources/dish_data.gd" id="2_3qwwr"]
+
+[resource]
+script = ExtResource("2_3qwwr")
+ingredients = {
+&"gata": 1
+}
+fish_needed = 2
+buff = 2
+strength = 0.25
+id = &"ginataang_isda"
+display_name = "Ginataang Isda (Fish in coconut milk)"
+description = "Fish gently cooked in coconut milk. Rich and calming: you won't rush a fighting fish."
+category = 6
+icon = ExtResource("1_o1x4j")
+max_stack = 10
+base_price = 55

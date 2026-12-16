@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 	if GameManager.is_gameplay_input_allowed():
 		input = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	if input != Vector2.ZERO:
-		velocity = velocity.move_toward(input * walk_speed, acceleration * delta)
+		velocity = velocity.move_toward(input * walk_speed * CookingManager.walk_multiplier(), acceleration * delta)
 		facing = Direction.to_cardinal(input)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)

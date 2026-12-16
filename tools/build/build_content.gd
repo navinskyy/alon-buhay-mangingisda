@@ -230,6 +230,41 @@ const MATERIALS: Array[Dictionary] = [
 		"desc": "A dense block of hardwood, good for carving reels."},
 	{"id": "kabibe", "name": "Kabibe (Shell)", "price": 8, "cat": ItemData.Category.MISC,
 		"desc": "A pretty shell from the seabed. Ate Liza buys them for her trinkets."},
+	# Ingredients for the kalan (Ate Liza's store).
+	{"id": "bigas", "name": "Bigas (Rice)", "price": 10, "cat": ItemData.Category.FOOD,
+		"desc": "A little sack of rice. With garlic and a hot pan, it becomes sinangag."},
+	{"id": "kamatis", "name": "Kamatis (Tomato)", "price": 6, "cat": ItemData.Category.FOOD,
+		"desc": "Ripe and red. Every good sinigang starts with a few."},
+	{"id": "sampalok", "name": "Sampalok (Tamarind)", "price": 8, "cat": ItemData.Category.FOOD,
+		"desc": "Sour tamarind pods: the soul of sinigang."},
+	{"id": "suka", "name": "Suka (Vinegar)", "price": 12, "cat": ItemData.Category.FOOD,
+		"desc": "Sharp coconut vinegar for paksiw and kinilaw."},
+	{"id": "gata", "name": "Gata (Coconut milk)", "price": 15, "cat": ItemData.Category.FOOD,
+		"desc": "Freshly squeezed coconut milk, rich and sweet."},
+	{"id": "kalamansi", "name": "Kalamansi", "price": 5, "cat": ItemData.Category.FOOD,
+		"desc": "Tiny, fragrant limes. A squeeze makes anything better."},
+]
+
+## Cooked at the kalan beside your house; eaten for a buff (one meal at a time).
+const DISHES: Array[Dictionary] = [
+	{"id": "inihaw_na_isda", "name": "Inihaw na Isda (Grilled fish)", "price": 20, "fish": 1,
+		"ingredients": {&"kalamansi": 1}, "buff": DishData.Buff.HOOK, "strength": 0.15, "hours": 4.0,
+		"desc": "Fish grilled whole over coconut husks, with a squeeze of kalamansi. Sharpens the reflexes."},
+	{"id": "sinangag", "name": "Sinangag (Garlic fried rice)", "price": 25, "fish": 0,
+		"ingredients": {&"bigas": 2}, "buff": DishData.Buff.SPEED, "strength": 0.2, "hours": 8.0,
+		"desc": "Yesterday's rice fried with lots of garlic. Breakfast of every fisherman. Puts a spring in your step."},
+	{"id": "kinilaw", "name": "Kinilaw (Fish ceviche)", "price": 35, "fish": 1,
+		"ingredients": {&"suka": 1, &"kalamansi": 1}, "buff": DishData.Buff.ZONE, "strength": 0.04, "hours": 6.0,
+		"desc": "Raw fish 'cooked' in vinegar and kalamansi. Cool and clean. Steadies the hands."},
+	{"id": "paksiw_na_isda", "name": "Paksiw na Isda (Fish in vinegar)", "price": 45, "fish": 2,
+		"ingredients": {&"suka": 1}, "buff": DishData.Buff.LUCK, "strength": 0.5, "hours": 6.0,
+		"desc": "Fish simmered in vinegar with garlic and ginger, like Lolo made it. They say it brings luck."},
+	{"id": "sinigang_na_isda", "name": "Sinigang na Isda (Sour fish soup)", "price": 50, "fish": 2,
+		"ingredients": {&"kamatis": 1, &"sampalok": 1}, "buff": DishData.Buff.REEL, "strength": 0.2,
+		"hours": 6.0, "desc": "Sour tamarind soup with fish and tomatoes. Warms the belly, strengthens the arms."},
+	{"id": "ginataang_isda", "name": "Ginataang Isda (Fish in coconut milk)", "price": 55, "fish": 2,
+		"ingredients": {&"gata": 1}, "buff": DishData.Buff.PATIENCE, "strength": 0.25, "hours": 6.0,
+		"desc": "Fish gently cooked in coconut milk. Rich and calming: you won't rush a fighting fish."},
 ]
 
 const GEAR: Array[Dictionary] = [
@@ -515,7 +550,8 @@ const SHOPS: Array[Array] = [
 	["sari_sari", "Liza's Sari-Sari Store", "Ate Liza",
 		"Welcome! Bait, twine, a little bit of everything.", false, false, {&"kabibe": 8},
 		[["bait_tinapay", 0, 0], ["bait_bulate", 0, 0], ["bait_hipon", 0, 0], ["bait_pusit", 0, 1],
-		["lubid", 0, 0]], false],
+		["lubid", 0, 0], ["bigas", 0, 0], ["kamatis", 0, 0], ["sampalok", 0, 0], ["suka", 0, 0], ["gata", 0, 0],
+		["kalamansi", 0, 0]], false],
 	["workshop", "Mang Tomas's Workshop", "Mang Tomas",
 		"Bring me materials and I'll make you something that lasts.", false, false, {},
 		[["kawayan", 0, 0], ["yantok", 0, 0], ["lubid", 0, 0], ["alambre", 0, 0], ["matigas_na_kahoy", 0, 0],
@@ -552,6 +588,8 @@ func _initialize() -> void:
 		_make_boat_part(entry)
 	for entry: Dictionary in RECIPES:
 		_make_recipe(entry)
+	for entry: Dictionary in DISHES:
+		_make_dish(entry)
 	for entry: Dictionary in QUESTS:
 		_make_quest(entry)
 	for i: int in DISCOVERIES.size():
@@ -655,6 +693,26 @@ func _make_material(entry: Dictionary) -> void:
 	item.max_stack = 99
 	item.base_price = entry["price"]
 	_save(item, path)
+
+
+func _make_dish(entry: Dictionary) -> void:
+	var path: String = "res://data/dishes/%s.tres" % entry["id"]
+	if not _should_write(path):
+		return
+	var dish := DishData.new()
+	dish.id = StringName(entry["id"])
+	dish.display_name = entry["name"]
+	dish.description = entry["desc"]
+	dish.category = ItemData.Category.FOOD
+	dish.icon = load("res://assets/sprites/items/%s.png" % entry["id"])
+	dish.max_stack = 10
+	dish.base_price = entry["price"]
+	dish.ingredients = entry["ingredients"]
+	dish.fish_needed = entry["fish"]
+	dish.buff = entry["buff"]
+	dish.strength = entry["strength"]
+	dish.hours = entry["hours"]
+	_save(dish, path)
 
 
 func _make_gear(entry: Dictionary) -> void:

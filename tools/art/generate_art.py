@@ -1062,6 +1062,109 @@ def icon_reel(body: str, rim: str, metal_handle: bool) -> Canvas:
     return c
 
 
+# --- Kitchen: ingredients and dishes -------------------------------------------
+
+def icon_bigas() -> Canvas:
+    c = Canvas(16, 16)
+    c.ellipse(8, 10, 5, 4.5, "#d8c49a"); c.ellipse(7, 9, 3.5, 3, "#e8d8b0")
+    c.rect(5, 4, 6, 3, "#d8c49a"); c.hline(5, 10, 6, "#a8642a")  # tied neck
+    for (x, y) in ((6, 3), (8, 2), (10, 3), (7, 3), (9, 3)):
+        c.px(x, y, "#fffaf0")
+    c.px(7, 11, "#b89a6a"); c.px(9, 12, "#b89a6a")
+    c.outline(0.45)
+    return c
+
+
+def icon_kamatis() -> Canvas:
+    c = Canvas(16, 16)
+    c.ellipse(8, 9, 5, 4.5, "#d8322a"); c.ellipse(7, 8, 3, 2.5, "#f05040")
+    c.px(6, 7, "#ffb0a0")
+    for (x, y) in ((7, 4), (8, 4), (9, 4), (6, 5), (10, 5), (8, 3)):
+        c.px(x, y, "#3f8a3a")
+    c.outline(0.45)
+    return c
+
+
+def icon_sampalok() -> Canvas:
+    c = Canvas(16, 16)
+    for (x0, y0, x1, y1) in ((3, 11, 12, 4), (5, 13, 13, 8)):
+        c.line(x0, y0, x1, y1, "#8a5a30"); c.line(x0, y0 - 1, x1, y1 - 1, "#a8723e")
+    for (x, y) in ((5, 9), (8, 7), (11, 5), (7, 12), (10, 10)):
+        c.px(x, y, "#6a4020")  # the bumps of the seeds inside
+    c.outline(0.45)
+    return c
+
+
+def icon_suka() -> Canvas:
+    c = Canvas(16, 16)
+    c.rect(6, 6, 5, 8, "#d8e8e0"); c.rect(7, 3, 3, 3, "#d8e8e0"); c.rect(7, 2, 3, 1, "#c0392b")
+    c.rect(6, 9, 5, 5, "#f0e6c8")  # the vinegar
+    c.rect(6, 10, 5, 2, "#f2c14e")  # label
+    c.vline(7, 7, 13, "#ffffff")
+    c.outline(0.45)
+    return c
+
+
+def icon_gata() -> Canvas:
+    c = Canvas(16, 16)
+    c.ellipse(8, 10, 6, 4, "#6a4020"); c.ellipse(8, 9, 5, 2.5, "#fffaf0")  # half a coconut, full of milk
+    c.hline(4, 12, 12, "#4a2c14")
+    c.px(6, 9, "#ffffff"); c.px(10, 8, "#f4ead8")
+    c.outline(0.45)
+    return c
+
+
+def icon_kalamansi() -> Canvas:
+    c = Canvas(16, 16)
+    for (x, y) in ((6, 10), (10, 9), (8, 6)):
+        c.ellipse(x, y, 2.8, 2.6, "#4f9a3a"); c.ellipse(x - 0.6, y - 0.6, 1.6, 1.4, "#7cc04e")
+        c.px(x, y - 2, "#2f6a2a")
+    c.px(9, 10, "#f2c14e")  # one cut open
+    c.outline(0.45)
+    return c
+
+
+def icon_dish(soup: str, chunks: list[tuple[int, int, str]], plate: bool = False) -> Canvas:
+    """A bowl (or plate) of something good, with a wisp of steam."""
+    c = Canvas(16, 16)
+    if plate:
+        c.ellipse(8, 11, 7, 3, "#f4f1e8"); c.ellipse(8, 11, 5.5, 2, "#e6e0d0")
+        c.ellipse(8, 10, 5, 2, soup)
+    else:
+        for y in range(10, 15):  # bowl body
+            half = 6.5 - (y - 10) * 0.9
+            c.hline(round(8 - half), round(8 + half), y, "#e8f0f4" if y < 13 else "#c8d6de")
+        c.hline(5, 11, 14, "#9ab0bc")
+        c.ellipse(8, 8.5, 6.2, 2.6, "#ffffff")  # the rim
+        c.ellipse(8, 8.5, 5.2, 1.9, soup)
+    for (x, y, col) in chunks:
+        c.px(x, y, col)
+    for (x, y) in ((6, 4), (7, 3), (6, 2), (10, 4), (11, 3), (10, 2)):  # steam
+        c.px(x, y, "#ffffff", 150)
+    c.outline(0.45)
+    return c
+
+
+def build_kitchen_icons() -> None:
+    for name, fn in (("bigas", icon_bigas), ("kamatis", icon_kamatis), ("sampalok", icon_sampalok),
+                     ("suka", icon_suka), ("gata", icon_gata), ("kalamansi", icon_kalamansi)):
+        fn().save(f"assets/sprites/items/{name}.png")
+    fish = "#b8c4cc"
+    icon_dish("#f4ead0", [(5, 9, fish), (6, 9, fish), (7, 9, fish), (8, 9, fish), (9, 9, fish), (10, 9, fish),
+                          (4, 9, "#8a9aa4"), (11, 10, "#8a9aa4"), (7, 8, "#6a4020"), (9, 8, "#6a4020"),
+                          (12, 9, "#4f9a3a")], plate=True).save("assets/sprites/items/inihaw_na_isda.png")
+    icon_dish("#fffaf0", [(5, 8, "#f2e2b0"), (7, 7, "#f2e2b0"), (9, 8, "#c88a40"), (10, 7, "#f2e2b0"),
+                          (6, 7, "#c88a40")]).save("assets/sprites/items/sinangag.png")
+    icon_dish("#eef4ea", [(5, 8, "#f8f0f0"), (7, 8, "#f8f0f0"), (9, 7, "#f8f0f0"), (10, 8, "#d8322a"),
+                          (6, 7, "#4f9a3a"), (8, 8, "#c0392b")]).save("assets/sprites/items/kinilaw.png")
+    icon_dish("#b08a50", [(5, 8, fish), (6, 8, fish), (9, 8, fish), (10, 7, fish), (7, 7, "#f4e9cf"),
+                          (8, 8, "#6a4020")]).save("assets/sprites/items/paksiw_na_isda.png")
+    icon_dish("#e8c070", [(5, 8, "#d8322a"), (9, 7, "#d8322a"), (7, 8, fish), (8, 7, fish), (10, 8, "#3f8a3a"),
+                          (6, 7, "#3f8a3a")]).save("assets/sprites/items/sinigang_na_isda.png")
+    icon_dish("#fff4dc", [(6, 8, fish), (7, 8, fish), (9, 7, "#e8a040"), (10, 8, "#3f8a3a"),
+                          (5, 7, "#d8322a")]).save("assets/sprites/items/ginataang_isda.png")
+
+
 def icon_hiwa() -> Canvas:
     c = Canvas(16, 16)
     for (x, y) in ((4, 9), (9, 7), (8, 11)):
@@ -1172,6 +1275,7 @@ def build_fishing() -> None:
     icon_reel("wood2", "wood1", False).save("assets/sprites/items/reel_kahoy.png")
     icon_reel("grey2", "grey1", True).save("assets/sprites/items/reel_metal.png")
     icon_hiwa().save("assets/sprites/items/bait_hiwa.png")
+    build_kitchen_icons()
     bobber().save("assets/sprites/fishing/bobber.png")
     bite_bubble().save("assets/sprites/fishing/bite_bubble.png")
     sheet = Canvas(48, 8)

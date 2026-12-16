@@ -20,6 +20,7 @@ var day_night: DayNight
 var weather_overlay: WeatherOverlay
 var journal_menu: JournalMenu
 var ending_screen: EndingScreen
+var cooking_menu: CookingMenu
 var _ending_pending: bool = false
 var _autosave_timer: float = 0.0
 var _sleeping: bool = false
@@ -67,6 +68,11 @@ func _ready() -> void:
 	$UI.add_child(journal_menu)
 	$UI.move_child(journal_menu, pause_menu.get_index())
 	inventory_menu.journal_requested.connect(_on_journal_from_bag)
+	cooking_menu = CookingMenu.new()
+	cooking_menu.name = "CookingMenu"
+	$UI.add_child(cooking_menu)
+	$UI.move_child(cooking_menu, pause_menu.get_index())
+	GameManager.cooking_requested.connect(cooking_menu.open)
 	ending_screen = EndingScreen.new()
 	ending_screen.name = "EndingScreen"
 	add_child(ending_screen)
@@ -142,7 +148,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"pause") and not pause_menu.is_settings_open() and not inventory_menu.is_open() \
-			and not shop_menu.is_open() and not journal_menu.is_open():
+			and not shop_menu.is_open() and not journal_menu.is_open() and not cooking_menu.is_open():
 		get_viewport().set_input_as_handled()
 		toggle_pause()
 	elif event.is_action_pressed(&"open_inventory") and not get_tree().paused:

@@ -147,6 +147,10 @@ def main() -> None:
     info(hx - 13, hy + 4, "Enter home", "Your bahay kubo",
          ["Home, sweet home. It smells of salt and old rope."], 14, 12)
     objects[-1]["script"] = "home"
+    prop("kalan", hx + 40, hy + 2)                      # the clay stove for cooking
+    info(hx + 40, hy - 4, "Cook (kalan)", "Kalan", ["The clay stove your lolo built."], 22, 14)
+    objects[-1]["script"] = "kalan"
+    reserve(10, 10, 1, 1)
     building("nipa_hut_b", 15, 5)                       # Mang Isko's house
     building("sari_sari_store", 27, 6)                  # Ate Liza
     building("barangay_hall", 44, 4)                    # Kapitana Elena

@@ -75,7 +75,9 @@ func get_all_gear() -> Array[GearData]:
 
 ## Combined rod + line + hook + reel stats used by fishing.
 func get_fishing_stats() -> FishingStats:
-	return FishingStats.from_gear(get_rod(), get_all_gear())
+	var stats: FishingStats = FishingStats.from_gear(get_rod(), get_all_gear())
+	CookingManager.apply_to(stats)  # the meal you last ate
+	return stats
 
 
 func is_equippable(item_id: StringName) -> bool:

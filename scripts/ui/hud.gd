@@ -13,6 +13,9 @@ const WEATHER_ICONS: Dictionary = {
 var quest_panel: PanelContainer
 var quest_label: Label
 var tip_panel: PanelContainer
+var meal_badge: PanelContainer
+var meal_icon: TextureRect
+var meal_label: Label
 var tip_label: Label
 var _banner_tween: Tween
 var _toast_tween: Tween
@@ -41,6 +44,8 @@ func _ready() -> void:
 	_build_quest_tracker()
 	QuestManager.tracker_changed.connect(refresh_quest_tracker)
 	_build_tutorial_tip()
+	_build_meal_badge()
+	CookingManager.meal_changed.connect(refresh_meal_badge)
 	TutorialManager.step_changed.connect(func(_step: int) -> void: refresh_tutorial_tip())
 	InventoryManager.equipment_changed.connect(_refresh_bait)
 	InventoryManager.bag_changed.connect(_refresh_bait)
@@ -66,6 +71,39 @@ func _build_quest_tracker() -> void:
 	quest_panel.add_child(quest_label)
 	add_child(quest_panel)
 	refresh_quest_tracker()
+
+
+## A small badge under the bait counter: the meal you ate and its time left.
+func _build_meal_badge() -> void:
+	meal_badge = PanelContainer.new()
+	meal_badge.name = "MealBadge"
+	meal_badge.theme_type_variation = &"DarkPanel"
+	meal_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 2)
+	meal_badge.add_child(row)
+	meal_icon = TextureRect.new()
+	meal_icon.custom_minimum_size = Vector2(12, 12)
+	meal_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	meal_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(meal_icon)
+	meal_label = Label.new()
+	meal_label.name = "MealLabel"
+	meal_label.theme_type_variation = &"LightLabel"
+	row.add_child(meal_label)
+	add_child(meal_badge)
+	refresh_meal_badge()
+
+
+func refresh_meal_badge() -> void:
+	var meal: DishData = CookingManager.active_meal()
+	meal_badge.visible = meal != null
+	if meal == null:
+		return
+	meal_icon.texture = meal.icon
+	var minutes: float = CookingManager.minutes_left()
+	meal_label.text = "%s %dh%02d" % [meal.display_name.get_slice(" (", 0), floori(minutes / 60.0), int(minutes) % 60]
+	meal_badge.position = Vector2(4, quest_panel.position.y + (quest_panel.size.y + 2 if quest_panel.visible else 0))
 
 
 ## The tutorial tip: Mang Isko's advice at the top of the screen, with a skip button.
@@ -115,6 +153,8 @@ func refresh_quest_tracker() -> void:
 	quest_panel.visible = not lines.is_empty()
 	quest_label.text = "\n".join(lines)
 	quest_panel.reset_size()
+	if meal_badge != null:
+		refresh_meal_badge.call_deferred()
 
 
 func set_prompt(text: String) -> void:
@@ -157,6 +197,8 @@ func show_toast(text: String) -> void:
 func _on_minute_changed(total_minutes: float) -> void:
 	set_time_text(TimeManager.format_time(total_minutes))
 	_refresh_weather_icon()
+	if meal_badge != null and meal_badge.visible:
+		refresh_meal_badge()
 
 
 func _on_weather_changed(_kind: Weather.Kind) -> void:

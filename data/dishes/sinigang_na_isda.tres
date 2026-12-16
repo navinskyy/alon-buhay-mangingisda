@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/sinigang_na_isda.png" id="1_x0hl1"]
+[ext_resource type="Script" path="res://resources/dish_data.gd" id="2_okvks"]
+
+[resource]
+script = ExtResource("2_okvks")
+ingredients = {
+&"kamatis": 1,
+&"sampalok": 1
+}
+fish_needed = 2
+id = &"sinigang_na_isda"
+display_name = "Sinigang na Isda (Sour fish soup)"
+description = "Sour tamarind soup with fish and tomatoes. Warms the belly, strengthens the arms."
+category = 6
+icon = ExtResource("1_x0hl1")
+max_stack = 10
+base_price = 50

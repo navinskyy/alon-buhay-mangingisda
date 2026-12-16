@@ -3,7 +3,7 @@ extends Resource
 ## Static definition of an inventory item (bait, rod, material...).
 ## Fish are not ItemData: a caught fish is a FishInstance of a FishData.
 
-enum Category { BAIT, ROD, GEAR, MATERIAL, MISC, BOAT_PART }
+enum Category { BAIT, ROD, GEAR, MATERIAL, MISC, BOAT_PART, FOOD }
 
 @export var id: StringName
 @export var display_name: String

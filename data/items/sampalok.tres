@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/sampalok.png" id="1_pj311"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_r2284"]
+
+[resource]
+script = ExtResource("2_r2284")
+id = &"sampalok"
+display_name = "Sampalok (Tamarind)"
+description = "Sour tamarind pods: the soul of sinigang."
+category = 6
+icon = ExtResource("1_pj311")
+base_price = 8

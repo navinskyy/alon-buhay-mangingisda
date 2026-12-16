@@ -10,6 +10,7 @@ signal dialogue_finished
 signal input_block_changed(blocked: bool)
 signal shop_requested(shop: ShopData)
 signal sleep_requested
+signal cooking_requested
 signal travel_requested(region_id: StringName, point_id: StringName)
 ## A short message for the HUD toast (from systems that don't know the UI).
 signal notified(text: String)
@@ -75,6 +76,7 @@ func start_new_game(slot: int) -> void:
 	FishingManager.reset_for_new_game()
 	QuestManager.reset()
 	TutorialManager.reset()
+	CookingManager.reset()
 	SceneManager.change_scene(GAME_SCENE)
 
 
@@ -116,6 +118,7 @@ func apply_save_data(data: Dictionary) -> void:
 	FishingManager.load_save_data(data.get("fishing", {}))
 	QuestManager.load_save_data(data.get("quests", {}))
 	TutorialManager.load_save_data(data.get("tutorial", {}))
+	CookingManager.load_save_data(data.get("cooking", {}))
 	pending_world_data = data.get("world", {})
 
 
@@ -174,6 +177,11 @@ func request_travel(region_id: StringName, point_id: StringName) -> void:
 ## Asks the game to put the player to bed until morning.
 func request_sleep() -> void:
 	sleep_requested.emit()
+
+
+## Asks the UI to open the cooking screen (from the kalan).
+func request_cooking() -> void:
+	cooking_requested.emit()
 
 
 ## Asks the UI to open a shop screen (from an NPC).

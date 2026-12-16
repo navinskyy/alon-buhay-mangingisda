@@ -82,6 +82,7 @@ const PROPS: Dictionary = {
 	"sea_stack_b": [Vector2(24, 8), -4.0, 0.0],
 	"sea_cave": [Vector2(60, 8), -4.0, 0.0],
 	"lolo_marker": [Vector2(18, 6), -3.0, 0.0],
+	"kalan": [Vector2(18, 6), -3.0, 0.0],
 	"brain_coral": [Vector2(40, 10), -5.0, 0.0],
 }
 
@@ -669,7 +670,13 @@ func _build_region(json_path: String, out_path: String) -> void:
 				entities.add_child(npc)
 			"info":
 				var info := Area2D.new()
-				info.set_script(home_script if object.get("script", "") == "home" else info_script)
+				match String(object.get("script", "")):
+					"home":
+						info.set_script(home_script)
+					"kalan":
+						info.set_script(load("res://scripts/world/kalan.gd"))
+					_:
+						info.set_script(info_script)
 				info.name = "Info%d" % info_points.get_child_count()
 				info.position = pos
 				info.set(&"prompt", object["prompt"])

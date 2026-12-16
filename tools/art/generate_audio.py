@@ -167,6 +167,19 @@ def main() -> None:
     putt = square(np.linspace(70, 55, len(tt)), tt) * 0.6 + lowpass(rng.normal(0, 1, len(tt)), 0.3) * 0.5
     save("assets/audio/sfx/motor.wav", putt * env(len(tt), 0.004, 9), 0.35)
 
+    tt = t(0.9)  # fish hitting a hot kawali: a hiss with little oil pops
+    hiss = lowpass(rng.normal(0, 1, len(tt)), 0.75) - lowpass(rng.normal(0, 1, len(tt)), 0.05) * 0.5
+    pops = np.zeros(len(tt))
+    for start in rng.integers(0, len(tt) - 400, 14):
+        pops[start:start + 300] += rng.normal(0, 1, 300) * np.exp(-np.arange(300) / 40.0)
+    sizzle = hiss * env(len(tt), 0.03, 3) * 0.6 + pops * 0.8
+    save("assets/audio/sfx/sizzle.wav", sizzle, 0.4)
+
+    half = t(0.11)  # two happy bites
+    bite = lowpass(rng.normal(0, 1, len(half)), 0.25) * env(len(half), 0.004, 7) + tri(180, half) * env(len(half), 0.01, 6) * 0.3
+    chomp = np.concatenate([bite, bite * 0.8])
+    save("assets/audio/sfx/eat.wav", chomp, 0.45)
+
 
 if __name__ == "__main__":
     main()

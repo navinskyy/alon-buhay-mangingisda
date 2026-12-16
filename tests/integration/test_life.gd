@@ -1,0 +1,97 @@
+extends "res://tests/integration/test_phase4_world.gd"
+## Life in the islands (v0.6): cooking, and — as they land — the fiesta,
+## friendships, the house, a pet, Lawa ng Ulap and bigger boats.
+##
+##   godot --path . --rendering-driver opengl3 res://tests/integration/life.tscn
+
+
+func run() -> void:
+	SaveManager.save_dir = "user://test_saves"
+	clear_dir(SaveManager.save_dir)
+	SettingsManager.touch_controls = "off"
+	SettingsManager.apply()
+	await wait_frames(5)
+	await start_new_game(0)
+	_bind()
+	TutorialManager.skip()
+	WeatherManager.set_weather(Weather.Kind.CLEAR)
+	_set_hour(9.0)
+	await _cooking()
+	clear_dir(SaveManager.save_dir)
+
+
+# --- Cooking ---------------------------------------------------------------------
+
+func _cooking() -> void:
+	var kalan: Kalan = null
+	for node: Node in _region.get_node("InfoPoints").get_children():
+		if node is Kalan:
+			kalan = node
+	check(kalan != null, "a kalan stands beside your house")
+	var stove: Node = _region.find_child("Kalan*", true, false)
+	check(stove != null and stove is Node2D, "and you can see it")
+	var shop: ShopMenu = _game.get_node("%ShopMenu")
+	EconomyManager.wallet.deposit(200)
+	await _talk_to(&"AteLiza")
+	await _close_dialogue()
+	await wait_until(func() -> bool: return shop.is_open(), 2.0)
+	check(shop.is_open(), "Ate Liza's store opens")
+	shop._switch_tab(ShopMenu.Tab.BUY)
+	var rows: Array = shop.get_rows().map(func(row: Dictionary) -> StringName:
+		return (row["item"] as ItemData).id if row.get("item") != null else &"")
+	check(rows.has(&"kamatis") and rows.has(&"sampalok"), "she sells ingredients (%s)" % [rows])
+	await _buy(shop, &"kamatis")
+	await _buy(shop, &"sampalok")
+	check(InventoryManager.bag.count_item(&"kamatis") >= 1 and InventoryManager.bag.count_item(&"sampalok") >= 1,
+			"bought tomato and tamarind")
+	shop.close()
+	await wait_frames(3)
+	for i: int in 2:
+		_catch(&"galunggong")
+
+	var player: Player = _region.player
+	player.global_position = kalan.global_position + Vector2(0, 14)
+	player.reset_physics_interpolation()
+	player.face(Vector2.UP)
+	await wait_frames(8)
+	check((_hud().find_child("PromptLabel", true, false) as Label).text.contains("Cook"),
+			"the kalan offers to cook")
+	await press(&"interact")
+	await wait_frames(6)
+	var menu: CookingMenu = _game.cooking_menu
+	check(menu.is_open() and get_tree().paused, "the cooking screen opens and the world waits")
+	var index: int = CookingManager.all_dishes().find(ContentRegistry.get_item(&"sinigang_na_isda"))
+	menu.select(index)
+	await wait_frames(3)
+	var cook: Button = menu.find_child("CookButton", true, false)
+	check(not cook.disabled, "you have everything for sinigang")
+	await screenshot("l_01_cooking")
+	cook.pressed.emit()
+	await wait_frames(3)
+	check(InventoryManager.bag.count_item(&"sinigang_na_isda") == 1, "cooked a sinigang")
+	check(InventoryManager.bag.fish_count() == 0, "the two galunggong went into the pot")
+	var reel_before: float = InventoryManager.get_fishing_stats().reel_power
+	(menu.find_child("EatButton", true, false) as Button).pressed.emit()
+	await wait_frames(3)
+	check(CookingManager.active_meal() != null and CookingManager.active_meal().id == &"sinigang_na_isda",
+			"ate the sinigang")
+	check(InventoryManager.get_fishing_stats().reel_power > reel_before, "stronger arms while it lasts")
+	await screenshot("l_02_ate")
+	menu.close()
+	await wait_frames(4)
+	var badge: Control = _hud().find_child("MealBadge", true, false)
+	check(badge.visible and (badge.find_child("MealLabel", true, false) as Label).text.begins_with("Sinigang"),
+			"the HUD shows the meal and its time left")
+	await screenshot("l_03_meal_badge")
+	check(SaveManager.save_game(0), "save")
+	CookingManager.reset()
+	check(await continue_game(0), "load")
+	_bind()
+	check(CookingManager.active_meal() != null, "the meal is still with you after loading")
+	_set_hour(TimeManager.get_hour_float() + 6.5)
+	await wait_frames(4)
+	check(CookingManager.active_meal() == null, "and it wears off after six hours")
+
+
+func _hud() -> Control:
+	return _game.find_child("HUD", true, false)

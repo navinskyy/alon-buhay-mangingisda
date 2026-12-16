@@ -78,6 +78,25 @@
   },
   {
    "type": "prop",
+   "prop": "kalan",
+   "x": 168,
+   "y": 178
+  },
+  {
+   "type": "info",
+   "x": 168,
+   "y": 172,
+   "w": 22,
+   "h": 14,
+   "prompt": "Cook (kalan)",
+   "speaker": "Kalan",
+   "lines": [
+    "The clay stove your lolo built."
+   ],
+   "script": "kalan"
+  },
+  {
+   "type": "prop",
    "prop": "nipa_hut_b",
    "x": 272,
    "y": 144

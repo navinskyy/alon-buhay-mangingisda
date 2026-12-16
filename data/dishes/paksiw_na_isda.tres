@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/paksiw_na_isda.png" id="1_wdhap"]
+[ext_resource type="Script" path="res://resources/dish_data.gd" id="2_riyqw"]
+
+[resource]
+script = ExtResource("2_riyqw")
+ingredients = {
+&"suka": 1
+}
+fish_needed = 2
+buff = 4
+strength = 0.5
+id = &"paksiw_na_isda"
+display_name = "Paksiw na Isda (Fish in vinegar)"
+description = "Fish simmered in vinegar with garlic and ginger, like Lolo made it. They say it brings luck."
+category = 6
+icon = ExtResource("1_wdhap")
+max_stack = 10
+base_price = 45

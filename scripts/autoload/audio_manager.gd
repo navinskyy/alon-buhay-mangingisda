@@ -12,6 +12,8 @@ const SFX_PATHS: Dictionary = {
 	&"save": "res://assets/audio/sfx/save.wav",
 	&"thunder": "res://assets/audio/sfx/thunder.wav",
 	&"motor": "res://assets/audio/sfx/motor.wav",
+	&"sizzle": "res://assets/audio/sfx/sizzle.wav",
+	&"eat": "res://assets/audio/sfx/eat.wav",
 }
 const AMBIENCE_PATHS: Dictionary = {
 	&"waves": "res://assets/audio/ambience/waves.wav",

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/kamatis.png" id="1_nop46"]
+[ext_resource type="Script" path="res://resources/item_data.gd" id="2_jvr8s"]
+
+[resource]
+script = ExtResource("2_jvr8s")
+id = &"kamatis"
+display_name = "Kamatis (Tomato)"
+description = "Ripe and red. Every good sinigang starts with a few."
+category = 6
+icon = ExtResource("1_nop46")
+base_price = 6

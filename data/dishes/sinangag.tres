@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DishData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/sinangag.png" id="1_7s74u"]
+[ext_resource type="Script" path="res://resources/dish_data.gd" id="2_ilt80"]
+
+[resource]
+script = ExtResource("2_ilt80")
+ingredients = {
+&"bigas": 2
+}
+buff = 5
+hours = 8.0
+id = &"sinangag"
+display_name = "Sinangag (Garlic fried rice)"
+description = "Yesterday's rice fried with lots of garlic. Breakfast of every fisherman. Puts a spring in your step."
+category = 6
+icon = ExtResource("1_7s74u")
+max_stack = 10
+base_price = 25
