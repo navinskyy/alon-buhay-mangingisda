@@ -78,6 +78,7 @@ func start_new_game(slot: int) -> void:
 	TutorialManager.reset()
 	CookingManager.reset()
 	FiestaManager.reset()
+	FriendshipManager.reset()
 	SceneManager.change_scene(GAME_SCENE)
 
 
@@ -121,6 +122,7 @@ func apply_save_data(data: Dictionary) -> void:
 	TutorialManager.load_save_data(data.get("tutorial", {}))
 	CookingManager.load_save_data(data.get("cooking", {}))
 	FiestaManager.load_save_data(data.get("fiesta", {}))
+	FriendshipManager.load_save_data(data.get("friends", {}))
 	pending_world_data = data.get("world", {})
 
 

@@ -81,7 +81,8 @@ func snapshot() -> Dictionary:
 		"money": EconomyManager.get_money(), "quests_done": quests_done, "visited": visited_regions,
 		"motor": BoatManager.has_motor(BoatManager.PLAYER_BOAT), "level": get_level(),
 		"released_species": released_species, "discoveries": discoveries.size(),
-		"discoveries_total": ContentRegistry.all_discoveries().size(), "fiesta_wins": FiestaManager.wins}
+		"discoveries_total": ContentRegistry.all_discoveries().size(), "fiesta_wins": FiestaManager.wins,
+		"best_hearts": FriendshipManager.best_hearts()}
 
 
 ## Unlocks any achievements the current state meets. Returns the new ones.

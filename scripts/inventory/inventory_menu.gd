@@ -7,11 +7,18 @@ extends Control
 signal closed
 ## The Journal button was pressed (the game closes the bag and opens the journal).
 signal journal_requested
+## The player gave a gift: the game shows the person's reply.
+signal gift_given(npc: NPC, lines: PackedStringArray)
+
+const GIFT_REACH: float = 40.0
 
 ## How close (px) the player must be to a moored boat to reach its storage.
 const BOAT_REACH: float = 40.0
 
 var _boat: Boat = null
+## Someone close enough to give a gift to.
+var _friend: NPC = null
+var _give_button: Button
 var _selected: SlotButton = null
 ## Equipment slot selected in the gear row (-1 = rod), or null when a bag slot is selected.
 var _selected_gear: Variant = null
@@ -53,6 +60,10 @@ func _ready() -> void:
 	move_button.pressed.connect(_on_move)
 	use_bait_button.pressed.connect(_on_use_bait)
 	equip_button.pressed.connect(_on_equip)
+	_give_button = Button.new()
+	_give_button.name = "GiveButton"
+	_give_button.pressed.connect(_on_give)
+	equip_button.get_parent().add_child(_give_button)
 	close_button.pressed.connect(close)
 	var journal_button := Button.new()
 	journal_button.name = "JournalButton"
@@ -68,6 +79,7 @@ func _ready() -> void:
 
 func open(region: Region) -> void:
 	_boat = _reachable_boat(region)
+	_friend = _nearby_friend(region)
 	_selected = null
 	_selected_gear = null
 	_refresh()
@@ -109,6 +121,34 @@ func _reachable_boat(region: Region) -> Boat:
 		if boat.global_position.distance_to(region.player.global_position) <= BOAT_REACH:
 			return boat
 	return null
+
+
+func _nearby_friend(region: Region) -> NPC:
+	if region == null or not region.player.is_on_foot():
+		return null
+	var best: NPC = null
+	for node: Node in region.get_tree().get_nodes_in_group(&"npcs"):
+		var npc := node as NPC
+		if npc == null or not region.is_ancestor_of(npc) or not npc.is_around() or npc.data == null \
+				or not FriendshipManager.PEOPLE.has(npc.data.id):
+			continue
+		var distance: float = npc.global_position.distance_to(region.player.global_position)
+		if distance <= GIFT_REACH and (best == null or distance < best.global_position.distance_to(
+				region.player.global_position)):
+			best = npc
+	return best
+
+
+func _on_give() -> void:
+	if _friend == null or _selected == null or _selected.stack == null or _selected.inventory != InventoryManager.bag:
+		return
+	var result: Dictionary = FriendshipManager.give(_friend.data.id, _selected.slot_index)
+	if not bool(result["ok"]):
+		detail_stats.text += "\n" + "\n".join(result["lines"])
+		return
+	var friend: NPC = _friend
+	close()
+	gift_given.emit(friend, result["lines"])
 
 
 func _make_slot() -> SlotButton:
@@ -166,6 +206,11 @@ func _show_details() -> void:
 	move_button.visible = false
 	use_bait_button.visible = false
 	equip_button.visible = false
+	_give_button.visible = _friend != null and stack != null and _selected.inventory == InventoryManager.bag \
+			and ContentRegistry.get_item(stack.item_id) is not RodData
+	if _give_button.visible:
+		_give_button.text = "Give to %s" % _friend.data.display_name
+		_give_button.disabled = not FriendshipManager.can_gift_today(_friend.data.id)
 	if _selected_gear != null:
 		_show_gear_details(int(_selected_gear))
 		return

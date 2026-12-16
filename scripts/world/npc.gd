@@ -22,6 +22,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	add_to_group(&"npcs")
 	collision_layer = PhysicsLayers.WORLD
 	collision_mask = 0
 	_home_facing = facing
@@ -107,6 +108,7 @@ func _on_talk(actor: Node) -> void:
 		_talking = false
 		_play_idle()
 		return
+	FriendshipManager.on_talk(data.id)
 	var quest_talk: Dictionary = QuestManager.talk_to(data.id)
 	var quest_event: String = quest_talk.get("event", "")
 	var fiesta_talk: PackedStringArray = FiestaManager.talk_to(data.id)

@@ -5,9 +5,9 @@ extends Control
 
 signal closed
 
-enum Tab { FISH, QUESTS, MAP, ACHIEVEMENTS, FINDS }
+enum Tab { FISH, QUESTS, MAP, ACHIEVEMENTS, FINDS, FRIENDS }
 
-const TAB_NAMES: Array[String] = ["Fish", "Quests", "Map", "Awards", "Finds"]
+const TAB_NAMES: Array[String] = ["Fish", "Quests", "Map", "Awards", "Finds", "Friends"]
 const PANEL_SIZE: Vector2 = Vector2(470, 318)
 const MAP_SIZE: Vector2 = Vector2(400, 250)
 const INK: Color = Color(0.357, 0.227, 0.118)
@@ -127,6 +127,8 @@ func switch_tab(tab: int) -> void:
 			_build_achievements()
 		Tab.FINDS:
 			_build_finds()
+		Tab.FRIENDS:
+			_build_friends()
 
 
 # --- Fish ------------------------------------------------------------------------
@@ -314,6 +316,60 @@ func _build_finds() -> void:
 	label.add_theme_color_override(&"font_color", INK)
 	label.text = finds_text()
 	scroll.add_child(label)
+
+
+# --- Friends -------------------------------------------------------------------------
+
+func _build_friends() -> void:
+	_title.text = "Friends"
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_content.add_child(scroll)
+	var label := Label.new()
+	label.name = "FriendsText"
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_color_override(&"font_color", INK)
+	label.text = friends_text()
+	scroll.add_child(label)
+
+
+## Everyone you've met, their hearts, and (from 3 hearts) what they love.
+static func friends_text() -> String:
+	var lines: PackedStringArray = []
+	for npc_id: StringName in FriendshipManager.PEOPLE.keys():
+		if not FriendshipManager.knows(npc_id):
+			continue
+		var data: NPCData = load("res://data/npc/%s.tres" % npc_id)
+		var hearts: int = FriendshipManager.hearts(npc_id)
+		lines.append("%s  %s%s" % [data.display_name, "♥".repeat(hearts),
+			"♡".repeat(FriendshipManager.MAX_HEARTS - hearts)])
+		if hearts >= 3:
+			var loves: PackedStringArray = []
+			for tag: StringName in FriendshipManager.PEOPLE[npc_id]["loved"]:
+				loves.append(_gift_name(tag))
+			lines.append("   Loves: " + ", ".join(loves))
+	if lines.is_empty():
+		return "Talk to people around the islands, and give them gifts from your bag, to make friends."
+	lines.append("")
+	lines.append("Talk to friends every day, and give one gift a day from your bag.")
+	return "\n".join(lines)
+
+
+static func _gift_name(tag: StringName) -> String:
+	match tag:
+		&"fish":
+			return "any fish"
+		&"dish":
+			return "home cooking"
+		&"trophy":
+			return "trophies"
+	var fish: FishData = ContentRegistry.get_fish(tag)
+	if fish != null:
+		return fish.name_fil
+	var item: ItemData = ContentRegistry.get_item(tag)
+	return item.display_name.get_slice(" (", 0) if item != null else String(tag)
 
 
 ## Found places with their story; the rest as hints, grouped by island.

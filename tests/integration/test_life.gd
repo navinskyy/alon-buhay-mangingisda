@@ -18,6 +18,7 @@ func run() -> void:
 	_set_hour(9.0)
 	await _cooking()
 	await _fiesta()
+	await _friends()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -133,3 +134,41 @@ func _fiesta() -> void:
 	TimeManager.minute_changed.emit(TimeManager.total_minutes)
 	await wait_frames(4)
 	check(not bunting.visible and elena.is_around(), "the bunting comes down the next day")
+
+
+# --- Friendships -------------------------------------------------------------------
+
+func _friends() -> void:
+	_set_hour(10.0)
+	await wait_frames(4)
+	InventoryManager.bag.add_item(&"paksiw_na_isda", 1)
+	var isko: NPC = _region.get_node("Entities/MangIsko")
+	await _talk_and_close(&"MangIsko")
+	check(FriendshipManager.points(&"mang_isko") >= FriendshipManager.TALK_POINTS, "a chat with Mang Isko counts")
+	var before: int = FriendshipManager.points(&"mang_isko")
+	_region.player.global_position = isko.global_position + Vector2(-14, 0)
+	await wait_frames(4)
+	_game.open_inventory()
+	await wait_frames(3)
+	var menu: InventoryMenu = _game.get_node("%InventoryMenu")
+	for slot: SlotButton in menu.bag_grid.get_children():
+		if slot.stack != null and slot.stack.item_id == &"paksiw_na_isda":
+			slot.grab_focus()
+			await wait_frames(1)
+			break
+	var give: Button = menu.find_child("GiveButton", true, false)
+	check(give.visible and give.text == "Give to Mang Isko", "the bag offers to give it to Mang Isko (%s)" % give.text)
+	await screenshot("l_05_give")
+	give.pressed.emit()
+	await wait_frames(6)
+	check(not menu.is_open() and not GameManager.is_gameplay_input_allowed(), "he answers")
+	check(FriendshipManager.points(&"mang_isko") == before + 80, "he loves paksiw (+80)")
+	await screenshot("l_06_loved_it")
+	await _close_dialogue()
+	_game.open_journal(JournalMenu.Tab.FRIENDS)
+	await wait_frames(4)
+	var text: Label = _game.journal_menu.find_child("FriendsText", true, false)
+	check(text != null and text.text.contains("Mang Isko") and text.text.contains("♡"), "the journal lists friends")
+	await screenshot("l_07_journal_friends")
+	_game.journal_menu.close()
+	await wait_frames(3)

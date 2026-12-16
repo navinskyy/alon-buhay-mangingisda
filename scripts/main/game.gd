@@ -68,6 +68,7 @@ func _ready() -> void:
 	$UI.add_child(journal_menu)
 	$UI.move_child(journal_menu, pause_menu.get_index())
 	inventory_menu.journal_requested.connect(_on_journal_from_bag)
+	inventory_menu.gift_given.connect(_on_gift_given)
 	cooking_menu = CookingMenu.new()
 	cooking_menu.name = "CookingMenu"
 	$UI.add_child(cooking_menu)
@@ -200,6 +201,12 @@ func toggle_pause() -> void:
 	else:
 		AudioManager.play_sfx(&"ui_back")
 		pause_menu.close()
+
+
+func _on_gift_given(npc: NPC, lines: PackedStringArray) -> void:
+	var hearts: int = FriendshipManager.hearts(npc.data.id)
+	hud.show_toast("%s  %s" % [npc.data.display_name, "♥".repeat(hearts) if hearts > 0 else "♡"])
+	await GameManager.request_dialogue(npc.data.display_name, lines)
 
 
 func _on_quest_completed(quest: QuestData) -> void:
