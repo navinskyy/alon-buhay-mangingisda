@@ -53,54 +53,55 @@ static func region_species(all_fish: Array[FishData], region_id: StringName, hom
 
 static func is_met(achievement_id: StringName, s: Dictionary, all_fish: Array[FishData]) -> bool:
 	var species: Array = s.get("species", [])
+	var met: bool = false
 	match achievement_id:
 		&"first_catch":
-			return int(s.get("caught", 0)) >= 1
+			met = int(s.get("caught", 0)) >= 1
 		&"fisher_25":
-			return int(s.get("caught", 0)) >= 25
+			met = int(s.get("caught", 0)) >= 25
 		&"fisher_100":
-			return int(s.get("caught", 0)) >= 100
+			met = int(s.get("caught", 0)) >= 100
 		&"baybay_species":
-			return _has_all(species, region_species(all_fish, &"barangay_baybay", true))
+			met = _has_all(species, region_species(all_fish, &"barangay_baybay", true))
 		&"verde_species":
-			return _has_all(species, region_species(all_fish, &"isla_verde", false))
+			met = _has_all(species, region_species(all_fish, &"isla_verde", false))
 		&"big_one":
-			return float(s.get("heaviest", 0.0)) >= 10.0
+			met = float(s.get("heaviest", 0.0)) >= 10.0
 		&"releaser":
-			return int(s.get("released", 0)) >= 10
+			met = int(s.get("released", 0)) >= 10
 		&"turtle_friend":
-			return (s.get("released_species", []) as Array).has(&"pawikan")
+			met = (s.get("released_species", []) as Array).has(&"pawikan")
 		&"rich":
-			return int(s.get("money", 0)) >= 5000
+			met = int(s.get("money", 0)) >= 5000
 		&"motor":
-			return bool(s.get("motor", false))
+			met = bool(s.get("motor", false))
 		&"island_hopper":
-			return (s.get("visited", []) as Array).has(&"isla_verde")
+			met = (s.get("visited", []) as Array).has(&"isla_verde")
 		&"storyteller":
-			return (s.get("quests_done", []) as Array).size() >= 4
+			met = (s.get("quests_done", []) as Array).size() >= 4
 		&"legend":
-			return (s.get("quests_done", []) as Array).has(&"q_talakitok")
+			met = (s.get("quests_done", []) as Array).has(&"q_talakitok")
 		&"kaibigan":
-			return int(s.get("best_hearts", 0)) >= 5
+			met = int(s.get("best_hearts", 0)) >= 5
 		&"matalik":
-			return int(s.get("best_hearts", 0)) >= 10
+			met = int(s.get("best_hearts", 0)) >= 10
 		&"kapitan":
-			return int(s.get("boat_tier", 0)) >= 2
+			met = int(s.get("boat_tier", 0)) >= 2
 		&"bantay":
-			return bool(s.get("pet", false))
+			met = bool(s.get("pet", false))
 		&"bahay_na_bato":
-			return int(s.get("house", 0)) >= 2
+			met = int(s.get("house", 0)) >= 2
 		&"fiesta_champion":
-			return int(s.get("fiesta_wins", 0)) >= 1
+			met = int(s.get("fiesta_wins", 0)) >= 1
 		&"reef_of_light":
-			return (s.get("visited", []) as Array).has(&"bahura_ng_liwanag")
+			met = (s.get("visited", []) as Array).has(&"bahura_ng_liwanag")
 		&"story_complete":
-			return (s.get("quests_done", []) as Array).has(&"q_pag_uwi")
+			met = (s.get("quests_done", []) as Array).has(&"q_pag_uwi")
 		&"explorer":
-			return int(s.get("discoveries", 0)) >= 5
+			met = int(s.get("discoveries", 0)) >= 5
 		&"all_discoveries":
-			return int(s.get("discoveries_total", 0)) > 0 and int(s.get("discoveries", 0)) >= int(s["discoveries_total"])
-	return false
+			met = int(s.get("discoveries_total", 0)) > 0 and int(s.get("discoveries", 0)) >= int(s["discoveries_total"])
+	return met
 
 
 static func _has_all(have: Array, need: Array[StringName]) -> bool:
