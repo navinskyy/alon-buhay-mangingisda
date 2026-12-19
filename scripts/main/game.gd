@@ -142,6 +142,8 @@ func ambience_id() -> StringName:
 
 
 func music_id() -> StringName:
+	if ending_screen != null and ending_screen.playing:
+		return &"ending"  # the credits keep their own theme
 	var tracks: Array = REGION_MUSIC.get(GameManager.current_region_id, REGION_MUSIC[&"barangay_baybay"])
 	var daytime: bool = Weather.daylight(TimeManager.get_hour_float()) >= 0.3
 	if daytime and FiestaManager.is_today() and GameManager.current_region_id == &"barangay_baybay":

@@ -132,6 +132,7 @@ func run() -> void:
 	check(ending.playing and get_tree().paused, "the ending plays, and the world waits")
 	check(AudioManager.current_music() == &"ending", "to the ending theme")
 	await wait_frames(150)
+	check(AudioManager.current_music() == &"ending", "the ending theme keeps playing through the epilogue")
 	await screenshot("s_04_epilogue")
 	for i: int in EndingScreen.EPILOGUE.size() + 1:  # fast-forward the epilogue, a line at a time
 		ending._process(EndingScreen.LINE_TIME)
