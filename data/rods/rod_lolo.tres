@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RodData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/rod_lolo.png" id="1_772rh"]
+[ext_resource type="Script" path="res://resources/rod_data.gd" id="2_ku8ag"]
+
+[resource]
+script = ExtResource("2_ku8ag")
+tier = 4
+cast_distance = 88.0
+catch_zone = 0.34
+reel_power = 1.18
+legendary_multiplier = 3.0
+legendary_power = 0.3
+max_weight_kg = 40.0
+id = &"rod_lolo"
+display_name = "Bingwit ni Lolo (Lolo's Rod)"
+description = "Your lolo's own rod: narra wood, carabao-horn fittings, his initials burned into the grip. Legends seem to find it. Legendary fish bite 3x as often, and you fight them harder."
+category = 1
+icon = ExtResource("1_772rh")
+max_stack = 1

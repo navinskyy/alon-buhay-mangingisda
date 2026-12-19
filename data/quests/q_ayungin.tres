@@ -14,7 +14,7 @@ text = "Bring 5 ayungin"
 [resource]
 script = ExtResource("2_j7m08")
 id = &"q_ayungin"
-order = 16
+order = 17
 title = "Ang Ayungin ni Lolo Ambo"
 giver = &"lolo_ambo"
 summary = "Lolo Ambo's hands are too stiff for the morning catch. He needs ayungin for his sinigang."

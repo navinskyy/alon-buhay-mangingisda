@@ -12,7 +12,7 @@ text = "Show the logbook to Lola Mercing (Isla Verde)"
 [resource]
 script = ExtResource("2_atdpt")
 id = &"q_talaan"
-order = 11
+order = 12
 title = "Ang Talaan ni Lolo (Lolo's Logbook)"
 giver = &"mang_isko"
 turn_in = &"lola_mercing"

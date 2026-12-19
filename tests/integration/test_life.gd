@@ -23,6 +23,7 @@ func run() -> void:
 	await _pet()
 	await _ulap()
 	await _boats()
+	await _lolo_rod()
 	clear_dir(SaveManager.save_dir)
 
 
@@ -401,3 +402,43 @@ func _boats() -> void:
 	var reloaded: Boat = _region.get_boat(&"bangka")
 	check(BoatManager.tier(&"bangka") == 2 and reloaded.sprite.sprite_frames.resource_path.ends_with("basnig_frames.tres"),
 			"the basnig is still yours after loading")
+
+
+# --- Lolo's rod -------------------------------------------------------------------------
+
+func _lolo_rod() -> void:
+	_set_hour(10.0)
+	for quest: QuestData in ContentRegistry.all_quests():  # up to the relit lighthouse
+		if quest.order <= 9 and not QuestManager.is_done(quest.id):
+			QuestManager.log.start(quest)
+			QuestManager.log.finish(quest)
+	var boat: Boat = _region.get_boat(&"bangka")
+	if boat.is_piloted():  # the last section left you aboard the basnig
+		boat.global_position = _region.get_node("Docks/Pantalan/Mooring0").global_position + Vector2(6, 0)
+		boat.reset_physics_interpolation()
+		await wait_frames(6)
+		await press(&"interact")
+		await wait_until(func() -> bool: return _region.player.is_on_foot(), 4.0)
+	await _talk_and_close(&"MangIsko")
+	check(QuestManager.log.get_state(&"q_bingwit") == QuestLog.State.ACTIVE, "Mang Isko brings out Lolo's cracked rod")
+	InventoryManager.bag.add_item(&"matigas_na_kahoy", 3)
+	InventoryManager.bag.add_item(&"lubid", 3)
+	var shop: ShopMenu = _game.get_node("%ShopMenu")
+	await _talk_and_close(&"MangTomas")
+	if shop.is_open():
+		shop.close()
+	await wait_frames(3)
+	check(QuestManager.is_done(&"q_bingwit") and InventoryManager.bag.count_item(&"rod_lolo") == 1,
+			"Mang Tomas mends it and hands it over")
+	check(InventoryManager.equip(&"rod_lolo") == "", "you can fish with it")
+	check(InventoryManager.get_fishing_stats().summary().contains("Legends x3"), "legendary fish bite 3x as often")
+	_game.open_inventory()
+	await wait_frames(3)
+	var menu: InventoryMenu = _game.get_node("%InventoryMenu")
+	var rod_slot: SlotButton = menu.find_child("RodSlot", true, false)
+	if rod_slot != null:
+		rod_slot.grab_focus()
+	await wait_frames(2)
+	await screenshot("l_18_lolo_rod")
+	menu.close()
+	await wait_frames(3)

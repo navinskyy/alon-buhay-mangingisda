@@ -246,13 +246,17 @@ const BAITS: Array[Dictionary] = [
 const RODS: Array[Dictionary] = [
 	{"id": "rod_kawayan", "name": "Kawayang Pamingwit (Bamboo Rod)", "tier": 1, "cast": 56.0,
 		"zone": 0.3, "power": 1.0, "max_weight": 8.0, "price": 0,
-		"desc": "Your lolo's old bamboo rod. Light and honest, but it struggles with big fish."},
+		"desc": "An old bamboo rod from Lolo's house. Light and honest, but it struggles with big fish."},
 	{"id": "rod_yantok", "name": "Pamingwit na Yantok (Rattan Rod)", "tier": 2, "cast": 68.0,
 		"zone": 0.31, "power": 1.05, "max_weight": 12.0, "price": 300,
 		"desc": "Bamboo wrapped tight in rattan by Mang Tomas. Casts farther and bends without breaking."},
 	{"id": "rod_fiberglass", "name": "Fiberglass Rod", "tier": 3, "cast": 80.0,
 		"zone": 0.33, "power": 1.12, "max_weight": 20.0, "price": 900,
 		"desc": "A factory rod from Port San Isidro, light and springy. Big fish are no longer a gamble."},
+	{"id": "rod_lolo", "name": "Bingwit ni Lolo (Lolo's Rod)", "tier": 4, "cast": 88.0,
+		"zone": 0.34, "power": 1.18, "max_weight": 40.0, "price": 0, "legendary": 3.0, "legendary_power": 0.3,
+		"desc": "Your lolo's own rod: narra wood, carabao-horn fittings, his initials burned into the grip. "
+			+ "Legends seem to find it. Legendary fish bite 3x as often, and you fight them harder."},
 ]
 
 const MATERIALS: Array[Dictionary] = [
@@ -523,7 +527,7 @@ const QUESTS: Array[Dictionary] = [
 		"waiting": ["Three wire, two twine. Mang Tomas in Baybay has both."],
 		"done": ["There! Come back after sunset and look at her sweep the sea. Salamat, anak."],
 		"money": 250, "reputation": 6},
-	{"id": "q_malasugi", "order": 10, "title": "Alamat ng Malasugi (Legend of the Marlin)", "giver": "tatay_ramon",
+	{"id": "q_malasugi", "order": 11, "title": "Alamat ng Malasugi (Legend of the Marlin)", "giver": "tatay_ramon",
 		"requires": ["q_parola_ilaw"], "summary": "Land the legendary blue marlin of the Parola deep.",
 		"objectives": [[QuestObjective.Kind.CATCH, "malasugi", 1, "Catch a malasugi", "pulo_ng_parola"]],
 		"offer": ["Now that the light is back, I'll tell you a secret: a malasugi hunts these waters.",
@@ -533,7 +537,7 @@ const QUESTS: Array[Dictionary] = [
 		"money": 800, "reputation": 12, "items": {&"reel_metal": 1}},
 	# --- The main story: Lolo's logbook and the Reef of Light ---
 	# Each step is handed in to the next person, who carries the story straight on.
-	{"id": "q_talaan", "order": 11, "title": "Ang Talaan ni Lolo (Lolo's Logbook)", "giver": "mang_isko",
+	{"id": "q_talaan", "order": 12, "title": "Ang Talaan ni Lolo (Lolo's Logbook)", "giver": "mang_isko",
 		"turn_in": "lola_mercing", "requires": ["q_malasugi"],
 		"summary": "Mang Isko gave you your lolo's old logbook. Lola Mercing knew him longest.",
 		"objectives": [[QuestObjective.Kind.TALK, "lola_mercing", 1, "Show the logbook to Lola Mercing (Isla Verde)"]],
@@ -545,7 +549,7 @@ const QUESTS: Array[Dictionary] = [
 		"done": ["Is that... Ay. His handwriting. I'd know it anywhere, apo.",
 			"So he really did find it. He never told a soul, not even me."],
 		"money": 200, "reputation": 4},
-	{"id": "q_tatlong_ilaw", "order": 12, "title": "Ang Tatlong Ilaw (The Three Lights)", "giver": "lola_mercing",
+	{"id": "q_tatlong_ilaw", "order": 13, "title": "Ang Tatlong Ilaw (The Three Lights)", "giver": "lola_mercing",
 		"turn_in": "tatay_ramon", "requires": ["q_talaan"],
 		"summary": "Lolo's logbook says the way to the reef is marked by three lights.",
 		"objectives": [[QuestObjective.Kind.DISCOVER, "kawayan_fireflies", 1, "See the fireflies of Kawayan"],
@@ -560,7 +564,7 @@ const QUESTS: Array[Dictionary] = [
 			"'From the leaping light, sail toward the sunrise.' The dolphins play east of here...",
 			"Some nights I see a glow out there, past them. I never dared sail to it."],
 		"money": 250, "reputation": 5},
-	{"id": "q_bahura", "order": 13, "title": "Bahura ng Liwanag (The Reef of Light)", "giver": "tatay_ramon",
+	{"id": "q_bahura", "order": 14, "title": "Bahura ng Liwanag (The Reef of Light)", "giver": "tatay_ramon",
 		"turn_in": "apo_tala", "requires": ["q_tatlong_ilaw"],
 		"summary": "Sail east from Pulo ng Parola's east buoy and find the Reef of Light.",
 		"objectives": [[QuestObjective.Kind.TALK, "apo_tala", 1, "Find whoever lives at the Reef of Light",
@@ -571,7 +575,7 @@ const QUESTS: Array[Dictionary] = [
 		"done": ["...A visitor. And with that face. You have his eyes, child.",
 			"I am Tala. I keep this reef. I've been waiting a long time for someone from his family."],
 		"money": 300, "reputation": 6, "items": {&"boat_fuel": 2}},
-	{"id": "q_haring_liwanag", "order": 14, "title": "Ang Haring Liwanag (The King of Light)",
+	{"id": "q_haring_liwanag", "order": 15, "title": "Ang Haring Liwanag (The King of Light)",
 		"giver": "apo_tala", "requires": ["q_bahura"],
 		"summary": "Apo Tala asks you to do what your lolo did: catch the King of Light, then let it go.",
 		"objectives": [[QuestObjective.Kind.RELEASE, "haring_liwanag", 1, "Catch and release the Haring Liwanag",
@@ -584,7 +588,7 @@ const QUESTS: Array[Dictionary] = [
 		"waiting": ["After dark, in the glowing lagoon. Shrimp or squid. And when you have it... let it go."],
 		"done": ["Look at the reef. Brighter than I've seen it in years. He'd be so proud of you."],
 		"money": 1000, "reputation": 15},
-	{"id": "q_pag_uwi", "order": 15, "title": "Pag-uwi (Homecoming)", "giver": "apo_tala",
+	{"id": "q_pag_uwi", "order": 16, "title": "Pag-uwi (Homecoming)", "giver": "apo_tala",
 		"turn_in": "mang_isko", "requires": ["q_haring_liwanag"],
 		"summary": "Go home and tell Mang Isko what you found at the Reef of Light.",
 		"objectives": [[QuestObjective.Kind.TALK, "mang_isko", 1, "Tell Mang Isko everything (Barangay Baybay)"]],
@@ -596,7 +600,7 @@ const QUESTS: Array[Dictionary] = [
 			"And so did you. You're his grandchild through and through.",
 			"The whole barangay should hear this. Tonight, we celebrate!"],
 		"money": 500, "reputation": 10},
-	{"id": "q_ayungin", "order": 16, "title": "Ang Ayungin ni Lolo Ambo", "giver": "lolo_ambo", "min_level": 4,
+	{"id": "q_ayungin", "order": 17, "title": "Ang Ayungin ni Lolo Ambo", "giver": "lolo_ambo", "min_level": 4,
 		"summary": "Lolo Ambo's hands are too stiff for the morning catch. He needs ayungin for his sinigang.",
 		"objectives": [[QuestObjective.Kind.DELIVER, "ayungin", 5, "Bring 5 ayungin", "lawa_ng_ulap"]],
 		"offer": ["Ah, a visitor from the sea! Welcome to Lawa ng Ulap. The mist brought you, eh?",
@@ -606,6 +610,20 @@ const QUESTS: Array[Dictionary] = [
 		"done": ["Look at them, shining like coins! Sinigang na ayungin tonight.",
 			"Come back at dawn sometime. In the mist, the tawilis rise... and something bigger, too."],
 		"money": 400, "reputation": 6, "items": {&"bait_bulate": 10}},
+	{"id": "q_bingwit", "order": 10, "title": "Ang Bingwit ni Lolo (Lolo's Rod)", "giver": "mang_isko",
+		"turn_in": "mang_tomas", "requires": ["q_parola_ilaw"],
+		"summary": "Lolo's own rod cracked long ago. Mang Tomas can mend it with narra and twine.",
+		"objectives": [[QuestObjective.Kind.DELIVER, "matigas_na_kahoy", 3, "Bring 3 hardwood (narra)"],
+			[QuestObjective.Kind.DELIVER, "lubid", 3, "Bring 3 twine"]],
+		"offer": ["The lighthouse burns again... and you're going after the deep ones now. Then you need this.",
+			"Your lolo's rod. His real one, not that bamboo stick. Narra, with carabao-horn fittings.",
+			"It cracked in the storm the year before he passed, and I never had the heart to fix it.",
+			"Take it to Mang Tomas with good narra and twine. Your lolo always said it could smell a legend."],
+		"waiting": ["Narra and twine, then Mang Tomas. He'll know what to do with it."],
+		"done": ["Isko kept this all these years? ...Hah. I remember your lolo swinging it at the fiesta.",
+			"There: new narra for the crack, a fresh wrap, the old horn polished. She's ready again.",
+			"Take care of her. Every legend in these waters knows that rod."],
+		"money": 0, "reputation": 5, "items": {&"rod_lolo": 1}},
 	{"id": "q_talakitok", "order": 7, "title": "Ang Talakitok (The Giant Trevally)", "giver": "dodong",
 		"requires": ["q_kabilang_isla"], "summary": "Dodong dares you to land a talakitok over 8 kg.",
 		"objectives": [[QuestObjective.Kind.CATCH, "talakitok", 1, "Catch a talakitok of 8 kg or more",
@@ -751,6 +769,8 @@ func _make_rod(entry: Dictionary) -> void:
 	rod.catch_zone = entry["zone"]
 	rod.reel_power = entry["power"]
 	rod.max_weight_kg = entry["max_weight"]
+	rod.legendary_multiplier = entry.get("legendary", 1.0)
+	rod.legendary_power = entry.get("legendary_power", 0.0)
 	_save(rod, path)
 
 

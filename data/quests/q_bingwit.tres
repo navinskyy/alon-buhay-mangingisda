@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/quest_objective.gd" id="1_07vk1"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_u16sf"]
+
+[sub_resource type="Resource" id="Resource_dr37w"]
+script = ExtResource("1_07vk1")
+kind = 2
+target = &"matigas_na_kahoy"
+count = 3
+text = "Bring 3 hardwood (narra)"
+
+[sub_resource type="Resource" id="Resource_hfr7a"]
+script = ExtResource("1_07vk1")
+kind = 2
+target = &"lubid"
+count = 3
+text = "Bring 3 twine"
+
+[resource]
+script = ExtResource("2_u16sf")
+id = &"q_bingwit"
+order = 10
+title = "Ang Bingwit ni Lolo (Lolo's Rod)"
+giver = &"mang_isko"
+turn_in = &"mang_tomas"
+summary = "Lolo's own rod cracked long ago. Mang Tomas can mend it with narra and twine."
+objectives = Array[ExtResource("1_07vk1")]([SubResource("Resource_dr37w"), SubResource("Resource_hfr7a")])
+requires = Array[StringName]([&"q_parola_ilaw"])
+offer_lines = PackedStringArray("The lighthouse burns again... and you\'re going after the deep ones now. Then you need this.", "Your lolo\'s rod. His real one, not that bamboo stick. Narra, with carabao-horn fittings.", "It cracked in the storm the year before he passed, and I never had the heart to fix it.", "Take it to Mang Tomas with good narra and twine. Your lolo always said it could smell a legend.")
+waiting_lines = PackedStringArray("Narra and twine, then Mang Tomas. He\'ll know what to do with it.")
+done_lines = PackedStringArray("Isko kept this all these years? ...Hah. I remember your lolo swinging it at the fiesta.", "There: new narra for the crack, a fresh wrap, the old horn polished. She\'s ready again.", "Take care of her. Every legend in these waters knows that rod.")
+reward_reputation = 5
+reward_items = {
+&"rod_lolo": 1
+}

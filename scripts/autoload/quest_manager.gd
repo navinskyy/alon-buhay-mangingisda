@@ -84,7 +84,8 @@ func talk_to(npc_id: StringName) -> Dictionary:
 	for quest: QuestData in active_quests():
 		if quest.receiver() == npc_id and log.is_complete(quest, inventories):
 			var lines: PackedStringArray = _complete(quest)
-			var next: Dictionary = _offer_from(npc_id, inventories)  # the story carries straight on
+			# The story carries straight on (but nothing follows the last words before the credits).
+			var next: Dictionary = {} if quest.id == EndingScreen.STORY_QUEST else _offer_from(npc_id, inventories)
 			if not next.is_empty():
 				lines.append_array(next["lines"])
 			return {"lines": lines, "event": "done", "quest": quest}

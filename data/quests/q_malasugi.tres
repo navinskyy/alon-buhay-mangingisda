@@ -12,7 +12,7 @@ text = "Catch a malasugi"
 [resource]
 script = ExtResource("2_ahnm7")
 id = &"q_malasugi"
-order = 10
+order = 11
 title = "Alamat ng Malasugi (Legend of the Marlin)"
 giver = &"tatay_ramon"
 summary = "Land the legendary blue marlin of the Parola deep."

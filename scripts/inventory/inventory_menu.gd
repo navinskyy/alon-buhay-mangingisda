@@ -182,7 +182,10 @@ func _refresh() -> void:
 		_gear_buttons[i].icon = gear_items[i].icon if gear_items[i] != null else null
 		var empty_text: String = "No %s" % slot_names[i].to_lower()
 		_gear_buttons[i].tooltip_text = gear_items[i].display_name if gear_items[i] != null else empty_text
-	stats_label.text = InventoryManager.get_fishing_stats().summary()
+	stats_label.text = InventoryManager.get_fishing_stats().summary().replace(" · Max", "\nMax")  # two lines fit
+	stats_label.clip_text = false
+	stats_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	stats_label.add_theme_constant_override(&"line_spacing", -1)
 	var bait: BaitData = InventoryManager.get_bait()
 	bait_label.text = "Bait: %s x%d" % [bait.display_name.get_slice(" (", 0), InventoryManager.bait_count()] \
 			if bait != null else "Bait: none"

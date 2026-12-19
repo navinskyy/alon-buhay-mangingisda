@@ -44,6 +44,15 @@ static func boost(table: Array[Dictionary], species_ids: Array[StringName], fact
 			entry["weight"] = float(entry["weight"]) * factor
 
 
+## Makes every fish of one rarity `factor` times likelier to bite.
+static func boost_rarity(table: Array[Dictionary], rarity: FishData.Rarity, factor: float) -> void:
+	if is_equal_approx(factor, 1.0):
+		return
+	for entry: Dictionary in table:
+		if (entry["fish"] as FishData).rarity == rarity:
+			entry["weight"] = float(entry["weight"]) * factor
+
+
 ## Weighted random pick. Returns null for an empty table.
 static func pick(table: Array[Dictionary], rng: RandomNumberGenerator) -> FishData:
 	var total: float = 0.0

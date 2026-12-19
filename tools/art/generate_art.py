@@ -1487,6 +1487,11 @@ def build_fishing() -> None:
     icon_rod_kawayan().save("assets/sprites/items/rod_kawayan.png")
     icon_rod("#a8642a", "nipa1", True).save("assets/sprites/items/rod_yantok.png")
     icon_rod("#e6eef2", "red", False).save("assets/sprites/items/rod_fiberglass.png")
+    lolo = icon_rod("#7a3a1e", "#f2c14e", True)  # narra with golden wraps...
+    for (x, y) in ((2, 13), (3, 13), (2, 12)):  # ...and a carabao-horn butt
+        lolo.px(x, y, "#2a2024")
+    lolo.px(13, 1, "#fff3c0", 220)
+    lolo.save("assets/sprites/items/rod_lolo.png")
     icon_kawayan().save("assets/sprites/items/kawayan.png")
     icon_yantok().save("assets/sprites/items/yantok.png")
     icon_lubid().save("assets/sprites/items/lubid.png")

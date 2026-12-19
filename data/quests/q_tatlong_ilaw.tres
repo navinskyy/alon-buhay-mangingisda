@@ -24,7 +24,7 @@ text = "Find the dolphins of Parola"
 [resource]
 script = ExtResource("2_g3riv")
 id = &"q_tatlong_ilaw"
-order = 12
+order = 13
 title = "Ang Tatlong Ilaw (The Three Lights)"
 giver = &"lola_mercing"
 turn_in = &"tatay_ramon"

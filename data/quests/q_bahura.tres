@@ -13,7 +13,7 @@ text = "Find whoever lives at the Reef of Light"
 [resource]
 script = ExtResource("2_s5jn1")
 id = &"q_bahura"
-order = 13
+order = 14
 title = "Bahura ng Liwanag (The Reef of Light)"
 giver = &"tatay_ramon"
 turn_in = &"apo_tala"

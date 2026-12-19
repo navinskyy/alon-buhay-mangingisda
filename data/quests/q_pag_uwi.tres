@@ -12,7 +12,7 @@ text = "Tell Mang Isko everything (Barangay Baybay)"
 [resource]
 script = ExtResource("2_pv3on")
 id = &"q_pag_uwi"
-order = 15
+order = 16
 title = "Pag-uwi (Homecoming)"
 giver = &"apo_tala"
 turn_in = &"mang_isko"

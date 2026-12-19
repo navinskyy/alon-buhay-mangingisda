@@ -183,6 +183,7 @@ func _begin_waiting() -> void:
 			TimeManager.get_hour(), WeatherManager.get_id(), bait.bait_tag if bait != null else &"",
 			InventoryManager.get_fishing_stats().rare_multiplier, GameManager.current_region_id)
 	FishSpawner.boost(table, QuestManager.sought_species(), FishSpawner.QUEST_BOOST)
+	FishSpawner.boost_rarity(table, FishData.Rarity.LEGENDARY, InventoryManager.get_fishing_stats().legendary_multiplier)
 	_species = FishSpawner.pick(table, FishingManager.rng)
 	_debris = FishSpawner.roll_debris(FishingManager.rng, habitat) if _species != null else &""
 	# Nothing biting here and now: wait "forever" (the player can reel in).
@@ -214,7 +215,8 @@ func _hook_fish() -> void:
 		return
 	_fish = FishGenerator.generate(_species, FishingManager.rng, 0.0, TimeManager.total_minutes,
 			_spot.get("location_id", &""))
-	_simulation = ReelingSimulation.new(_species, InventoryManager.get_fishing_stats(), _fish.weight_kg,
+	var fight: FishingStats = InventoryManager.get_fishing_stats().for_species(_species)
+	_simulation = ReelingSimulation.new(_species, fight, _fish.weight_kg,
 			FishingManager.rng)
 	_reel_tick = 0.0
 	_set_state(State.REELING)

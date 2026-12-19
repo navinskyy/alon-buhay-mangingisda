@@ -17,7 +17,7 @@ func run() -> void:
 	WeatherManager.set_weather(Weather.Kind.CLEAR)
 	_set_hour(10.0)
 	for quest: QuestData in ContentRegistry.all_quests():  # everything before the story's last act
-		if quest.order <= 10:
+		if quest.order <= 11:  # up to and including the malasugi
 			QuestManager.log.start(quest)
 			QuestManager.log.finish(quest)
 	for part_id: StringName in [&"boat_motor", &"boat_outrigger"]:

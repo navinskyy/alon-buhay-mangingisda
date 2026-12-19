@@ -13,7 +13,7 @@ text = "Catch and release the Haring Liwanag"
 [resource]
 script = ExtResource("2_ojqax")
 id = &"q_haring_liwanag"
-order = 14
+order = 15
 title = "Ang Haring Liwanag (The King of Light)"
 giver = &"apo_tala"
 summary = "Apo Tala asks you to do what your lolo did: catch the King of Light, then let it go."
