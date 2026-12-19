@@ -32,6 +32,8 @@ var _stroke_timer: float = 0.0
 var _last_prompt: String = ""
 var _motor_sprite: Sprite2D
 var _wake: CPUParticles2D
+## How far the hull is pushed down by someone stepping in or out (decays to 0).
+var _dip: float = 0.0
 var _storm_warned: bool = false
 var _gust: Vector2 = Vector2.ZERO
 var _gust_timer: float = 0.0
@@ -104,7 +106,9 @@ func _process(delta: float) -> void:
 	var rough: float = Weather.ROUGHNESS[WeatherManager.current]
 	_bob_time += delta * (1.6 + rough * 0.6)
 	var phase: float = _bob_time + global_position.x * 0.02
-	sprite.position = Vector2(sin(phase * 0.5) * 0.4 * rough, sin(phase) * (0.8 + rough * 0.5))
+	_dip = move_toward(_dip, 0.0, delta * 5.0)
+	var settle: float = _dip * sin(_dip * 4.0 + 1.2)  # dips, then rocks back up
+	sprite.position = Vector2(sin(phase * 0.5) * 0.4 * rough, sin(phase) * (0.8 + rough * 0.5) + settle)
 
 
 func _build_motor_visuals() -> void:
@@ -207,6 +211,8 @@ func board(player: Player) -> void:
 	state = State.PILOTED
 	board_interactable.enabled = false
 	player.enter_vehicle(self)
+	_dip = 3.0  # the hull settles under your weight
+	FX.ripple(get_parent(), global_position, 16.0)
 	AudioManager.play_sfx(&"board")
 	_update_animation(false)
 	boarded.emit(player)
@@ -287,6 +293,8 @@ func _finish_mooring(mooring: MooringPoint) -> void:
 	_update_prompt()
 	if former_pilot != null:
 		former_pilot.exit_vehicle(mooring.get_landing_position(), mooring.landing_facing)
+		former_pilot.hop()
+		_dip = 2.5  # the hull rocks as you step off
 		AudioManager.play_sfx(&"board")
 		disembarked.emit(former_pilot)
 

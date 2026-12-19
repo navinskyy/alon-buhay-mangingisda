@@ -85,6 +85,127 @@ static func fish_leap(parent: Node, from: Vector2, to: Vector2, texture: Texture
 	tween.tween_callback(fish.queue_free)
 
 
+## A footprint pressed into sand that fades away. `left` alternates the feet.
+static func footprint(parent: Node, at: Vector2, facing: Vector2, left: bool) -> void:
+	if parent == null:
+		return
+	var print_node := Footprint.new()
+	var side := Vector2(-facing.y, facing.x) * (1.5 if left else -1.5)
+	print_node.position = (at + side + Vector2(0, -Footprint.SORT_LIFT)).round()
+	print_node.facing = facing
+	parent.add_child(print_node)
+
+
+## The angler holds the catch up over their head for a moment, with sparkles.
+## Legendary fish shine gold. `delay` lets the fish's leap land first.
+static func hold_up(parent: Node, at: Vector2, texture: Texture2D, legendary: bool, delay: float = 0.6) -> void:
+	if parent == null or texture == null:
+		return
+	var trophy := HeldCatch.new()
+	trophy.texture = texture
+	trophy.legendary = legendary
+	trophy.position = at + Vector2(0, -30)
+	trophy.delay = delay
+	parent.add_child(trophy)
+
+
+## A legendary catch: a burst of gold, a warm flash and a quick camera punch-in.
+static func legend_burst(parent: Node, at: Vector2) -> void:
+	if parent == null:
+		return
+	_burst(parent, at, 36, Color(1.0, 0.85, 0.35, 1.0), Vector2(40, 90), 0.9, Vector2(0, 40), 180.0)
+	_burst(parent, at, 18, Color(1.0, 1.0, 0.9, 1.0), Vector2(20, 50), 1.2, Vector2(0, -10), 180.0)
+	var flash_layer := CanvasLayer.new()
+	flash_layer.layer = 80
+	var flash := ColorRect.new()
+	flash.color = Color(1.0, 0.97, 0.85, 0.55)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	flash_layer.add_child(flash)
+	parent.get_tree().root.add_child(flash_layer)
+	var fade: Tween = flash.create_tween()
+	fade.tween_property(flash, ^"color:a", 0.0, 0.5)
+	fade.tween_callback(flash_layer.queue_free)
+	var camera: Camera2D = parent.get_viewport().get_camera_2d()
+	if camera != null:
+		var base: Vector2 = camera.zoom
+		var punch: Tween = camera.create_tween()
+		punch.tween_property(camera, ^"zoom", base * 1.12, 0.18).set_trans(Tween.TRANS_SINE)
+		punch.tween_interval(0.5)
+		punch.tween_property(camera, ^"zoom", base, 0.5).set_trans(Tween.TRANS_SINE)
+
+
+## A footprint that fades over a few seconds.
+class Footprint extends Node2D:
+	const LIFE: float = 5.0
+	## Sits this far above the feet so y-sorting draws it under whoever stands there.
+	const SORT_LIFT: float = 2.0
+	var facing: Vector2 = Vector2.DOWN
+	var _t: float = 0.0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= LIFE:
+			queue_free()
+			return
+		if int(_t * 10.0) % 5 == 0:
+			queue_redraw()
+
+	func _draw() -> void:
+		var alpha: float = 0.8 * (1.0 - _t / LIFE)
+		var ink := Color(0.45, 0.31, 0.17, alpha)
+		var at := Vector2(0, SORT_LIFT)
+		if absf(facing.x) > absf(facing.y):  # a little sole and a heel
+			draw_rect(Rect2(at + Vector2(-2, 0), Vector2(3, 2)), ink)
+			draw_rect(Rect2(at + Vector2(2 * signf(facing.x), 0), Vector2(1, 1)), Color(ink, alpha * 0.7))
+		else:
+			draw_rect(Rect2(at + Vector2(-1, -1), Vector2(2, 3)), ink)
+			draw_rect(Rect2(at + Vector2(-1, 2 * signf(facing.y)), Vector2(1, 1)), Color(ink, alpha * 0.7))
+
+
+## The catch, held over the angler's head: it rises, bobs, glints and fades.
+class HeldCatch extends Node2D:
+	const SHOW_TIME: float = 1.8
+	var texture: Texture2D
+	var legendary: bool = false
+	var delay: float = 0.6
+	var _t: float = 0.0
+
+	func _ready() -> void:
+		z_index = 40
+		visible = false
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t < delay:
+			return
+		visible = true
+		if _t > delay + SHOW_TIME:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var k: float = _t - delay
+		var rise: float = minf(k / 0.2, 1.0)
+		var bob: float = roundf(sin(k * 6.0) * 1.0)
+		var alpha: float = clampf((SHOW_TIME - k) / 0.3, 0.0, 1.0)
+		var at := Vector2(-8, -8 + (1.0 - rise) * 10.0 + bob)
+		if legendary:  # a soft golden halo behind it
+			for r: int in [14, 10, 7]:
+				draw_circle(Vector2(0, at.y + 8), r, Color(1.0, 0.85, 0.35, 0.12 * alpha))
+		draw_texture(texture, at.round(), Color(1, 1, 1, alpha))
+		var gold := Color(1.0, 0.9, 0.45, alpha) if legendary else Color(1.0, 1.0, 1.0, alpha)
+		for i: int in 5:  # twinkling sparkles around it
+			var twinkle: float = maxf(0.0, sin(k * 5.0 + i * 1.7))
+			if twinkle < 0.3:
+				continue
+			var spot := Vector2(cos(i * 1.256) * 12.0, sin(i * 1.256) * 8.0 + at.y + 8).round()
+			var size: int = 2 if twinkle > 0.8 else 1
+			draw_rect(Rect2(spot - Vector2(size / 2, 0), Vector2(size, 1)), gold)
+			draw_rect(Rect2(spot - Vector2(0, size / 2), Vector2(1, size)), gold)
+
+
 ## An expanding, fading ring on the water.
 class RippleRing extends Node2D:
 	var max_radius: float = 10.0

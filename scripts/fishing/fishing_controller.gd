@@ -35,6 +35,8 @@ var _debris: StringName = &""
 var _fish: FishInstance = null
 var _simulation: ReelingSimulation = null
 var _reel_tick: float = 0.0
+## Counts down to the next splash while the fish fights.
+var _thrash_timer: float = 0.0
 var _hint_timer: float = 0.0
 var _last_hint: String = ""
 
@@ -219,6 +221,9 @@ func _hook_fish() -> void:
 	_simulation = ReelingSimulation.new(_species, fight, _fish.weight_kg,
 			FishingManager.rng)
 	_reel_tick = 0.0
+	_thrash_timer = 0.0
+	_visuals.fighting = true
+	_visuals.fish_size = clampf(3.0 + sqrt(_fish.weight_kg) * 2.2, 3.0, 12.0)
 	_set_state(State.REELING)
 	_set_hint("Hold to reel. Keep the fish inside the green zone!")
 	reeling_started.emit(_simulation, _species)
@@ -228,6 +233,7 @@ func _step_reeling(delta: float) -> void:
 	var holding: bool = Input.is_action_pressed(&"cast")
 	var outcome: ReelingSimulation.Outcome = _simulation.step(delta, holding)
 	_visuals.bobber_dip = _simulation.is_fish_in_zone()
+	_animate_fight(delta, holding)
 	if holding:
 		_reel_tick -= delta
 		if _reel_tick <= 0.0:
@@ -242,15 +248,51 @@ func _step_reeling(delta: float) -> void:
 			_lose("The %s got away!" % _species.name_fil)
 
 
+## Where the hooked fish is and how hard it pulls: reeling drags it toward you,
+## it swings from side to side as it fights the zone, and it splashes when it
+## breaks free of your control.
+func _animate_fight(delta: float, holding: bool) -> void:
+	var angler: Vector2 = _angler_position()
+	var reeled: float = clampf(inverse_lerp(ReelingSimulation.START_PROGRESS, 1.0, _simulation.progress), 0.0, 1.0)
+	var toward: Vector2 = _landing.lerp(angler, reeled * 0.55)
+	var cast_dir: Vector2 = (_landing - angler).normalized()
+	var side := Vector2(-cast_dir.y, cast_dir.x)
+	var target: Vector2 = toward + side * (_simulation.fish_position - 0.5) * 28.0
+	if not _is_water(target):
+		target = toward
+	var before: Vector2 = _visuals.bobber_position
+	_visuals.bobber_position = before.move_toward(target, delta * 60.0)
+	var moved: Vector2 = _visuals.bobber_position - before
+	if moved.length() > 0.05:
+		_visuals.fish_heading = _visuals.fish_heading.lerp(moved.normalized(), 0.2)
+	var in_zone: bool = _simulation.is_fish_in_zone()
+	var pull: float = (0.45 if in_zone else 1.0) * (1.0 if holding else 0.7)
+	_visuals.tension = move_toward(_visuals.tension, pull, delta * 4.0)
+	_visuals.rod_tip = _rod_tip()
+	_thrash_timer -= delta
+	if _thrash_timer <= 0.0:
+		_thrash_timer = 0.8 if in_zone else 0.3
+		FX.splash(_fx_parent(), _visuals.bobber_position, not in_zone and _visuals.fish_size > 6.0)
+
+
+func _is_water(point: Vector2) -> bool:
+	return region == null or not region.get_fishing_spot(point).is_empty()
+
+
 func _land_fish() -> void:
 	var size_roll: float = inverse_lerp(_species.weight_kg.x, _species.weight_kg.y, _fish.weight_kg)
 	_fish.quality = FishGenerator.quality_for(size_roll, _simulation.get_performance())
 	_visuals.show_line = false
+	_visuals.fighting = false
 	_set_pose(&"")
 	_set_state(State.RESULT)
 	_set_hint("")
 	AudioManager.play_sfx(&"catch")
-	FX.fish_leap(_fx_parent(), _landing, _angler_position() + Vector2(0, -12), _species.icon)
+	FX.fish_leap(_fx_parent(), _visuals.bobber_position, _angler_position() + Vector2(0, -12), _species.icon)
+	var legendary: bool = _species.rarity == FishData.Rarity.LEGENDARY
+	FX.hold_up(_fx_parent(), _angler_position(), _species.icon, legendary)
+	if legendary:
+		FX.legend_burst(_fx_parent(), _angler_position() + Vector2(0, -20))
 	var boat_id: StringName = _boat_id()
 	catch_ready.emit(_species, _fish, {
 		"new_species": not FishingManager.is_discovered(_species.id),
@@ -320,6 +362,8 @@ func _finish() -> void:
 		_visuals.show_line = false
 		_visuals.show_bubble = false
 		_visuals.bobber_dip = false
+		_visuals.fighting = false
+		_visuals.tension = 0.0
 		_visuals.power = -1.0
 	_set_pose(&"")
 	GameManager.pop_input_block(&"fishing")

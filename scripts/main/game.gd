@@ -7,6 +7,8 @@ extends Node
 ## Game minutes a sea crossing takes.
 const TRAVEL_MINUTES: float = 45.0
 ## Music for the island and the hour: each island has a day theme; nights are calm.
+## Seconds between landing a fish and its card: time to see it held up.
+const CATCH_CARD_DELAY: float = 1.3
 const REGION_MUSIC: Dictionary = {
 	&"barangay_baybay": [&"baybay_day", &"baybay_night"],
 	&"isla_verde": [&"verde_day", &"islands_night"],
@@ -55,7 +57,7 @@ func _ready() -> void:
 	fishing.message.connect(hud.show_toast)
 	fishing.reeling_started.connect(reeling_minigame.open)
 	fishing.reeling_ended.connect(reeling_minigame.close)
-	fishing.catch_ready.connect(catch_result.open)
+	fishing.catch_ready.connect(_on_catch_ready)
 	catch_result.decided.connect(fishing.resolve_catch)
 	GameManager.shop_requested.connect(shop_menu.open)
 	ProgressionManager.level_up.connect(_on_level_up)
@@ -220,6 +222,13 @@ func toggle_pause() -> void:
 	else:
 		AudioManager.play_sfx(&"ui_back")
 		pause_menu.close()
+
+
+## The fish leaps into your hands and you hold it up for a moment before the card appears.
+func _on_catch_ready(species: FishData, fish: FishInstance, info: Dictionary) -> void:
+	await get_tree().create_timer(CATCH_CARD_DELAY).timeout
+	if fishing.state == FishingController.State.RESULT:
+		catch_result.open(species, fish, info)
 
 
 func _on_gift_given(npc: NPC, lines: PackedStringArray) -> void:

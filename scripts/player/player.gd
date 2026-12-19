@@ -28,6 +28,7 @@ var vehicle: Node2D = null
 var pose: StringName = &""
 ## Pixels walked since the last footstep puff.
 var _stride: float = 0.0
+var _left_foot: bool = false
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var collision: CollisionShape2D = $Collision
@@ -70,7 +71,12 @@ func _footsteps(moved: float) -> void:
 	var region: Region = GameManager.current_region
 	if region == null or not region.is_ancestor_of(self):
 		return
-	FX.dust(get_parent(), global_position + Vector2(0, -1), region.ground_kind(global_position))
+	var ground: String = region.ground_kind(global_position)
+	FX.dust(get_parent(), global_position + Vector2(0, -1), ground)
+	if ground == "sand":  # a pair of prints, one per foot, that fade behind you
+		_left_foot = not _left_foot
+		FX.footprint(get_parent(), global_position, facing, _left_foot)
+		FX.footprint(get_parent(), global_position - facing * STEP_LENGTH * 0.5, facing, not _left_foot)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -102,6 +108,16 @@ func enter_vehicle(boat: Node2D) -> void:
 	visible = false
 	collision.set_deferred(&"disabled", true)
 	detector.set_active(false)
+
+
+## A little hop (stepping off a boat): only the sprite jumps; the body stays put.
+func hop(height: float = 7.0, time: float = 0.3) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_method(func(k: float) -> void: sprite.position.y = -roundf(sin(k * PI) * height), 0.0, 1.0, time)
+	tween.tween_callback(func() -> void:
+		var region: Region = GameManager.current_region
+		if region != null and region.is_ancestor_of(self):
+			FX.dust(get_parent(), global_position + Vector2(0, -1), region.ground_kind(global_position)))
 
 
 func exit_vehicle(landing_position: Vector2, face_direction: Vector2 = Vector2.UP) -> void:

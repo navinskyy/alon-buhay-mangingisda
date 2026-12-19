@@ -276,7 +276,11 @@ func _auto_reel(timeout: float) -> bool:
 		await get_tree().physics_frame
 		elapsed += 1.0 / 60.0
 	Input.action_release(&"cast")
-	return _fishing.state == FishingController.State.RESULT
+	if _fishing.state != FishingController.State.RESULT:
+		return false
+	var card: CatchResult = _game.get_node("%CatchResult")
+	await wait_until(func() -> bool: return card.is_open(), 3.0)  # after the hold-up moment
+	return true
 
 
 func _stand_at_shore(player: Player) -> void:
