@@ -58,7 +58,8 @@ godot --headless --path . res://tests/integration/phase3_economy.tscn       # sh
 godot --headless --path . res://tests/integration/phase4_world.tscn         # weather, boats, Isla Verde, quests, journal
 godot --headless --path . res://tests/integration/tutorial.tscn             # Mang Isko's first-time tips
 godot --headless --path . res://tests/integration/story.tscn                # the main story, Bahura ng Liwanag, the ending
-godot --headless --path . res://tests/integration/life.tscn                 # cooking, fiesta, friends, house, Bantay, Lawa ng Ulap, boats
+godot --headless --path . res://tests/integration/life.tscn                 # cooking, fiesta, friends, house, Bantay, Lawa ng Ulap, boats, Lolo's rod
+godot --path . res://tests/integration/motion.tscn                          # animations: the fight, the catch, footprints, boarding
 ```
 
 All of them exit with code `0` when every check passes, so they can be used in CI. Run the playthrough without `--headless` to also save screenshots to `user://test_screens/`.

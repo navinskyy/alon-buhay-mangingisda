@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Bingwit ni Lolo:** after you relight the lighthouse, Mang Isko brings out Lolo's real rod. Mang Tomas mends it for 3 hardwood and 3 twine. It's the best rod in the islands. Legendary fish bite 3× as often, and while you fight one you get +0.30 reel power and a wider catch zone.
+- **Animation pass 2:**
+  - The hooked fish fights under the surface: it swings, is dragged closer as you reel, and splashes, while the line goes taut and the rod tip bends.
+  - You hold your catch up over your head before its card appears. Legendary fish get a golden burst, a flash and a camera punch-in.
+  - Footprints in the sand. You hop off the boat, and the hull dips as you step in and out.
+- **Tests:** a 16-check motion playthrough.
+
+### Fixed
+- The ending theme was replaced by the island music moments after the credits began.
+
+### Changed
+- Quest order numbers after the lighthouse shift by one, so Mang Isko offers the rod before the malasugi hunt.
+
 ## [0.6.0] — 2026-12-16 — The story, and life in the islands
 
 ### Added
